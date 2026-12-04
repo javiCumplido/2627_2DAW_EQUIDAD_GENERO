@@ -6,7 +6,7 @@
         <title>Guardado de Cartas Opuestas</title>
     </head>
     <body>
-        <form action="index.php?controlador=C_Cartas&metodo=guardarCartasOpuestas" method="POST">
+        <form action="index.php?controlador=C_Cartas&metodo=inicio" method="POST">
             
             <!-- Titulo -->
             <h1>GUARDADO DE CARTAS OPUESTAS</h1>

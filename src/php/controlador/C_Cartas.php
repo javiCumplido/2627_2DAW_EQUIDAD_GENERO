@@ -9,11 +9,8 @@
 
         //Este metodo estara por defecto si no se le pasa ningun metodo por GET o POST, simplemente asigna una vista
         function inicio(){
-            $this->vista=__DIR__."/../vista/v_inicio.php";
+            $this->vista=__DIR__."/../vista/v_guardarCategoria.html";
             // $datos=listarCategorias();
-
-            
-
         }
 
         //Este metodo guardara en la base de datos las categorias
@@ -48,6 +45,7 @@
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     
                     }
+
                 }
                 //Sino nos mostrara un mensaje de error
                 else{
@@ -74,10 +72,8 @@
 
         //Metodo para modificar Categorias
         function modificarCategorias(){
-
-            $modelo = new M_Cartas();
-            $resultado = $modelo->modificarCategorias();
-
+        
+            //
         }
 
         //Metodo que llama al modelo para guardar las cartas en la base de datos

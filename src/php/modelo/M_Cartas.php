@@ -1,6 +1,6 @@
 <?php
 
-    require __DIR__."/../configdb.php";
+    require __DIR__."/../config/configdb.php";
 
     class M_Cartas extends Conexion{
 
@@ -128,7 +128,7 @@
         //Metodo para modificar las categorias
         function modificarCategorias(){
            
-
+            //
             
         }
 
@@ -256,7 +256,6 @@
             return false;
 
         }
-
 
     }
 
