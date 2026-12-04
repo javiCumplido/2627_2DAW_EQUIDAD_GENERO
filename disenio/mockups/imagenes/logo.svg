@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <rect x='35' y='15' width='45' height='60' rx='8' transform='rotate(12 35 15)' fill='#5B21B6' stroke='#C084FC' stroke-width='3'/>
+  <rect x='15' y='15' width='45' height='60' rx='8' transform='rotate(-12 15 15)' fill='#FFFFFF' stroke='#8C25E8' stroke-width='3'/>
+  <circle cx='39' cy='45' r='11' fill='none' stroke='#2B0947' stroke-width='4'/>
+  <line x1='34' y1='43' x2='44' y2='43' stroke='#2B0947' stroke-width='3'/>
+  <line x1='34' y1='48' x2='44' y2='48' stroke='#2B0947' stroke-width='3'/>
+</svg>

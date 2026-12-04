@@ -1,0 +1,1160 @@
+/* ==========================================================================
+   VARIABLES GLOBALES (:root) Y ESQUEMA DE COLOR OSCURO COHERENTE CON EL PROYECTO
+   ========================================================================== */
+:root {
+  /* Fondos principales y degradados de la interfaz oscura */
+  --bg-raiz: #090310;
+  --bg-degradado-centro: #2b0f47;
+  --bg-degradado-medio: #160726;
+  --bg-degradado-borde: #0e0419;
+  --bg-panel-lateral: #270c42;
+  --bg-panel-lateral-oscuro: #11041e;
+
+  /* Superficies de botones, inputs, tarjetas y cartas */
+  --superficie-nav: #321450;
+  --superficie-nav-hover: #4c1d95;
+  --superficie-pill: #2b0f47;
+  --superficie-input: #240b3b;
+  --superficie-pin: #260a40;
+  --superficie-google: #3d1963;
+  --superficie-filtro: #3b0d66;
+  --superficie-temporizador: #9366b8;
+  --superficie-tarjeta-inicio: #431373;
+  --superficie-tarjeta-fin: #240942;
+  --superficie-estadisticas: #290b4a;
+  --superficie-carta-frente: #e9d5ff;
+  --superficie-carta-dorso: #4c0b82;
+
+  /* Colores de acento y acción morados/violetas */
+  --morado-principal: #8c25e8;
+  --morado-accion: #8c15ff;
+  --morado-activo: #7c3aed;
+  --morado-medio: #9333ea;
+  --morado-claro: #a855f7;
+  --morado-borde: #7e3af2;
+  --morado-borde-oscuro: #6b21a8;
+  --morado-borde-profundo: #581c87;
+  --morado-borde-tarjeta: #6d28d9;
+  --morado-sombra-carta: #c084fc;
+
+  /* Textos y líneas auxiliares */
+  --texto-blanco: #ffffff;
+  --texto-lavanda: #e9d5ff;
+  --texto-lila-suave: #f3e8ff;
+  --texto-gris-claro: #f1f5f9;
+  --texto-subtitulo: #e2e8f0;
+  --texto-carta-oscuro: #2b0947;
+  --linea-divisoria: #94a3b8;
+}
+
+/* ==========================================================================
+   RESET DE MÁRGENES Y PADDINGS (RESPETANDO EL BOX-SIZING NATIVO DE CADA ETIQUETA)
+   - Bloques (div, header, main, section, etc.): content-box por defecto
+   - Controles de formulario (input, button): border-box por defecto del navegador
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+  background: var(--bg-raiz);
+  font-family: "Fredoka", sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  background: radial-gradient(
+    circle at 60% 55%,
+    var(--bg-degradado-centro) 0%,
+    var(--bg-degradado-medio) 55%,
+    var(--bg-degradado-borde) 100%
+  );
+  color: var(--texto-blanco);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   CABECERA Y NAVEGACIÓN (content-box: 94% width + 3% padding-izq + 3% padding-der = 100%)
+   ========================================================================== */
+header {
+  width: 94%;
+  padding: 0.75rem 3%;
+  border-bottom: 2px solid var(--morado-principal);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.grupo-nav-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+
+.caja-logo {
+  width: 4.25rem;
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5vw;
+}
+
+.btn-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.2em;
+  height: 2.5em;
+  padding: 0 1.2em;
+  border: 2px solid var(--morado-borde);
+  border-radius: 1.5em;
+  text-decoration: none;
+  color: var(--texto-blanco);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--superficie-nav);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-nav:hover {
+  background: var(--superficie-nav-hover);
+  transform: translateY(-0.125em);
+}
+
+.btn-nav.activo {
+  background: var(--morado-activo);
+  border: 2px solid var(--texto-lavanda);
+  box-shadow: 0 0 1rem rgba(139, 92, 246, 0.5);
+}
+
+.btn-acceso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.2em;
+  height: 2.6em;
+  padding: 0 1.4em;
+  border: 2px solid var(--texto-lavanda);
+  border-radius: 1.6em;
+  text-decoration: none;
+  color: var(--texto-blanco);
+  font-size: 1.125rem;
+  font-weight: 600;
+  background: var(--morado-accion);
+  box-shadow: 0 0 1.125rem rgba(140, 21, 255, 0.55);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-acceso:hover {
+  background: var(--morado-activo);
+  transform: translateY(-0.125em);
+}
+
+/* Zona de usuario autenticado */
+.zona-usuario {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.perfil-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.875em;
+  height: 2.875rem;
+  padding: 0.25em 1.5em 0.25em 0.375em;
+  border: 2px solid var(--morado-borde);
+  border-radius: 1.75rem;
+  background: var(--superficie-pill);
+}
+
+.caja-avatar {
+  width: 2.375rem;
+  height: 2.375rem;
+  border: 2px solid var(--morado-claro);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.nombre-usuario {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--texto-blanco);
+}
+
+.btn-ajustes {
+  width: 3.125rem;
+  height: 3.125rem;
+  border: 2px solid var(--morado-borde);
+  border-radius: 50%;
+  background: var(--superficie-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-ajustes:hover {
+  background: var(--superficie-nav-hover);
+  transform: rotate(30deg);
+}
+
+.caja-icono-ajustes {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* ==========================================================================
+   PORTADA PRINCIPAL (content-box: 82% width + 9% padding-izq + 9% padding-der = 100%)
+   flex: 1 ocupa el alto sobrante exacto sin generar scroll vertical innecesario
+   ========================================================================== */
+.main-portada {
+  width: 82%;
+  flex: 1;
+  padding: 1.5rem 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+}
+
+.bloque-titulo {
+  width: 52%;
+}
+
+.titulo-hero {
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-superior {
+  font-size: 7rem;
+  color: var(--texto-blanco);
+  text-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.45);
+}
+
+.titulo-inferior {
+  font-size: 7.375rem;
+  color: var(--morado-principal);
+  text-shadow: 0 0.375rem 1.375rem rgba(140, 37, 232, 0.35);
+}
+
+.caja-imagen-hero {
+  width: 40%;
+  max-width: 25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   DASHBOARD DE USUARIO (content-box: 88% width + 6% + 6% = 100%)
+   ========================================================================== */
+.main-dashboard {
+  width: 88%;
+  flex: 1;
+  padding: 1.5rem 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+}
+
+.panel-bienvenida {
+  width: 56%;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-bienvenida {
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35em;
+}
+
+/* content-box: 94% width + 3% padding-izq + 3% padding-der = 100% del padre */
+.caja-descripcion {
+  width: 94%;
+  padding: 0.75em 3%;
+  margin-bottom: 2em;
+  border: 1.5px solid var(--morado-borde-tarjeta);
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--texto-gris-claro);
+}
+
+/* content-box: 98% width + 2% padding-left = 100% del padre */
+.grupo-botones-juego {
+  width: 98%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5em 6%;
+  padding-left: 2%;
+}
+
+.btn-modo {
+  width: 45%;
+  min-width: 11.5em;
+  height: 2.8em;
+  border: 2px solid var(--morado-claro);
+  border-radius: 1.8em;
+  background: var(--morado-accion);
+  color: var(--texto-blanco);
+  font-family: "Oswald", sans-serif;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.375rem 1.375rem rgba(140, 21, 255, 0.45);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-modo:hover {
+  background: var(--morado-activo);
+  transform: scale(1.03);
+}
+
+.caja-imagen-dashboard {
+  width: 36%;
+  max-width: 24rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   PANTALLAS DIVIDIDAS: LOGIN Y PIN
+   ========================================================================== */
+.main-dividido {
+  width: 100%;
+  flex: 1;
+  display: flex;
+}
+
+/* content-box: 31% width + 3% padding-izq + 3% padding-der = 37% total */
+.panel-decorativo {
+  width: 31%;
+  border-right: 1px solid var(--morado-borde-profundo);
+  background: radial-gradient(
+    circle at 50% 65%,
+    var(--bg-panel-lateral) 0%,
+    var(--bg-panel-lateral-oscuro) 75%
+  );
+  padding: 1.75rem 3%;
+}
+
+/* content-box: 34% width + 3% padding-izq + 3% padding-der = 40% total */
+.panel-decorativo.ancho-pin {
+  width: 34%;
+  border-right: 1px solid var(--linea-divisoria);
+}
+
+.enlace-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  text-decoration: none;
+  color: var(--texto-lavanda);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.caja-logo-pequeno {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* content-box: 45% width + 9% padding-izq + 9% padding-der = 63% total (37% + 63% = 100%) */
+.panel-formulario {
+  width: 45%;
+  padding: 2rem 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.titulo-formulario {
+  font-family: "Oswald", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.15em;
+}
+
+.subtitulo-login {
+  font-size: 1rem;
+  color: var(--texto-subtitulo);
+  margin-bottom: 1.25em;
+}
+
+/* <a> tiene content-box por defecto: 94% width + 3% padding-izq + 3% padding-der = 100% */
+.btn-google {
+  width: 94%;
+  max-width: 30rem;
+  height: 3.25rem;
+  border: 1.5px solid var(--morado-medio);
+  border-radius: 1.125rem;
+  background: var(--superficie-google);
+  color: var(--texto-blanco);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 0 3%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-google:hover {
+  background: var(--superficie-nav-hover);
+}
+
+.caja-icono-google {
+  width: 1.625rem;
+  height: 1.625rem;
+  background: var(--texto-blanco);
+  border-radius: 50%;
+  padding: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.texto-btn-google {
+  flex: 1;
+  text-align: center;
+  padding-right: 2.375rem;
+}
+
+.separador-correo {
+  width: 100%;
+  max-width: 31.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.125em;
+  margin: 1.15em 0 1.35em 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.linea-divisoria {
+  flex: 1;
+  height: 1px;
+  background: var(--linea-divisoria);
+  opacity: 0.6;
+}
+
+.formulario-acceso {
+  width: 100%;
+  max-width: 31.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* <input> tiene border-box por defecto en el navegador: width: 100% incluye border y padding */
+.campo-entrada {
+  width: 100%;
+  height: 3.5rem;
+  border: 1.5px solid var(--morado-borde-oscuro);
+  border-radius: 1.125rem;
+  background: var(--superficie-input);
+  padding: 0 1.25rem;
+  color: var(--texto-blanco);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  outline: none;
+}
+
+.enlace-olvido {
+  align-self: flex-end;
+  margin: 0.75em 2% 0.5em 0;
+  color: var(--morado-medio);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* <button> tiene border-box por defecto en el navegador */
+.btn-submit {
+  width: 100%;
+  height: 3.25rem;
+  margin-top: 1.5em;
+  border: none;
+  border-radius: 1.125rem;
+  background: var(--morado-accion);
+  color: var(--texto-blanco);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0.25rem 1.25rem rgba(140, 21, 255, 0.45);
+  transition: background 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--morado-activo);
+}
+
+.pie-registro {
+  width: 100%;
+  max-width: 31.5rem;
+  text-align: center;
+  margin-top: 1.35em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--morado-medio);
+}
+
+.pie-registro a {
+  color: var(--morado-claro);
+  text-decoration: none;
+}
+
+/* content-box: 44% width + 8% padding-izq + 8% padding-der = 60% total (40% + 60% = 100%) */
+.panel-pin {
+  width: 44%;
+  padding: 2.5rem 8% 3rem 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cabecera-pin {
+  width: 100%;
+  max-width: 31.5rem;
+}
+
+.subtitulo-pin {
+  font-size: 1rem;
+  color: var(--texto-subtitulo);
+  padding-bottom: 1.25em;
+  border-bottom: 1px solid var(--linea-divisoria);
+}
+
+.formulario-pin {
+  width: 100%;
+  max-width: 31.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 2rem;
+  gap: 2rem;
+}
+
+/* <input> tiene border-box por defecto en el navegador */
+.input-pin {
+  width: 58%;
+  min-width: 13rem;
+  height: 5.25rem;
+  border: 1.5px solid var(--morado-borde-profundo);
+  border-radius: 1.125rem;
+  background: var(--superficie-pin);
+  color: var(--texto-blanco);
+  font-family: "Oswald", sans-serif;
+  font-size: 1.625rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+}
+
+.input-pin::placeholder {
+  color: var(--texto-blanco);
+}
+
+/* <button> tiene border-box por defecto en el navegador */
+.btn-unirse {
+  width: 100%;
+  height: 3.5rem;
+  border: none;
+  border-radius: 1.25rem;
+  background: var(--morado-accion);
+  color: var(--texto-blanco);
+  font-family: "Oswald", sans-serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 0.375rem 1.5rem rgba(140, 21, 255, 0.45);
+  transition: background 0.2s ease;
+}
+
+.btn-unirse:hover {
+  background: var(--morado-activo);
+}
+
+/* ==========================================================================
+   TABLERO DE JUEGO (content-box: 92% width + 4% + 4% = 100%)
+   ========================================================================== */
+.main-juego {
+  width: 92%;
+  flex: 1;
+  padding: 1.5rem 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+}
+
+/* content-box: 56% width + 1% padding-izq + 1% padding-der = 58% total */
+.tablero-principal {
+  width: 56%;
+  padding: 1%;
+  border: 1.5px solid var(--morado-medio);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+}
+
+/* <div> tiene content-box por defecto: 88% width + 6% padding-izq + 6% padding-der = 100% de la celda */
+.carta-juego {
+  width: 88%;
+  min-height: 9.75rem;
+  border: 0.25rem solid var(--texto-lila-suave);
+  border-radius: 0.875rem;
+  background: var(--superficie-carta-frente);
+  padding: 0.5em 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: inset 0 0 0 2px var(--morado-sombra-carta);
+  position: relative;
+}
+
+.carta-juego.carta-reserva {
+  width: 38%;
+  min-height: 9rem;
+  padding: 0.5em 3%;
+  border: 3px solid var(--morado-medio);
+  background: var(--superficie-carta-dorso);
+  box-shadow: inset 0 0 0 2px var(--morado-borde-oscuro);
+}
+
+.caja-ilustracion-carta {
+  width: 68%;
+  max-width: 6rem;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carta-reserva .caja-ilustracion-carta {
+  width: 65%;
+  max-width: 5rem;
+}
+
+.texto-carta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texto-carta-oscuro);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.carta-reserva .texto-carta {
+  color: var(--texto-lavanda);
+}
+
+.panel-lateral-juego {
+  width: 37%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marcador-tiempo {
+  min-width: 5.5em;
+  height: 2.5em;
+  padding: 0 1.25em;
+  border-radius: 1rem;
+  background: var(--superficie-temporizador);
+  color: var(--texto-blanco);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.fila-selectores {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 5%;
+  margin-bottom: 2.5rem;
+}
+
+.pill-filtro {
+  width: 47%;
+  height: 2.6em;
+  border-radius: 1.375rem;
+  background: var(--superficie-filtro);
+  color: var(--texto-blanco);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mazo-cartas-ocultas {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6%;
+}
+
+/* ==========================================================================
+   ESTADÍSTICAS Y RANKING GLOBAL (content-box: 90% width + 5% + 5% = 100%)
+   ========================================================================== */
+.main-estadisticas {
+  width: 90%;
+  flex: 1;
+  padding: 1.5rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+}
+
+/* content-box: 38% width + 4% padding-izq + 4% padding-der = 46% total */
+.tarjeta-perfil-usuario {
+  width: 38%;
+  min-height: 17rem;
+  border: 1.5px solid var(--morado-borde-oscuro);
+  border-radius: 1.625rem;
+  background: linear-gradient(
+    135deg,
+    var(--superficie-tarjeta-inicio) 0%,
+    var(--superficie-tarjeta-fin) 100%
+  );
+  padding: 1.5rem 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+  box-shadow: 0 0.875rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+.columna-avatar-grande {
+  width: 43%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.titulo-usuario-grande {
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.caja-avatar-grande {
+  width: 94%;
+  max-width: 9rem;
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--morado-medio);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 1.25rem rgba(147, 51, 234, 0.4);
+}
+
+/* content-box: 40% width + 6% padding-izq + 6% padding-der = 52% de .tarjeta-perfil-usuario */
+.caja-datos-estadisticas {
+  width: 40%;
+  min-height: 13rem;
+  border: 1px solid var(--morado-borde-tarjeta);
+  border-radius: 2.25rem;
+  background: var(--superficie-estadisticas);
+  padding: 1.15rem 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.subtitulo-estadisticas {
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-size: 1.3125rem;
+  text-align: center;
+  margin-bottom: 0.65em;
+}
+
+.lista-metricas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--texto-lila-suave);
+}
+
+.fecha-registro {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--texto-lila-suave);
+  margin-top: 0.65em;
+}
+
+/* content-box: 37% width + 6% padding-izq + 6% padding-der = 49% total */
+.tarjeta-ranking-global {
+  width: 37%;
+  min-height: 23.5rem;
+  border: 1.5px solid var(--morado-borde-oscuro);
+  border-radius: 1.625rem;
+  background: linear-gradient(
+    135deg,
+    var(--superficie-tarjeta-inicio) 0%,
+    var(--superficie-tarjeta-fin) 100%
+  );
+  padding: 1.5rem 6%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0.875rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+.titulo-ranking {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: right;
+  padding-right: 10%;
+  margin-bottom: 1.25rem;
+}
+
+.lista-clasificacion {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fila-jugador {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.posicion-num {
+  width: 10%;
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.caja-avatar-ranking {
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 2px solid var(--morado-claro);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.caja-corona {
+  width: 3.375rem;
+  height: 2.375rem;
+  position: absolute;
+  top: -1.75rem;
+  left: 19%;
+  transform: rotate(-16deg);
+}
+
+.nombre-ranking {
+  width: 42%;
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.puntos-ranking {
+  width: 26%;
+  text-align: right;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES PARA ESCALADO Y ADAPTACIÓN A TABLET Y MÓVIL
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  html {
+    font-size: 15px;
+  }
+
+  .titulo-superior {
+    font-size: 5.5rem;
+  }
+
+  .titulo-inferior {
+    font-size: 5.8rem;
+  }
+}
+
+@media (max-width: 960px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  header {
+    width: 92%;
+    padding: 1em 4%;
+    justify-content: center;
+  }
+
+  .grupo-nav-izquierda {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .main-portada,
+  .main-dashboard {
+    width: 88%;
+    padding: 2rem 6%;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .bloque-titulo,
+  .panel-bienvenida {
+    width: 100%;
+    align-items: center;
+  }
+
+  .titulo-superior {
+    font-size: 4.75rem;
+  }
+
+  .titulo-inferior {
+    font-size: 5rem;
+  }
+
+  .caja-imagen-hero,
+  .caja-imagen-dashboard {
+    width: 55%;
+    max-width: 19rem;
+  }
+
+  .grupo-botones-juego {
+    width: 100%;
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .main-dividido {
+    flex-direction: column;
+  }
+
+  .panel-decorativo,
+  .panel-decorativo.ancho-pin {
+    width: 90%;
+    border-right: none;
+    border-bottom: 1px solid var(--morado-borde-profundo);
+    padding: 1rem 5%;
+  }
+
+  .panel-formulario,
+  .panel-pin {
+    width: 88%;
+    flex: 1;
+    padding: 2rem 6%;
+    align-items: center;
+  }
+
+  .main-juego {
+    width: 92%;
+    padding: 1.75rem 4%;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .tablero-principal {
+    width: 96%;
+    padding: 2%;
+  }
+
+  .panel-lateral-juego {
+    width: 100%;
+  }
+
+  .mazo-cartas-ocultas {
+    display: none;
+  }
+
+  .main-estadisticas {
+    width: 90%;
+    padding: 1.75rem 5%;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .tarjeta-perfil-usuario,
+  .tarjeta-ranking-global {
+    width: 90%;
+    padding: 1.5rem 5%;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  .grupo-nav-izquierda {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-nav {
+    min-width: auto;
+    width: 26%;
+    padding: 0 2%;
+    font-size: 0.875rem;
+  }
+
+  .btn-acceso {
+    width: 90%;
+    padding: 0 5%;
+  }
+
+  .zona-usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .titulo-superior {
+    font-size: 3.75rem;
+  }
+
+  .titulo-inferior {
+    font-size: 4rem;
+  }
+
+  .titulo-bienvenida {
+    font-size: 2.5rem;
+  }
+
+  .btn-modo {
+    width: 96%;
+  }
+
+  .caja-imagen-hero,
+  .caja-imagen-dashboard {
+    width: 75%;
+  }
+
+  .texto-btn-google {
+    padding-right: 0;
+  }
+
+  .input-pin {
+    width: 85%;
+  }
+
+  .tablero-principal {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .carta-juego {
+    min-height: 9.25rem;
+  }
+
+  .tarjeta-perfil-usuario {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .columna-avatar-grande {
+    width: 100%;
+  }
+
+  .caja-datos-estadisticas {
+    width: 88%;
+    padding: 1.25rem 6%;
+    min-height: auto;
+  }
+
+  .titulo-ranking {
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .caja-corona {
+    left: 16%;
+  }
+}
