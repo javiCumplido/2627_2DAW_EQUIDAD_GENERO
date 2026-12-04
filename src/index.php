@@ -1,5 +1,5 @@
 <?php
 
-    echo "index.php";
+    echo "indexasddsdsa";
 
 ?>
