@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Categoria</title>
+    </head>
+    <body>
+        <form action="index.php?controlador=C_Cartas&metodo=guardarCategoria" method="POST">
+            
+            <!-- Titulo -->
+            <h1>AÑADIR CATEGORIA</h1>
+            </br>
+
+            <!-- Categoria -->
+            <label for="categoria">Categoria: </label>
+            <input type="text" name="categoria">
+
+            <!-- Boton guardar -->
+            <input type="submit" value="Guardar">
+            </br></br>
+
+            <!-- Enlace de Siguiente -->
+            <a href="index.php?controlador=C_Cartas&metodo=listarCategorias">Siguiente</a>
+            
+        </form>
+    </body>
+</html>
