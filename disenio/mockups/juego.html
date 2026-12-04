@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tablero de Juego - Memory Equidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="grupo-nav-izquierda">
+        <a href="inicio-usuario.html">
+          <figure class="caja-logo">
+            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
+          </figure>
+        </a>
+        <nav>
+          <ul>
+            <li>
+              <a href="inicio-usuario.html" class="btn-nav activo">Inicio</a>
+            </li>
+            <li><a href="estadisticas.html" class="btn-nav">Estadistica</a></li>
+            <li><a href="#" class="btn-nav">Historial</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="zona-usuario">
+        <div class="perfil-pill">
+          <figure class="caja-avatar">
+            <img src="imagenes/avatar-ivanchi.svg" alt="Avatar de Ivanchi" />
+          </figure>
+          <span class="nombre-usuario">Ivanchi</span>
+        </div>
+        <a href="#" class="btn-ajustes">
+          <figure class="caja-icono-ajustes">
+            <img
+              src="imagenes/icono-ajustes.svg"
+              alt="Icono de configuración"
+            />
+          </figure>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-juego">
+      <section class="tablero-principal">
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img src="imagenes/carta-igualdad.svg" alt="Símbolo igualdad" />
+          </figure>
+          <p class="texto-carta">
+            Mismas<br />oportunidades<br />para todas las personas.
+          </p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img src="imagenes/carta-paz.svg" alt="Símbolo paz" />
+          </figure>
+          <p class="texto-carta">Una sociedad<br />más justa y equitativa.</p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img
+              src="imagenes/carta-violencia.svg"
+              alt="Mano deteniendo violencia"
+            />
+          </figure>
+          <p class="texto-carta">Di no a la violencia<br />de género.</p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img
+              src="imagenes/carta-diversidad.svg"
+              alt="Grupo diverso de personas"
+            />
+          </figure>
+          <p class="texto-carta">Valora y respeta<br />las diferencias.</p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img src="imagenes/carta-balanza.svg" alt="Balanza equilibrada" />
+          </figure>
+          <p class="texto-carta">
+            Participación igualitaria<br />en todos los ámbitos.
+          </p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img
+              src="imagenes/carta-colaboracion.svg"
+              alt="Manos colaborando"
+            />
+          </figure>
+          <p class="texto-carta">Compartir<br />responsabilidades.</p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img src="imagenes/carta-paloma.svg" alt="Paloma de la paz" />
+          </figure>
+          <p class="texto-carta">Construyamos<br />una paz con igualdad.</p>
+        </div>
+
+        <div class="carta-juego">
+          <figure class="caja-ilustracion-carta">
+            <img
+              src="imagenes/carta-liderazgo.svg"
+              alt="Persona celebrando liderazgo"
+            />
+          </figure>
+          <p class="texto-carta">Liderazgo sin<br />distinciones.</p>
+        </div>
+      </section>
+
+      <aside class="panel-lateral-juego">
+        <div class="marcador-tiempo">5:00</div>
+
+        <div class="fila-selectores">
+          <span class="pill-filtro">Categoria</span>
+          <span class="pill-filtro">Dificultad</span>
+        </div>
+
+        <div class="mazo-cartas-ocultas">
+          <div class="carta-juego carta-reserva">
+            <figure class="caja-ilustracion-carta">
+              <img
+                src="imagenes/carta-oculta.svg"
+                alt="Reverso de carta misteriosa"
+              />
+            </figure>
+            <p class="texto-carta">Carta oculta<br />Memory Equidad</p>
+          </div>
+          <div class="carta-juego carta-reserva">
+            <figure class="caja-ilustracion-carta">
+              <img
+                src="imagenes/carta-oculta.svg"
+                alt="Reverso de carta misteriosa"
+              />
+            </figure>
+            <p class="texto-carta">Carta oculta<br />Memory Equidad</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
