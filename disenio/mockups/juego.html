@@ -11,6 +11,41 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .carta-juego {
+        cursor: pointer;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .carta-juego.acertada {
+        outline: 3px solid #2ecc71;
+        cursor: default;
+      }
+      .marcador-tiempo.congelado {
+        color: #00e5ff;
+        text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+      }
+      .controles-partida {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+      .btn-juego {
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+      }
+      .btn-juego:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      #mensaje-estado {
+        text-align: center;
+        font-weight: 600;
+        min-height: 24px;
+        margin-top: 8px;
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -33,11 +68,11 @@
       <div class="zona-usuario">
         <div class="perfil-pill">
           <figure class="caja-avatar">
-            <img src="imagenes/avatar-ivanchi.svg" alt="Avatar de Ivanchi" />
+            <img src="imagenes/avatar-ivanchi.svg" alt="Avatar" />
           </figure>
-          <span class="nombre-usuario">Ivanchi</span>
+          <span id="nombre-usuario" class="nombre-usuario">Ivanchi</span>
         </div>
-        <a href="#" class="btn-ajustes">
+        <a href="#" id="btn-salir" class="btn-ajustes" title="Cerrar sesion">
           <figure class="caja-icono-ajustes">
             <img
               src="imagenes/icono-ajustes.svg"
@@ -49,87 +84,38 @@
     </header>
 
     <main class="main-juego">
-      <section class="tablero-principal">
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img src="imagenes/carta-igualdad.svg" alt="Símbolo igualdad" />
-          </figure>
-          <p class="texto-carta">
-            Mismas<br />oportunidades<br />para todas las personas.
-          </p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img src="imagenes/carta-paz.svg" alt="Símbolo paz" />
-          </figure>
-          <p class="texto-carta">Una sociedad<br />más justa y equitativa.</p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img
-              src="imagenes/carta-violencia.svg"
-              alt="Mano deteniendo violencia"
-            />
-          </figure>
-          <p class="texto-carta">Di no a la violencia<br />de género.</p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img
-              src="imagenes/carta-diversidad.svg"
-              alt="Grupo diverso de personas"
-            />
-          </figure>
-          <p class="texto-carta">Valora y respeta<br />las diferencias.</p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img src="imagenes/carta-balanza.svg" alt="Balanza equilibrada" />
-          </figure>
-          <p class="texto-carta">
-            Participación igualitaria<br />en todos los ámbitos.
-          </p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img
-              src="imagenes/carta-colaboracion.svg"
-              alt="Manos colaborando"
-            />
-          </figure>
-          <p class="texto-carta">Compartir<br />responsabilidades.</p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img src="imagenes/carta-paloma.svg" alt="Paloma de la paz" />
-          </figure>
-          <p class="texto-carta">Construyamos<br />una paz con igualdad.</p>
-        </div>
-
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img
-              src="imagenes/carta-liderazgo.svg"
-              alt="Persona celebrando liderazgo"
-            />
-          </figure>
-          <p class="texto-carta">Liderazgo sin<br />distinciones.</p>
-        </div>
+      <section id="tablero-principal" class="tablero-principal">
+        <p id="mensaje-estado">Elige dificultad y pulsa Iniciar partida</p>
       </section>
 
       <aside class="panel-lateral-juego">
-        <div class="marcador-tiempo">5:00</div>
+        <div id="marcador-tiempo" class="marcador-tiempo">5:00</div>
 
         <div class="fila-selectores">
-          <span class="pill-filtro">Categoria</span>
-          <span class="pill-filtro">Dificultad</span>
+          <select id="select-categoria" class="pill-filtro">
+            <option value="equidad">Equidad</option>
+          </select>
+
+          <select id="select-dificultad" class="pill-filtro">
+            <option value="facil">Facil (4 parejas - 3:00)</option>
+            <option value="medio">Medio (6 parejas - 2:00)</option>
+            <option value="dificil">Dificil (8 parejas - 1:30)</option>
+          </select>
         </div>
+
+        <div class="controles-partida">
+          <button id="btn-iniciar" class="pill-filtro btn-juego">
+            Iniciar partida
+          </button>
+          <button id="btn-ver-cartas" class="pill-filtro btn-juego" disabled>
+            Comodin: Ver cartas (3s)
+          </button>
+          <button id="btn-congelar" class="pill-filtro btn-juego" disabled>
+            Comodin: Congelar tiempo (5s)
+          </button>
+        </div>
+
+        <p id="mensaje-lateral"></p>
 
         <div class="mazo-cartas-ocultas">
           <div class="carta-juego carta-reserva">
@@ -153,5 +139,11 @@
         </div>
       </aside>
     </main>
+
+    <script src="js/modelos/ModeloUsuario.js"></script>
+    <script src="js/modelos/ModeloJuego.js"></script>
+    <script src="js/vistas/VistaJuego.js"></script>
+    <script src="js/controladores/ControladorJuego.js"></script>
+    <script src="js/app/appJuego.js"></script>
   </body>
 </html>

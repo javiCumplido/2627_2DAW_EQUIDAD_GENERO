@@ -11,6 +11,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .error {
+        color: red;
+        font-size: 0.9em;
+      }
+      .exito {
+        color: green;
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
     <main class="main-dividido">
@@ -40,27 +50,37 @@
           <span class="linea-divisoria"></span>
         </div>
 
-        <form action="inicio-usuario.html" class="formulario-acceso">
+        <form id="form-login" class="formulario-acceso" novalidate>
           <input
+            id="email"
             type="email"
             class="campo-entrada"
             placeholder="angelo123@gmail.com"
-            required
           />
+          <p id="advertenciaCorreo" class="error"></p>
+
           <a href="#" class="enlace-olvido">¿Olvidaste tu contraseña?</a>
           <input
+            id="contrasenia"
             type="password"
             class="campo-entrada"
             placeholder="**********"
-            required
           />
+          <p id="advertenciaContrasena" class="error"></p>
+
           <button type="submit" class="btn-submit">Iniciar sesión</button>
         </form>
 
         <p class="pie-registro">
           ¿No tienes Cuenta? <a href="registrar.html">Registrate</a>
         </p>
+        <p id="mensaje-resultado"></p>
       </section>
     </main>
+
+    <script src="js/modelos/ModeloUsuario.js"></script>
+    <script src="js/vistas/VistaLogin.js"></script>
+    <script src="js/controladores/ControladorLogin.js"></script>
+    <script src="js/app/appLogin.js"></script>
   </body>
 </html>
