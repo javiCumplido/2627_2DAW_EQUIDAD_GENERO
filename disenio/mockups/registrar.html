@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Metadatos y hojas de estilo -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iniciar Sesión - Memory Equidad</title>
+    <title>Registro de Usuario - Memory Equidad</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,62 +14,75 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="main-dividido">
-      <aside class="panel-decorativo">
+    <!-- Contenedor dividido para registro de nuevos usuarios -->
+    <main class="contenedor-dividido">
+      <!-- Panel lateral para regresar al inicio -->
+      <aside class="panel-lateral-decorativo">
         <a href="index.html" class="enlace-volver">
-          <figure class="caja-logo-pequeno">
-            <img src="imagenes/logo.svg" alt="Logo Memory Equidad" />
+          <figure class="contenedor-logotipo contenedor-logotipo--pequeno">
+            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
           </figure>
-          <span>← Volver al inicio</span>
+          <span>Volver al inicio</span>
         </a>
       </aside>
 
+      <!-- Zona del formulario de creacion de cuenta -->
       <section class="panel-formulario">
         <h1 class="titulo-formulario">Registrar</h1>
 
-        <a href="inicio-usuario.html" class="btn-google">
-          <figure class="caja-icono-google">
+        <!-- Registro rapido con Google -->
+        <a href="inicio-usuario.html" class="boton-google">
+          <figure class="boton-google__icono">
             <img src="imagenes/icono-google.svg" alt="Logotipo de Google" />
           </figure>
-          <span class="texto-btn-google">Registrar con Google</span>
+          <span class="boton-google__texto">Registrar con Google</span>
         </a>
 
-        <div class="separador-correo">
-          <span class="linea-divisoria"></span>
+        <div class="separador-formulario">
+          <span class="separador-formulario__linea"></span>
           <span>o con tu correo</span>
-          <span class="linea-divisoria"></span>
+          <span class="separador-formulario__linea"></span>
         </div>
 
-        <form action="inicio-usuario.html" class="formulario-acceso">
-          <label for="nick">Nick:</label>
+        <!-- Formulario de datos del nuevo jugador -->
+        <form
+          id="formulario-registro"
+          action="inicio-usuario.html"
+          class="formulario-acceso"
+        >
+          <label for="alias-registro" class="etiqueta-formulario">Alias:</label>
           <input
-            id="nick"
+            id="alias-registro"
             type="text"
             class="campo-entrada"
-            placeholder="Nick"
+            placeholder="Alias"
             required
           />
-          <label for="email">Email:</label>
+          <label for="correo-registro" class="etiqueta-formulario"
+            >Correo:</label
+          >
           <input
-            id="email"
+            id="correo-registro"
             type="email"
             class="campo-entrada"
             placeholder="angelo123@gmail.com"
             required
           />
-          <label for="contrasenia">Contraseña:</label>
+          <label for="clave-registro" class="etiqueta-formulario"
+            >Clave de acceso:</label
+          >
           <input
-            id="contrasenia"
+            id="clave-registro"
             type="password"
             class="campo-entrada"
             placeholder="**********"
             required
           />
-          <button type="submit" class="btn-submit">Iniciar sesión</button>
+          <button type="submit" class="boton-enviar">Crear cuenta</button>
         </form>
 
-        <p class="pie-registro">
-          ¿No tienes Cuenta? <a href="inicio-usuario.html">Registrate</a>
+        <p class="pie-formulario">
+          Ya tienes cuenta? <a href="login.html">Inicia sesion</a>
         </p>
       </section>
     </main>

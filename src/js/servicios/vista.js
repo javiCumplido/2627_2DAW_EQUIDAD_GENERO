@@ -6,9 +6,9 @@ class Vista{
 
         // Recibe todos los elementos del formulario 
         this.formulario = document.getElementById('form-registro');
-        this.inputUsuario = document.getElementById('usuario');
-        this.inputCorreo = document.getElementById('correo');
-        this.inputContrasena = document.getElementById('contrasena');
+        this.inputUsuario = document.getElementById('nick');
+        this.inputCorreo = document.getElementById('email');
+        this.inputContrasena = document.getElementById('contrasenia');
 
         this.advUsuario = document.getElementById('advertenciaUsuario');
         this.advCorreo = document.getElementById('advertenciaCorreo');
