@@ -41,7 +41,7 @@
             <!-- Boton enviar -->
             <input type="submit" value="Guardar">
             </br></br>
-            <a href='index.php?controlador=C_Cartas&metodo=vista_guardarCategoria'>Volver</a>
+            <a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>
                     
         </form>
     </body>
