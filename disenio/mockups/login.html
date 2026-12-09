@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Metadatos y hojas de estilo -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iniciar Sesión - Memory Equidad</title>
+    <title>Iniciar Sesion - Memory Equidad</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,52 +14,65 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="main-dividido">
-      <aside class="panel-decorativo">
+    <!-- Contenedor dividido para acceso de usuarios -->
+    <main class="contenedor-dividido">
+      <!-- Panel lateral para regresar al inicio -->
+      <aside class="panel-lateral-decorativo">
         <a href="index.html" class="enlace-volver">
-          <figure class="caja-logo-pequeno">
-            <img src="imagenes/logo.svg" alt="Logo Memory Equidad" />
+          <figure class="contenedor-logotipo contenedor-logotipo--pequeno">
+            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
           </figure>
-          <span>← Volver al inicio</span>
+          <span>Volver al inicio</span>
         </a>
       </aside>
 
+      <!-- Zona del formulario de inicio de sesion -->
       <section class="panel-formulario">
-        <h1 class="titulo-formulario">Iniciar sesión</h1>
-        <p class="subtitulo-login">Hola de nuevo. Sigue donde lo dejaste.</p>
+        <h1 class="titulo-formulario">Iniciar sesion</h1>
+        <p class="subtitulo-formulario">
+          Hola de nuevo. Sigue donde lo dejaste.
+        </p>
 
-        <a href="inicio-usuario.html" class="btn-google">
-          <figure class="caja-icono-google">
+        <!-- Acceso mediante cuenta de Google -->
+        <a href="inicio-usuario.html" class="boton-google">
+          <figure class="boton-google__icono">
             <img src="imagenes/icono-google.svg" alt="Logotipo de Google" />
           </figure>
-          <span class="texto-btn-google">Continuar Google</span>
+          <span class="boton-google__texto">Continuar con Google</span>
         </a>
 
-        <div class="separador-correo">
-          <span class="linea-divisoria"></span>
+        <div class="separador-formulario">
+          <span class="separador-formulario__linea"></span>
           <span>o con tu correo</span>
-          <span class="linea-divisoria"></span>
+          <span class="separador-formulario__linea"></span>
         </div>
 
-        <form action="inicio-usuario.html" class="formulario-acceso">
+        <!-- Formulario tradicional con correo y clave -->
+        <form
+          id="formulario-login"
+          action="inicio-usuario.html"
+          class="formulario-acceso"
+        >
           <input
+            id="correo-login"
             type="email"
             class="campo-entrada"
             placeholder="angelo123@gmail.com"
             required
           />
-          <a href="#" class="enlace-olvido">¿Olvidaste tu contraseña?</a>
+          <a href="#" class="enlace-recuperar">Olvidaste tu clave de acceso?</a>
           <input
+            id="clave-login"
             type="password"
             class="campo-entrada"
             placeholder="**********"
             required
           />
-          <button type="submit" class="btn-submit">Iniciar sesión</button>
+          <button type="submit" class="boton-enviar">Iniciar sesion</button>
         </form>
 
-        <p class="pie-registro">
-          ¿No tienes Cuenta? <a href="registrar.html">Registrate</a>
+        <p class="pie-formulario">
+          No tienes cuenta? <a href="registrar.html">Registrate</a>
         </p>
       </section>
     </main>
