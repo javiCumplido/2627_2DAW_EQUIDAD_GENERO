@@ -987,17 +987,57 @@ nav ul {
   font-weight: 700;
 }
 
-/* Tabla de historial de partidas */
+/* ==========================================================================
+   HISTORIAL (content-box: 90% width + 5% padding-izq + 5% padding-der = 100%)
+   ========================================================================== */
+.main-historial {
+  width: 90%;
+  flex: 1;
+  padding: 2.5rem 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .tabla-historial {
   width: 100%;
-  max-width: 64rem;
   border-collapse: collapse;
-  border: 1.5px solid var(--color-borde-oscuro);
-  border-radius: var(--radio-tarjeta);
-  overflow: hidden;
-  background: var(--color-superficie-estadisticas);
-  box-shadow: var(--sombra-tarjeta);
+  border: 2px solid var(--morado-borde);
+  background: var(--superficie-tarjeta-fin);
+  text-align: center;
+  text-transform: uppercase;
 }
+
+.cabecera-historial {
+  background: var(--superficie-tarjeta-inicio);
+  border-bottom: 2px solid var(--morado-claro);
+}
+
+.tabla-historial th {
+  padding: 1.15rem 1rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.3125rem;
+  font-weight: bold;
+  color: var(--texto-blanco);
+}
+
+.tabla-historial td {
+  padding: 1.35rem 1rem;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--texto-lila-suave);
+  border-bottom: 1.5px solid var(--morado-borde-oscuro);
+}
+
+.tabla-historial tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES PARA ESCALADO Y ADAPTACIÓN A TABLET Y MÓVIL
+   ========================================================================== */
 
 .tabla-historial th,
 .tabla-historial td {
