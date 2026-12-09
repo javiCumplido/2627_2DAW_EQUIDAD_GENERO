@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Metadatos y hojas de estilo -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tablero de Juego - Memory Equidad</title>
@@ -13,143 +14,222 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <!-- Cabecera de navegacion del jugador -->
     <header>
-      <div class="grupo-nav-izquierda">
+      <div class="barra-navegacion-izquierda">
         <a href="inicio-usuario.html">
-          <figure class="caja-logo">
+          <figure class="contenedor-logotipo">
             <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
           </figure>
         </a>
         <nav>
           <ul>
             <li>
-              <a href="inicio-usuario.html" class="btn-nav activo">Inicio</a>
+              <a href="inicio-usuario.html" class="boton-navegacion activo"
+                >Inicio</a
+              >
             </li>
-            <li><a href="estadisticas.html" class="btn-nav">Estadistica</a></li>
-            <li><a href="#" class="btn-nav">Historial</a></li>
+            <li>
+              <a href="estadisticas.html" class="boton-navegacion"
+                >Estadistica</a
+              >
+            </li>
+            <li>
+              <a href="historial.html" class="boton-navegacion">Historial</a>
+            </li>
           </ul>
         </nav>
       </div>
       <div class="zona-usuario">
-        <div class="perfil-pill">
-          <figure class="caja-avatar">
+        <!-- Enlace hacia la futura pagina de configuracion del usuario -->
+        <a href="configuracion-usuario.html" class="insignia-usuario">
+          <figure class="insignia-usuario__avatar">
             <img src="imagenes/avatar-ivanchi.svg" alt="Avatar de Ivanchi" />
           </figure>
-          <span class="nombre-usuario">Ivanchi</span>
-        </div>
-        <a href="#" class="btn-ajustes">
-          <figure class="caja-icono-ajustes">
+          <span class="insignia-usuario__nombre">Ivanchi</span>
+        </a>
+        <a href="configuracion-usuario.html" class="boton-ajustes">
+          <figure class="boton-ajustes__icono">
             <img
               src="imagenes/icono-ajustes.svg"
-              alt="Icono de configuración"
+              alt="Icono de configuracion"
             />
           </figure>
         </a>
       </div>
     </header>
 
-    <main class="main-juego">
-      <section class="tablero-principal">
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img src="imagenes/carta-igualdad.svg" alt="Símbolo igualdad" />
+    <!-- Area principal de la partida -->
+    <main class="contenedor-juego">
+      <!-- Cuadricula de cartas del tablero -->
+      <section id="tablero-juego" class="tablero-juego">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="1"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
+            <img src="imagenes/carta-igualdad.svg" alt="Simbolo igualdad" />
           </figure>
-          <p class="texto-carta">
-            Mismas<br />oportunidades<br />para todas las personas.
-          </p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Mismas</p>
+            <p class="tarjeta-carta__texto">oportunidades</p>
+            <p class="tarjeta-carta__texto">para todas las personas.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
-            <img src="imagenes/carta-paz.svg" alt="Símbolo paz" />
+        <article
+          class="tarjeta-carta"
+          data-id-carta="2"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
+            <img src="imagenes/carta-paz.svg" alt="Simbolo paz" />
           </figure>
-          <p class="texto-carta">Una sociedad<br />más justa y equitativa.</p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Una sociedad</p>
+            <p class="tarjeta-carta__texto">mas justa y equitativa.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="3"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
             <img
               src="imagenes/carta-violencia.svg"
               alt="Mano deteniendo violencia"
             />
           </figure>
-          <p class="texto-carta">Di no a la violencia<br />de género.</p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Di no a la violencia</p>
+            <p class="tarjeta-carta__texto">de genero.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="4"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
             <img
               src="imagenes/carta-diversidad.svg"
               alt="Grupo diverso de personas"
             />
           </figure>
-          <p class="texto-carta">Valora y respeta<br />las diferencias.</p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Valora y respeta</p>
+            <p class="tarjeta-carta__texto">las diferencias.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="5"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
             <img src="imagenes/carta-balanza.svg" alt="Balanza equilibrada" />
           </figure>
-          <p class="texto-carta">
-            Participación igualitaria<br />en todos los ámbitos.
-          </p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Participacion igualitaria</p>
+            <p class="tarjeta-carta__texto">en todos los ambitos.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="6"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
             <img
               src="imagenes/carta-colaboracion.svg"
               alt="Manos colaborando"
             />
           </figure>
-          <p class="texto-carta">Compartir<br />responsabilidades.</p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Compartir</p>
+            <p class="tarjeta-carta__texto">responsabilidades.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="7"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
             <img src="imagenes/carta-paloma.svg" alt="Paloma de la paz" />
           </figure>
-          <p class="texto-carta">Construyamos<br />una paz con igualdad.</p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Construyamos</p>
+            <p class="tarjeta-carta__texto">una paz con igualdad.</p>
+          </div>
+        </article>
 
-        <div class="carta-juego">
-          <figure class="caja-ilustracion-carta">
+        <article
+          class="tarjeta-carta"
+          data-id-carta="8"
+          data-estado-carta="visible"
+        >
+          <figure class="tarjeta-carta__ilustracion">
             <img
               src="imagenes/carta-liderazgo.svg"
               alt="Persona celebrando liderazgo"
             />
           </figure>
-          <p class="texto-carta">Liderazgo sin<br />distinciones.</p>
-        </div>
+          <div class="tarjeta-carta__contenido">
+            <p class="tarjeta-carta__texto">Liderazgo sin</p>
+            <p class="tarjeta-carta__texto">distinciones.</p>
+          </div>
+        </article>
       </section>
 
+      <!-- Panel lateral con temporizador, filtros y mazo de muestra -->
       <aside class="panel-lateral-juego">
-        <div class="marcador-tiempo">5:00</div>
+        <div id="marcador-tiempo" class="marcador-tiempo">5:00</div>
 
-        <div class="fila-selectores">
-          <span class="pill-filtro">Categoria</span>
-          <span class="pill-filtro">Dificultad</span>
+        <div class="fila-filtros-juego">
+          <span class="etiqueta-filtro">Categoria</span>
+          <span class="etiqueta-filtro">Dificultad</span>
         </div>
 
-        <div class="mazo-cartas-ocultas">
-          <div class="carta-juego carta-reserva">
-            <figure class="caja-ilustracion-carta">
+        <div class="mazo-cartas-reserva">
+          <article
+            class="tarjeta-carta tarjeta-carta--reserva"
+            data-estado-carta="oculta"
+          >
+            <figure class="tarjeta-carta__ilustracion">
               <img
                 src="imagenes/carta-oculta.svg"
                 alt="Reverso de carta misteriosa"
               />
             </figure>
-            <p class="texto-carta">Carta oculta<br />Memory Equidad</p>
-          </div>
-          <div class="carta-juego carta-reserva">
-            <figure class="caja-ilustracion-carta">
+            <div class="tarjeta-carta__contenido">
+              <p class="tarjeta-carta__texto">Carta oculta</p>
+              <p class="tarjeta-carta__texto">Memory Equidad</p>
+            </div>
+          </article>
+
+          <article
+            class="tarjeta-carta tarjeta-carta--reserva"
+            data-estado-carta="oculta"
+          >
+            <figure class="tarjeta-carta__ilustracion">
               <img
                 src="imagenes/carta-oculta.svg"
                 alt="Reverso de carta misteriosa"
               />
             </figure>
-            <p class="texto-carta">Carta oculta<br />Memory Equidad</p>
-          </div>
+            <div class="tarjeta-carta__contenido">
+              <p class="tarjeta-carta__texto">Carta oculta</p>
+              <p class="tarjeta-carta__texto">Memory Equidad</p>
+            </div>
+          </article>
         </div>
       </aside>
     </main>

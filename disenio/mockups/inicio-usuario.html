@@ -1,70 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <!-- Metadatos y hojas de estilo -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Inicio Usuario - Memory Equidad</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Cabecera de navegacion del jugador -->
     <header>
-        <div class="grupo-nav-izquierda">
-            <a href="inicio-usuario.html">
-                <figure class="caja-logo">
-                    <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad">
-                </figure>
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="inicio-usuario.html" class="btn-nav activo">Inicio</a></li>
-                    <li><a href="estadisticas.html" class="btn-nav">Estadistica</a></li>
-                    <li><a href="#" class="btn-nav">Historial</a></li>
-                </ul>
-            </nav>
-        </div>
-        <div class="zona-usuario">
-            <div class="perfil-pill">
-                <figure class="caja-avatar">
-                    <img src="imagenes/avatar-ivanchi.svg" alt="Avatar de Ivanchi">
-                </figure>
-                <span class="nombre-usuario">Ivanchi</span>
-            </div>
-            <a href="#" class="btn-ajustes">
-                <figure class="caja-icono-ajustes">
-                    <img src="imagenes/icono-ajustes.svg" alt="Icono de configuración">
-                </figure>
-            </a>
-        </div>
+      <div class="barra-navegacion-izquierda">
+        <a href="inicio-usuario.html">
+          <figure class="contenedor-logotipo">
+            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
+          </figure>
+        </a>
+        <nav>
+          <ul>
+            <li>
+              <a href="inicio-usuario.html" class="boton-navegacion activo"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="estadisticas.html" class="boton-navegacion"
+                >Estadistica</a
+              >
+            </li>
+            <li>
+              <a href="historial.html" class="boton-navegacion">Historial</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="zona-usuario">
+        <!-- Enlace hacia la futura pagina de configuracion del usuario -->
+        <a href="configuracion-usuario.html" class="insignia-usuario">
+          <figure class="insignia-usuario__avatar">
+            <img src="imagenes/avatar-ivanchi.svg" alt="Avatar de Ivanchi" />
+          </figure>
+          <span class="insignia-usuario__nombre">Ivanchi</span>
+        </a>
+        <a href="configuracion-usuario.html" class="boton-ajustes">
+          <figure class="boton-ajustes__icono">
+            <img
+              src="imagenes/icono-ajustes.svg"
+              alt="Icono de configuracion"
+            />
+          </figure>
+        </a>
+      </div>
     </header>
 
-    <main class="main-dashboard">
-        <section class="panel-bienvenida">
-            <h1 class="titulo-bienvenida">HOLA , Ivanchi</h1>
+    <!-- Panel principal con seleccion de modo de juego -->
+    <main class="contenedor-panel-usuario">
+      <!-- Saludo, descripcion y botones de modo -->
+      <section class="panel-bienvenida">
+        <h1 class="titulo-bienvenida">HOLA, Ivanchi</h1>
 
-            <p class="caja-descripcion">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                Lorem Ipsum has been the industry's standard dummy text ever since
-                1966, when designers at Letraset and James Mosley, the librarian at St
-                Bride Printing Library in London, took a 1914 Cicero translation and
-                scrambled it to make dummy text for Letraset's Body Type sheets. It has
-                survived not only many decades, but also the leap into electronic
-                typesetting, remaining essentially unchanged.
-            </p>
+        <p class="descripcion-juego">
+          Pon a prueba tu memoria y descubre conceptos clave sobre igualdad,
+          respeto y convivencia. Completa las parejas en el menor tiempo posible
+          jugando de forma individual o compitiendo junto a tu grupo.
+        </p>
 
-            <div class="grupo-botones-juego">
-                <a href="juego.html" class="btn-modo">JUEGA SOLO</a>
-                <a href="pin-grupo.html" class="btn-modo">JUEGA EN EQUIPO</a>
-            </div>
-        </section>
+        <div class="grupo-modos-juego">
+          <a href="juego.html" class="boton-modo-juego">JUEGA SOLO</a>
+          <a href="pin-grupo.html" class="boton-modo-juego">JUEGA EN EQUIPO</a>
+        </div>
+      </section>
 
-        <figure class="caja-imagen-dashboard">
-            <img src="imagenes/cartas-hero.svg" alt="Ilustración de cartas de Memory Equidad">
-        </figure>
+      <!-- Ilustracion lateral del panel -->
+      <figure class="ilustracion-panel">
+        <img
+          src="imagenes/cartas-hero.svg"
+          alt="Ilustracion de cartas de Memory Equidad"
+        />
+      </figure>
     </main>
-
-</body>
+  </body>
 </html>
