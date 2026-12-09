@@ -1,36 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduce PIN de Grupo - Memory Equidad</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <head>
+    <!-- Metadatos y hojas de estilo -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduce Codigo de Grupo - Memory Equidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Pantalla dividida para unirse a partida grupal -->
+    <main class="contenedor-dividido">
+      <!-- Panel lateral para regresar al panel de usuario -->
+      <aside class="panel-lateral-decorativo panel-lateral-decorativo--codigo">
+        <a href="inicio-usuario.html" class="enlace-volver">
+          <figure class="contenedor-logotipo contenedor-logotipo--pequeno">
+            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
+          </figure>
+          <span>Volver</span>
+        </a>
+      </aside>
 
-    <main class="main-dividido">
-        <aside class="panel-decorativo ancho-pin">
-            <a href="inicio-usuario.html" class="enlace-volver">
-                <figure class="caja-logo-pequeno"><img src="imagenes/logo.svg" alt="Logo Memory Equidad"></figure>
-                <span>← Volver</span>
-            </a>
-        </aside>
+      <!-- Formulario de introduccion de codigo de sala -->
+      <section class="panel-codigo-grupo">
+        <div class="cabecera-codigo-grupo">
+          <h1 class="titulo-formulario">Introduce Codigo de Grupo</h1>
+          <p class="subtitulo-codigo-grupo">
+            Pidele a un administrador que te proporcione uno.
+          </p>
+        </div>
 
-        <section class="panel-pin">
-            <div class="cabecera-pin">
-                <h1 class="titulo-formulario">Introduce PIN de Grupo</h1>
-                <p class="subtitulo-pin">Pidele a un administrador que te proporcione uno.</p>
-            </div>
-
-            <form action="juego.html" class="formulario-pin">
-                <input type="text" class="input-pin" placeholder="Ej : 676767" maxlength="6" required>
-                <button type="submit" class="btn-unirse">UNIRSE</button>
-            </form>
-        </section>
+        <form
+          id="formulario-codigo-grupo"
+          action="juego.html"
+          class="formulario-codigo-grupo"
+        >
+          <input
+            id="codigo-grupo"
+            type="text"
+            class="campo-codigo-grupo"
+            placeholder="Ej: 676767"
+            maxlength="6"
+            required
+          />
+          <button type="submit" class="boton-unirse">UNIRSE</button>
+        </form>
+      </section>
     </main>
-
-</body>
+  </body>
 </html>

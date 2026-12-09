@@ -1,53 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión - Memory Equidad</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <head>
+    <!-- Metadatos y hojas de estilo -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesion - Memory Equidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Contenedor dividido para acceso de usuarios -->
+    <main class="contenedor-dividido">
+      <!-- Panel lateral para regresar al inicio -->
+      <aside class="panel-lateral-decorativo">
+        <a href="index.html" class="enlace-volver">
+          <figure class="contenedor-logotipo contenedor-logotipo--pequeno">
+            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
+          </figure>
+          <span>Volver al inicio</span>
+        </a>
+      </aside>
 
-    <main class="main-dividido">
-        <aside class="panel-decorativo">
-            <a href="index.html" class="enlace-volver">
-                <figure class="caja-logo-pequeno"><img src="imagenes/logo.svg" alt="Logo Memory Equidad"></figure>
-                <span>← Volver al inicio</span>
-            </a>
-        </aside>
+      <!-- Zona del formulario de inicio de sesion -->
+      <section class="panel-formulario">
+        <h1 class="titulo-formulario">Iniciar sesion</h1>
+        <p class="subtitulo-formulario">
+          Hola de nuevo. Sigue donde lo dejaste.
+        </p>
 
-        <section class="panel-formulario">
-            <h1 class="titulo-formulario">Iniciar sesión</h1>
-            <p class="subtitulo-login">Hola de nuevo. Sigue donde lo dejaste.</p>
+        <!-- Acceso mediante cuenta de Google -->
+        <a href="inicio-usuario.html" class="boton-google">
+          <figure class="boton-google__icono">
+            <img src="imagenes/icono-google.svg" alt="Logotipo de Google" />
+          </figure>
+          <span class="boton-google__texto">Continuar con Google</span>
+        </a>
 
-            <a href="inicio-usuario.html" class="btn-google">
-                <figure class="caja-icono-google">
-                    <img src="imagenes/icono-google.svg" alt="Logotipo de Google">
-                </figure>
-                <span class="texto-btn-google">Continuar Google</span>
-            </a>
+        <div class="separador-formulario">
+          <span class="separador-formulario__linea"></span>
+          <span>o con tu correo</span>
+          <span class="separador-formulario__linea"></span>
+        </div>
 
-            <div class="separador-correo">
-                <span class="linea-divisoria"></span>
-                <span>o con tu correo</span>
-                <span class="linea-divisoria"></span>
-            </div>
+        <!-- Formulario tradicional con correo y clave -->
+        <form
+          id="formulario-login"
+          action="inicio-usuario.html"
+          class="formulario-acceso"
+        >
+          <input
+            id="correo-login"
+            type="email"
+            class="campo-entrada"
+            placeholder="angelo123@gmail.com"
+            required
+          />
+          <a href="#" class="enlace-recuperar">Olvidaste tu clave de acceso?</a>
+          <input
+            id="clave-login"
+            type="password"
+            class="campo-entrada"
+            placeholder="**********"
+            required
+          />
+          <button type="submit" class="boton-enviar">Iniciar sesion</button>
+        </form>
 
-            <form action="inicio-usuario.html" class="formulario-acceso">
-                <input type="email" class="campo-entrada" value="angelo123@gmail.com" required>
-                <a href="#" class="enlace-olvido">¿Olvidaste tu contraseña?</a>
-                <input type="password" class="campo-entrada" value="**********" required>
-                <button type="submit" class="btn-submit">Iniciar sesión</button>
-            </form>
-
-            <p class="pie-registro">
-                ¿No tienes Cuenta? <a href="inicio-usuario.html">Registrate</a>
-            </p>
-        </section>
+        <p class="pie-formulario">
+          No tienes cuenta? <a href="registrar.html">Registrate</a>
+        </p>
+      </section>
     </main>
-
-</body>
+  </body>
 </html>
