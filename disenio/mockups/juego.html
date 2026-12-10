@@ -1,235 +1,217 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- Metadatos y hojas de estilo -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tablero de Juego - Memory Equidad</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Memory Equidad - Juego</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <!-- Cabecera de navegacion del jugador -->
     <header>
-      <div class="barra-navegacion-izquierda">
+      <figure>
         <a href="inicio-usuario.html">
-          <figure class="contenedor-logotipo">
-            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
-          </figure>
+          <img
+            src="img/logo-memory-equidad.png"
+            alt="Logotipo de Memory Equidad"
+          />
         </a>
-        <nav>
-          <ul>
-            <li>
-              <a href="inicio-usuario.html" class="boton-navegacion activo"
-                >Inicio</a
-              >
-            </li>
-            <li>
-              <a href="estadisticas.html" class="boton-navegacion"
-                >Estadistica</a
-              >
-            </li>
-            <li>
-              <a href="historial.html" class="boton-navegacion">Historial</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-      <div class="zona-usuario">
-        <!-- Enlace hacia la futura pagina de configuracion del usuario -->
-        <a href="configuracion-usuario.html" class="insignia-usuario">
-          <figure class="insignia-usuario__avatar">
-            <img src="imagenes/avatar-ivanchi.svg" alt="Avatar de Ivanchi" />
+      </figure>
+
+      <nav>
+        <ul>
+          <li><a href="inicio-usuario.html" class="activo">Inicio</a></li>
+          <li><a href="estadisticas.html">Estadísticas</a></li>
+          <li><a href="historial.html">Historial</a></li>
+          <li><a href="categorias.html">Categorías</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="perfil.html">
+          <figure>
+            <img src="img/avatar-ivanchi.png" alt="Foto de perfil de Ivanchi" />
           </figure>
-          <span class="insignia-usuario__nombre">Ivanchi</span>
+          <span>Ivanchi</span>
+          <span class="material-symbols-outlined">settings</span>
         </a>
-        <a href="configuracion-usuario.html" class="boton-ajustes">
-          <figure class="boton-ajustes__icono">
-            <img
-              src="imagenes/icono-ajustes.svg"
-              alt="Icono de configuracion"
-            />
-          </figure>
+        <a href="index.html" class="cerrar-sesion">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Cerrar sesión</span>
         </a>
       </div>
     </header>
 
-    <!-- Area principal de la partida -->
-    <main class="contenedor-juego">
-      <!-- Cuadricula de cartas del tablero -->
-      <section id="tablero-juego" class="tablero-juego">
-        <article
-          class="tarjeta-carta"
-          data-id-carta="1"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img src="imagenes/carta-igualdad.svg" alt="Simbolo igualdad" />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Mismas</p>
-            <p class="tarjeta-carta__texto">oportunidades</p>
-            <p class="tarjeta-carta__texto">para todas las personas.</p>
+    <main class="juego">
+      <section>
+        <div>
+          <a href="inicio-usuario.html">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Volver al panel</span>
+          </a>
+          <div>
+            <span>Dificultad: Normal</span>
+            <span>Categoría: Igualdad de Género & Referentes</span>
           </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="2"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img src="imagenes/carta-paz.svg" alt="Simbolo paz" />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Una sociedad</p>
-            <p class="tarjeta-carta__texto">mas justa y equitativa.</p>
-          </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="3"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img
-              src="imagenes/carta-violencia.svg"
-              alt="Mano deteniendo violencia"
-            />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Di no a la violencia</p>
-            <p class="tarjeta-carta__texto">de genero.</p>
-          </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="4"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img
-              src="imagenes/carta-diversidad.svg"
-              alt="Grupo diverso de personas"
-            />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Valora y respeta</p>
-            <p class="tarjeta-carta__texto">las diferencias.</p>
-          </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="5"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img src="imagenes/carta-balanza.svg" alt="Balanza equilibrada" />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Participacion igualitaria</p>
-            <p class="tarjeta-carta__texto">en todos los ambitos.</p>
-          </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="6"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img
-              src="imagenes/carta-colaboracion.svg"
-              alt="Manos colaborando"
-            />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Compartir</p>
-            <p class="tarjeta-carta__texto">responsabilidades.</p>
-          </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="7"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img src="imagenes/carta-paloma.svg" alt="Paloma de la paz" />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Construyamos</p>
-            <p class="tarjeta-carta__texto">una paz con igualdad.</p>
-          </div>
-        </article>
-
-        <article
-          class="tarjeta-carta"
-          data-id-carta="8"
-          data-estado-carta="visible"
-        >
-          <figure class="tarjeta-carta__ilustracion">
-            <img
-              src="imagenes/carta-liderazgo.svg"
-              alt="Persona celebrando liderazgo"
-            />
-          </figure>
-          <div class="tarjeta-carta__contenido">
-            <p class="tarjeta-carta__texto">Liderazgo sin</p>
-            <p class="tarjeta-carta__texto">distinciones.</p>
-          </div>
-        </article>
-      </section>
-
-      <!-- Panel lateral con temporizador, filtros y mazo de muestra -->
-      <aside class="panel-lateral-juego">
-        <div id="marcador-tiempo" class="marcador-tiempo">5:00</div>
-
-        <div class="fila-filtros-juego">
-          <span class="etiqueta-filtro">Categoria</span>
-          <span class="etiqueta-filtro">Dificultad</span>
         </div>
 
-        <div class="mazo-cartas-reserva">
-          <article
-            class="tarjeta-carta tarjeta-carta--reserva"
-            data-estado-carta="oculta"
-          >
-            <figure class="tarjeta-carta__ilustracion">
-              <img
-                src="imagenes/carta-oculta.svg"
-                alt="Reverso de carta misteriosa"
-              />
-            </figure>
-            <div class="tarjeta-carta__contenido">
-              <p class="tarjeta-carta__texto">Carta oculta</p>
-              <p class="tarjeta-carta__texto">Memory Equidad</p>
+        <div>
+          <div>
+            <span class="material-symbols-outlined">schedule</span>
+            <div>
+              <p>Tiempo</p>
+              <strong>02:15</strong>
             </div>
-          </article>
+          </div>
+          <div class="separador"></div>
+          <div>
+            <span class="material-symbols-outlined">touch_app</span>
+            <div>
+              <p>Movimientos</p>
+              <strong>8 / 20</strong>
+            </div>
+          </div>
+          <div class="separador"></div>
+          <div>
+            <span class="material-symbols-outlined">stars</span>
+            <div>
+              <p>Parejas</p>
+              <strong>3 / 6</strong>
+            </div>
+          </div>
+        </div>
 
-          <article
-            class="tarjeta-carta tarjeta-carta--reserva"
-            data-estado-carta="oculta"
-          >
-            <figure class="tarjeta-carta__ilustracion">
-              <img
-                src="imagenes/carta-oculta.svg"
-                alt="Reverso de carta misteriosa"
-              />
-            </figure>
-            <div class="tarjeta-carta__contenido">
-              <p class="tarjeta-carta__texto">Carta oculta</p>
-              <p class="tarjeta-carta__texto">Memory Equidad</p>
+        <h1>Tablero de juego</h1>
+        <p>
+          Encuentra las parejas de conceptos, símbolos y referentes históricos
+          de la igualdad de género antes de agotar tus movimientos.
+        </p>
+
+        <ul>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">balance</span>
+              <span>Equidad de género</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">equal</span>
+              <span>Igualdad</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">female</span>
+              <span>Referentes</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">groups</span>
+              <span>Derechos</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">diversity_3</span>
+              <span>Sororidad</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+        </ul>
+
+        <div>
+          <button type="button" class="boton-verde">
+            <span class="material-symbols-outlined">refresh</span>
+            <span>Reiniciar partida</span>
+          </button>
+          <button type="button" class="boton-morado">
+            <span class="material-symbols-outlined">pause</span>
+            <span>Pausar</span>
+          </button>
+        </div>
+      </section>
+
+      <aside>
+        <h2>
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>CARTAS EXTRA MISTERIOSAS</span>
+          <span class="material-symbols-outlined">lock</span>
+        </h2>
+        <p>
+          Desbloquea cartas especiales al alcanzar metas o tiempo límite
+          (Desbloqueo en 00:45)
+        </p>
+
+        <ul>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+              <p>Próximo logro</p>
             </div>
-          </article>
+          </li>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+              <p>Desbloqueo en 00:45</p>
+            </div>
+          </li>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+            </div>
+          </li>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+            </div>
+          </li>
+        </ul>
+
+        <div>
+          <span>Puntuación:</span>
+          <strong>450 pts</strong>
         </div>
       </aside>
     </main>

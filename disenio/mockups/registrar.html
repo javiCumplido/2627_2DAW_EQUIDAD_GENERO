@@ -1,88 +1,155 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- Metadatos y hojas de estilo -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registro de Usuario - Memory Equidad</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Registrar</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <!-- Contenedor dividido para registro de nuevos usuarios -->
-    <main class="contenedor-dividido">
-      <!-- Panel lateral para regresar al inicio -->
-      <aside class="panel-lateral-decorativo">
-        <a href="index.html" class="enlace-volver">
-          <figure class="contenedor-logotipo contenedor-logotipo--pequeno">
-            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
-          </figure>
-          <span>Volver al inicio</span>
+    <header>
+      <figure>
+        <a href="index.html">
+          <img
+            src="img/logo-memory-equidad.png"
+            alt="Logotipo de Memory Equidad"
+          />
         </a>
-      </aside>
+      </figure>
 
-      <!-- Zona del formulario de creacion de cuenta -->
-      <section class="panel-formulario">
-        <h1 class="titulo-formulario">Registrar</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="estadisticas.html">Estadísticas</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+        </ul>
+      </nav>
 
-        <!-- Registro rapido con Google -->
-        <a href="inicio-usuario.html" class="boton-google">
-          <figure class="boton-google__icono">
-            <img src="imagenes/icono-google.svg" alt="Logotipo de Google" />
-          </figure>
-          <span class="boton-google__texto">Registrar con Google</span>
+      <div>
+        <a href="iniciar-sesion.html">Iniciar sesión</a>
+        <a href="registrar.html" class="boton-morado">Registrarse</a>
+      </div>
+    </header>
+
+    <main class="registrar">
+      <section>
+        <p>
+          <span class="material-symbols-outlined">lightbulb</span>
+          <span>JUEGO EDUCATIVO • EQUIDAD DE GÉNERO</span>
+        </p>
+
+        <figure>
+          <img
+            src="img/logo-memory-equidad.png"
+            alt="Logotipo de Memory Equidad"
+          />
+        </figure>
+
+        <h2>Aprende y juega por la igualdad</h2>
+        <p>Descubre todo lo que te espera en cada partida:</p>
+
+        <ul>
+          <li>
+            <figure>
+              <img
+                src="img/icono-entrena-memoria.png"
+                alt="Cartas de balanza y símbolo de equidad"
+              />
+            </figure>
+            <div>
+              <h3>1. Entrena tu memoria</h3>
+              <p>
+                Encuentra parejas de conceptos, derechos y símbolos de equidad.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <figure>
+              <img
+                src="img/icono-descubre-referentes.png"
+                alt="Ilustración de mujeres y colectivos históricos"
+              />
+            </figure>
+            <div>
+              <h3>2. Descubre referentes</h3>
+              <p>Conoce a mujeres y colectivos que cambiaron la historia.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure>
+              <img
+                src="img/icono-juega-compite.png"
+                alt="Trofeo y jugadores compitiendo"
+              />
+            </figure>
+            <div>
+              <h3>3. Juega y compite</h3>
+              <p>
+                Suma puntos, desbloquea niveles y juega con amigos usando tu
+                PIN.
+              </p>
+            </div>
+          </li>
+        </ul>
+
+        <ol>
+          <li>
+            <span class="material-symbols-outlined">check</span>
+            <span>100% gratuito y educativo</span>
+          </li>
+          <li class="separador">•</li>
+          <li>
+            <span class="material-symbols-outlined">check</span>
+            <span>Modo individual y multijugador</span>
+          </li>
+          <li class="separador">•</li>
+          <li>
+            <span class="material-symbols-outlined">check</span>
+            <span>Más de 15 niveles</span>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h1>Crear cuenta</h1>
+        <p>Únete gratis y empieza a jugar hoy mismo.</p>
+
+        <a href="registro-google.html">
+          <span>G</span>
+          <span>Registrarse con Google</span>
         </a>
 
-        <div class="separador-formulario">
-          <span class="separador-formulario__linea"></span>
-          <span>o con tu correo</span>
-          <span class="separador-formulario__linea"></span>
-        </div>
+        <p>o con tu correo</p>
 
-        <!-- Formulario de datos del nuevo jugador -->
-        <form
-          id="formulario-registro"
-          action="inicio-usuario.html"
-          class="formulario-acceso"
-        >
-          <label for="alias-registro" class="etiqueta-formulario">Alias:</label>
+        <form action="inicio-usuario.html" method="post">
           <input
-            id="alias-registro"
             type="text"
-            class="campo-entrada"
-            placeholder="Alias"
+            name="usuario"
+            placeholder="Nombre de usuario"
             required
           />
-          <label for="correo-registro" class="etiqueta-formulario"
-            >Correo:</label
-          >
           <input
-            id="correo-registro"
             type="email"
-            class="campo-entrada"
-            placeholder="angelo123@gmail.com"
+            name="correo"
+            placeholder="correo@ejemplo.com"
             required
           />
-          <label for="clave-registro" class="etiqueta-formulario"
-            >Clave de acceso:</label
-          >
           <input
-            id="clave-registro"
             type="password"
-            class="campo-entrada"
-            placeholder="**********"
+            name="contrasena"
+            placeholder="Contraseña"
             required
           />
-          <button type="submit" class="boton-enviar">Crear cuenta</button>
+          <button type="submit" class="boton-morado">Registrarse</button>
         </form>
 
-        <p class="pie-formulario">
-          Ya tienes cuenta? <a href="login.html">Inicia sesion</a>
+        <p>
+          ¿Ya tienes cuenta? <a href="iniciar-sesion.html">Inicia sesión</a>
         </p>
       </section>
     </main>
