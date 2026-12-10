@@ -4,37 +4,50 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Editar Carta Opuesta</title>
+        <link rel="stylesheet" href="css/estilos.css">
     </head>
     <body>
 
-        <!-- Titulo -->
-        <h1>EDITAR CARTA OPUESTA</h1>
-        <form action="index.php?controlador=C_Cartas&metodo=editarCartaOpuesta" method="POST">
+        <!-- Main -->
+        <main class="contenedor-formulario">
 
-            <!-- Ids que necesita para mostrar el listado  -->
-            <input type="hidden" name="idCartaOpuesta" value="<?php echo $datos['idCartaOpuesta']; ?>">
-            <input type="hidden" name="idCarta" value="<?php echo $datos['idCarta']; ?>">
+            <div class="tarjeta-formulario">
 
-            <!-- Nombre  -->
-            <label for="nombre">Nombre: </label>
-            <input type="text" name="nombre" id="nombre" value="<?php echo $datos['nombre']; ?>">
-            </br></br>
+                <!-- Titulo y subtitulo-->
+                <h1>EDITAR CARTA OPUESTA</h1>
+                <p class="subtitulo-formulario">Modifica los datos de esta carta opuesta</p>
 
-            <!-- Mensaje -->
-            <label for="mensaje">Mensaje: </label>
-            <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['mensaje']; ?>">
-            </br></br>
+                <form action="index.php?controlador=C_Cartas&metodo=editarCartaOpuesta" method="POST">
 
-            <!-- Foto, luego veremos como metemos esta informacion en la base de datos por el tema de los archivos por url y demas -->
-            <label for="foto">Foto (URL): </label>
-            <input type="text" name="foto" id="foto" value="<?php echo $datos['foto']; ?>">
-            </br></br>
+                    <!-- Ids que necesita para mostrar el listado -->
+                    <input type="hidden" name="idCartaOpuesta" value="<?php echo $datos['idCartaOpuesta']; ?>">
+                    <input type="hidden" name="idCarta" value="<?php echo $datos['idCarta']; ?>">
 
-            <input type="submit" value="Guardar">
-            </br></br>
-            <a href="index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=<?php echo $datos['idCarta']; ?>">Volver</a>
+                    <!-- Nombre -->
+                    <div class="campo-formulario">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['nombre']; ?>">
+                    </div>
 
-        </form>
-        
+                    <!-- Mensaje -->
+                    <div class="campo-formulario">
+                        <label for="mensaje">Mensaje:</label>
+                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['mensaje']; ?>">
+                    </div>
+
+                    <!-- Foto -->
+                    <div class="campo-formulario">
+                        <label for="foto">Foto (URL):</label>
+                        <input type="text" name="foto" id="foto" value="<?php echo $datos['foto']; ?>">
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Guardar" class="btn-guardar">
+
+                        <a href="index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=<?php echo $datos['idCarta']; ?>" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </div>
+        </main>
     </body>
 </html>

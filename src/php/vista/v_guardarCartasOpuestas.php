@@ -1,48 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Guardado de Cartas Opuestas</title>
+        <link rel="stylesheet" href="css/estilos.css">
     </head>
     <body>
-        <form action="index.php?controlador=C_Cartas&metodo=guardarCartasOpuestas" method="POST">
-            
-            <!-- Titulo -->
-            <h1>GUARDADO DE CARTAS OPUESTAS</h1>
 
-            <!-- Carta a seleccionar -->
-            <label for="carta">Carta: </label>
-            <select name="carta" id="carta">
-                <?php
-                    //Bucle para mostrar todas las filas de la tabla categorias en el select
-                    foreach($datos as $fila){
-                        echo "<option value='".$fila['idCarta']."'>".$fila['nombre']."</option>";
-                    }
-                ?>
-            </select>
-            </br></br>
+        <!-- Main -->
+        <main class="contenedor-formulario">
 
-            <!-- Nombre de la categoria -->
-            <label for="nombre">Nombre: </label>
-            <input type="text" name="nombre"/>
-            </br></br>
+            <div class="tarjeta-formulario">
 
-            <!-- Mensaje -->
-            <label for="mensaje">Mensaje: </label>
-            <input type="text" name="mensaje"/>
-            </br></br>
+                <!-- Titulo -->
+                <h1>GUARDADO DE CARTAS OPUESTAS</h1>
+                <p class="subtitulo-formulario">Introduce los datos de la carta opuesta</p>
 
-            <!-- Foto (URL) -->
-            <label for="foto">Foto(URL): </label>
-            <input type="text" name="foto"/>
-            </br></br>
+                <!-- Formulario -->
+                <form action="index.php?controlador=C_Cartas&metodo=guardarCartasOpuestas" method="POST">
 
-            <!-- Boton enviar -->
-            <input type="submit" value="Guardar">
-            </br></br>
-            <a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>
-            
-        </form>
+                    <!-- Carta a seleccionar -->
+                    <div class="campo-formulario">
+                        <label for="carta">Carta:</label>
+                        <select name="carta" id="carta">
+                            <?php
+                                //Bucle para mostrar todas las filas de la tabla cartas en el select
+                                foreach($datos as $fila){
+                                    echo "<option value='".$fila['idCarta']."'>".$fila['nombre']."</option>";
+                                }
+                            ?>
+                        </select>
+                    </div>
+
+                    <!-- Nombre de la carta -->
+                    <div class="campo-formulario">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" name="nombre" id="nombre">
+                    </div>
+
+                    <!-- Mensaje -->
+                    <div class="campo-formulario">
+                        <label for="mensaje">Mensaje:</label>
+                        <input type="text" name="mensaje" id="mensaje">
+                    </div>
+
+                    <!-- Foto (URL) -->
+                    <div class="campo-formulario">
+                        <label for="foto">Foto (URL):</label>
+                        <input type="text" name="foto" id="foto">
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="botones-formulario">
+                        <input type="submit" value="Guardar" class="btn-guardar">
+
+                        <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </div>
+        </main>
     </body>
 </html>

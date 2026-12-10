@@ -1,26 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Editar Categoria</title>
+        <title>Editar Categoría</title>
+        <link rel="stylesheet" href="css/estilos.css"> 
     </head>
     <body>
 
-        <h1>EDITAR CATEGORIA</h1>
-        <form action="index.php?controlador=C_Cartas&metodo=editarCategoria" method="POST">
+        <!-- Main -->
+        <main class="contenedor-formulario">
 
-            <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
+            <div class="tarjeta-formulario">
 
-            <label for="categoria">Nombre: </label>
-            <input type="text" name="categoria" id="categoria" value="<?php echo $datos['nombre']; ?>">
-            </br></br>
+                <!-- TItulo y subtitulo -->
+                <h1>EDITAR CATEGORÍA</h1>
+                <p class="subtitulo-formulario">Modifica el nombre de la categoría</p>
 
-            <input type="submit" value="Guardar">
-            </br></br>
-            <a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>
+                <!-- Formulario -->
+                <form action="index.php?controlador=C_Cartas&metodo=editarCategoria" method="POST">
 
-        </form>
-        
+                    <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
+
+                    <div class="campo-formulario">
+                        <label for="categoria">Nombre:</label>
+                        <input type="text" name="categoria" id="categoria" value="<?php echo $datos['nombre']; ?>">
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Guardar" class="btn-guardar">
+
+                        <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </div>
+        </main>
     </body>
 </html>

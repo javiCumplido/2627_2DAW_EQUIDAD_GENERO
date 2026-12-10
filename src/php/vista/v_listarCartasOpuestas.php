@@ -4,43 +4,94 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Listado de Cartas Opuestas</title>
+        <link rel="stylesheet" href="css/estilos.css">
     </head>
     <body>
 
-        <h1>CARTAS OPUESTAS</h1>
-        <p>
-            <a href="index.php?controlador=C_Cartas&metodo=inicio">Volver a Categorias</a>
-        </p>
+        <!-- Cabecera -->
+        <header>
+            <div id="Icono">
+                <a href=""><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+            </div>
 
-        <table border="1" cellspacing="0" cellpadding="8">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Mensaje</th>
-                    <th>Foto</th>
-                    <th colspan="2">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php 
-                    foreach ($datos as $fila){
-                        echo "<tr>";
-                            echo "<td align='center'>".$fila['idCartaOpuesta']."</td>";
-                            echo "<td>".$fila['nombre']."</td>";
-                            echo "<td>".$fila['mensaje']."</td>";
-                            echo "<td>".$fila['foto']."</td>";
-                            echo "<td align='center'>";
-                                echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCartaOpuesta&id=".$fila['idCartaOpuesta']."'>Editar</a>";
-                            echo "</td>";
-                            echo "<td align='center'>";
-                                echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCartaOpuesta&id=".$fila['idCartaOpuesta']."'>Borrar</a>";
-                            echo "</td>";
-                        echo "</tr>";
-                    } 
-                ?>
-            </tbody>
-        </table>
+            <nav id="Botones">
+                <div class="btn">
+                    <a href="">Inicio</a>
+                </div>
+                <div class="btn">
+                    <a href="">Estadísticas</a>
+                </div>
+                <div class="btn">
+                    <a href="">Historial</a>
+                </div>
+                <div class="btn">
+                    <a href="" class="activo">Categorías</a>
+                </div>
+            </nav>
+
+            <div class="zona-usuario">
+                <div id="Perfil">
+                    <span>Ivanchi</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Linea del medio -->
+        <hr id="Linea-Separadora">
+
+        <!-- Main -->
+        <main class="contenedor">
+
+            <!-- Cabecera del contenido -->
+            <div class="cabecera-seccion">
+                <div>
+                    <p class="migas">DASHBOARD / CATEGORÍAS / CARTAS / GESTIÓN DE OPUESTAS</p>
+                    <h1>Cartas Opuestas</h1>
+                </div>
+            </div>
+
+            <!-- Tarjeta principal de la tabla -->
+            <div class="tarjeta-tabla">
+
+                <table class="tabla-datos">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>Nombre</th>
+                            <th>Mensaje</th>
+                            <th>Foto</th>
+                            <th class="col-acciones" colspan="2">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php 
+                            foreach ($datos as $fila){
+                                echo "<tr>";
+                                    echo "<td class='col-id'>".$fila['idCartaOpuesta']."</td>";
+                                    echo "<td>".$fila['nombre']."</td>";
+                                    echo "<td>".$fila['mensaje']."</td>";
+                                    echo "<td>".$fila['foto']."</td>";
+                                    echo "<td class='col-acciones'>";
+                                        echo "<div class='grupo-acciones'>";
+                                            echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCartaOpuesta&id=".$fila['idCartaOpuesta']."' class='accion-btn editar'>Editar</a>";
+                                            echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCartaOpuesta&id=".$fila['idCartaOpuesta']."' class='accion-btn borrar'>Borrar</a>";
+                                        echo "</div>";
+                                    echo "</td>";
+                                echo "</tr>";
+                            } 
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Volver a categorias -->
+            <div class="botones-formulario">
+                <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">
+                    Volver a Categorías
+                </a>
+            </div>
+
+        </main>
 
     </body>
 </html>
