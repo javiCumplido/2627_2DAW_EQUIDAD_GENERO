@@ -21,7 +21,7 @@ header{
 
 #Icono{
     width: 125px;
-    margin-right: 570px;
+    margin-right: 470px;
 }
 
 #Icono img{
@@ -208,9 +208,7 @@ header{
     background-color: rgb(196, 49, 49);
 }
 
-
-/* ================= FORMULARIOS ================= */
-
+/* Formularios */
 .contenedor-formulario{
     max-width: 600px;
     margin: 70px auto;
