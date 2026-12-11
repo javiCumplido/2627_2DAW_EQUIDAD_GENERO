@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Guardado de Cartas</title>
         <link rel="stylesheet" href="css/estilos.css">
+        <link rel="icon" type="image/png" href="img/icono.png">
     </head>
     <body>
 
