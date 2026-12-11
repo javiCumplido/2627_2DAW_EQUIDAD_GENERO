@@ -1,0 +1,298 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(29, 23, 46);
+    color: rgb(240, 236, 252);
+    /* Esta letra es la que vamos a utilizar siempre que es mu bonica */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+/* Cabecera */
+header{
+    background-color: rgb(25, 20, 41);
+    display: flex;
+    align-items: center;
+    padding: 12px 60px;
+}
+
+#Icono{
+    width: 125px;
+    margin-right: 570px;
+}
+
+#Icono img{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Menú central con todos los enlaces que actuaran como botones */
+#Botones{
+    background-color: rgb(42, 34, 65);
+    border-radius: 99px;
+    display: flex;
+    padding: 5px;
+    margin-right: 430px;
+}
+
+.btn a{
+    text-decoration: none;
+    color: rgb(168, 163, 194);
+    padding: 8px 20px;
+    display: inline-block;
+    border-radius: 99px;
+    font-size: 14px;
+    /* Esto esta guapisimo cuanto mas le pongamos mas tarda en ponerse del color */
+    transition: 0.5s;
+}
+
+.btn a:hover,.btn a.activo{
+    background-color: rgb(134, 95, 240);
+    color: white;
+}
+
+/* Perfil */
+.zona-usuario{
+    display: flex;
+    align-items: center;
+}
+
+#Perfil{
+    background-color: rgb(42, 34, 65);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 99px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* Linea separadora del header y el main */
+#Linea-Separadora{
+    margin: 0;
+    border: none;
+    border-top: 1px solid rgb(46, 38, 62);
+}
+
+/* Main */
+.contenedor{
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cabecera-seccion{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.titulo{
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    color: rgb(142, 134, 173);
+    margin: 0 0 8px 0;
+}
+
+.cabecera-seccion h1{
+    font-size: 28px;
+    margin: 0 0 6px 0;
+    color: white;
+}
+
+/* Boton de añadir */
+.btn-nuevo{
+    background-color: rgb(25, 195, 125);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-nuevo:hover{
+    background-color: rgb(20, 168, 107);
+}
+
+/* Tabla */
+.tarjeta-tabla{
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Estilos de la tabla */
+.tabla-datos{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-datos th{
+    text-align: left;
+    color: rgb(168, 163, 194);
+    font-weight: 600;
+    padding: 12px 15px;
+    /* Esta es la pequeña linea que separa cada fila */
+    border-bottom: 1px solid rgb(52, 43, 80);
+}
+
+.tabla-datos td{
+    padding: 14px 15px;
+    border-bottom: 1px solid rgb(46, 38, 70);
+}
+
+.tabla-datos tbody tr:hover{
+    background-color: rgb(41, 33, 64);
+}
+
+.col-id{
+    width: 70px;
+    color: rgb(185, 179, 212);
+}
+
+.tabla-datos th.col-acciones,.tabla-datos td.col-acciones{
+    text-align: right;
+}
+
+/* Botones de acción en fila */
+.grupo-acciones{
+    display: inline-flex;
+}
+
+.accion-btn{
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+    margin-left: 8px;
+}
+
+/* Ver Cartas Boton */
+.ver{
+    background-color: rgba(25, 195, 125, 0.15);
+    color: rgb(46, 213, 144);
+    border: 1px solid rgba(25, 195, 125, 0.4);
+}
+
+.ver:hover{
+    background-color: rgba(25, 195, 125, 0.3);
+}
+
+/* Editar Categorias Boton*/
+.editar{
+    background-color: rgb(124, 82, 245);
+    color: white;
+}
+
+.editar:hover{
+    background-color: rgb(105, 63, 224);
+}
+
+/* Borrar Categoria Boton */
+.borrar{
+    background-color: rgb(225, 65, 65);
+    color: white;
+}
+
+.borrar:hover{
+    background-color: rgb(196, 49, 49);
+}
+
+/* Formulario */
+.contenedor-formulario{
+    max-width: 600px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
+
+.tarjeta-formulario{
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.tarjeta-formulario h1{
+    color: white;
+    font-size: 26px;
+    margin: 0 0 8px 0;
+}
+
+.subtitulo-formulario{
+    color: rgb(168, 163, 194);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Campos del formulario */
+.campo-formulario{
+    margin-bottom: 20px;
+}
+
+.campo-formulario label{
+    display: block;
+    color: rgb(200, 193, 220);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.campo-formulario input,.campo-formulario select{
+    width: 100%;
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo-formulario input:focus,.campo-formulario select:focus{
+    border-color: rgb(134, 95, 240);
+}
+
+/* Botones del formulario */
+.botones-formulario{
+    margin-top: 30px;
+}
+
+.btn-guardar{
+    background-color: rgb(124, 82, 245);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-guardar:hover{
+    background-color: rgb(105, 63, 224);
+}
+
+.btn-volver{
+    display: inline-block;
+    background-color: rgb(52, 43, 80);
+    color: rgb(200, 193, 220);
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.btn-volver:hover{
+    background-color: rgb(63, 52, 94);
+    color: white;
+}

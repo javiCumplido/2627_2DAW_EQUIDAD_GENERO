@@ -2,9 +2,9 @@
 
     class Conexion{
 
-        private $servidor="2dawgrupo03.esvirgua.org";
-        private $usuario="user";
-        private $password="Q64WUyy4tjedd^%t";
+        private $servidor="locahost";
+        private $usuario="root";
+        private $password="";
         private $bbdd="Prueba_Cartas";
         public $conexion;
 
