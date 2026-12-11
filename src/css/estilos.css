@@ -7,7 +7,6 @@
 body{
     background-color: rgb(29, 23, 46);
     color: rgb(240, 236, 252);
-    /* Esta letra es la que vamos a utilizar siempre que es mu bonica */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
 }
@@ -16,13 +15,13 @@ body{
 header{
     background-color: rgb(25, 20, 41);
     display: flex;
+    justify-content: space-between;
     align-items: center;
     padding: 12px 60px;
 }
 
 #Icono{
     width: 125px;
-    margin-right: 580px;
 }
 
 #Icono img{
@@ -31,13 +30,14 @@ header{
     display: block;
 }
 
-/* Menú central con todos los enlaces que actuaran como botones */
+/* Menú central */
 #Botones{
     background-color: rgb(42, 34, 65);
     border-radius: 99px;
     display: flex;
     padding: 5px;
-    margin-right: 580px;
+    /* Esta propiedad deja un espacio entre todos los botones */
+    gap: 10px
 }
 
 .btn a{
@@ -47,26 +47,26 @@ header{
     display: inline-block;
     border-radius: 99px;
     font-size: 14px;
-    /* Esto esta guapisimo cuanto mas le pongamos mas tarda en ponerse del color */
-    transition: 0.5s;
+    transition: 0.3s;
 }
 
-.btn a:hover,.btn a.activo{
+.btn a:hover, .btn a.activo{
     background-color: rgb(134, 95, 240);
     color: white;
 }
 
+/* Perfil */
 #Perfil{
     background-color: rgb(42, 34, 65);
     border: 1px solid rgb(63, 52, 94);
     border-radius: 99px;
     padding: 8px 14px;
-    float: right;
+    display: flex;
     align-items: center;
     font-size: 14px;
 }
 
-/* Linea separadora del header y el main */
+/* Línea separadora del header y el main */
 #Linea-Separadora{
     margin: 0;
     border: none;
@@ -100,7 +100,7 @@ header{
     color: white;
 }
 
-/* Boton de añadir */
+/* Botón de añadir */
 .btn-nuevo{
     background-color: rgb(25, 195, 125);
     color: white;
@@ -135,7 +135,6 @@ header{
     color: rgb(168, 163, 194);
     font-weight: 600;
     padding: 12px 15px;
-    /* Esta es la pequeña linea que separa cada fila */
     border-bottom: 1px solid rgb(52, 43, 80);
 }
 
@@ -153,7 +152,7 @@ header{
     color: rgb(185, 179, 212);
 }
 
-.tabla-datos th.col-acciones,.tabla-datos td.col-acciones{
+.tabla-datos th.col-acciones, .tabla-datos td.col-acciones{
     text-align: right;
 }
 
@@ -172,7 +171,6 @@ header{
     margin-left: 8px;
 }
 
-/* Ver Cartas Boton */
 .ver{
     background-color: rgba(25, 195, 125, 0.15);
     color: rgb(46, 213, 144);
@@ -183,7 +181,6 @@ header{
     background-color: rgba(25, 195, 125, 0.3);
 }
 
-/* Editar Categorias Boton*/
 .editar{
     background-color: rgb(124, 82, 245);
     color: white;
@@ -193,7 +190,6 @@ header{
     background-color: rgb(105, 63, 224);
 }
 
-/* Borrar Categoria Boton */
 .borrar{
     background-color: rgb(225, 65, 65);
     color: white;
@@ -241,7 +237,7 @@ header{
     margin-bottom: 8px;
 }
 
-.campo-formulario input,.campo-formulario select{
+.campo-formulario input, .campo-formulario select{
     width: 100%;
     background-color: rgb(44, 36, 68);
     border: 1px solid rgb(63, 52, 94);
@@ -252,7 +248,7 @@ header{
     outline: none;
 }
 
-.campo-formulario input:focus,.campo-formulario select:focus{
+.campo-formulario input:focus, .campo-formulario select:focus{
     border-color: rgb(134, 95, 240);
 }
 
@@ -270,6 +266,7 @@ header{
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .btn-guardar:hover{
@@ -285,6 +282,7 @@ header{
     padding: 11px 22px;
     font-size: 14px;
     margin-left: 10px;
+    transition: 0.2s;
 }
 
 .btn-volver:hover{
@@ -292,55 +290,18 @@ header{
     color: white;
 }
 
-/* Toda esta parte es la de inicio de sesion */
-
+/* Inicio de sesión y registro */
 .contenedor-login{
     max-width: 440px;
     margin: 90px auto;
 }
 
-.separador-login::before, .separador-login::after{
-    content: '';
-    flex: 1;
-    border-bottom: 1px solid rgb(52, 43, 80);
-}
-
-.separador-login span{
-    padding: 0 12px;
-}
-
-/* Fila para alinear el label de contraseña y "¿Olvidaste tu contraseña?" */
-.fila-label{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-}
-
-.fila-label label{
-    margin-bottom: 0;
-}
-
-.enlace-olvidaste{
-    color: rgb(168, 163, 194);
-    font-size: 12px;
-    text-decoration: none;
-    transition: 0.2s;
-}
-
-.enlace-olvidaste:hover{
-    color: rgb(134, 95, 240);
-}
-
-/* Botón submit a ancho completo */
 .btn-bloque{
     width: 100%;
     margin-top: 10px;
     padding: 12px;
-    transition: 0.2s;
 }
 
-/* Pie con enlace a registro */
 .texto-registro{
     text-align: center;
     color: rgb(168, 163, 194);
@@ -356,4 +317,74 @@ header{
 
 .texto-registro a:hover{
     text-decoration: underline;
+}
+
+/* Botón Volver atrás en tarjetas */
+.btn-atras{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(168, 163, 194);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 0;
+    transition: 0.2s;
+}
+
+.btn-atras span{
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.btn-atras:hover{
+    background-color: rgb(52, 43, 80);
+    border-color: rgb(134, 95, 240);
+    color: white;
+}
+
+/* Aqui le pedi a la IA una pequeña animacion guay, basicamente se mueve a la izquierda 3 px, una tonteria */
+.btn-atras:hover span{
+    transform: translateX(-3px);
+}
+
+/* Tarjetas de confirmación y error */
+.tarjeta-mensaje{
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.icono-estado{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 20px auto;
+}
+
+.icono-estado.exito{
+    background-color: rgba(25, 195, 125, 0.15);
+    color: rgb(46, 213, 144);
+    border: 1px solid rgba(25, 195, 125, 0.4);
+}
+
+.icono-estado.error{
+    background-color: rgba(225, 65, 65, 0.15);
+    color: rgb(245, 100, 100);
+    border: 1px solid rgba(225, 65, 65, 0.4);
+}
+
+.enlace-boton{
+    display: block;
+    text-decoration: none;
+    text-align: center;
 }

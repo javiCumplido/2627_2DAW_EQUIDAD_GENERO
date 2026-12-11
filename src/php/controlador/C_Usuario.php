@@ -26,18 +26,17 @@
             $repetir = $_POST["repetir"];
             if($password == $repetir){
                 if($this->modelo->registrar($nickname, $password)){
-                    echo "Usuario registrado con éxito";
-                    echo "<br/>";
-                    echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarInicioSesion'>Siguiente</a>";
+                    $_SESSION["mensaje"] = "Usuario registrado con éxito";
+                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{
-                    echo "Error al registrar usuario";
-                    echo "</br>";
-                    echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarRegistrar'>Volver</a>";
+                    $_SESSION["error"] = "Error al registrar usuario";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrar";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }else{
-                echo "Las contraseñas no coinciden";
-                echo "</br>";
-                echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarRegistrar'>Volver</a>";
+                $_SESSION["error"] = "Las contraseñas no coinciden";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrar";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }   
         }
 
@@ -49,12 +48,12 @@
             if($usuario && password_verify($password, $usuario["pw"])){
                 $_SESSION["id"] = $usuario["idUsuario"];
                 $_SESSION["nickname"] = $usuario["nickname"];
-                echo "Sesión iniciada correctamente";
-                echo "<a href='index.php'>Siguiente</a>";
+                $_SESSION["mensaje"] = "Sesión iniciada correctamente";
+                $this->vista = __DIR__ . "/../vista/v_correcto.php";
             }else{
-                echo "Error al iniciar sesión";
-                echo "<br/>";
-                echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarInicioSesion'>Volver</a>";
+                $_SESSION["error"] = "Error al iniciar sesión";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesion";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 

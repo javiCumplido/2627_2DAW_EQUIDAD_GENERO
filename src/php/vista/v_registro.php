@@ -39,6 +39,10 @@
                     ¿Ya tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarIniciarSesion">Inicia sesión</a>
                 </p>
             </section>
+            <!-- Botón Volver -->
+            <!-- Esto es simplemente un simbolo de atras no es nada raro -->
+            <a href="index.php" class="btn-atras"><span>&larr;</span>Volver</a>
+
         </main>
     </body>
 </html>

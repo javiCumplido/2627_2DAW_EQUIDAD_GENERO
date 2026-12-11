@@ -1,29 +1,73 @@
-<!-- CREATE TABLE usuarios (
-    idUsuario INT AUTO_INCREMENT PRIMARY KEY,
-    nickname varchar(15) UNIQUE,
-    pw VARCHAR(255) NOT NULL
-); -->
-
 <?php
     
     require __DIR__."/../config/configdb.php";
 
     Class M_Usuario extends Conexion{
 
+        //Creo esta funcion privada para no tener que crearla cada vez que llamemos al catch
+        private function errores(mysqli_sql_exception $e){
+            switch($e->getCode()){
+                case 1062:
+                    echo "Ese nickname ya está en uso";
+                    break;
+                case 1048:
+                    echo "No puedes dejar un campo vacio";
+                    break;
+                case 1364:
+                    echo "Falta introducir un campo obligatorio";
+                    break;
+                case 1406:
+                    echo "El texto introducido es demasiado largo (máximo 15 caracteres para el nickname)";
+                    break;
+                case 1049:
+                    echo "La base de datos no existe";
+                    break;
+                case 1146:
+                    echo "La tabla no existe";
+                    break;
+                case 1054:
+                    echo "La columna no existe";
+                    break;
+                case 1064:
+                    echo "Error en la sintaxis SQL";
+                    break;
+                case 2002:
+                    echo "No se ha podido conectar con el servidor";
+                    break;
+                case 2006:
+                    echo "Se ha perdido la conexion con MySQL";
+                    break;
+                default:
+                    echo "Error: ".$e->getMessage();
+                    break;
+            }
+        }
+
         public function registrar($nickname, $password){
-            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $this->conexion->prepare("INSERT INTO usuarios (nickname, pw) VALUES (?, ?)");
-            $stmt->bind_param("ss", $nickname, $passwordHash);
-            $resultado = $stmt->execute();
-            return $resultado;
+            try{
+                $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+                $stmt = $this->conexion->prepare("INSERT INTO usuarios (nickname, pw) VALUES (?, ?)");
+                $stmt->bind_param("ss", $nickname, $passwordHash);
+                $resultado = $stmt->execute();
+                return $resultado;
+            }
+            catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
+            
         }
 
         public function buscarUsuario($nickname){
-            $stmt = $this->conexion->prepare("SELECT * FROM usuarios WHERE nickname = ?");
-            $stmt->bind_param("s", $nickname);
-            $stmt->execute();
-            $resultado = $stmt->get_result();
-            return $resultado->fetch_assoc();
+            try{
+                $stmt = $this->conexion->prepare("SELECT * FROM usuarios WHERE nickname = ?");
+                $stmt->bind_param("s", $nickname);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+                return $resultado->fetch_assoc();
+            }
+            catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
         }
 
     }
