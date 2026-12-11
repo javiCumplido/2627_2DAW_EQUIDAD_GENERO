@@ -1,55 +1,89 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- Metadatos y hojas de estilo -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Memory Equidad - Inicio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Memory Equidad</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:ital,wght@0,600;0,700;1,700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <!-- Cabecera principal con navegacion publica -->
     <header>
-      <div class="barra-navegacion-izquierda">
+      <figure>
         <a href="index.html">
-          <figure class="contenedor-logotipo">
-            <img src="imagenes/logo.svg" alt="Logotipo de Memory Equidad" />
-          </figure>
+          <img
+            src="img/logo-memory-equidad.png"
+            alt="Logotipo de Memory Equidad"
+          />
         </a>
-        <nav>
-          <ul>
-            <li>
-              <a href="index.html" class="boton-navegacion activo">Inicio</a>
-            </li>
-            <li><a href="#" class="boton-navegacion">Estadisticas</a></li>
-            <li><a href="#" class="boton-navegacion">Sobre nosotros</a></li>
-          </ul>
-        </nav>
+      </figure>
+
+      <nav>
+        <ul>
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="estadisticas.html">Estadísticas</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="iniciar-sesion.html">Iniciar sesión</a>
+        <a href="registrar.html" class="boton-morado">Registrarse</a>
       </div>
-      <a href="login.html" class="boton-acceso">Iniciar sesion</a>
     </header>
 
-    <!-- Contenido principal de bienvenida -->
-    <main class="contenedor-portada">
-      <!-- Titulo destacado del juego -->
-      <section class="bloque-titulo-portada">
-        <h1 class="titulo-portada">
-          <span class="titulo-portada__superior">MEMORY</span>
-          <span class="titulo-portada__inferior">EQUIDAD</span>
+    <main class="index">
+      <section>
+        <p>
+          <span class="material-symbols-outlined">lightbulb</span>
+          <span>JUEGO EDUCATIVO • EQUIDAD DE GÉNERO</span>
+        </p>
+
+        <h1>
+          <span>MEMORY</span>
+          <span>EQUIDAD</span>
         </h1>
+
+        <p>
+          El juego de cartas para poner a prueba tu memoria, descubrir
+          referentes históricos y aprender sobre igualdad de género.
+        </p>
+
+        <div>
+          <a href="iniciar-sesion.html" class="boton-verde">
+            <span class="material-symbols-outlined">play_arrow</span>
+            <span>¡Jugar ahora!</span>
+          </a>
+          <a href="sobre-nosotros.html">
+            <span class="material-symbols-outlined">help</span>
+            <span>¿Cómo se juega?</span>
+          </a>
+        </div>
+
+        <ul>
+          <li>
+            <span class="material-symbols-outlined">timer</span>
+            <span>Partidas rápidas (5 min)</span>
+          </li>
+          <li class="separador">•</li>
+          <li>
+            <span class="material-symbols-outlined">groups</span>
+            <span>1-4 Jugadores</span>
+          </li>
+          <li class="separador">•</li>
+          <li>
+            <span class="material-symbols-outlined">emoji_events</span>
+            <span>Logros y ranking</span>
+          </li>
+        </ul>
       </section>
 
-      <!-- Ilustracion decorativa de portada -->
-      <figure class="ilustracion-portada">
+      <figure>
         <img
-          src="imagenes/cartas-hero.svg"
-          alt="Ilustracion de cartas de Memory Equidad"
+          src="img/ilustracion-cartas-equidad.png"
+          alt="Ilustración de cartas de juego sobre igualdad y referentes históricos"
         />
       </figure>
     </main>
