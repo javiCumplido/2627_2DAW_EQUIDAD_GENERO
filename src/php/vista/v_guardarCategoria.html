@@ -1,28 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Categoria</title>
+        <title>Añadir Categoría</title>
+        <link rel="stylesheet" href="css/estilos.css">
     </head>
     <body>
-        <form action="index.php?controlador=C_Cartas&metodo=guardarCategoria" method="POST">
-            
-            <!-- Titulo -->
-            <h1>AÑADIR CATEGORIA</h1>
-            </br>
+        <!-- Esta no tiene cabecera -->
+        <!-- Main -->
+        <main class="contenedor-formulario">
 
-            <!-- Categoria -->
-            <label for="categoria">Categoria: </label>
-            <input type="text" name="categoria">
+            <div class="tarjeta-formulario">
 
-            <!-- Boton guardar -->
-            <input type="submit" value="Guardar">
-            </br></br>
+                <!-- Titulo -->
+                <h1>AÑADIR CATEGORÍA</h1>
+                <p class="subtitulo-formulario">Introduce el nombre de la nueva categoría</p>
 
-            <!-- Enlace volver -->
-            <a href="index.php?controlador=C_Cartas&metodo=inicio">Volver</a>
+                <!-- Formulario  -->
+                <form action="index.php?controlador=C_Cartas&metodo=guardarCategoria" method="POST">
 
-        </form>
+                    <!-- Categoria -->
+                    <div class="campo-formulario">
+                        <label for="categoria">Categoría:</label>
+                        <input type="text" name="categoria" id="categoria">
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="botones-formulario">
+
+                        <!-- Boton guardar -->
+                        <input type="submit" value="Guardar" class="btn-guardar">
+
+                        <!-- Enlace volver -->
+                        <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver</a>
+
+                    </div>
+                </form>
+            </div>
+        </main>
     </body>
 </html>
