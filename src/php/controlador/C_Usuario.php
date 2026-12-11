@@ -21,31 +21,34 @@
         }
 
         public function registrar(){
-            $email = $_POST["email"];
-            $nombre = $_POST["nombre"];
+            $nickname = $_POST["nickname"];
             $password = $_POST["password"];
             $repetir = $_POST["repetir"];
             if($password == $repetir){
-                if($this->modelo->registrar($email, $nombre, $password)){
+                if($this->modelo->registrar($nickname, $password)){
                     echo "Usuario registrado con éxito";
                     echo "<br/>";
                     echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarInicioSesion'>Siguiente</a>";
                 }else{
-                    return "Error al registrar usuario";
+                    echo "Error al registrar usuario";
+                    echo "</br>";
+                    echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarRegistrar'>Volver</a>";
                 }
             }else{
-                return "Las contraseñas no coinciden";
+                echo "Las contraseñas no coinciden";
+                echo "</br>";
+                echo "<a href='index.php?controlador=C_Usuario&metodo=mostrarRegistrar'>Volver</a>";
             }   
         }
 
         public function iniciarSesion(){
-            $email = $_POST["email"];
+            $nickname = $_POST["nickname"];
             $password = $_POST["password"];
-            $usuario = $this->modelo->buscarUsuario($email);
+            $usuario = $this->modelo->buscarUsuario($nickname);
 
             if($usuario && password_verify($password, $usuario["pw"])){
                 $_SESSION["id"] = $usuario["idUsuario"];
-                $_SESSION["nombre"] = $usuario["nombre"];
+                $_SESSION["nickname"] = $usuario["nickname"];
                 echo "Sesión iniciada correctamente";
                 echo "<a href='index.php'>Siguiente</a>";
             }else{
@@ -58,6 +61,7 @@
         public function cerrarSesion(){
             session_destroy();
         }
+
     }
 
 ?>

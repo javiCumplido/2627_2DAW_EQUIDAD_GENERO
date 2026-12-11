@@ -1,3 +1,5 @@
+/* Iván */
+
 *{
     box-sizing: border-box;
 }
@@ -20,7 +22,7 @@ header{
 
 #Icono{
     width: 125px;
-    margin-right: 470px;
+    margin-right: 580px;
 }
 
 #Icono img{
@@ -35,7 +37,7 @@ header{
     border-radius: 99px;
     display: flex;
     padding: 5px;
-    margin-right: 430px;
+    margin-right: 580px;
 }
 
 .btn a{
@@ -54,18 +56,12 @@ header{
     color: white;
 }
 
-/* Perfil */
-.zona-usuario{
-    display: flex;
-    align-items: center;
-}
-
 #Perfil{
     background-color: rgb(42, 34, 65);
     border: 1px solid rgb(63, 52, 94);
     border-radius: 99px;
     padding: 8px 14px;
-    display: flex;
+    float: right;
     align-items: center;
     font-size: 14px;
 }
@@ -294,4 +290,70 @@ header{
 .btn-volver:hover{
     background-color: rgb(63, 52, 94);
     color: white;
+}
+
+/* Toda esta parte es la de inicio de sesion */
+
+.contenedor-login{
+    max-width: 440px;
+    margin: 90px auto;
+}
+
+.separador-login::before, .separador-login::after{
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgb(52, 43, 80);
+}
+
+.separador-login span{
+    padding: 0 12px;
+}
+
+/* Fila para alinear el label de contraseña y "¿Olvidaste tu contraseña?" */
+.fila-label{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.fila-label label{
+    margin-bottom: 0;
+}
+
+.enlace-olvidaste{
+    color: rgb(168, 163, 194);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.enlace-olvidaste:hover{
+    color: rgb(134, 95, 240);
+}
+
+/* Botón submit a ancho completo */
+.btn-bloque{
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    transition: 0.2s;
+}
+
+/* Pie con enlace a registro */
+.texto-registro{
+    text-align: center;
+    color: rgb(168, 163, 194);
+    font-size: 14px;
+    margin: 25px 0 0 0;
+}
+
+.texto-registro a{
+    color: rgb(134, 95, 240);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.texto-registro a:hover{
+    text-decoration: underline;
 }

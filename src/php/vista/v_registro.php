@@ -1,19 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Registrarse</title>
+        <link rel="stylesheet" href="css/estilos.css"/>
     </head>
     <body>
-        <?php
-            echo '<form action="index.php?controlador=C_Usuario&metodo=registrar" method="POST">';
-                echo '<input type="email" name="email" placeholder="Correo"/>';
-                echo '<input type="text" name="nombre" placeholder="Nombre"/>';
-                echo '<input type="password" name="password" placeholder="Contraseña"/>';
-                echo '<input type="password" name="repetir" placeholder="Confirmar contraseña"/>';
-                echo '<input type="submit" value="Iniciar sesión"/>';
-            echo '</form>';
-        ?>
+        <main class="contenedor-formulario contenedor-login">
+            <section class="tarjeta-formulario">
+                <h1>Crear cuenta</h1>
+                <p class="subtitulo-formulario">
+                    Únete ahora y empieza a jugar.
+                </p>
+
+                <?php
+                    echo '<form action="index.php?controlador=C_Usuario&metodo=registrar" method="POST">';
+                        echo '<div class="campo-formulario">';
+                            echo '<label for="nickname">Nombre de usuario</label>';
+                            echo '<input type="text" id="nickname" name="nickname" placeholder="Introduce tu nickname" required/>';
+                        echo '</div>';
+
+                        echo '<div class="campo-formulario">';
+                            echo '<label for="password">Contraseña</label>';
+                            echo '<input type="password" id="password" name="password" placeholder="••••••••" required/>';
+                        echo '</div>';
+
+                        echo '<div class="campo-formulario">';
+                            echo '<label for="repetir">Confirmar contraseña</label>';
+                            echo '<input type="password" id="repetir" name="repetir" placeholder="••••••••" required/>';
+                        echo '</div>';
+
+                        echo '<input type="submit" value="Registrarse" class="btn-guardar btn-bloque"/>';
+                    echo '</form>';
+                ?>
+
+                <p class="texto-registro">
+                    ¿Ya tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarIniciarSesion">Inicia sesión</a>
+                </p>
+            </section>
+        </main>
     </body>
 </html>
