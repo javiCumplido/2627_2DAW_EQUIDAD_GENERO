@@ -4,7 +4,7 @@
         $nombreControlador=$_GET['controlador'];
     }
     else{
-        $nombreControlador="C_Cartas";
+        $nombreControlador="C_Usuario";
     }
 
     require_once "php/controlador/".$nombreControlador.".php";
@@ -15,7 +15,7 @@
         $metodo=$_GET['metodo'];
     }
     else{
-        $metodo="inicio";
+        $metodo="mostrarInicioSesion";
     }
 
     $datos = $controlador->$metodo();

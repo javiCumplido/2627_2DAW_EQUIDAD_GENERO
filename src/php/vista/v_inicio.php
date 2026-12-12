@@ -5,7 +5,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>DASHBOARD - Categorías</title>
         <link rel="stylesheet" href="css/estilos.css">
-        <link rel="icon" type="image/png" href="img/icono.png">
     </head>
     <body>
 
@@ -20,7 +19,7 @@
             <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
-                    <a href="">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesion">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="">Estadísticas</a>
@@ -29,14 +28,15 @@
                     <a href="">Historial</a>
                 </div>
                 <div class="btn">
-                    <a href="" class="activo">Categorías</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
                 </div>
             </nav>
 
             <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
-                    <span>Ivanchi</span>
+                    Ivan
+                    <!-- Aqui quiero hacer una consulta para que aparezca el nickname, los admin se llamaran a_nombre -->
                 </div>
             </div>
         </header>

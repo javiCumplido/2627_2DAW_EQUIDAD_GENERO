@@ -5,7 +5,7 @@
         private $servidor="localhost";
         private $usuario="root";
         private $password="";
-        private $bbdd="Prueba_Cartas";
+        private $bbdd="prueba_cartas";
         public $conexion;
 
         public function __construct(){
