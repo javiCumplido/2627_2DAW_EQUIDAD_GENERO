@@ -388,3 +388,422 @@ header{
     text-decoration: none;
     text-align: center;
 }
+
+
+/* =========================================================
+   NUEVO: ESTILOS AÑADIDOS PARA LA PORTADA E INSTRUCCIONES
+   ========================================================= */
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* Botones de cabecera (Iniciar sesión / Registrarse) */
+.zona-usuario{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-login{
+    text-decoration: none;
+    color: rgb(240, 236, 252);
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(63, 52, 94);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-login:hover{
+    border-color: rgb(134, 95, 240);
+}
+
+.btn-registro{
+    text-decoration: none;
+    color: white;
+    background-color: rgb(124, 82, 245);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-registro:hover{
+    background-color: rgb(105, 63, 224);
+}
+
+/* Contenedor principal Hero */
+.hero-grid{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: calc(100vh - 140px);
+}
+
+.hero-info{
+    max-width: 540px;
+}
+
+.badge-categoria{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(134, 95, 240, 0.14);
+    border: 1px solid rgba(134, 95, 240, 0.45);
+    color: rgb(192, 173, 252);
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    margin-bottom: 24px;
+}
+
+.hero-titulo{
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 0.98;
+    margin: 0 0 34px 0;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.texto-destacado{
+    display: block;
+    color: rgb(146, 108, 248);
+    position: relative;
+    width: fit-content;
+}
+
+.linea-subrayado-1{
+    display: block;
+    width: 100%;
+    height: 8px;
+    border-top: 4px solid rgb(134, 95, 240);
+    border-radius: 50% 50% 0 0;
+    margin-top: 4px;
+    transform: rotate(-1deg);
+}
+
+.linea-subrayado-2{
+    display: block;
+    width: 72%;
+    height: 6px;
+    border-top: 3px solid rgb(134, 95, 240);
+    border-radius: 50% 50% 0 0;
+    margin: -3px auto 0 auto;
+    transform: rotate(-0.5deg);
+}
+
+.hero-descripcion{
+    color: rgb(175, 169, 204);
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0 0 32px 0;
+}
+
+.hero-acciones{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 34px;
+}
+
+.btn-jugar{
+    background-color: rgb(25, 195, 125);
+    color: rgb(15, 23, 20);
+    text-decoration: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.btn-jugar:hover{
+    background-color: rgb(20, 168, 107);
+    transform: translateY(-2px);
+}
+
+.btn-instrucciones{
+    background-color: rgb(35, 28, 56);
+    color: rgb(240, 236, 252);
+    border: 1px solid rgb(63, 52, 94);
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.btn-instrucciones:hover{
+    background-color: rgb(46, 37, 72);
+    border-color: rgb(134, 95, 240);
+}
+
+.icono-interrogacion{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background-color: rgba(134, 95, 240, 0.25);
+    color: rgb(175, 148, 252);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero-meta{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: rgb(142, 134, 173);
+    font-size: 13px;
+}
+
+/* Ilustración de cartas a la derecha */
+.hero-ilustracion{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circulo-fondo{
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background-color: rgb(45, 34, 74);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carta{
+    width: 125px;
+    height: 170px;
+    background-color: rgb(247, 241, 227);
+    border-radius: 14px;
+    padding: 8px;
+    position: absolute;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.carta:hover{
+    z-index: 10;
+    scale: 1.06;
+}
+
+.carta-interior{
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgb(219, 178, 110);
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: rgb(42, 34, 65);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.carta-icono{
+    font-size: 38px;
+}
+
+.carta-1{
+    top: 15px;
+    left: 25px;
+    transform: rotate(-14deg);
+}
+
+.carta-2{
+    top: 8px;
+    left: 155px;
+    transform: rotate(3deg);
+    z-index: 2;
+}
+
+.carta-3{
+    top: 35px;
+    right: 15px;
+    transform: rotate(15deg);
+}
+
+.carta-reverso{
+    bottom: 15px;
+    left: 55px;
+    transform: rotate(-10deg);
+    background-color: rgb(113, 88, 179);
+    border: 4px solid rgb(247, 241, 227);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.patron-reverso{
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.carta-5{
+    bottom: 10px;
+    right: 55px;
+    transform: rotate(8deg);
+    z-index: 3;
+}
+
+/* Sección de Instrucciones en Lista (Abajo) */
+.seccion-instrucciones{
+    margin-top: 80px;
+    padding-top: 60px;
+    padding-bottom: 80px;
+    border-top: 1px solid rgb(46, 38, 62);
+}
+
+.cabecera-instrucciones{
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 36px auto;
+}
+
+.cabecera-instrucciones h2{
+    font-size: 32px;
+    color: white;
+    margin: 0 0 12px 0;
+}
+
+.subtitulo-instrucciones{
+    color: rgb(168, 163, 194);
+    font-size: 15px;
+    margin: 0;
+}
+
+.tarjeta-instrucciones{
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 14px;
+    padding: 32px;
+}
+
+.lista-instrucciones{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.lista-instrucciones li{
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgb(46, 38, 70);
+}
+
+.lista-instrucciones li:last-child{
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.numero-lista{
+    min-width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: rgb(124, 82, 245);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.contenido-lista{
+    color: rgb(185, 179, 212);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.contenido-lista strong{
+    color: white;
+}
+
+.barra-volver-arriba{
+    text-align: center;
+    margin-top: 36px;
+}
+
+.btn-volver-arriba{
+    display: inline-block;
+    background-color: rgb(42, 34, 65);
+    color: rgb(200, 193, 220);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 13px;
+    border: 1px solid rgb(63, 52, 94);
+    transition: 0.2s;
+}
+
+.btn-volver-arriba:hover{
+    background-color: rgb(134, 95, 240);
+    color: white;
+    border-color: rgb(134, 95, 240);
+}
+
+.imagen-portada{
+    width: 112%;
+    max-width: 470px;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.imagen-portada:hover{
+    transform: scale(1.04);
+}
+
+/* Ilustración a la derecha sin fondo circular */
+.hero-ilustracion{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-portada{
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.imagen-portada:hover{
+    transform: scale(1.04);
+}
