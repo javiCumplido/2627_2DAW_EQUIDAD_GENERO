@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Unirse a una Sala</title>
+    <link rel="icon" href="img/icono.png" type="image/png">
 </head>
 <body>
     <h2>Unirse a la partida</h2>

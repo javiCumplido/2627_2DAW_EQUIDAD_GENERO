@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="css/estilos.css"/>
         <!-- He añadido un tiempo de espera, si el usuario no le da al boton de siguiente despues de 3 segundos se ira a esa url -->
         <meta http-equiv="refresh" content="3;url=index.php?controlador=C_Cartas&metodo=inicio">
+        <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
         <main class="contenedor-formulario contenedor-login">

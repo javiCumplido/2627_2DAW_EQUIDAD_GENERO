@@ -15,7 +15,7 @@
         $metodo=$_GET['metodo'];
     }
     else{
-        $metodo="mostrarInicioSesion";
+        $metodo="mostrarHome";
     }
 
     $datos = $controlador->$metodo();

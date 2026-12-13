@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Memory Equidad</title>
         <link rel="stylesheet" href="css/estilos.css">
+        <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
         
@@ -42,50 +43,45 @@
         <hr id="Linea-Separadora">
 
         <main class="contenedor">
-            <section class="hero-seccion">
+            <section class="seccion">
                 
-                <!-- Columna Izquierda -->
-                <div class="hero-info">
-                    <div class="etiqueta-superior">
-                        💡 JUEGO EDUCATIVO • EQUIDAD DE GÉNERO
-                    </div>
+                <!-- Columna Izquierda con toda la informacion titulo y demas -->
+                <div class="info">
 
-                    <h1 class="hero-titulo">
+                    <h1 class="titulo">
                         <span class="blanco">MEMORY</span>
                         <span class="morado">EQUIDAD</span>
                     </h1>
 
-                    <p class="hero-descripcion">
+                    <p class="descripcion">
                         El juego de cartas para poner a prueba tu memoria, descubrir referentes históricos y aprender sobre igualdad de género.
                     </p>
 
-                    <div class="hero-botones">
+                    <div class="botones">
                         <a href="#" class="btn-jugar">
                             <span class="triangulo-play">▶</span> ¡Jugar ahora!
                         </a>
-                        <a href="#" class="btn-como-jugar">
-                            <span class="icono-libro">📖</span> ¿Cómo se juega?
-                        </a>
+                        <a href="#" class="btn-como-jugar">¿Cómo se juega?</a>
                     </div>
 
-                    <div class="hero-caracteristicas">
+                    <div class="caracteristicas">
                         <div class="item-caracteristica">
-                            <span>⏱️ Partidas rápidas (5 min)</span>
+                            <span>Partidas rápidas (5 min)</span>
                         </div>
-                        <span class="separador-caracteristica">•</span>
+                        <p>-</p>
                         <div class="item-caracteristica">
-                            <span>👥 1-4 Jugadores</span>
+                            <span>1-4 Jugadores</span>
                         </div>
-                        <span class="separador-caracteristica">•</span>
+                        <p>-</p>
                         <div class="item-caracteristica">
-                            <span>🏆 Logros y ranking</span>
+                            <span>Logros y ranking</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Columna Derecha (Ilustración de las cartas) -->
-                <div class="hero-ilustracion">
-                    <img src="img/cartas-hero.png" alt="Cartas Memory Equidad">
+                <!-- Foto de la derecha de la portada -->
+                <div class="ilustracion">
+                    <img src="img/portada.png" alt="Cartas Memory Equidad">
                 </div>
 
             </section>

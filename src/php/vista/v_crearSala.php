@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear Sala</title>
+    <link rel="icon" href="img/icono.png" type="image/png">
 </head>
 <body>
     <form action="index.php?controlador=C_Sala&metodo=seleccionarCartas" method="POST">

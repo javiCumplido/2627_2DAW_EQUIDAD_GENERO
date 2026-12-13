@@ -433,7 +433,7 @@ header{
 }
 
 /* Distribución principal (Hero) */
-.hero-seccion{
+.seccion{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -441,7 +441,7 @@ header{
     padding: 20px 0;
 }
 
-.hero-info{
+.info{
     flex: 1;
     max-width: 540px;
 }
@@ -463,7 +463,7 @@ header{
 }
 
 /* Título principal */
-.hero-titulo{
+.titulo{
     display: flex;
     flex-direction: column;
     font-size: 68px;
@@ -473,11 +473,11 @@ header{
     letter-spacing: -1px;
 }
 
-.hero-titulo .blanco{
+.titulo .blanco{
     color: white;
 }
 
-.hero-titulo .morado{
+.titulo .morado{
     color: rgb(155, 123, 245);
     display: inline-block;
     width: fit-content;
@@ -487,7 +487,7 @@ header{
 }
 
 /* Descripción */
-.hero-descripcion{
+.descripcion{
     color: rgb(185, 179, 212);
     font-size: 16px;
     line-height: 1.6;
@@ -495,7 +495,7 @@ header{
 }
 
 /* Botones principales */
-.hero-botones{
+.botones{
     display: flex;
     align-items: center;
     gap: 16px;
@@ -547,7 +547,7 @@ header{
 }
 
 /* Fila inferior de características */
-.hero-caracteristicas{
+.caracteristicas{
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -563,14 +563,14 @@ header{
 }
 
 /* Imagen de las cartas a la derecha */
-.hero-ilustracion{
+.ilustracion{
     flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.hero-ilustracion img{
+.ilustracion img{
     width: 100%;
     max-width: 480px;
     height: auto;
@@ -630,7 +630,7 @@ header {
 }
 
 /* Distribución del Hero */
-.hero-seccion {
+.seccion {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -639,7 +639,7 @@ header {
     min-height: calc(100vh - 150px);
 }
 
-.hero-info {
+.info {
     flex: 1.1;
     max-width: 580px;
     display: flex;
@@ -664,7 +664,7 @@ header {
 }
 
 /* Título principal */
-.hero-titulo {
+.titulo {
     font-size: 68px;
     font-weight: 900;
     line-height: 0.95;
@@ -674,18 +674,18 @@ header {
     flex-direction: column;
 }
 
-.hero-titulo .blanco {
+.titulo .blanco {
     color: white;
 }
 
-.hero-titulo .morado {
+.titulo .morado {
     color: rgb(148, 108, 245);
     position: relative;
     display: inline-block;
     padding-bottom: 4px;
 }
 
-.hero-titulo .morado::after {
+.titulo .morado::after {
     content: '';
     position: absolute;
     bottom: -2px;
@@ -697,7 +697,7 @@ header {
 }
 
 /* Descripción */
-.hero-descripcion {
+.descripcion {
     color: rgb(178, 172, 203);
     font-size: 16px;
     line-height: 1.6;
@@ -705,7 +705,7 @@ header {
 }
 
 /* Botones principales */
-.hero-botones {
+.botones {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -757,7 +757,7 @@ header {
 }
 
 /* Características alineadas horizontalmente */
-.hero-caracteristicas {
+.caracteristicas {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -777,14 +777,14 @@ header {
 }
 
 /* Ilustración derecha */
-.hero-ilustracion {
+.ilustracion {
     flex: 0.9;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.hero-ilustracion img {
+.ilustracion img {
     width: 100%;
     max-width: 480px;
     height: auto;
@@ -799,14 +799,14 @@ header {
         gap: 15px;
     }
 
-    .hero-seccion {
+    .seccion {
         flex-direction: column;
         text-align: center;
         gap: 35px;
         padding-top: 20px;
     }
 
-    .hero-info {
+    .info {
         max-width: 100%;
         align-items: center;
     }
@@ -815,17 +815,17 @@ header {
         align-self: center;
     }
 
-    .hero-titulo {
+    .titulo {
         font-size: 52px;
         align-items: center;
     }
 
-    .hero-titulo .morado::after {
+    .titulo .morado::after {
         left: 50%;
         transform: translateX(-50%);
     }
 
-    .hero-botones, .hero-caracteristicas {
+    .botones, .caracteristicas {
         justify-content: center;
     }
 }
