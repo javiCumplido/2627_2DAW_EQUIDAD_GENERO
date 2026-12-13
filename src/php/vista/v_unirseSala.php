@@ -7,7 +7,7 @@
 <body>
     <h2>Unirse a la partida</h2>
 
-    <form action="index.php?controlador=C_Sala&metodo=unirseASala" method="POST">
+    <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
         <div>
             <label for="codigo">Código de la Sala (PIN):</label><br>
             <input type="text" id="codigo" name="codigo" maxlength="10" required placeholder="Ej: A4F9B2">

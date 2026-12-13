@@ -283,5 +283,52 @@ class M_Sala extends Conexion {
             return false;
         }
     }
+
+    function iniciarPartida() {
+        $idSala = isset($_POST['idSala']) ? (int)$_POST['idSala'] : 0;
+
+        if ($idSala <= 0) {
+            echo "Sala no válida.";
+            return;
+        }
+
+        $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
+        if (empty($jugadores)) {
+            echo "Debe haber al menos un grupo conectado para iniciar la partida.";
+            echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarLobby&idSala=" . $idSala . "'>Volver al lobby</a>";
+            return;
+        }
+
+        if ($this->modeloSala->cambiarEstadoSala($idSala, 'JUGANDO')) {
+            header("Location: index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=" . $idSala);
+            exit();
+        } else {
+            echo "Error al iniciar la partida: " . $this->modeloSala->error;
+        }
+    }
+
+    function mostrarSeguimiento() {
+        $idSala = isset($_GET['idSala']) ? (int)$_GET['idSala'] : 0;
+
+        if ($idSala <= 0) {
+            echo "Sala no válida.";
+            return;
+        }
+
+        $sala = $this->modeloSala->obtenerSalaPorId($idSala);
+        $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
+
+        if (!$sala) {
+            echo "La sala no existe.";
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_seguimientoProfesor.php";
+
+        return [
+            'sala' => $sala,
+            'jugadores' => $jugadores ? $jugadores : []
+        ];
+    }
 }
 ?>
