@@ -7,7 +7,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
     <header>
@@ -44,7 +44,7 @@
       </div>
     </header>
 
-    <main class="juego">
+    <main class="juego" data-controlador="<?= $nombreControlador ?>" >
       <section>
         <div>
           <a href="inicio-usuario.html">
@@ -90,71 +90,7 @@
         </p>
 
         <ul>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
-          <li>
-            <button type="button">
-              <span class="material-symbols-outlined">balance</span>
-              <span>Equidad de género</span>
-            </button>
-          </li>
-          <li>
-            <button type="button">
-              <span class="material-symbols-outlined">equal</span>
-              <span>Igualdad</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
-          <li>
-            <button type="button">
-              <span class="material-symbols-outlined">female</span>
-              <span>Referentes</span>
-            </button>
-          </li>
-          <li>
-            <button type="button">
-              <span class="material-symbols-outlined">groups</span>
-              <span>Derechos</span>
-            </button>
-          </li>
-          <li>
-            <button type="button">
-              <span class="material-symbols-outlined">diversity_3</span>
-              <span>Sororidad</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="reverso">
-              <span class="material-symbols-outlined">help</span>
-            </button>
-          </li>
+                    <!-- Cartas de tablero -->
         </ul>
 
         <div>
@@ -195,18 +131,6 @@
               <p>Desbloqueo en 00:45</p>
             </div>
           </li>
-          <li>
-            <div class="carta-bloqueada">
-              <span class="material-symbols-outlined">lock</span>
-              <h3>Bloqueada</h3>
-            </div>
-          </li>
-          <li>
-            <div class="carta-bloqueada">
-              <span class="material-symbols-outlined">lock</span>
-              <h3>Bloqueada</h3>
-            </div>
-          </li>
         </ul>
 
         <div>
@@ -215,5 +139,6 @@
         </div>
       </aside>
     </main>
+        <script type="module" src="js/main.js"></script>
   </body>
 </html>

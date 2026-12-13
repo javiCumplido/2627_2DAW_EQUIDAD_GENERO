@@ -283,6 +283,14 @@ class C_Cartas
         }
     }
 
+    function apiCartasCategoria()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        $cartas = new M_Cartas();
+        $datos = $cartas->cartasCategoria($_POST['idCategoria']);
+        echo json_encode($datos);
+    }
+
     //Metodo para cargar la vista de editar carta con los datos de esa carta
     function v_editarCarta()
     {
@@ -475,4 +483,3 @@ class C_Cartas
         }
     }
 }
-

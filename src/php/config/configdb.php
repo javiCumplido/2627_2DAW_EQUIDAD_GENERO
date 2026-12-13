@@ -2,7 +2,7 @@
 
 class Conexion
 {
-    private $servidor = "31.70.152.147";
+    private $servidor = "localhost";
     private $usuario = "user";
     private $password = "54d%u1dI8";
     private $bbdd = "Prueba_Cartas";

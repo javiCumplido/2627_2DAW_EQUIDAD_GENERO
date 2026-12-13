@@ -4,8 +4,8 @@ class C_Juego
 {
     public string $vista;
 
-    function mostrarJuego()
+    function inicio()
     {
-        $this->vista = "v_mostrarJuego.php";
+        $this->vista = __DIR__ . "/../vista/v_mostrarJuego.php";
     }
 }
