@@ -6,6 +6,7 @@
         <title>Memory Equidad</title>
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/icono.png" type="image/png">
+        <!-- Esta vista sera activada al iniciar el index.php -->
     </head>
     <body>
         
@@ -23,20 +24,17 @@
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadisticas</a>
                 </div>
                 <div class="btn">
-                    <a href="">Usuarios</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros" class="activo">Sobre nosotros</a>
                 </div>
             </nav>
 
             <!-- Botones de inicio de sesión / registro -->
             <div class="acciones-auth">
-                <a href="#" class="btn-auth-login">Iniciar sesión</a>
-                <a href="#" class="btn-auth-registro">Registrarse</a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-auth-login">Iniciar sesión</a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador" class="btn-auth-registro">Registrarse</a>
             </div>
         </header>
 

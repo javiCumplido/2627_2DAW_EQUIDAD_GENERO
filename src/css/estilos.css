@@ -791,41 +791,140 @@ header {
     display: block;
 }
 
-/* Responsive */
-@media (max-width: 950px) {
-    header {
-        padding: 15px 20px;
-        flex-direction: column;
-        gap: 15px;
-    }
+/* =========================================================
+   PANTALLA DIVIDIDA DE INICIO DE SESIÓN (SIN MEDIA QUERIES)
+   ========================================================= */
 
-    .seccion {
-        flex-direction: column;
-        text-align: center;
-        gap: 35px;
-        padding-top: 20px;
-    }
+.pantalla-login-dividida {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
 
-    .info {
-        max-width: 100%;
-        align-items: center;
-    }
+/* --- Panel Izquierdo --- */
+.login-panel-info {
+    flex: 1;
+    background-color: rgb(25, 20, 41);
+    border-right: 1px solid rgb(46, 38, 62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 50px;
+}
 
-    .etiqueta-superior {
-        align-self: center;
-    }
+.login-info-contenido {
+    width: 100%;
+    max-width: 490px;
+}
 
-    .titulo {
-        font-size: 52px;
-        align-items: center;
-    }
+.login-marca-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
 
-    .titulo .morado::after {
-        left: 50%;
-        transform: translateX(-50%);
-    }
+.login-marca-cabecera img {
+    width: 54px;
+    height: auto;
+    display: block;
+}
 
-    .botones, .caracteristicas {
-        justify-content: center;
-    }
+.login-marca-texto {
+    display: flex;
+    flex-direction: column;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.login-marca-texto .blanco {
+    color: white;
+}
+
+.login-marca-texto .morado {
+    color: rgb(148, 108, 245);
+}
+
+.login-lema {
+    color: white;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+}
+
+.login-descripcion-lema {
+    color: rgb(168, 163, 194);
+    font-size: 14px;
+    margin: 0 0 24px 0;
+}
+
+/* Lista de pasos */
+.login-lista-pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.login-paso-item {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.login-paso-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.login-paso-texto h3 {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+}
+
+.login-paso-texto p {
+    color: rgb(178, 172, 203);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Ventajas al final */
+.login-footer-ventajas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: rgb(156, 149, 184);
+    font-size: 12px;
+}
+
+.login-footer-ventajas .punto {
+    color: rgb(75, 65, 102);
+}
+
+/* --- Panel Derecho --- */
+.login-panel-formulario {
+    flex: 1;
+    background-color: rgb(29, 23, 46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 50px;
+}
+
+.login-panel-formulario .contenedor-formulario {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0;
 }
