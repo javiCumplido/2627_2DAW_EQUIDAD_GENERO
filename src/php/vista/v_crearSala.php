@@ -13,7 +13,7 @@
             <option value="">Selecciona una Dificultad</option>
             <?php foreach($datos['dificultades'] as $dif){ ?>
                 <option value="<?php echo $dif['idDificultad']; ?>">
-                    <?php echo $dif['Nombre']; ?>
+                    <?php echo $dif['nombre']; ?>
                 </option>
             <?php } ?>
         </select>
@@ -22,12 +22,12 @@
             <option value="">Selecciona una Categoria</option>
             <?php foreach($datos['categorias'] as $cat){ ?>
                 <option value="<?php echo $cat['idCategoria']; ?>">
-                    <?php echo $cat['Nombre']; ?>
+                    <?php echo $cat['nombre']; ?>
                 </option>
             <?php } ?>
         </select>
 
-        <button type="submit">Siguiente</button>
+        <input type="submit" value="Siguiente">
     </form>
 </body>
 </html>

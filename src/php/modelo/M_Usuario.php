@@ -46,7 +46,7 @@
         public function registrar($nickname, $password){
             try{
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-                $stmt = $this->conexion->prepare("INSERT INTO usuarios (nickname, pw) VALUES (?, ?)");
+                $stmt = $this->conexion->prepare("INSERT INTO usuario (nickname, pw) VALUES (?, ?)");
                 $stmt->bind_param("ss", $nickname, $passwordHash);
                 $resultado = $stmt->execute();
                 return $resultado;
@@ -59,7 +59,7 @@
 
         public function buscarUsuario($nickname){
             try{
-                $stmt = $this->conexion->prepare("SELECT * FROM usuarios WHERE nickname = ?");
+                $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE nickname = ?");
                 $stmt->bind_param("s", $nickname);
                 $stmt->execute();
                 $resultado = $stmt->get_result();
