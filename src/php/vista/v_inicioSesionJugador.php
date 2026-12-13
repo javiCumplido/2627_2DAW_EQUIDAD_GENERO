@@ -31,7 +31,7 @@
 
                     <div class="login-lista-pasos">
                         <div class="login-paso-item">
-                            <img src="img/paso-1.png" alt="Entrena tu memoria">
+                            <img src="img/informacion1.png" alt="Entrena tu memoria">
                             <div class="login-paso-texto">
                                 <h3>1. Entrena tu memoria</h3>
                                 <p>Encuentra parejas de conceptos, derechos y símbolos de equidad.</p>
@@ -39,7 +39,7 @@
                         </div>
 
                         <div class="login-paso-item">
-                            <img src="img/paso-2.png" alt="Descubre referentes">
+                            <img src="img/informacion2.png" alt="Descubre referentes">
                             <div class="login-paso-texto">
                                 <h3>2. Descubre referentes</h3>
                                 <p>Conoce a mujeres y colectivos que cambiaron la historia.</p>
@@ -47,7 +47,7 @@
                         </div>
 
                         <div class="login-paso-item">
-                            <img src="img/paso-3.png" alt="Juega y compite">
+                            <img src="img/informacion3.png" alt="Juega y compite">
                             <div class="login-paso-texto">
                                 <h3>3. Juega y compite</h3>
                                 <p>Suma puntos, desbloquea niveles y juega con amigos usando tu PIN.</p>
@@ -75,23 +75,21 @@
                             Hola de nuevo. Sigue donde lo dejaste.
                         </p>
 
-                        <?php
-                            echo '<form action="index.php?controlador=C_Usuario&metodo=iniciarSesion" method="POST">';
-                                echo '<div class="campo-formulario">';
-                                    echo '<label for="nickname">Nickname</label>';
-                                    echo '<input type="text" id="nickname" name="nickname" placeholder="Introduce tu nickname" required/>';
-                                echo '</div>';
+                        <form action="index.php?controlador=C_Usuario&metodo=iniciarSesion" method="POST">
+                            <div class="campo-formulario">
+                                <label for="nickname">Nickname</label>
+                                <input type="text" id="nickname" name="nickname" placeholder="Introduce tu nickname" required/>
+                            </div>
 
-                                echo '<div class="campo-formulario">';
-                                    echo '<div class="fila-label">';
-                                        echo '<label for="password">Contraseña</label>';
-                                    echo '</div>';
-                                    echo '<input type="password" id="password" name="password" placeholder="••••••••" required/>';
-                                echo '</div>';
+                            <div class="campo-formulario">
+                                <div class="fila-label">
+                                    <label for="password">Contraseña</label>
+                                </div>
+                                <input type="password" id="password" name="password" placeholder="••••••••" required/>
+                            </div>
 
-                                echo '<input type="submit" value="Iniciar sesión" class="btn-guardar btn-bloque"/>';
-                            echo '</form>';
-                        ?>
+                            <input type="submit" value="Iniciar sesión" class="btn-guardar btn-bloque"/>
+                        </form>
 
                         <p class="texto-registro">
                             ¿No tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador">Regístrate</a>

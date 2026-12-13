@@ -1,5 +1,5 @@
 <?php
-    echo "vista estadisticas";
+    echo "vista sobre nosotros";
     echo "</br>";
     echo "<a href='index.php'>Volver</a>";
 ?>

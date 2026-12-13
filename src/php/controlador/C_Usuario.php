@@ -53,12 +53,12 @@
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{
                     $_SESSION["error"] = "Error al registrar usuario";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrar";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador";
                     $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }else{
                 $_SESSION["error"] = "Las contraseñas no coinciden";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrar";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }   
         }

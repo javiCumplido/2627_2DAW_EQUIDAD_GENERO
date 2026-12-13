@@ -25,7 +25,7 @@
                 </p>
 
                 <?php
-                    $urlVolver = $_SESSION["urlVolver"] ?? "index.php?controlador=C_Usuario&metodo=mostrarInicioSesion";
+                    $urlVolver = $_SESSION["urlVolver"] ?? "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
                     unset($_SESSION["urlVolver"]);
                 ?>
                 <a href="<?php echo $urlVolver; ?>" class="btn-guardar btn-bloque enlace-boton">

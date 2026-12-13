@@ -10,7 +10,7 @@
     <body>
         <main class="pantalla-login-dividida">
             
-            <!-- Panel Izquierdo: Información del juego (idéntico al login) -->
+            <!-- Panel Izquierdo: Información del juego -->
             <section class="login-panel-info">
                 <div class="login-info-contenido">
                     
@@ -31,7 +31,7 @@
 
                     <div class="login-lista-pasos">
                         <div class="login-paso-item">
-                            <img src="img/paso-1.png" alt="Entrena tu memoria">
+                            <img src="img/informacion1.png" alt="Entrena tu memoria">
                             <div class="login-paso-texto">
                                 <h3>1. Entrena tu memoria</h3>
                                 <p>Encuentra parejas de conceptos, derechos y símbolos de equidad.</p>
@@ -39,15 +39,15 @@
                         </div>
 
                         <div class="login-paso-item">
-                            <img src="img/paso-2.png" alt="Descubre referentes">
+                            <img src="img/informacion2.png" alt="Descubre referentes">
                             <div class="login-paso-texto">
                                 <h3>2. Descubre referentes</h3>
                                 <p>Conoce a mujeres y colectivos que cambiaron la historia.</p>
                             </div>
                         </div>
-
+                        
                         <div class="login-paso-item">
-                            <img src="img/paso-3.png" alt="Juega y compite">
+                            <img src="img/informacion3.png" alt="Juega y compite">
                             <div class="login-paso-texto">
                                 <h3>3. Juega y compite</h3>
                                 <p>Suma puntos, desbloquea niveles y juega con amigos usando tu PIN.</p>
@@ -95,7 +95,7 @@
                         </form>
 
                         <p class="texto-registro">
-                            ¿Ya tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador">Inicia sesión</a>
+                            ¿Ya tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin">Inicia sesión</a>
                         </p>
                     </section>
 
