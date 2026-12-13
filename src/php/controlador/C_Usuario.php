@@ -20,6 +20,10 @@
             $this->vista = __DIR__ . "/../vista/v_registro.php";
         }
 
+        public function mostrarHome(){
+            $this->vista = __DIR__ . "/../vista/v_home.php";
+        }
+
         public function registrar(){
             $nickname = $_POST["nickname"];
             $password = $_POST["password"];
