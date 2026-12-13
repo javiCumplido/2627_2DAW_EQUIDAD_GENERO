@@ -1,22 +1,22 @@
 <?php
 
-if (!class_exists('Conexion')) {
+    if (!class_exists('Conexion')) {
 
-    class Conexion {
+        class Conexion {
 
-        private $servidor = "localhost";
-        private $usuario = "root";
-        private $password = "";
-        private $bbdd = "prueba_cartas";
-        public $conexion;
+            private $servidor = "localhost";
+            private $usuario = "root";
+            private $password = "";
+            private $bbdd = "prueba_cartas";
+            public $conexion;
 
-        public function __construct() {
-            mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-            $this->conexion = new mysqli($this->servidor, $this->usuario, $this->password, $this->bbdd);
+            public function __construct() {
+                mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+                $this->conexion = new mysqli($this->servidor, $this->usuario, $this->password, $this->bbdd);
+            }
+
         }
 
     }
-
-}
 
 ?>

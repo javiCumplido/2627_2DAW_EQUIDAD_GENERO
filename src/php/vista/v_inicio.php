@@ -22,7 +22,7 @@
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesion">Inicio</a>
                 </div>
                 <div class="btn">
-                    <a href="">Estadísticas</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
                     <a href="">Historial</a>
