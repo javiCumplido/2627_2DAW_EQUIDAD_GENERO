@@ -1396,15 +1396,6 @@ header {
     justify-content: center;
 }
 
-/* =========================================
-   HOME USUARIO LOGUEADO
-   ========================================= */
-
-.btn a.activo {
-    background-color: rgb(134, 95, 240);
-    color: white;
-}
-
 .enlace-perfil-header {
     text-decoration: none;
     color: rgb(240, 236, 252);
