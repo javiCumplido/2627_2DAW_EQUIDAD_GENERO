@@ -1,5 +1,9 @@
 <?php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once __DIR__ . "/../modelo/M_Sala.php";
 require_once __DIR__ . "/../modelo/M_Cartas.php";
 
@@ -59,6 +63,11 @@ class C_Sala {
     }
 
     public function guardarSala() {
+        if (!isset($_SESSION['id']) || empty($_SESSION['id'])) {
+            echo "No hay sesión de profesor iniciada. <a href='index.php'>Inicia sesión primero</a>.";
+            return;
+        }
+
         if (!isset($_POST['idDificultad']) || !isset($_POST['idCategoria']) || !isset($_POST['cartas']) || empty($_POST['cartas'])) {
             echo "Debes seleccionar las cartas para poder crear la sala.";
             echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarCrearSala'>Volver</a>";
@@ -82,7 +91,7 @@ class C_Sala {
             return;
         }
 
-        $idAdmin = isset($_SESSION['id']) ? (int)$_SESSION['id'] : 1;
+        $idAdmin = (int)$_SESSION['id'];
         $codigo = strtoupper(substr(md5(uniqid(rand(), true)), 0, 6));
         $idSala = $this->modeloSala->guardarSala($codigo, $idAdmin, $idDificultad, $idCategoria, $cartasSeleccionadas);
 
@@ -91,6 +100,7 @@ class C_Sala {
             exit();
         } else {
             echo "Error al guardar la sala: " . $this->modeloSala->error;
+            echo "<br>Datos enviados -> idAdmin: $idAdmin | idDificultad: $idDificultad | idCategoria: $idCategoria | Cartas: " . implode(',', $cartasSeleccionadas);
         }
     }
 
@@ -124,6 +134,11 @@ class C_Sala {
     }
 
     public function unirseSala() {
+        if (!isset($_SESSION['id']) || empty($_SESSION['id'])) {
+            echo "No hay sesión de alumno iniciada. <a href='index.php'>Inicia sesión primero</a>.";
+            return;
+        }
+
         if (!isset($_POST['codigo']) || empty(trim($_POST['codigo'])) || !isset($_POST['nombreGrupo']) || empty(trim($_POST['nombreGrupo']))) {
             echo "Debes escribir el código de la sala y el nombre de tu grupo.";
             echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarUnirseSala'>Volver</a>";
@@ -140,7 +155,7 @@ class C_Sala {
             return;
         }
 
-        $idJugador = isset($_SESSION['id']) ? (int)$_SESSION['id'] : 2;
+        $idJugador = (int)$_SESSION['id'];
         $idSala = (int)$sala['idSala'];
 
         if ($this->modeloSala->unirJugadorSala($idJugador, $idSala, $nombreGrupo)) {
@@ -148,6 +163,7 @@ class C_Sala {
             exit();
         } else {
             echo "No se pudo unir a la sala: " . $this->modeloSala->error;
+            echo "<br>Datos enviados -> idJugador: $idJugador | idSala: $idSala";
         }
     }
 

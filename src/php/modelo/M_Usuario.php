@@ -45,18 +45,28 @@
 
         public function registrar($nickname, $password){
             try{
+                $this->conexion->begin_transaction();
+
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-                $stmt = $this->conexion->prepare("INSERT INTO usuario (nickname, pw) VALUES (?, ?)");
-                $stmt->bind_param("ss", $nickname, $passwordHash);
-                $resultado = $stmt->execute();
-                return $resultado;
+                $nicknameEsc = $this->conexion->real_escape_string($nickname);
+                $pwEsc = $this->conexion->real_escape_string($passwordHash);
+
+                $sqlUsuario = "INSERT INTO usuario (nickname, pw, Admin) VALUES ('$nicknameEsc', '$pwEsc', b'0')";
+                $this->conexion->query($sqlUsuario);
+
+                $idUsuario = $this->conexion->insert_id;
+                $sqlJugador = "INSERT INTO jugador (idUsuario, puntuacionTotal) VALUES ($idUsuario, 0)";
+                $this->conexion->query($sqlJugador);
+
+                $this->conexion->commit();
+                return true;
             }
             catch(mysqli_sql_exception $e){
+                $this->conexion->rollback();
                 $this->errores($e);
+                return false;
             }
-            
         }
-
         public function buscarUsuario($nickname){
             try{
                 $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE nickname = ?");
