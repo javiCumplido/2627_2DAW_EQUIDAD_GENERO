@@ -8,6 +8,37 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
+        <!-- Cabecera -->
+        <header>
+
+            <!-- Icono -->
+            <div id="Icono">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+            </div>
+
+            <!-- Botones -->
+            <nav id="Botones">
+                <div class="btn">
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
+                </div>
+            </nav>
+
+            <!-- Todo lo de usuario -->
+            <div class="zona-usuario">
+                <div id="Perfil">
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                </div>
+            </div>
+        </header>
         <main class="contenedor-formulario">
             <section class="tarjeta-formulario tarjeta-lobby">
                 <h1>SALA DE ESPERA (PROFESOR)</h1>
