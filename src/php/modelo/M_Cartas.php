@@ -375,7 +375,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM CartasOpuestas WHERE idCarta = ?";
+                $consulta = "SELECT * FROM cartasopuestas WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCarta);
                 $stmt->execute();
@@ -405,7 +405,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM CartasOpuestas WHERE idCartaOpuesta = ?";
+                $consulta = "SELECT * FROM cartasopuestas WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCartaOpuesta);
                 $stmt->execute();
@@ -431,7 +431,7 @@
 
             try{
 
-                $consulta = "UPDATE CartasOpuestas SET nombre = ?, mensaje = ?, foto = ? WHERE idCartaOpuesta = ?";
+                $consulta = "UPDATE cartasopuestas SET nombre = ?, mensaje = ?, foto = ? WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCartaOpuesta);
                 $resultado = $stmt->execute();
@@ -456,7 +456,7 @@
 
             try{
 
-                $consulta = "DELETE FROM CartasOpuestas WHERE idCartaOpuesta = ?";
+                $consulta = "DELETE FROM cartasopuestas WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCartaOpuesta);
                 $resultado = $stmt->execute();

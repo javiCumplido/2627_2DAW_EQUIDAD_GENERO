@@ -50,7 +50,7 @@ header{
     transition: 0.3s;
 }
 
-.btn a:hover, .btn a.activo{
+.btn a:hover{
     background-color: rgb(134, 95, 240);
     color: white;
 }
@@ -387,4 +387,675 @@ header{
     display: block;
     text-decoration: none;
     text-align: center;
+}
+
+/* =========================================================
+   ESTILOS AÑADIDOS PARA LA LANDING (SIN SVG)
+   ========================================================= */
+
+/* Botones de Iniciar sesión y Registrarse en el header */
+.acciones-auth{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-auth-login{
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(63, 52, 94);
+    color: white;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-auth-login:hover{
+    background-color: rgb(46, 38, 70);
+    border-color: rgb(134, 95, 240);
+}
+
+.btn-auth-registro{
+    background-color: rgb(124, 82, 245);
+    color: white;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-auth-registro:hover{
+    background-color: rgb(105, 63, 224);
+}
+
+/* Distribución principal (Hero) */
+.seccion{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 20px 0;
+}
+
+.info{
+    flex: 1;
+    max-width: 540px;
+}
+
+/* Etiqueta superior */
+.etiqueta-superior{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgb(38, 30, 62);
+    border: 1px solid rgb(68, 55, 105);
+    color: rgb(185, 165, 245);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+}
+
+/* Título principal */
+.titulo{
+    display: flex;
+    flex-direction: column;
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin: 0 0 28px 0;
+    letter-spacing: -1px;
+}
+
+.titulo .blanco{
+    color: white;
+}
+
+.titulo .morado{
+    color: rgb(155, 123, 245);
+    display: inline-block;
+    width: fit-content;
+    padding-bottom: 6px;
+    border-bottom: 4px solid rgb(110, 75, 214);
+    border-radius: 0 0 40% 40% / 0 0 8px 8px;
+}
+
+/* Descripción */
+.descripcion{
+    color: rgb(185, 179, 212);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+}
+
+/* Botones principales */
+.botones{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.btn-jugar{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgb(25, 195, 125);
+    color: rgb(18, 25, 38);
+    text-decoration: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(25, 195, 125, 0.25);
+    transition: 0.2s;
+}
+
+.btn-jugar:hover{
+    background-color: rgb(20, 168, 107);
+    transform: translateY(-2px);
+}
+
+.triangulo-play{
+    font-size: 12px;
+}
+
+.btn-como-jugar{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgb(33, 26, 54);
+    border: 1px solid rgb(95, 70, 175);
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-como-jugar:hover{
+    background-color: rgb(44, 35, 72);
+    border-color: rgb(134, 95, 240);
+}
+
+/* Fila inferior de características */
+.caracteristicas{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: rgb(156, 149, 184);
+    font-size: 13px;
+}
+
+.item-caracteristica{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Imagen de las cartas a la derecha */
+.ilustracion{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ilustracion img{
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+}
+
+
+/* =========================================================
+   ESTILOS AÑADIDOS PARA LA LANDING (CORREGIDOS Y CENTRADOS)
+   ========================================================= */
+
+/* Ajuste del header para alinear verticalmente todos los elementos */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 60px;
+}
+
+/* Botones de Autenticación a la derecha del menú */
+.acciones-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-auth-login {
+    background-color: transparent;
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(240, 236, 252);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-auth-login:hover {
+    background-color: rgba(63, 52, 94, 0.4);
+    border-color: rgb(134, 95, 240);
+}
+
+.btn-auth-registro {
+    background-color: rgb(124, 82, 245);
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-auth-registro:hover {
+    background-color: rgb(105, 63, 224);
+}
+
+/* Distribución del Hero */
+.seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 40px 0;
+    min-height: calc(100vh - 150px);
+}
+
+.info {
+    flex: 1.1;
+    max-width: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Etiqueta superior */
+.etiqueta-superior {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    background-color: rgba(42, 34, 65, 0.8);
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(185, 179, 212);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+}
+
+/* Título principal */
+.titulo {
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 0.95;
+    margin: 0 0 24px 0;
+    letter-spacing: -1px;
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo .blanco {
+    color: white;
+}
+
+.titulo .morado {
+    color: rgb(148, 108, 245);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.titulo .morado::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 240px;
+    height: 4px;
+    background-color: rgb(110, 75, 214);
+    border-radius: 99px;
+}
+
+/* Descripción */
+.descripcion {
+    color: rgb(178, 172, 203);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+}
+
+/* Botones principales */
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.btn-jugar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgb(25, 195, 125);
+    color: white;
+    text-decoration: none;
+    padding: 14px 26px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(25, 195, 125, 0.2);
+    transition: 0.2s;
+}
+
+.btn-jugar:hover {
+    background-color: rgb(20, 168, 107);
+    transform: translateY(-1px);
+}
+
+.triangulo-play {
+    font-size: 12px;
+}
+
+.btn-como-jugar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    border: 1px solid rgb(63, 52, 94);
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-como-jugar:hover {
+    background-color: rgb(42, 34, 65);
+    border-color: rgb(134, 95, 240);
+}
+
+/* Características alineadas horizontalmente */
+.caracteristicas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgb(156, 149, 184);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.item-caracteristica {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.separador-caracteristica {
+    color: rgb(75, 65, 102);
+}
+
+/* Ilustración derecha */
+.ilustracion {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ilustracion img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+}
+
+/* =========================================================
+   PANTALLA DIVIDIDA DE INICIO DE SESIÓN Y REGISTRO (TAMAÑO MEDIO-GRANDE)
+   ========================================================= */
+
+.pantalla-login-dividida {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- Panel Izquierdo --- */
+.login-panel-info {
+    flex: 1.1;
+    background-color: rgb(25, 20, 41);
+    border-right: 1px solid rgb(46, 38, 62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+}
+
+.login-info-contenido {
+    width: 100%;
+    max-width: 640px;
+}
+
+.login-info-contenido .etiqueta-superior {
+    font-size: 12px;
+    padding: 7px 16px;
+    margin-bottom: 24px;
+}
+
+.login-marca-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.login-marca-cabecera img {
+    width: 76px;
+    height: auto;
+    display: block;
+}
+
+.login-marca-texto {
+    display: flex;
+    flex-direction: column;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.login-marca-texto .blanco {
+    color: white;
+}
+
+.login-marca-texto .morado {
+    color: rgb(148, 108, 245);
+}
+
+.login-lema {
+    color: white;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.login-descripcion-lema {
+    color: rgb(168, 163, 194);
+    font-size: 17px;
+    margin: 0 0 28px 0;
+}
+
+/* Lista de pasos */
+.login-lista-pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.login-paso-item {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.login-paso-item img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.login-paso-texto h3 {
+    color: white;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+.login-paso-texto p {
+    color: rgb(178, 172, 203);
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Ventajas al final */
+.login-footer-ventajas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: rgb(156, 149, 184);
+    font-size: 14px;
+}
+
+.login-footer-ventajas .punto {
+    color: rgb(75, 65, 102);
+}
+
+/* --- Panel Derecho (Formulario tamaño medio-grande) --- */
+.login-panel-formulario {
+    flex: 1;
+    background-color: rgb(29, 23, 46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+}
+
+.login-panel-formulario .contenedor-formulario {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.login-panel-formulario .tarjeta-formulario {
+    padding: 46px 44px;
+    border-radius: 16px;
+}
+
+.login-panel-formulario .tarjeta-formulario h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.login-panel-formulario .subtitulo-formulario {
+    font-size: 17px;
+    margin-bottom: 34px;
+}
+
+.login-panel-formulario .campo-formulario {
+    margin-bottom: 22px;
+}
+
+.login-panel-formulario .campo-formulario label {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.login-panel-formulario .campo-formulario input {
+    padding: 16px 18px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.login-panel-formulario .btn-guardar {
+    padding: 16px 24px;
+    font-size: 17px;
+    margin-top: 14px;
+    border-radius: 10px;
+}
+
+.login-panel-formulario .texto-registro {
+    font-size: 16px;
+    margin-top: 28px;
+}
+
+.login-panel-formulario .btn-atras {
+    padding: 9px 18px;
+    font-size: 14px;
+    margin-top: 22px;
+}
+
+/* =========================================================
+   AMPLIACIÓN DE LA PORTADA PRINCIPAL (HERO MÁS GRANDE)
+   ========================================================= */
+
+/* Amplía el contenedor cuando tiene la sección de portada */
+.contenedor:has(.seccion) {
+    max-width: 1540px;
+    padding: 0 50px;
+}
+
+.seccion {
+    gap: 80px;
+    min-height: calc(100vh - 140px);
+}
+
+.info {
+    flex: 1;
+    max-width: 720px;
+}
+
+/* Título principal más grande */
+.titulo {
+    font-size: 92px;
+    line-height: 0.95;
+    margin-bottom: 30px;
+}
+
+.titulo .morado::after {
+    width: 340px;
+    height: 5px;
+    bottom: -4px;
+}
+
+/* Descripción más grande */
+.descripcion {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Botones principales más grandes */
+.botones {
+    gap: 18px;
+    margin-bottom: 42px;
+}
+
+.btn-jugar {
+    padding: 18px 34px;
+    font-size: 18px;
+    border-radius: 12px;
+}
+
+.triangulo-play {
+    font-size: 14px;
+}
+
+.btn-como-jugar {
+    padding: 18px 32px;
+    font-size: 18px;
+    border-radius: 12px;
+}
+
+/* Características inferiores más grandes */
+.caracteristicas {
+    gap: 16px;
+    font-size: 16px;
+}
+
+/* Ilustración de las cartas mucho más grande */
+.ilustracion {
+    flex: 1;
+}
+
+.ilustracion img {
+    max-width: 680px;
 }

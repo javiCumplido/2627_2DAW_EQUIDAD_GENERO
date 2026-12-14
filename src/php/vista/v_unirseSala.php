@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Unirse a una Sala</title>
-</head>
-<body>
-    <h2>Unirse a la partida</h2>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Unirse a una Sala</title>
+        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="icon" href="img/icono.png" type="image/png">
+    </head>
+    <body>
+        <main class="contenedor-formulario">
+            <section class="tarjeta-formulario">
+                <h1>UNIRSE A LA PARTIDA</h1>
+                <p class="subtitulo-formulario">
+                    Introduce el código PIN de la sala y el nombre de tu equipo
+                </p>
 
-    <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
+    <form action="index.php?controlador=C_Sala&metodo=unirseASala" method="POST">
         <div>
             <label for="codigo">Código de la Sala (PIN):</label><br>
             <input type="text" id="codigo" name="codigo" maxlength="10" required placeholder="Ej: A4F9B2">

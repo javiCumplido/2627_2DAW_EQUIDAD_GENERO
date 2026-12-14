@@ -12,12 +12,35 @@
             $this->modelo = new M_Usuario();
         }
 
-        public function mostrarInicioSesion(){
-            $this->vista = __DIR__ . "/../vista/v_inicioSesion.php";
+
+        public function mostrarInicioSesionAdmin(){
+            $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
+        }
+        
+        public function mostrarRegistrarAdmin(){
+            $this->vista = __DIR__ . "/../vista/v_registroAdmin.php";
         }
 
-        public function mostrarRegistrar(){
-            $this->vista = __DIR__ . "/../vista/v_registro.php";
+        public function mostrarInicioSesionJugador(){
+            $this->vista = __DIR__ . "/../vista/v_inicioSesionJugador.php";
+        }
+        
+        public function mostrarRegistrarJugador(){
+            $this->vista = __DIR__ . "/../vista/v_registroJugador.php";
+        }
+
+
+        public function mostrarSobreNosotros(){
+            $this->vista = __DIR__ . "/../vista/v_sobreNosotros.php";
+        }
+
+        public function mostrarEstadisticas(){
+            $this->vista = __DIR__ . "/../vista/v_estadisticas.php";
+        }
+
+
+        public function mostrarHome(){
+            $this->vista = __DIR__ . "/../vista/v_home.php";
         }
 
         public function registrar(){
@@ -30,12 +53,12 @@
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{
                     $_SESSION["error"] = "Error al registrar usuario";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrar";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador";
                     $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }else{
                 $_SESSION["error"] = "Las contraseñas no coinciden";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrar";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }   
         }
@@ -52,7 +75,7 @@
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
             }else{
                 $_SESSION["error"] = "Error al iniciar sesión";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesion";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }

@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>DASHBOARD - Categorías</title>
         <link rel="stylesheet" href="css/estilos.css">
+        <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
 
@@ -19,13 +20,13 @@
             <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesion">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
                 </div>
                 <div class="btn">
-                    <a href="">Estadísticas</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="">Historial</a>
+                    <a href="">Usuarios</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
