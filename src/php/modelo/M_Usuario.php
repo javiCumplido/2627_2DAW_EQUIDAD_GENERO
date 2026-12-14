@@ -120,28 +120,6 @@
             return false;
         }
 
-        public function obtenerUsuario($idUsuario){
-            try{
-                
-                $consulta =  "SELECT * FROM usuario WHERE idUsuario = ?";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idUsuario);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
-                $stmt->close();
-
-                if($resultado && $resultado->num_rows > 0){
-                    return $resultado->fetch_assoc();
-                }
-                return false;
-
-            }catch(mysqli_sql_exception $e){
-                $this->errores($e);
-            }
-
-            return false;
-        }
-
         public function borrarUsuario($idUsuario){
             try{
 
