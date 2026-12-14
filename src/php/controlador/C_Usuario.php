@@ -10,7 +10,6 @@
             $this->modelo = new M_Usuario();
         }
 
-
         public function mostrarInicioSesionAdmin(){
             $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
         }
@@ -35,7 +34,6 @@
         public function mostrarEstadisticas(){
             $this->vista = __DIR__ . "/../vista/v_estadisticas.php";
         }
-
 
         public function mostrarHome(){
             $this->vista = __DIR__ . "/../vista/v_home.php";
