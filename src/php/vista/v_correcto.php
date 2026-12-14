@@ -1,3 +1,6 @@
+<?php
+    $urlDestino = $_SESSION["urlDestino"] ?? "index.php?controlador=C_Sala&metodo=mostrarPerfil2";
+?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -6,7 +9,7 @@
         <title>Operación completada</title>
         <link rel="stylesheet" href="css/estilos.css"/>
         <!-- He añadido un tiempo de espera, si el usuario no le da al boton de siguiente despues de 3 segundos se ira a esa url -->
-        <meta http-equiv="refresh" content="3;url=index.php?controlador=C_Sala&metodo=mostrarPerfil2">
+        <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($urlDestino); ?>">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
@@ -21,13 +24,13 @@
                             echo $_SESSION["mensaje"];
                             unset($_SESSION["mensaje"]);
                         }else{
-                            echo "Operación realizada correctamente. Redirigiendo al inicio...";
+                            echo "Operación realizada correctamente. Redirigiendo...";
                         }
                     ?>
                 </p>
 
-                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="btn-guardar btn-bloque enlace-boton">
-                    Ir al inicio ahora
+                <a href="<?php echo htmlspecialchars($urlDestino); ?>" class="btn-guardar btn-bloque enlace-boton">
+                    Continuar ahora
                 </a>
             </section>
         </main>
