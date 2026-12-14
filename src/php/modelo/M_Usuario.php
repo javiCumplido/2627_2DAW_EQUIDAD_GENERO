@@ -59,7 +59,7 @@
                 $this->conexion->query($sqlJugador);
 
                 $this->conexion->commit();
-                return true;
+                return $idUsuario;
             }
             catch(mysqli_sql_exception $e){
                 $this->conexion->rollback();
@@ -67,6 +67,7 @@
                 return false;
             }
         }
+
         public function buscarUsuario($nickname){
             try{
                 $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE nickname = ?");

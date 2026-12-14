@@ -46,7 +46,10 @@
             $password = $_POST["password"];
             $repetir = $_POST["repetir"];
             if($password == $repetir){
-                if($this->modelo->registrar($nickname, $password)){
+                $idNuevo = $this->modelo->registrar($nickname, $password);
+                if($idNuevo){
+                    $_SESSION["id"] = $idNuevo;
+                    $_SESSION["nickname"] = $nickname;
                     $_SESSION["mensaje"] = "Usuario registrado con éxito";
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{
