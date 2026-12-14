@@ -773,3 +773,89 @@ header {
     accent-color: rgb(124, 82, 245);
     cursor: pointer;
 }
+
+/*Vista seleccionar cartas para la sala*/
+.badge-contador {
+    display: inline-block;
+    background-color: rgba(124, 82, 245, 0.2);
+    border: 1px solid rgba(134, 95, 240, 0.5);
+    color: rgb(240, 236, 252);
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 99px;
+    margin-left: 6px;
+}
+
+.lista-cartas-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.item-carta {
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.item-carta:hover {
+    border-color: rgb(134, 95, 240);
+    background-color: rgb(49, 40, 76);
+}
+
+/* Resaltado cuando la carta está seleccionada */
+.item-carta:has(.check-carta:checked) {
+    background-color: rgba(124, 82, 245, 0.18);
+    border-color: rgb(134, 95, 240);
+}
+
+/* Atenuado cuando la carta se deshabilita al llegar al límite */
+.item-carta:has(.check-carta:disabled) {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.item-carta label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: rgb(240, 236, 252);
+}
+
+.info-carta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.info-carta strong {
+    color: white;
+    font-size: 15px;
+}
+
+.info-carta span {
+    color: rgb(168, 163, 194);
+    font-size: 13px;
+}
+
+.check-carta {
+    width: 18px;
+    height: 18px;
+    accent-color: rgb(124, 82, 245);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Estado deshabilitado para el botón Crear Sala */
+.btn-guardar:disabled {
+    background-color: rgb(52, 43, 80);
+    color: rgb(142, 134, 173);
+    cursor: not-allowed;
+}

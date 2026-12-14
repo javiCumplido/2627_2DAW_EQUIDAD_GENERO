@@ -154,8 +154,6 @@ class M_Sala extends Conexion {
             $resultado = $stmt->get_result();
             $sala = $resultado->fetch_assoc();
             $stmt->close();
-
-            // SINO TIENE VALOR RETORNAMOS FALSE
             return $sala ? $sala : false;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
