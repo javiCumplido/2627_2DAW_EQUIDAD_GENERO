@@ -86,56 +86,54 @@
 
             <section id="como-se-juega" class="seccion-como-jugar">
                 <h2 class="titulo-como-jugar">
-                    <span class="blanco">¿CÓMO SE</span>
-                    <span class="morado">JUEGA?</span>
+                    <span class="blanco">¿CÓMO</span> <span class="morado">FUNCIONA?</span>
                 </h2>
                 <p class="subtitulo-como-jugar">
-                    Un juego de cartas sobre equidad de género donde cada carta oculta una situación real y su opuesto en el tablero.
+                    Un reto de memoria sobre igualdad de género donde cada carta oculta una situación real y su opuesto en el tablero.
                 </p>
 
-                <ul class="lista-reglas">
-                    <li class="item-regla">
-                        <span class="icono-regla">🔑</span>
-                        <div class="texto-regla">
+                <ul class="lista-como-jugar">
+                    <li class="item-como-jugar">
+                        <span class="icono-como-jugar">🔑</span>
+                        <div class="texto-como-jugar">
                             <h3>1. Entra a la sala con tu código PIN</h3>
-                            <p>Introduce el código de partida que te dé el profesor, escribe el nombre de tu grupo y espera a que empiece la ronda.</p>
+                            <p>Introduce el código de partida que te dé el profesor, elige un nombre para tu grupo y espera en el lobby a que comience el reto.</p>
                         </div>
                     </li>
 
-                    <li class="item-regla">
-                        <span class="icono-regla">🃏</span>
-                        <div class="texto-regla">
-                            <h3>2. Levanta tu primera carta: ¿buena o mala?</h3>
-                            <p>Al voltear una carta puede tocarte una <strong>situación de desigualdad</strong> (como brecha salarial o reparto desigual) o una <strong>acción positiva de equidad</strong>.</p>
+                    <li class="item-como-jugar">
+                        <span class="icono-como-jugar">🃏</span>
+                        <div class="texto-como-jugar">
+                            <h3>2. Levanta tu primera carta: ¿reto o solución?</h3>
+                            <p>Al voltear una carta puede tocarte una <strong>situación de desigualdad</strong> (como la brecha salarial o el techo de cristal) o una <strong>acción positiva de equidad</strong>.</p>
                         </div>
                     </li>
 
-                    <li class="item-regla">
-                        <span class="icono-regla">⚖️</span>
-                        <div class="texto-regla">
-                            <h3>3. Encuentra su opuesto en el tablero</h3>
-                            <p>Según cuál agarres primero, tendrás que buscar su contrario: si levantaste un problema, busca la solución justa; si levantaste una buena práctica, encuentra la desigualdad que combate.</p>
+                    <li class="item-como-jugar">
+                        <span class="icono-como-jugar">⚖️</span>
+                        <div class="texto-como-jugar">
+                            <h3>3. Encuentra su carta opuesta</h3>
+                            <p>Según cuál agarres primero, tendrás que buscar su contrario: si levantaste un problema, localiza la solución justa; si levantaste una buena práctica, encuentra la desigualdad que combate.</p>
                         </div>
                     </li>
 
-                    <li class="item-regla">
-                        <span class="icono-regla">⚡</span>
-                        <div class="texto-regla">
-                            <h3>4. Suma puntos y desbloquea mensajes</h3>
-                            <p>Cada pareja opuesta que aciertes deja las cartas visibles, suma puntos para tu equipo y muestra una reflexión sobre igualdad de género.</p>
+                    <li class="item-como-jugar">
+                        <span class="icono-como-jugar">⚡</span>
+                        <div class="texto-como-jugar">
+                            <h3>4. Suma puntos y desbloquea el mensaje</h3>
+                            <p>Cada pareja opuesta que aciertes deja las cartas descubiertas, suma puntos para tu equipo y muestra una reflexión clave sobre igualdad de género.</p>
                         </div>
                     </li>
 
-                    <li class="item-regla">
-                        <span class="icono-regla">🏆</span>
-                        <div class="texto-regla">
+                    <li class="item-como-jugar">
+                        <span class="icono-como-jugar">🏆</span>
+                        <div class="texto-como-jugar">
                             <h3>5. Completa el tablero antes de que acabe el tiempo</h3>
-                            <p>Memoriza bien la posición de cada carta, evita fallos y resuelve todas las parejas opuestas antes que el resto de grupos para liderar el ranking.</p>
+                            <p>Memoriza la posición de cada carta, evita fallos y resuelve todas las parejas opuestas antes que los demás grupos para liderar el ranking.</p>
                         </div>
                     </li>
                 </ul>
             </section>
-            
         </main>
     </body>
 </html>
