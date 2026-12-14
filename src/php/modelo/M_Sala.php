@@ -40,25 +40,22 @@ class M_Sala extends Conexion {
                 break;
         }
     }
-    
 
-    //PONDRE SOLO LOS COMENTARIOS UNA VEZ , SI SE REPITE MUCHAS VECES SOLO SE PONDRA EN EL PRIMER METODO
+    // PONDRE SOLO LOS COMENTARIOS UNA VEZ, SI SE REPITE MUCHAS VECES SOLO SE PONDRA EN EL PRIMER METODO
     function listarDificultades() {
         try {
-        
-        // ENVIA LA CONSULTA 
-            $consulta = "SELECT * FROM Dificultad";
+            // ENVIA LA CONSULTA
+            $consulta = "SELECT * FROM dificultad";
             $resultado = $this->conexion->query($consulta);
 
             $datos = [];
-        
-        // METE LOS RESULTADOS EN UN ARRAY
 
+            // METE LOS RESULTADOS EN UN ARRAY
             while ($fila = $resultado->fetch_assoc()) {
                 $datos[] = $fila;
             }
-        
-        // RETORNA EL ARRAY
+
+            // RETORNA EL ARRAY
             return $datos;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
@@ -68,7 +65,7 @@ class M_Sala extends Conexion {
 
     function listarCategorias() {
         try {
-            $consulta = "SELECT * FROM Categorias";
+            $consulta = "SELECT * FROM categorias";
             $resultado = $this->conexion->query($consulta);
 
             $datos = [];
@@ -84,16 +81,15 @@ class M_Sala extends Conexion {
     }
 
     function listarCartasPorCategoria($idCategoria) {
-            // HACEMOS LA ESTRUCTURA DE LA CONSULTA Y USAMOS LAS CONSULTAS PREPARADAS PARA RELLENAR LOS DATOS 
-
+        // HACEMOS LA ESTRUCTURA DE LA CONSULTA Y USAMOS LAS CONSULTAS PREPARADAS PARA RELLENAR LOS DATOS
         try {
-            $consulta = "SELECT * FROM Cartas WHERE idCategoria = ?";
+            $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
 
             // ASIGNAMOS EL TIPO DE VALOR Y LA VARIABLE QUE SE REMPLAZA EN LA ESTRUCTURA DE LA CONSULTA
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
-            
+
             $resultado = $stmt->get_result();
             $datos = [];
 
@@ -113,26 +109,23 @@ class M_Sala extends Conexion {
         try {
             $this->conexion->begin_transaction();
 
-            $consultaSala = "INSERT INTO Sala (codigo, idAdmin, idDificultad, idCategoria, estado) VALUES (?, ?, ?, ?, 'ESPERANDO')";
+            $consultaSala = "INSERT INTO sala (codigo, idAdmin, idDificultad, idCategoria, estado) VALUES (?, ?, ?, ?, 'ESPERANDO')";
             $stmtSala = $this->conexion->prepare($consultaSala);
             $stmtSala->bind_param("siii", $codigo, $idAdmin, $idDificultad, $idCategoria);
-            
+
             // HACEMOS LA CONSULTA Y CON EL INSERT ID OBTENEMOS EL ID DE LA SALA Y LO GUARDAMOS
-            
             if ($stmtSala->execute()) {
                 $idSala = $this->conexion->insert_id;
                 $stmtSala->close();
-        
-            // HACEMOS LA SIGUIENTE CONSULTA 
 
-                $consultaCarta = "INSERT INTO Sala_Carta (idSala, idCarta) VALUES (?, ?)";
+                // HACEMOS LA SIGUIENTE CONSULTA
+                $consultaCarta = "INSERT INTO sala_carta (idSala, idCarta) VALUES (?, ?)";
                 $stmtCarta = $this->conexion->prepare($consultaCarta);
 
                 foreach ($cartasSeleccionadas as $idCarta) {
                     $idCartaInt = (int)$idCarta;
 
                     // USAMOS LA VARIABLE QUE OBTUVIMOS ANTERIORMENTE LA NECESITAMOS YA QUE ESTA TABLA REQUIERE DE LOS 2 IDS PARA CREARLA
-
                     $stmtCarta->bind_param("ii", $idSala, $idCartaInt);
                     $stmtCarta->execute();
                 }
@@ -153,7 +146,7 @@ class M_Sala extends Conexion {
 
     function buscarSalaPorCodigo($codigo) {
         try {
-            $consulta = "SELECT * FROM Sala WHERE codigo = ? AND estado = 'ESPERANDO'";
+            $consulta = "SELECT * FROM sala WHERE codigo = ? AND estado = 'ESPERANDO'";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("s", $codigo);
             $stmt->execute();
@@ -161,9 +154,8 @@ class M_Sala extends Conexion {
             $resultado = $stmt->get_result();
             $sala = $resultado->fetch_assoc();
             $stmt->close();
-            
+
             // SINO TIENE VALOR RETORNAMOS FALSE
-            
             return $sala ? $sala : false;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
@@ -173,7 +165,7 @@ class M_Sala extends Conexion {
 
     function obtenerSalaPorId($idSala) {
         try {
-            $consulta = "SELECT * FROM Sala WHERE idSala = ?";
+            $consulta = "SELECT * FROM sala WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idSala);
             $stmt->execute();
@@ -191,7 +183,7 @@ class M_Sala extends Conexion {
 
     function unirJugadorSala($idJugador, $idSala, $nombreGrupo) {
         try {
-            $consulta = "INSERT INTO Jugador_Sala (idJugador, idSala, nombreGrupo) VALUES (?, ?, ?)";
+            $consulta = "INSERT INTO jugador_sala (idJugador, idSala, nombreGrupo) VALUES (?, ?, ?)";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("iis", $idJugador, $idSala, $nombreGrupo);
             $resultado = $stmt->execute();
@@ -207,10 +199,10 @@ class M_Sala extends Conexion {
     function listarJugadoresSala($idSala) {
         try {
             $consulta = "SELECT js.idJugador, js.nombreGrupo, u.nickname 
-                        FROM Jugador_Sala js
-                        INNER JOIN Jugador j ON js.idJugador = j.idUsuario
-                        INNER JOIN Usuario u ON j.idUsuario = u.idUsuario
-                        WHERE js.idSala = ?";
+                         FROM jugador_sala js
+                         INNER JOIN jugador j ON js.idJugador = j.idUsuario
+                         INNER JOIN usuario u ON j.idUsuario = u.idUsuario
+                         WHERE js.idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idSala);
             $stmt->execute();
@@ -231,7 +223,7 @@ class M_Sala extends Conexion {
 
     function cambiarEstadoSala($idSala, $nuevoEstado) {
         try {
-            $consulta = "UPDATE Sala SET estado = ? WHERE idSala = ?";
+            $consulta = "UPDATE sala SET estado = ? WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $nuevoEstado, $idSala);
             $resultado = $stmt->execute();
@@ -246,7 +238,7 @@ class M_Sala extends Conexion {
 
     function modificarCodigoSala($idSala, $nuevoCodigo) {
         try {
-            $consulta = "UPDATE Sala SET codigo = ? WHERE idSala = ?";
+            $consulta = "UPDATE sala SET codigo = ? WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $nuevoCodigo, $idSala);
             $resultado = $stmt->execute();
@@ -262,9 +254,9 @@ class M_Sala extends Conexion {
     function listarCartasSala($idSala) {
         try {
             $consulta = "SELECT c.*, co.idCartaOpuesta, co.nombre AS nombreOpuesta, co.mensaje AS mensajeOpuesta, co.foto AS fotoOpuesta 
-                         FROM Sala_Carta sc 
-                         INNER JOIN Cartas c ON sc.idCarta = c.idCarta 
-                         INNER JOIN CartasOpuestas co ON c.idCarta = co.idCarta 
+                         FROM sala_carta sc 
+                         INNER JOIN cartas c ON sc.idCarta = c.idCarta 
+                         INNER JOIN cartasopuestas co ON c.idCarta = co.idCarta 
                          WHERE sc.idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idSala);
@@ -284,51 +276,5 @@ class M_Sala extends Conexion {
         }
     }
 
-    function iniciarPartida() {
-        $idSala = isset($_POST['idSala']) ? (int)$_POST['idSala'] : 0;
-
-        if ($idSala <= 0) {
-            echo "Sala no válida.";
-            return;
-        }
-
-        $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
-        if (empty($jugadores)) {
-            echo "Debe haber al menos un grupo conectado para iniciar la partida.";
-            echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarLobby&idSala=" . $idSala . "'>Volver al lobby</a>";
-            return;
-        }
-
-        if ($this->modeloSala->cambiarEstadoSala($idSala, 'JUGANDO')) {
-            header("Location: index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=" . $idSala);
-            exit();
-        } else {
-            echo "Error al iniciar la partida: " . $this->modeloSala->error;
-        }
-    }
-
-    function mostrarSeguimiento() {
-        $idSala = isset($_GET['idSala']) ? (int)$_GET['idSala'] : 0;
-
-        if ($idSala <= 0) {
-            echo "Sala no válida.";
-            return;
-        }
-
-        $sala = $this->modeloSala->obtenerSalaPorId($idSala);
-        $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
-
-        if (!$sala) {
-            echo "La sala no existe.";
-            return;
-        }
-
-        $this->vista = __DIR__ . "/../vista/v_seguimientoProfesor.php";
-
-        return [
-            'sala' => $sala,
-            'jugadores' => $jugadores ? $jugadores : []
-        ];
-    }
 }
 ?>
