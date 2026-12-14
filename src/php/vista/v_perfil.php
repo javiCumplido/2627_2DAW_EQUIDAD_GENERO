@@ -95,7 +95,7 @@
 
                 <?php // Botones inferiores ?>
                 <div class="perfil-footer-acciones">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome" class="btn-volver">← Volver al inicio</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="btn-volver">← Volver al inicio</a>
                     <a href="index.php?controlador=C_Sala&metodo=mostrarUnirseSala" class="btn-jugar">Jugar partida</a>
                 </div>
 
