@@ -115,6 +115,66 @@
             session_destroy();
         }
 
+        function listarUsuarios(){
+
+            $this->vista=__DIR__."/../vista/v_listarUsuarios.php";
+
+            $modelo = new M_Usuario();
+            $datos = $modelo->listarUsuarios();
+
+            return $datos;
+        }
+
+        function borrarUsuario(){
+
+            if(isset($_GET['id'])){
+                $idUsuario=$_GET['id'];
+
+                if($idUsuario!=""){
+                    $modelo = new M_Usuario();
+                    $resultado = $modelo->borrarUsuario($idUsuario);
+
+                    if($resultado){
+                        echo "Usuario borrado correctamente";
+                        echo "</br>";
+                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                    }else{
+                        echo "<br/>";
+                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                    }
+                }else{
+                    echo "No se ha introducido ningun dato";
+                    echo "<br/>";
+                    echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                }
+            }
+        }
+
+        function hacerAdmin(){
+
+            if(isset($_GET['id'])){
+                $idUsuario=$_GET['id'];
+
+                if($idUsuario!=""){
+                    $modelo = new M_Usuario();
+                    $resultado = $modelo->asignarAdmin($idUsuario);
+
+                    if($resultado){
+                        echo "Usuario asignado como admin correctamente";
+                        echo "<br/>";
+                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                    }else{
+                        echo "<br/>";
+                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                    }
+                }else{
+                    echo "No se ha introducido ningun dato";
+                    echo "<br/>";
+                    echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                }
+            }
+        }
+
     }
 
 ?>
