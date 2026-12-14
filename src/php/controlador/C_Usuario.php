@@ -80,6 +80,33 @@
             }
         }
 
+        public function iniciarSesionAdmin(){
+            $nickname = $_POST["nickname"];
+            $password = $_POST["password"];
+            $usuario = $this->modelo->buscarUsuario($nickname);
+
+            if($usuario && password_verify($password, $usuario["pw"])){
+
+                //La variable admin es un booleano, no un objeto; solo sirve para comprobar si está en la tabla
+                $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
+
+                if($admin){
+                    $_SESSION["id"] = $usuario["idUsuario"];
+                    $_SESSION["nickname"] = $usuario["nickname"];
+                    $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
+                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                }else{
+                    $_SESSION["error"] = "Error al iniciar sesión";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                }
+            }else{
+                $_SESSION["error"] = "Error al iniciar sesión";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+            }
+        }
+
         public function cerrarSesion(){
             session_destroy();
         }
