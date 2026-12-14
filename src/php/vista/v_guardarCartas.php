@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -6,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Guardado de Cartas</title>
         <link rel="stylesheet" href="css/estilos.css">
+        <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
 

@@ -1,5 +1,11 @@
 <?php
 
+    if(isset($_GET['controlador'])){
+        $nombreControlador=$_GET['controlador'];
+    }
+    else{
+        $nombreControlador="C_Usuario";
+    }
 if (isset($_GET['controlador'])) {
     $nombreControlador = $_GET['controlador'];
 } else {
@@ -10,6 +16,12 @@ if (isset($_GET['controlador'])) {
 
     $controlador = new $nombreControlador();
 
+    if(isset($_GET['metodo'])){
+        $metodo=$_GET['metodo'];
+    }
+    else{
+        $metodo="mostrarHome";
+    }
 if (isset($_GET['metodo'])) {
     $metodo = $_GET['metodo'];
 } else {
