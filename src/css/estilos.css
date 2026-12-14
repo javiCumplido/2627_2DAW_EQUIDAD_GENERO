@@ -858,3 +858,94 @@ header {
     color: rgb(142, 134, 173);
     cursor: not-allowed;
 }
+
+.tarjeta-lobby {
+    max-width: 620px;
+    text-align: center;
+}
+
+.caja-pin {
+    background: rgba(18, 10, 36, 0.85);
+    border: 2px solid #9d4edd;
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin: 20px 0;
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.35);
+}
+
+.etiqueta-pin {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #c77dff;
+    margin-bottom: 8px;
+}
+
+.codigo-pin {
+    font-family: 'Bitcount Prop Single', monospace, sans-serif;
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 8px;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(199, 125, 255, 0.8);
+}
+
+.separador-lobby {
+    border: none;
+    border-top: 1px solid rgba(157, 78, 221, 0.3);
+    margin: 22px 0;
+}
+
+.bloque-jugadores {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.titulo-grupos {
+    font-size: 1.15rem;
+    color: #e0aaff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lista-jugadores {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 230px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-jugador {
+    background: rgba(36, 20, 66, 0.85);
+    border: 1px solid rgba(157, 78, 221, 0.45);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.item-jugador:hover {
+    border-color: #c77dff;
+    transform: translateX(4px);
+}
+
+.item-esperando {
+    justify-content: center;
+    color: #b8a3d1;
+    font-style: italic;
+    border-style: dashed;
+}
+
+.nickname-jugador {
+    color: #c77dff;
+    font-size: 0.9rem;
+}
