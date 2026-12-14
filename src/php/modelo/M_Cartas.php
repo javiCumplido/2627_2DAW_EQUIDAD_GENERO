@@ -57,7 +57,7 @@
             
             try{
                 //Consulta para insertar categorias en la base de datos
-                $consulta = "INSERT INTO Categorias (nombre) VALUES (?)";
+                $consulta = "INSERT INTO categorias (nombre) VALUES (?)";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("s", $categoria);
                 $resultado = $stmt->execute();
@@ -82,7 +82,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM Categorias ORDER BY idCategoria DESC";
+                $consulta = "SELECT * FROM categorias ORDER BY idCategoria DESC";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->execute();
                 $resultado = $stmt->get_result();
@@ -111,7 +111,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM Categorias WHERE idCategoria = ?";
+                $consulta = "SELECT * FROM categorias WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCategoria);
                 $stmt->execute();
@@ -138,7 +138,7 @@
             try{
 
                 //Consulta para actualizar la categoria en la base de datos
-                $consulta = "UPDATE Categorias SET nombre = ? WHERE idCategoria = ?";
+                $consulta = "UPDATE categorias SET nombre = ? WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("si", $categoria, $idCategoria);
                 $resultado = $stmt->execute();
@@ -164,7 +164,7 @@
             try{
 
                 //Consulta para borrar categorias en la base de datos
-                $consulta = "DELETE FROM Categorias WHERE idCategoria = ?";
+                $consulta = "DELETE FROM categorias WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCategoria);
                 $resultado = $stmt->execute();
@@ -190,7 +190,7 @@
             try{
 
                 //Consulta para insertar cartas en la base de datos
-                $consulta = "INSERT INTO Cartas (idCategoria, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
+                $consulta = "INSERT INTO cartas (idCategoria, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("isss", $idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
                 $resultado = $stmt->execute();
@@ -215,7 +215,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM Cartas";
+                $consulta = "SELECT * FROM cartas";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->execute();
                 $resultado = $stmt->get_result();
@@ -244,7 +244,7 @@
 
             try{
 
-                $consulta = "INSERT INTO CartasOpuestas (idCarta, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
+                $consulta = "INSERT INTO cartasopuestas (idCarta, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("isss", $idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
                 $resultado = $stmt->execute();
@@ -269,7 +269,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM Cartas WHERE idCategoria = ?";
+                $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCategoria);
                 $stmt->execute();
@@ -299,7 +299,7 @@
 
             try{
 
-                $consulta = "SELECT * FROM Cartas WHERE idCarta = ?";
+                $consulta = "SELECT * FROM cartas WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCarta);
                 $stmt->execute();
@@ -325,7 +325,7 @@
 
             try{
 
-                $consulta = "UPDATE Cartas SET nombre = ?, mensaje = ?, foto = ? WHERE idCarta = ?";
+                $consulta = "UPDATE cartas SET nombre = ?, mensaje = ?, foto = ? WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCarta);
                 $resultado = $stmt->execute();
@@ -350,7 +350,7 @@
 
             try{
 
-                $consulta = "DELETE FROM Cartas WHERE idCarta = ?";
+                $consulta = "DELETE FROM cartas WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCarta);
                 $resultado = $stmt->execute();
@@ -471,6 +471,8 @@
             catch(mysqli_sql_exception $e){
                 $this->errores($e);
             }
+
+            return false;
 
         }
 
