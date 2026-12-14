@@ -1042,3 +1042,30 @@ header {
 .texto-como-jugar strong {
     color: rgb(240, 236, 252);
 }
+
+.contenedor-subir {
+    display: flex;
+    justify-content: center;
+    margin-top: 38px;
+}
+
+.btn-subir {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(240, 236, 252);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-subir:hover {
+    background-color: rgb(42, 34, 65);
+    border-color: rgb(134, 95, 240);
+    transform: translateY(-2px);
+}
