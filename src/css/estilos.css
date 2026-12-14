@@ -1,8 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Inter:wght@400;600;700;800&display=swap');
-
+/*Estilos generales*/
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
@@ -11,214 +8,503 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background: radial-gradient(circle at top left, #241145 0%, #120826 55%, #090414 100%);
-    background-attachment: fixed;
-    color: #ffffff;
-    min-height: 100vh;
+    background-color: rgb(29, 23, 46);
+    color: rgb(240, 236, 252);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
 }
 
-/* =========================================
-   HEADER Y NAVEGACIÓN (HOME)
-   ========================================= */
-
+/*Cabecera y navegación*/
 header {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 18px 32px;
+    background-color: rgb(25, 20, 41);
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    align-items: center;
+    padding: 12px 60px;
+}
+
+#Icono {
+    width: 125px;
 }
 
 #Icono img {
-    height: 54px;
-    width: auto;
+    width: 100%;
+    height: auto;
     display: block;
-    transition: transform 0.25s ease;
 }
 
-#Icono img:hover {
-    transform: scale(1.05);
-}
-
+/*Menú central*/
 #Botones {
+    background-color: rgb(42, 34, 65);
+    border-radius: 99px;
+    display: flex;
+    padding: 5px;
+    gap: 10px;
+}
+
+.btn a {
+    text-decoration: none;
+    color: rgb(168, 163, 194);
+    padding: 8px 20px;
+    display: inline-block;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn a:hover{
+    background-color: rgb(134, 95, 240);
+    color: white;
+}
+
+/*Perfil*/
+#Perfil {
+    background-color: rgb(42, 34, 65);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 99px;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
-    gap: 28px;
-}
-
-#Botones .btn a {
-    text-decoration: none;
-    color: #cbb8e6;
+    font-size: 14px;
     font-weight: 600;
-    font-size: 1rem;
-    padding: 8px 14px;
-    border-radius: 8px;
-    transition: color 0.2s ease, background 0.2s ease;
 }
 
-#Botones .btn a:hover,
-#Botones .btn a.activo {
-    color: #ffffff;
-    background: rgba(157, 78, 221, 0.22);
-}
-
+/*Botones de iniciar sesión y registrarse*/
 .acciones-auth {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.btn-auth-login,
-.btn-auth-registro {
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 10px 18px;
-    border-radius: 10px;
-    transition: all 0.25s ease;
-}
-
 .btn-auth-login {
-    color: #e0aaff;
-    border: 1px solid rgba(199, 125, 255, 0.5);
-    background: transparent;
+    background-color: transparent;
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(240, 236, 252);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
 }
 
 .btn-auth-login:hover {
-    background: rgba(157, 78, 221, 0.2);
-    border-color: #c77dff;
+    background-color: rgba(63, 52, 94, 0.4);
+    border-color: rgb(134, 95, 240);
 }
 
 .btn-auth-registro {
-    color: #ffffff;
-    background: linear-gradient(135deg, #7b2cbf, #9d4edd);
-    border: 1px solid #c77dff;
-    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.35);
+    background-color: rgb(124, 82, 245);
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
 }
 
 .btn-auth-registro:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(199, 125, 255, 0.55);
+    background-color: rgb(105, 63, 224);
 }
 
+/*Línea separadora del header*/
 #Linea-Separadora {
+    margin: 0;
     border: none;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(157, 78, 221, 0.5), transparent);
-    margin: 0 auto 20px;
-    max-width: 1280px;
+    border-top: 1px solid rgb(46, 38, 62);
 }
 
-/* =========================================
-   PORTADA PRINCIPAL (HERO)
-   ========================================= */
-
+/*Contenedores y dashboard*/
 .contenedor {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 30px 32px 60px;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cabecera-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.migas {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    color: rgb(142, 134, 173);
+    margin: 0 0 8px 0;
+    font-weight: 600;
+}
+
+.cabecera-seccion h1 {
+    font-size: 28px;
+    margin: 0 0 6px 0;
+    color: white;
+}
+
+/*Botón de añadir en dashboard*/
+.btn-nuevo {
+    background-color: rgb(25, 195, 125);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-nuevo:hover {
+    background-color: rgb(20, 168, 107);
+}
+
+/*Tabla de datos*/
+.tarjeta-tabla {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-datos th {
+    text-align: left;
+    color: rgb(168, 163, 194);
+    font-weight: 600;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgb(52, 43, 80);
+}
+
+.tabla-datos td {
+    padding: 14px 15px;
+    border-bottom: 1px solid rgb(46, 38, 70);
+}
+
+.tabla-datos tbody tr:hover {
+    background-color: rgb(41, 33, 64);
+}
+
+.col-id {
+    width: 70px;
+    color: rgb(185, 179, 212);
+}
+
+.tabla-datos th.col-acciones,.tabla-datos td.col-acciones {
+    text-align: right;
+}
+
+/*Botones de acción en fila*/
+.grupo-acciones {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.accion-btn {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.ver {
+    background-color: rgba(25, 195, 125, 0.15);
+    color: rgb(46, 213, 144);
+    border: 1px solid rgba(25, 195, 125, 0.4);
+}
+
+.ver:hover {
+    background-color: rgba(25, 195, 125, 0.3);
+}
+
+.editar {
+    background-color: rgb(124, 82, 245);
+    color: white;
+}
+
+.editar:hover {
+    background-color: rgb(105, 63, 224);
+}
+
+.borrar {
+    background-color: rgb(225, 65, 65);
+    color: white;
+}
+
+.borrar:hover {
+    background-color: rgb(196, 49, 49);
+}
+
+/*Formularios y tarjetas de estado*/
+.contenedor-formulario {
+    max-width: 600px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
+
+.tarjeta-formulario {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.tarjeta-formulario h1 {
+    color: white;
+    font-size: 26px;
+    margin: 0 0 8px 0;
+}
+
+.subtitulo-formulario {
+    color: rgb(168, 163, 194);
+    font-size: 14px;
+    margin: 0 0 28px 0;
+    line-height: 1.5;
+}
+
+.campo-formulario {
+    margin-bottom: 20px;
+}
+
+.campo-formulario label {
+    display: block;
+    color: rgb(200, 193, 220);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.campo-formulario input,.campo-formulario select {
+    width: 100%;
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo-formulario input:focus,.campo-formulario select:focus {
+    border-color: rgb(134, 95, 240);
+}
+
+.botones-formulario {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-guardar {
+    background-color: rgb(124, 82, 245);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-guardar:hover {
+    background-color: rgb(105, 63, 224);
+}
+
+.btn-volver {
+    display: inline-block;
+    background-color: rgb(52, 43, 80);
+    color: rgb(200, 193, 220);
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-volver:hover {
+    background-color: rgb(63, 52, 94);
+    color: white;
+}
+
+/*Tarjetas de confirmación y error*/
+.tarjeta-mensaje {
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.icono-estado {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 20px auto;
+}
+
+.icono-estado.exito {
+    background-color: rgba(25, 195, 125, 0.15);
+    color: rgb(46, 213, 144);
+    border: 1px solid rgba(25, 195, 125, 0.4);
+}
+
+.icono-estado.error {
+    background-color: rgba(225, 65, 65, 0.15);
+    color: rgb(245, 100, 100);
+    border: 1px solid rgba(225, 65, 65, 0.4);
+}
+
+.enlace-boton {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+}
+
+/*Portada principal*/
+.contenedor:has(.seccion) {
+    max-width: 1540px;
+    padding: 0 50px;
 }
 
 .seccion {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 48px;
-    min-height: 72vh;
+    gap: 80px;
+    padding: 40px 0;
+    min-height: calc(100vh - 140px);
 }
 
 .info {
     flex: 1;
-    max-width: 620px;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .titulo {
-    font-family: 'Bitcount Prop Single', monospace, sans-serif;
-    font-size: 4.2rem;
-    line-height: 1.05;
-    letter-spacing: 3px;
-    margin-bottom: 22px;
     display: flex;
     flex-direction: column;
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 0.95;
+    margin: 0 0 30px 0;
+    letter-spacing: -1px; 
 }
 
 .titulo .blanco {
-    color: #ffffff;
+    color: white;
 }
 
 .titulo .morado {
-    color: #c77dff;
-    text-shadow: 0 0 24px rgba(199, 125, 255, 0.55);
+    color: rgb(148, 108, 245);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.titulo .morado::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 340px;
+    height: 5px;
+    background-color: rgb(110, 75, 214);
+    border-radius: 99px;
 }
 
 .descripcion {
-    color: #d8c8ec;
-    font-size: 1.15rem;
-    line-height: 1.65;
-    margin-bottom: 34px;
+    color: rgb(178, 172, 203);
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 0 0 40px 0;
 }
 
 .botones {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 36px;
+    gap: 18px;
+    margin-bottom: 42px;
 }
 
 .btn-jugar {
-    text-decoration: none;
-    background: linear-gradient(135deg, #7b2cbf, #9d4edd);
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 1.1rem;
-    padding: 15px 30px;
-    border-radius: 12px;
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 8px 25px rgba(157, 78, 221, 0.45);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background-color: rgb(25, 195, 125);
+    color: white;
+    text-decoration: none;
+    padding: 18px 34px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(25, 195, 125, 0.25);
+    transition: 0.2s;
 }
 
 .btn-jugar:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(199, 125, 255, 0.65);
+    background-color: rgb(20, 168, 107);
+    transform: translateY(-2px);
 }
 
 .triangulo-play {
-    font-size: 0.9rem;
+    font-size: 14px;
 }
 
 .btn-como-jugar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    border: 1px solid rgb(63, 52, 94);
+    color: white;
     text-decoration: none;
-    background: rgba(36, 20, 66, 0.75);
-    color: #e0aaff;
-    font-weight: 600;
-    font-size: 1.05rem;
-    padding: 15px 26px;
+    padding: 18px 32px;
     border-radius: 12px;
-    border: 1px solid rgba(199, 125, 255, 0.45);
-    transition: all 0.25s ease;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.2s;
 }
 
 .btn-como-jugar:hover {
-    background: rgba(157, 78, 221, 0.25);
-    border-color: #c77dff;
-    color: #ffffff;
+    background-color: rgb(42, 34, 65);
+    border-color: rgb(134, 95, 240);
 }
 
 .caracteristicas {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
-    color: #b8a3d1;
-    font-size: 0.95rem;
-    font-weight: 600;
+    gap: 16px;
+    color: rgb(156, 149, 184);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.caracteristicas p {
+    margin: 0;
+    color: rgb(75, 65, 102);
+}
+
+.item-caracteristica {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .ilustracion {
@@ -229,369 +515,353 @@ header {
 }
 
 .ilustracion img {
-    max-width: 100%;
-    max-height: 460px;
-    border-radius: 20px;
-    filter: drop-shadow(0 15px 35px rgba(157, 78, 221, 0.35));
-    transition: transform 0.35s ease;
-}
-
-.ilustracion img:hover {
-    transform: translateY(-6px) scale(1.02);
-}
-
-/* =========================================
-   SECCIÓN ¿CÓMO SE JUEGA? (FORMATO LISTA)
-   ========================================= */
-
-.seccion-como-jugar {
     width: 100%;
-    max-width: 1180px;
-    margin: 110px auto 90px;
-    padding: 40px 24px;
-    scroll-margin-top: 25px;
+    max-width: 680px;
+    height: auto;
+    display: block;
 }
 
-.cabecera-como-jugar {
+/*Login y registro*/
+.contenedor-login {
+    max-width: 440px;
+    margin: 90px auto;
+}
+
+.btn-bloque {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+}
+
+.texto-registro {
     text-align: center;
-    margin-bottom: 50px;
+    color: rgb(168, 163, 194);
+    font-size: 14px;
+    margin: 25px 0 0 0;
 }
 
-.etiqueta-reglas {
-    display: inline-block;
-    background: rgba(157, 78, 221, 0.2);
-    border: 1px solid #9d4edd;
-    color: #e0aaff;
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 14px;
+.texto-registro a {
+    color: rgb(134, 95, 240);
+    text-decoration: none;
+    font-weight: 600;
 }
 
-.titulo-como-jugar {
-    font-family: 'Bitcount Prop Single', monospace, sans-serif;
-    font-size: 3rem;
-    margin-bottom: 16px;
-    letter-spacing: 2px;
+.texto-registro a:hover {
+    text-decoration: underline;
 }
 
-.titulo-como-jugar .blanco {
-    color: #ffffff;
+.btn-atras {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(168, 163, 194);
+    text-decoration: none;
+    padding: 7px 15px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 0 0 0;
+    transition: 0.2s;
 }
 
-.titulo-como-jugar .morado {
-    color: #c77dff;
+.btn-atras span {
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.2s;
 }
 
-.subtitulo-como-jugar {
-    color: #d8c8ec;
-    font-size: 1.2rem;
-    line-height: 1.6;
-    max-width: 780px;
-    margin: 0 auto;
+.btn-atras:hover {
+    background-color: rgb(52, 43, 80);
+    border-color: rgb(134, 95, 240);
+    color: white;
 }
 
-.lista-reglas {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.btn-atras:hover span {
+    transform: translateX(-3px);
+}
+
+/*Pantalla dividida*/
+.pantalla-login-dividida {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.login-panel-info {
+    flex: 1.1;
+    background-color: rgb(25, 20, 41);
+    border-right: 1px solid rgb(46, 38, 62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+}
+
+.login-info-contenido {
+    width: 100%;
+    max-width: 640px;
+}
+
+.login-marca-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.login-marca-cabecera img {
+    width: 76px;
+    height: auto;
+    display: block;
+}
+
+.login-marca-texto {
     display: flex;
     flex-direction: column;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.login-marca-texto .blanco {
+    color: white;
+}
+
+.login-marca-texto .morado {
+    color: rgb(148, 108, 245);
+}
+
+.login-lema {
+    color: white;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.login-descripcion-lema {
+    color: rgb(168, 163, 194);
+    font-size: 17px;
+    margin: 0 0 28px 0;
+}
+
+.login-lista-pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-paso-item {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
     gap: 22px;
 }
 
-.item-regla {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    background: linear-gradient(135deg, rgba(28, 16, 56, 0.92), rgba(18, 10, 38, 0.95));
-    border: 1px solid rgba(157, 78, 221, 0.4);
-    border-left: 5px solid #9d4edd;
-    border-radius: 16px;
-    padding: 28px 32px;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.item-regla:hover {
-    transform: translateX(10px) scale(1.01);
-    border-color: #c77dff;
-    border-left-color: #e0aaff;
-    box-shadow: 0 12px 30px rgba(157, 78, 221, 0.3);
-}
-
-.icono-regla {
+.login-paso-item img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
     flex-shrink: 0;
-    width: 68px;
-    height: 68px;
-    background: rgba(157, 78, 221, 0.18);
-    border: 2px solid rgba(199, 125, 255, 0.5);
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.item-regla:hover .icono-regla {
-    transform: rotate(-6deg) scale(1.08);
-    background: rgba(157, 78, 221, 0.35);
-}
-
-.contenido-regla {
-    flex: 1;
-}
-
-.cabecera-item-regla {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
-.paso-badge {
-    font-family: 'Bitcount Prop Single', monospace, sans-serif;
-    background: #7b2cbf;
-    color: #ffffff;
-    font-size: 0.85rem;
+.login-paso-texto h3 {
+    color: white;
+    font-size: 19px;
     font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 6px;
-    letter-spacing: 1px;
+    margin: 0 0 6px 0;
 }
 
-.contenido-regla h3 {
-    color: #ffffff;
-    font-size: 1.45rem;
+.login-paso-texto p {
+    color: rgb(178, 172, 203);
+    font-size: 15px;
+    line-height: 1.45;
     margin: 0;
 }
 
-.contenido-regla p {
-    color: #dfd3f0;
-    font-size: 1.08rem;
-    line-height: 1.65;
-    margin: 0;
-}
-
-.contenido-regla strong {
-    color: #e0aaff;
-}
-
-/* =========================================
-   FORMULARIOS Y TARJETAS (CREAR SALA / LOGIN / UNIRSE)
-   ========================================= */
-
-.contenedor-formulario {
-    min-height: 100vh;
+/*Panel derecho del login dividido*/
+.login-panel-formulario {
+    flex: 1;
+    background-color: rgb(29, 23, 46);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px 20px;
+    padding: 40px 60px;
 }
 
-.tarjeta-formulario {
+.login-panel-formulario .contenedor-formulario {
     width: 100%;
-    max-width: 560px;
-    background: linear-gradient(145deg, rgba(28, 16, 56, 0.95), rgba(16, 9, 34, 0.98));
-    border: 1px solid rgba(157, 78, 221, 0.45);
-    border-radius: 18px;
-    padding: 36px 32px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(157, 78, 221, 0.2);
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 0;
 }
 
-.tarjeta-formulario h1 {
-    font-family: 'Bitcount Prop Single', monospace, sans-serif;
-    font-size: 1.9rem;
-    color: #ffffff;
-    text-align: center;
-    letter-spacing: 1.5px;
+.login-panel-formulario .tarjeta-formulario {
+    padding: 46px 44px;
+    border-radius: 16px;
+}
+
+.login-panel-formulario .tarjeta-formulario h1 {
+    font-size: 36px;
     margin-bottom: 10px;
 }
 
-.subtitulo-formulario {
-    text-align: center;
-    color: #c9b8e0;
-    font-size: 0.98rem;
-    margin-bottom: 28px;
-    line-height: 1.5;
+.login-panel-formulario .subtitulo-formulario {
+    font-size: 17px;
+    margin-bottom: 34px;
 }
 
-.campo-formulario {
-    margin-bottom: 20px;
+.login-panel-formulario .campo-formulario {
+    margin-bottom: 22px;
+}
+
+.login-panel-formulario .campo-formulario label {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.login-panel-formulario .campo-formulario input {
+    padding: 16px 18px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.login-panel-formulario .btn-guardar {
+    padding: 16px 24px;
+    font-size: 17px;
+    margin-top: 14px;
+    border-radius: 10px;
+}
+
+.login-panel-formulario .texto-registro {
+    font-size: 16px;
+    margin-top: 28px;
+}
+
+/*Vista seleccionar cartas para la sala*/
+#formCartas {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
-.campo-formulario label {
-    color: #e0aaff;
-    font-weight: 600;
-    font-size: 0.95rem;
+#formCartas > div {
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 8px;
+    transition: 0.2s;
 }
 
-.campo-formulario input[type="text"],
-.campo-formulario input[type="password"],
-.campo-formulario select {
-    width: 100%;
-    padding: 13px 16px;
-    background: rgba(14, 8, 30, 0.9);
-    border: 1px solid rgba(157, 78, 221, 0.5);
-    border-radius: 10px;
-    color: #ffffff;
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+#formCartas > div:hover {
+    border-color: rgb(134, 95, 240);
 }
 
-.campo-formulario input:focus,
-.campo-formulario select:focus {
-    border-color: #c77dff;
-    box-shadow: 0 0 12px rgba(199, 125, 255, 0.35);
-}
-
-.botones-formulario {
+#formCartas label {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 26px;
-}
-
-.btn-guardar {
-    flex: 1;
-    background: linear-gradient(135deg, #7b2cbf, #9d4edd);
-    color: #ffffff;
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 13px 22px;
-    border: none;
-    border-radius: 10px;
+    gap: 12px;
+    padding: 12px 16px;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.4);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    font-size: 14px;
+    color: rgb(240, 236, 252);
 }
 
-.btn-guardar:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(199, 125, 255, 0.6);
+.check-carta {
+    width: 18px;
+    height: 18px;
+    accent-color: rgb(124, 82, 245);
+    cursor: pointer;
 }
 
-.btn-guardar:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-.btn-volver {
-    text-decoration: none;
-    text-align: center;
-    background: rgba(36, 20, 66, 0.8);
-    color: #d8c8ec;
-    font-weight: 600;
-    font-size: 0.98rem;
-    padding: 13px 22px;
-    border: 1px solid rgba(157, 78, 221, 0.4);
-    border-radius: 10px;
-    transition: all 0.2s ease;
-}
-
-.btn-volver:hover {
-    background: rgba(157, 78, 221, 0.22);
-    border-color: #c77dff;
-    color: #ffffff;
-}
-
-.tarjeta-mensaje {
-    text-align: center;
-    padding: 20px 0;
-}
-
-/* =========================================
-   SELECCIÓN DE CARTAS (v_seleccionarCartas)
-   ========================================= */
-
+/*Vista seleccionar cartas para la sala*/
 .badge-contador {
     display: inline-block;
-    background: rgba(157, 78, 221, 0.25);
-    border: 1px solid #c77dff;
-    color: #ffffff;
+    background-color: rgba(124, 82, 245, 0.2);
+    border: 1px solid rgba(134, 95, 240, 0.5);
+    color: rgb(240, 236, 252);
+    font-weight: 700;
     padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 0.9rem;
+    border-radius: 99px;
     margin-left: 6px;
 }
 
 .lista-cartas-scroll {
-    max-height: 360px;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-right: 6px;
-    margin-bottom: 10px;
-}
-
-.lista-cartas-scroll::-webkit-scrollbar {
-    width: 6px;
-}
-
-.lista-cartas-scroll::-webkit-scrollbar-thumb {
-    background: #7b2cbf;
-    border-radius: 6px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
 }
 
 .item-carta {
-    background: rgba(20, 11, 42, 0.9);
-    border: 1px solid rgba(157, 78, 221, 0.35);
-    border-radius: 10px;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 8px;
+    transition: 0.2s;
 }
 
 .item-carta:hover {
-    border-color: #c77dff;
-    background: rgba(36, 20, 68, 0.95);
+    border-color: rgb(134, 95, 240);
+    background-color: rgb(49, 40, 76);
+}
+
+/* Resaltado cuando la carta está seleccionada */
+.item-carta:has(.check-carta:checked) {
+    background-color: rgba(124, 82, 245, 0.18);
+    border-color: rgb(134, 95, 240);
+}
+
+/* Atenuado cuando la carta se deshabilita al llegar al límite */
+.item-carta:has(.check-carta:disabled) {
+    opacity: 0.45;
+    pointer-events: none;
 }
 
 .item-carta label {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
     cursor: pointer;
-}
-
-.check-carta {
-    margin-top: 4px;
-    accent-color: #9d4edd;
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
+    font-size: 14px;
+    color: rgb(240, 236, 252);
 }
 
 .info-carta {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
 }
 
 .info-carta strong {
-    color: #ffffff;
-    font-size: 1rem;
+    color: white;
+    font-size: 15px;
 }
 
 .info-carta span {
-    color: #cbb8e6;
-    font-size: 0.88rem;
-    line-height: 1.4;
+    color: rgb(168, 163, 194);
+    font-size: 13px;
 }
 
-/* =========================================
-   LOBBY DEL PROFESOR Y ESPERA DE ALUMNOS
-   ========================================= */
+.check-carta {
+    width: 18px;
+    height: 18px;
+    accent-color: rgb(124, 82, 245);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Estado deshabilitado para el botón Crear Sala */
+.btn-guardar:disabled {
+    background-color: rgb(52, 43, 80);
+    color: rgb(142, 134, 173);
+    cursor: not-allowed;
+}
 
 .tarjeta-lobby {
     max-width: 620px;
@@ -618,7 +888,7 @@ header {
 .codigo-pin {
     font-family: 'Bitcount Prop Single', monospace, sans-serif;
     font-size: 3rem;
-    font-weight: 700;
+    font-weight: bold;
     letter-spacing: 8px;
     color: #ffffff;
     text-shadow: 0 0 12px rgba(199, 125, 255, 0.8);
@@ -684,3 +954,65 @@ header {
     font-size: 0.9rem;
 }
 
+.seccion-como-jugar {
+    margin-top: 90px;
+    padding: 50px 20px 80px;
+    text-align: center;
+    scroll-margin-top: 30px; /* Deja un margen arriba al detenerse el scroll */
+}
+
+.titulo-como-jugar {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.subtitulo-como-jugar {
+    color: #c9b8e0;
+    font-size: 1.05rem;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.pasos-juego {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tarjeta-paso {
+    background: rgba(24, 14, 48, 0.85);
+    border: 1px solid rgba(157, 78, 221, 0.45);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: left;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-paso:hover {
+    transform: translateY(-5px);
+    border-color: #c77dff;
+    box-shadow: 0 10px 24px rgba(157, 78, 221, 0.25);
+}
+
+.numero-paso {
+    display: inline-block;
+    font-family: 'Bitcount Prop Single', monospace, sans-serif;
+    font-size: 1.5rem;
+    color: #c77dff;
+    margin-bottom: 10px;
+}
+
+.tarjeta-paso h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.tarjeta-paso p {
+    color: #d8c8ec;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
