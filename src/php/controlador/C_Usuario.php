@@ -1,7 +1,5 @@
 <?php
 
-    session_start();
-
     require_once __DIR__."/../modelo/M_Usuario.php";
 
     Class C_Usuario{

@@ -10,34 +10,35 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
+        
         <!-- Cabecera -->
         <header>
 
             <!-- Icono -->
             <div id="Icono">
-                <a href=""><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
             <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
-                    <a href="">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
                 </div>
                 <div class="btn">
-                    <a href="">Estadísticas</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="">Historial</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
                 </div>
                 <div class="btn">
-                    <a href="" class="activo">Categorías</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
                 </div>
             </nav>
 
-            <!-- Todo lo de usuario, tenemos que meter el avatar tambien que no lo he metido -->
+            <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
-                    <?php echo $_SESSION["nickname"]; ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
             </div>
         </header>
