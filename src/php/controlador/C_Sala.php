@@ -1,5 +1,9 @@
 <?php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once __DIR__ . "/../modelo/M_Sala.php";
 require_once __DIR__ . "/../modelo/M_Cartas.php";
 
@@ -82,7 +86,22 @@ class C_Sala {
             return;
         }
 
-        $idAdmin = isset($_SESSION['id']) ? (int)$_SESSION['id'] : 1;
+        // Lee el ID tanto si vuestro login lo guardó en 'id' como en 'idUsuario'
+        $idAdmin = 0;
+        if (isset($_SESSION['id'])) {
+            $idAdmin = (int)$_SESSION['id'];
+        } elseif (isset($_SESSION['idUsuario'])) {
+            $idAdmin = (int)$_SESSION['idUsuario'];
+        }
+
+        if ($idAdmin <= 0) {
+            echo "No se ha detectado sesión de profesor iniciada. Vuelve a iniciar sesión.";
+            echo "<pre>";
+            print_r($_SESSION);
+            echo "</pre>";
+            return;
+        }
+
         $codigo = strtoupper(substr(md5(uniqid(rand(), true)), 0, 6));
         $idSala = $this->modeloSala->guardarSala($codigo, $idAdmin, $idDificultad, $idCategoria, $cartasSeleccionadas);
 
@@ -91,6 +110,7 @@ class C_Sala {
             exit();
         } else {
             echo "Error al guardar la sala: " . $this->modeloSala->error;
+            echo "<br>idAdmin usado: " . $idAdmin . " | idDificultad: " . $idDificultad . " | idCategoria: " . $idCategoria;
         }
     }
 
@@ -140,7 +160,18 @@ class C_Sala {
             return;
         }
 
-        $idJugador = isset($_SESSION['id']) ? (int)$_SESSION['id'] : 2;
+        $idJugador = 0;
+        if (isset($_SESSION['id'])) {
+            $idJugador = (int)$_SESSION['id'];
+        } elseif (isset($_SESSION['idUsuario'])) {
+            $idJugador = (int)$_SESSION['idUsuario'];
+        }
+
+        if ($idJugador <= 0) {
+            echo "No se ha detectado sesión de alumno iniciada. Vuelve a iniciar sesión.";
+            return;
+        }
+
         $idSala = (int)$sala['idSala'];
 
         if ($this->modeloSala->unirJugadorSala($idJugador, $idSala, $nombreGrupo)) {
