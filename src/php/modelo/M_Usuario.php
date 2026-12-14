@@ -95,6 +95,107 @@
             }
         }
 
+        public function listarUsuarios(){
+            try{
+
+                $consulta = "SELECT * FROM usuario ORDER BY idUsuario";
+                $stmt = $this->conexion->prepare($consulta);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+
+                $datos = [];
+
+                while($fila = $resultado->fetch_assoc()){
+                    $datos[] = $fila;
+                }
+
+                $stmt->close();
+
+                return $datos;
+
+            }catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
+
+            return false;
+        }
+
+        public function obtenerUsuario($idUsuario){
+            try{
+                
+                $consulta =  "SELECT * FROM usuario WHERE idUsuario = ?";
+                $stmt = $this->conexion->prepare($consulta);
+                $stmt->bind_param("i", $idUsuario);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+                $stmt->close();
+
+                if($resultado && $resultado->num_rows > 0){
+                    return $resultado->fetch_assoc();
+                }
+                return false;
+
+            }catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
+
+            return false;
+        }
+
+        public function borrarUsuario($idUsuario){
+            try{
+
+                $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
+                $stmt = $this->conexion->prepare($consulta);
+                $stmt->bind_param("i", $idUsuario);
+                $resultado = $stmt->execute();
+                $stmt->close();
+
+                if($resultado){
+                    return true;
+                }
+                return false;
+            }catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
+
+            return false;
+        }
+
+        public function asignarAdmin($idUsuario){
+            try{
+
+                $consulta = "UPDATE usuario SET admin = 1 WHERE idUsuario = ?";
+                $stmt = $this->conexion->prepare($consulta);
+                $stmt->bind_param("i", $idUsuario);
+                $resultado = $stmt->execute();
+                $stmt->close();
+
+                if($resultado){
+                    $consulta = "INSERT INTO admin (idUsuario, superAdmin) VALUES (?, ?)";
+                    $superAdmin = 0;
+                    $stmt = $this->conexion->prepare($consulta);
+                    $stmt->bind_param("ii", $idUsuario, $superAdmin);
+                    $resultado2 = $stmt->execute();
+                    $stmt->close();
+
+                    if($resultado2){
+                        return true;
+                    }
+
+                    return false;
+                }
+
+                return false;
+
+                
+            }catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
+
+            return false;
+        }
+
     }
 
 ?>

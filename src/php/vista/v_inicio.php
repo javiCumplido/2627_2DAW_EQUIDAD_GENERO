@@ -28,7 +28,7 @@
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="">Usuarios</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
