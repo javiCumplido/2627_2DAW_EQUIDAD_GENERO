@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Memory Equidad - Juego</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+  <style>
+    /* Variables y estilos generales */
+:root {
+  --color-fondo: #171226;
+  --color-superficie: #241d3b;
+  --color-borde: #3a3159;
+  --color-morado: #805ad5;
+  --color-morado-claro: #a78bfa;
+  --color-verde: #10b981;
+  --color-texto-principal: #ffffff;
+  --color-texto-secundario: #a39ec2;
+  --color-texto-oscuro: #0c1f17;
+
+  --fuente-principal: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radio-pildora: 9999px;
+  --radio-boton: 10px;
+}
+
+html {
+  width: 1200px;
+  margin: 0 auto;
+  background-color: var(--color-fondo);
+}
+
+body {
+  width: 1200px;
+  min-height: 800px;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+  font-family: var(--fuente-principal);
+}
+
+/* Reseteo limpio de etiquetas base */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Cabecera global --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 1136px; /* 1200px totales - 64px de padding horizontal (content-box) */
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* Logotipo de cabecera */
+header figure {
+  width: 165px;
+  height: auto;
+}
+
+/* Navegacion principal tipo pildora */
+header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+}
+
+header nav a {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: var(--radio-pildora);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+}
+
+header nav a:hover {
+  color: var(--color-texto-principal);
+}
+
+header nav a.activo {
+  background-color: var(--color-morado);
+  color: var(--color-texto-principal);
+}
+
+/* Botones de usuario en cabecera */
+header div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header div a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-boton);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+  background-color: transparent;
+}
+
+header div a .material-symbols-outlined {
+  font-size: 1.15rem;
+}
+
+/* --- Botones reutilizables en cualquier pagina --- */
+.boton-morado {
+  border-color: var(--color-morado);
+  background-color: var(--color-morado);
+  color: var(--color-texto-principal);
+}
+
+.boton-verde {
+  border-color: var(--color-verde);
+  background-color: var(--color-verde);
+  color: var(--color-texto-oscuro);
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+}
+
+/* pagina: inicio-usuario */
+
+/* Contenedor principal en dos columnas */
+.inicio-usuario {
+  display: grid;
+  grid-template-columns: 560px 528px;
+  align-items: center;
+  gap: 48px;
+  width: 1136px; /* 1200px totales - 64px de padding horizontal (content-box) */
+  padding: 56px 32px;
+}
+
+/* --- Elemento: Columna izquierda (Saludo y modos de juego) --- */
+.inicio-usuario section:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Elemento: Titulo de bienvenida */
+.inicio-usuario h1 {
+  margin: 0 0 16px 0;
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-texto-principal);
+}
+
+/* Elemento: Texto introductorio */
+.inicio-usuario section:first-child > p {
+  margin: 0 0 36px 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Subtitulo de seccion modos de juego */
+.inicio-usuario h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-secundario);
+}
+
+.inicio-usuario h2 .material-symbols-outlined {
+  font-size: 1.1rem;
+}
+
+/* Elemento: Rejilla de tarjetas de modos de juego */
+.inicio-usuario ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 560px;
+}
+
+/* Elemento: Tarjeta individual de modo de juego */
+.inicio-usuario li {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+}
+
+.inicio-usuario li .material-symbols-outlined {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 1.75rem;
+  color: var(--color-morado-claro);
+}
+
+.inicio-usuario li h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-texto-principal);
+}
+
+.inicio-usuario li p {
+  margin: 0 0 24px 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-texto-secundario);
+  flex-grow: 1;
+}
+
+.inicio-usuario li a {
+  display: block;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-boton);
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* --- Elemento: Columna derecha (Ilustracion y tarjeta ranking) --- */
+.inicio-usuario section:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Elemento: Contenedor de la ilustracion principal */
+.inicio-usuario figure {
+  width: 490px;
+}
+
+/* Elemento: Insignia flotante inferior de posicion en el ranking */
+.inicio-usuario aside {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 310px;
+  margin-top: -28px;
+  padding: 14px 20px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.inicio-usuario aside .material-symbols-outlined {
+  font-size: 1.8rem;
+  color: var(--color-morado-claro);
+}
+
+.inicio-usuario aside div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.inicio-usuario aside strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-texto-principal);
+}
+
+.inicio-usuario aside p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-texto-secundario);
+}
+
+/* pagina: index */
+
+/* Contenedor principal en dos columnas */
+.index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  width: 1136px; /* 1200px totales - 64px de padding horizontal (content-box) */
+  padding: 64px 32px;
+}
+
+/* --- Elemento: Columna izquierda de informacion --- */
+.index section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Elemento: Pildora superior de categoria */
+.index section > p:first-of-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px 0;
+  padding: 6px 14px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-morado-claro);
+}
+
+.index section > p:first-of-type .material-symbols-outlined {
+  font-size: 1rem;
+  color: #fbbf24;
+}
+
+/* Elemento: Titulo principal en dos lineas */
+.index h1 {
+  margin: 0 0 24px 0;
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.index h1 span:first-child {
+  display: block;
+  color: var(--color-texto-principal);
+}
+
+.index h1 span:last-child {
+  display: block;
+  color: var(--color-morado-claro);
+}
+
+/* Elemento: Parrafo descriptivo */
+.index section > p:last-of-type {
+  margin: 0 0 32px 0;
+  max-width: 480px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Grupo de botones de accion */
+.index section div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.index section div a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-boton);
+  background-color: var(--color-superficie);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.index section div a.boton-verde {
+  background-color: var(--color-verde);
+  border-color: var(--color-verde);
+  color: var(--color-texto-oscuro);
+}
+
+.index section div a .material-symbols-outlined {
+  font-size: 1.2rem;
+}
+
+/* Elemento: Lista inferior de caracteristicas */
+.index section ul {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+.index section ul li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.index section ul li .material-symbols-outlined {
+  font-size: 1.05rem;
+}
+
+.index section ul li.separador {
+  color: var(--color-borde);
+}
+
+/* --- Elemento: Columna derecha de ilustracion --- */
+.index figure {
+  width: 520px;
+  justify-self: end;
+}
+
+/* pagina: registrar */
+
+/* Contenedor principal dividido en dos paneles */
+.registrar {
+  display: grid;
+  grid-template-columns: 600px 599px;
+  width: 1200px;
+  min-height: 718px;
+}
+
+/* --- Elemento: Panel izquierdo informativo --- */
+.registrar section:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 519px; /* 600px - 80px padding horizontal - 1px border-right (content-box) */
+  padding: 40px 40px;
+  border-right: 1px solid var(--color-borde);
+}
+
+/* Elemento: Pildora superior */
+.registrar section:first-child > p:first-of-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px 0;
+  padding: 6px 14px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-morado-claro);
+}
+
+.registrar section:first-child > p:first-of-type .material-symbols-outlined {
+  font-size: 1rem;
+  color: #fbbf24;
+}
+
+/* Elemento: Logotipo en panel izquierdo */
+.registrar section:first-child > figure {
+  width: 185px;
+  margin-bottom: 20px;
+}
+
+/* Elemento: Subtitulo y bajada informativa */
+.registrar section:first-child h2 {
+  margin: 0 0 6px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-texto-principal);
+}
+
+.registrar section:first-child > p:last-of-type {
+  margin: 0 0 24px 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Lista vertical de 3 pasos compacta y centrada */
+.registrar section:first-child ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 456px;
+  margin: 0 auto 24px auto;
+}
+
+.registrar section:first-child ul li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 422px; /* 456px - 32px padding - 2px border (content-box) */
+  padding: 12px 16px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+}
+
+.registrar section:first-child ul figure {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.registrar section:first-child ul h3 {
+  margin: 0 0 4px 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-texto-principal);
+}
+
+.registrar section:first-child ul p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Lista inferior de ventajas centrada en una linea */
+.registrar section:first-child ol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 519px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  color: var(--color-texto-secundario);
+}
+
+.registrar section:first-child ol li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.registrar section:first-child ol .material-symbols-outlined {
+  font-size: 0.95rem;
+  color: var(--color-morado-claro);
+}
+
+.registrar section:first-child ol li.separador {
+  color: var(--color-borde);
+}
+
+/* --- Elemento: Panel derecho de formulario --- */
+.registrar section:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 419px; /* 599px - 180px padding horizontal (content-box) */
+  padding: 48px 90px;
+}
+
+/* Elemento: Titulo del formulario */
+.registrar section:last-child h1 {
+  margin: 0 0 8px 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--color-texto-principal);
+}
+
+/* Elemento: Subtitulo del formulario */
+.registrar section:last-child > p:first-of-type {
+  margin: 0 0 28px 0;
+  font-size: 0.95rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Boton de registro con Google */
+.registrar section:last-child > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 377px; /* 419px - 40px padding - 2px border (content-box) */
+  padding: 13px 20px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+}
+
+.registrar section:last-child > a span:first-child {
+  position: absolute;
+  left: 20px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-verde);
+}
+
+/* Elemento: Separador de texto "o con tu correo" */
+.registrar section:last-child > p:nth-of-type(2) {
+  margin: 22px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Formulario de registro */
+.registrar form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.registrar input {
+  width: 385px; /* 419px - 32px padding - 2px border (content-box) */
+  padding: 14px 16px;
+  background-color: #130f20;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-boton);
+  font-family: var(--fuente-principal);
+  font-size: 0.95rem;
+  color: var(--color-texto-principal);
+}
+
+.registrar input::placeholder {
+  color: var(--color-texto-secundario);
+}
+
+.registrar button {
+  width: 419px;
+  margin-top: 6px;
+  padding: 14px 20px;
+  border: 1px solid var(--color-morado);
+  border-radius: var(--radio-boton);
+  font-family: var(--fuente-principal);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Elemento: Enlace inferior a iniciar sesion */
+.registrar section:last-child > p:last-of-type {
+  margin: 24px 0 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+}
+
+.registrar section:last-child > p:last-of-type a {
+  color: var(--color-morado-claro);
+  font-weight: 600;
+}
+
+/* --- Ajustes cabecera en vistas con sesion iniciada --- */
+body:has(.inicio-usuario) header div a:first-child,
+body:has(.juego) header div a:first-child {
+  background-color: var(--color-superficie);
+  padding: 6px 14px;
+  gap: 10px;
+}
+
+body:has(.inicio-usuario) header div a:first-child figure,
+body:has(.juego) header div a:first-child figure {
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: var(--radio-pildora);
+}
+
+body:has(.inicio-usuario) header div a:first-child .material-symbols-outlined,
+body:has(.juego) header div a:first-child .material-symbols-outlined {
+  color: var(--color-morado-claro);
+  font-size: 1.1rem;
+}
+
+body:has(.inicio-usuario) header div a.cerrar-sesion,
+body:has(.juego) header div a.cerrar-sesion {
+  border-color: transparent;
+  padding: 9px 12px;
+  color: var(--color-texto-secundario);
+}
+
+body:has(.inicio-usuario) header div a.cerrar-sesion:hover,
+body:has(.juego) header div a.cerrar-sesion:hover {
+  color: var(--color-texto-principal);
+}
+
+/* pagina: juego */
+
+/* Contenedor principal en dos columnas */
+.juego {
+  display: grid;
+  grid-template-columns: 780px 324px;
+  align-items: start;
+  gap: 32px;
+  width: 1136px; /* 1200px totales - 64px de padding horizontal (content-box) */
+  padding: 40px 32px;
+}
+
+/* --- Elemento: Columna izquierda (Tablero y métricas) --- */
+.juego section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Elemento: Barra de navegación superior y badges */
+.juego section > div:first-of-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 780px;
+  margin-bottom: 16px;
+}
+
+.juego section > div:first-of-type a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-boton);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.juego section > div:first-of-type a:hover {
+  color: var(--color-texto-principal);
+}
+
+.juego section > div:first-of-type div {
+  display: flex;
+  gap: 8px;
+}
+
+.juego section > div:first-of-type span {
+  padding: 6px 12px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-morado-claro);
+}
+
+/* Elemento: Barra de métricas (Tiempo, Movimientos, Parejas) */
+.juego section > div:nth-of-type(2) {
+  display: flex;
+  align-items: center;
+  width: 716px; /* 780px - 64px padding (content-box) */
+  margin-bottom: 24px;
+  padding: 16px 32px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+}
+
+.juego section > div:nth-of-type(2) > div:not(.separador) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.juego section > div:nth-of-type(2) .material-symbols-outlined {
+  font-size: 2rem;
+  color: var(--color-morado-claro);
+}
+
+.juego section > div:nth-of-type(2) p {
+  margin: 0 0 2px 0;
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.juego section > div:nth-of-type(2) strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-texto-principal);
+}
+
+.juego section > div:nth-of-type(2) .separador {
+  width: 1px;
+  height: 40px;
+  background-color: var(--color-borde);
+  margin: 0 24px;
+}
+
+/* Elemento: Título y descripción */
+.juego h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-texto-principal);
+}
+
+.juego section > p {
+  margin: 0 0 24px 0;
+  max-width: 720px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-texto-secundario);
+}
+
+/* Elemento: Cuadrícula del tablero de cartas (4 columnas amplias) */
+.juego ul {
+  display: grid;
+  grid-template-columns: repeat(
+    4,
+    183px
+  ); /* (780px - 48px de 3 gaps de 16px) / 4 */
+  gap: 16px;
+  width: 780px;
+  margin: 0 0 24px 0;
+}
+
+.juego ul li {
+  width: 183px;
+}
+
+.juego ul button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 165px; /* 183px - 16px padding horizontal - 2px border (content-box) */
+  height: 146px; /* 176px - 28px padding vertical - 2px border (content-box) */
+  padding: 14px 8px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  font-family: var(--fuente-principal);
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+
+.juego ul button:hover {
+  border-color: var(--color-morado-claro);
+}
+
+.juego ul button .material-symbols-outlined {
+  font-size: 2.3rem;
+  color: var(--color-morado-claro);
+}
+
+.juego ul button span:last-child {
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  color: var(--color-texto-secundario);
+}
+
+/* Reverso de carta volteada */
+.juego ul button.reverso {
+  background-image: radial-gradient(circle, #2a2147 20%, #1e1834 100%);
+  border-color: #4a3e75;
+}
+
+.juego ul button.reverso .material-symbols-outlined {
+  font-size: 2.7rem;
+  color: #634b9e;
+}
+
+/* Elemento: Botones inferiores de acción */
+.juego section > div:last-of-type {
+  display: flex;
+  gap: 14px;
+}
+
+.juego section > div:last-of-type button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radio-boton);
+  border: 1px solid transparent;
+  font-family: var(--fuente-principal);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.juego section > div:last-of-type button.boton-morado {
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde);
+  color: var(--color-texto-principal);
+}
+
+.juego section > div:last-of-type button.boton-morado:hover {
+  background-color: var(--color-borde);
+}
+
+/* --- Elemento: Columna derecha (Cartas Extra Misteriosas) --- */
+.juego aside {
+  display: flex;
+  flex-direction: column;
+  width: 274px; /* 324px - 48px padding - 2px border (content-box) */
+  padding: 24px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+}
+
+.juego aside h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-morado-claro);
+}
+
+.juego aside h2 .material-symbols-outlined:first-child {
+  color: #fbbf24;
+}
+
+.juego aside h2 .material-symbols-outlined:last-child {
+  margin-left: auto;
+  font-size: 1.1rem;
+}
+
+.juego aside > p {
+  margin: 0 0 20px 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-texto-secundario);
+}
+
+/* Cuadrícula de 2x2 para cartas bloqueadas */
+.juego aside ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 274px;
+  margin-bottom: 24px;
+}
+
+.juego aside li {
+  width: 130px;
+}
+
+.juego aside .carta-bloqueada {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 102px; /* 130px - 24px padding - 2px border - 2px margen visual (content-box) */
+  height: 138px; /* 164px - 24px padding - 2px border (content-box) */
+  padding: 12px;
+  background-image: radial-gradient(circle, #211a37 20%, #1a142b 100%);
+  border: 1px dashed #4d407a;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.juego aside .carta-bloqueada .material-symbols-outlined {
+  font-size: 1.8rem;
+  color: #4d407a;
+  margin-bottom: 8px;
+}
+
+.juego aside .carta-bloqueada h3 {
+  margin: 0 0 4px 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b5a9e;
+}
+
+.juego aside .carta-bloqueada p {
+  margin: 0;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  color: var(--color-texto-secundario);
+}
+
+/* Panel inferior de puntuación */
+.juego aside > div:last-of-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.juego aside > div:last-of-type span {
+  font-size: 0.88rem;
+  color: var(--color-texto-secundario);
+}
+
+.juego aside > div:last-of-type strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-texto-principal);
+}
+
+  </style>
+  </head>
+  <body>
+    <header>
+      <figure>
+        <a href="inicio-usuario.html">
+          <img
+            src="img/logo-memory-equidad.png"
+            alt="Logotipo de Memory Equidad"
+          />
+        </a>
+      </figure>
+
+      <nav>
+        <ul>
+          <li><a href="inicio-usuario.html" class="activo">Inicio</a></li>
+          <li><a href="estadisticas.html">Estadísticas</a></li>
+          <li><a href="historial.html">Historial</a></li>
+          <li><a href="categorias.html">Categorías</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="perfil.html">
+          <figure>
+            <img src="img/avatar-ivanchi.png" alt="Foto de perfil de Ivanchi" />
+          </figure>
+          <span>Ivanchi</span>
+          <span class="material-symbols-outlined">settings</span>
+        </a>
+        <a href="index.html" class="cerrar-sesion">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="juego">
+      <section>
+        <div>
+          <a href="inicio-usuario.html">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Volver al panel</span>
+          </a>
+          <div>
+            <span>Dificultad: Normal</span>
+            <span>Categoría: Igualdad de Género & Referentes</span>
+          </div>
+        </div>
+
+        <div>
+          <div>
+            <span class="material-symbols-outlined">schedule</span>
+            <div>
+              <p>Tiempo</p>
+              <strong>02:15</strong>
+            </div>
+          </div>
+          <div class="separador"></div>
+          <div>
+            <span class="material-symbols-outlined">touch_app</span>
+            <div>
+              <p>Movimientos</p>
+              <strong>8 / 20</strong>
+            </div>
+          </div>
+          <div class="separador"></div>
+          <div>
+            <span class="material-symbols-outlined">stars</span>
+            <div>
+              <p>Parejas</p>
+              <strong>3 / 6</strong>
+            </div>
+          </div>
+        </div>
+
+        <h1>Tablero de juego</h1>
+        <p>
+          Encuentra las parejas de conceptos, símbolos y referentes históricos
+          de la igualdad de género antes de agotar tus movimientos.
+        </p>
+
+        <ul>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">balance</span>
+              <span>Equidad de género</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">equal</span>
+              <span>Igualdad</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">female</span>
+              <span>Referentes</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">groups</span>
+              <span>Derechos</span>
+            </button>
+          </li>
+          <li>
+            <button type="button">
+              <span class="material-symbols-outlined">diversity_3</span>
+              <span>Sororidad</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="reverso">
+              <span class="material-symbols-outlined">help</span>
+            </button>
+          </li>
+        </ul>
+
+        <div>
+          <button type="button" class="boton-verde">
+            <span class="material-symbols-outlined">refresh</span>
+            <span>Reiniciar partida</span>
+          </button>
+          <button type="button" class="boton-morado">
+            <span class="material-symbols-outlined">pause</span>
+            <span>Pausar</span>
+          </button>
+        </div>
+      </section>
+
+      <aside>
+        <h2>
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>CARTAS EXTRA MISTERIOSAS</span>
+          <span class="material-symbols-outlined">lock</span>
+        </h2>
+        <p>
+          Desbloquea cartas especiales al alcanzar metas o tiempo límite
+          (Desbloqueo en 00:45)
+        </p>
+
+        <ul>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+              <p>Próximo logro</p>
+            </div>
+          </li>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+              <p>Desbloqueo en 00:45</p>
+            </div>
+          </li>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+            </div>
+          </li>
+          <li>
+            <div class="carta-bloqueada">
+              <span class="material-symbols-outlined">lock</span>
+              <h3>Bloqueada</h3>
+            </div>
+          </li>
+        </ul>
+
+        <div>
+          <span>Puntuación:</span>
+          <strong>450 pts</strong>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

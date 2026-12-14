@@ -6,7 +6,7 @@
         <title>Operación completada</title>
         <link rel="stylesheet" href="css/estilos.css"/>
         <!-- He añadido un tiempo de espera, si el usuario no le da al boton de siguiente despues de 3 segundos se ira a esa url -->
-        <meta http-equiv="refresh" content="3;url=index.php?controlador=C_Cartas&metodo=inicio">
+        <meta http-equiv="refresh" content="3;url=index.php?controlador=C_Sala&metodo=mostrarPerfil2">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
@@ -26,7 +26,7 @@
                     ?>
                 </p>
 
-                <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-guardar btn-bloque enlace-boton">
+                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="btn-guardar btn-bloque enlace-boton">
                     Ir al inicio ahora
                 </a>
             </section>

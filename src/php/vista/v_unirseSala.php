@@ -15,18 +15,26 @@
                     Introduce el código PIN de la sala y el nombre de tu equipo
                 </p>
 
-    <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
-        <div>
-            <label for="codigo">Código de la Sala (PIN):</label><br>
-            <input type="text" id="codigo" name="codigo" maxlength="10" required placeholder="Ej: A4F9B2">
-        </div>
-        <br>
-        <div>
-            <label for="nombreGrupo">Nombre del Grupo o Equipo:</label><br>
-            <input type="text" id="nombreGrupo" name="nombreGrupo" maxlength="100" required placeholder="Ej: Los Igualitarios">
-        </div>
-        <br>
-        <input type="submit" value="Entrar a la Sala">
-    </form>
-</body>
+                <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
+                    <div class="campo-formulario">
+                        <label for="codigo">Código de la Sala (PIN):</label>
+                        <input type="text" id="codigo" name="codigo" maxlength="10" required placeholder="Ej: A4F9B2">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="nombreGrupo">Nombre del Grupo o Equipo:</label>
+                        <input type="text" id="nombreGrupo" name="nombreGrupo" maxlength="100" required placeholder="Ej: Los Igualitarios">
+                    </div>
+
+                    <div class="botones-formulario">
+                        <button type="submit" class="btn-guardar btn-bloque">Entrar a la Sala</button>
+                    </div>
+                </form>
+
+                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="btn-atras">
+                    <span>←</span> Volver
+                </a>
+            </section>
+        </main>
+    </body>
 </html>

@@ -1128,3 +1128,635 @@ header {
     background-color: rgb(196, 49, 49);
     transform: translateY(-2px);
 }
+
+/* =========================================
+   VISTA PERFIL DE USUARIO
+   ========================================= */
+
+.perfil-contenedor {
+    max-width: 1050px;
+    margin: 35px auto 70px auto;
+    background-color: rgba(25, 20, 41, 0.92);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 14px;
+    padding: 32px;
+}
+
+.perfil-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgb(46, 38, 62);
+}
+
+.perfil-izq {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.perfil-avatar {
+    width: 132px;
+    height: 132px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgb(124, 82, 245), rgb(75, 48, 155));
+    border: 2px solid rgb(148, 108, 245);
+    box-shadow: 0 0 22px rgba(134, 95, 240, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 54px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
+
+.perfil-info h1 {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+.perfil-sub {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    color: rgb(168, 163, 194);
+}
+
+.perfil-bio {
+    margin: 0;
+    font-size: 14px;
+    color: rgb(200, 193, 220);
+    line-height: 1.5;
+}
+
+.perfil-der {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.perfil-nivel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    color: rgb(240, 236, 252);
+}
+
+.circulo-nivel {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 99px;
+    border: 2px solid rgb(134, 95, 240);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+}
+
+.btn-perfil-editar {
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(240, 236, 252);
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-perfil-editar:hover {
+    background-color: rgb(52, 43, 80);
+    border-color: rgb(134, 95, 240);
+}
+
+.perfil-cuerpo {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+}
+
+.perfil-col-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bloque-perfil {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bloque-perfil-titulo {
+    background-color: rgb(42, 34, 65);
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgb(240, 236, 252);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.texto-tenue {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgb(156, 149, 184);
+}
+
+.bloque-perfil-contenido {
+    padding: 20px 18px;
+}
+
+.expositor-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.expositor-numero {
+    background-color: rgb(29, 23, 46);
+    border: 1px solid rgb(46, 38, 62);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.expositor-numero strong {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+}
+
+.expositor-numero span {
+    font-size: 13px;
+    color: rgb(168, 163, 194);
+}
+
+.texto-vacio {
+    margin: 0;
+    color: rgb(156, 149, 184);
+    font-size: 14px;
+}
+
+.lista-historial-perfil {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-historial-perfil {
+    background-color: rgb(29, 23, 46);
+    border: 1px solid rgb(46, 38, 62);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-historial-perfil strong {
+    display: block;
+    color: white;
+    font-size: 14px;
+}
+
+.item-historial-perfil span {
+    color: rgb(168, 163, 194);
+    font-size: 13px;
+}
+
+.puntos-historial {
+    color: rgb(46, 213, 144);
+    font-weight: 700;
+}
+
+.perfil-col-lateral .bloque-perfil {
+    padding: 20px 18px;
+}
+
+.estado-en-linea {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgb(46, 213, 144);
+    margin-bottom: 18px;
+}
+
+.menu-lateral-perfil {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-lateral-perfil li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    color: rgb(200, 193, 220);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgb(46, 38, 62);
+}
+
+.menu-lateral-perfil li strong {
+    font-size: 18px;
+    color: white;
+}
+
+.acciones-laterales-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.acciones-laterales-perfil .btn-jugar {
+    padding: 12px 18px;
+    font-size: 15px;
+    justify-content: center;
+}
+
+/* =========================================
+   HOME USUARIO LOGUEADO
+   ========================================= */
+
+.btn a.activo {
+    background-color: rgb(134, 95, 240);
+    color: white;
+}
+
+.enlace-perfil-header {
+    text-decoration: none;
+    color: rgb(240, 236, 252);
+    gap: 10px;
+    padding: 6px 16px 6px 8px;
+    transition: 0.2s;
+}
+
+.enlace-perfil-header:hover {
+    border-color: rgb(134, 95, 240);
+    background-color: rgb(52, 43, 80);
+}
+
+.avatar-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgb(124, 82, 245), rgb(148, 108, 245));
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-ajustes-header {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgb(42, 34, 65);
+    border: 1px solid rgb(63, 52, 94);
+    color: rgb(200, 193, 220);
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-ajustes-header:hover {
+    border-color: rgb(134, 95, 240);
+    color: white;
+    transform: rotate(35deg);
+}
+
+.saludo-usuario {
+    font-size: 56px;
+    font-weight: 900;
+    color: white;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.5px;
+}
+
+.etiqueta-modos {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgb(156, 149, 184);
+    margin-bottom: 16px;
+}
+
+.grid-modos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tarjeta-modo {
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.tarjeta-modo:hover {
+    border-color: rgb(134, 95, 240);
+    transform: translateY(-3px);
+}
+
+.icono-modo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: rgba(134, 95, 240, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.tarjeta-modo h3 {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.tarjeta-modo p {
+    color: rgb(168, 163, 194);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 22px 0;
+    flex: 1;
+}
+
+.btn-modo-verde {
+    display: block;
+    text-align: center;
+    background-color: rgb(25, 195, 125);
+    color: white;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-modo-verde:hover {
+    background-color: rgb(20, 168, 107);
+}
+
+.btn-modo-morado {
+    display: block;
+    text-align: center;
+    background-color: rgb(124, 82, 245);
+    color: white;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-modo-morado:hover {
+    background-color: rgb(105, 63, 224);
+}
+
+.ilustracion-usuario {
+    position: relative;
+    flex-direction: column;
+}
+
+.badge-ranking-flotante {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    background-color: rgba(25, 20, 41, 0.95);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.icono-trofeo {
+    font-size: 24px;
+}
+
+.info-ranking-flotante {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.info-ranking-flotante strong {
+    color: white;
+    font-size: 13px;
+}
+
+.info-ranking-flotante span {
+    color: rgb(168, 163, 194);
+    font-size: 12px;
+}
+
+/* =========================================
+   VISTA PERFIL MINIMALISTA
+   ========================================= */
+
+.perfil-tarjeta-principal {
+    max-width: 860px;
+    margin: 40px auto 70px auto;
+    background-color: rgb(35, 28, 56);
+    border: 1px solid rgb(52, 43, 80);
+    border-radius: 16px;
+    padding: 36px;
+}
+
+.perfil-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgb(52, 43, 80);
+}
+
+.perfil-identidad {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.perfil-avatar-cuadrado {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgb(124, 82, 245), rgb(82, 52, 175));
+    border: 2px solid rgb(148, 108, 245);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
+
+.perfil-textos h1 {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+.perfil-rol-texto {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: rgb(168, 163, 194);
+}
+
+.perfil-estado-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(46, 213, 144);
+    background-color: rgba(25, 195, 125, 0.12);
+    border: 1px solid rgba(25, 195, 125, 0.35);
+    padding: 3px 12px;
+    border-radius: 99px;
+}
+
+.perfil-puntos-box {
+    background-color: rgb(29, 23, 46);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.etiqueta-puntos {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgb(156, 149, 184);
+}
+
+.valor-puntos {
+    font-size: 26px;
+    font-weight: 800;
+    color: rgb(148, 108, 245);
+}
+
+.perfil-metricas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 28px 0;
+}
+
+.metrica-item {
+    background-color: rgb(44, 36, 68);
+    border: 1px solid rgb(63, 52, 94);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metrica-titulo {
+    font-size: 13px;
+    color: rgb(168, 163, 194);
+}
+
+.metrica-dato {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+.metrica-dato.destacado-verde {
+    color: rgb(25, 195, 125);
+}
+
+.perfil-bloque-datos h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: rgb(240, 236, 252);
+    margin: 0 0 14px 0;
+}
+
+.lista-info-cuenta {
+    background-color: rgb(29, 23, 46);
+    border: 1px solid rgb(46, 38, 62);
+    border-radius: 12px;
+    padding: 4px 20px;
+}
+
+.fila-info-cuenta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgb(46, 38, 62);
+}
+
+.fila-info-cuenta:last-child {
+    border-bottom: none;
+}
+
+.fila-info-cuenta span {
+    color: rgb(168, 163, 194);
+}
+
+.fila-info-cuenta strong {
+    color: white;
+}
+
+.perfil-footer-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgb(52, 43, 80);
+}
+
+.perfil-footer-acciones .btn-jugar {
+    padding: 12px 24px;
+    font-size: 15px;
+}

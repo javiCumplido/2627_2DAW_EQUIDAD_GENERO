@@ -51,7 +51,7 @@
                     </p>
 
                     <div class="botones">
-                        <a href="#" class="btn-jugar">
+                        <a href="index.php?controlador=C_Sala&metodo=mostrarJuegoTemporal" class="btn-jugar">
                             <span class="triangulo-play">▶</span> ¡Jugar ahora!
                         </a>
                         <a href="#como-se-juega" class="btn-como-jugar">¿Cómo se juega?</a>
