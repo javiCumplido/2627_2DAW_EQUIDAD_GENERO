@@ -73,10 +73,19 @@
             $usuario = $this->modelo->buscarUsuario($nickname);
 
             if($usuario && password_verify($password, $usuario["pw"])){
-                $_SESSION["id"] = $usuario["idUsuario"];
-                $_SESSION["nickname"] = $usuario["nickname"];
-                $_SESSION["mensaje"] = "Sesión iniciada correctamente";
-                $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                 //La variable admin es un booleano, no un objeto; solo sirve para comprobar si está en la tabla
+                $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
+
+                if(!$admin){
+                    $_SESSION["id"] = $usuario["idUsuario"];
+                    $_SESSION["nickname"] = $usuario["nickname"];
+                    $_SESSION["mensaje"] = "Sesión iniciada correctamente";
+                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                }else{
+                    $_SESSION["error"] = "Error al iniciar sesión";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                }
             }else{
                 $_SESSION["error"] = "Error al iniciar sesión";
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
