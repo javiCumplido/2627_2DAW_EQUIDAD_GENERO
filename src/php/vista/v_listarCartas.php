@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -35,7 +36,7 @@
             <!-- Todo lo de usuario, tenemos que meter el avatar tambien que no lo he metido -->
             <div class="zona-usuario">
                 <div id="Perfil">
-                    <span>Ivanchi</span>
+                    <?php echo $_SESSION["nickname"]; ?>
                 </div>
             </div>
         </header>

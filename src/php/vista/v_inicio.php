@@ -1,3 +1,5 @@
+<?php session_start(); ?>
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -36,8 +38,7 @@
             <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
-                    Ivan
-                    <!-- Aqui quiero hacer una consulta para que aparezca el nickname, los admin se llamaran a_nombre -->
+                    <?php echo $_SESSION["nickname"]; ?>
                 </div>
             </div>
         </header>

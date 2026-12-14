@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -32,7 +33,7 @@
 
             <div class="zona-usuario">
                 <div id="Perfil">
-                    <span>Ivanchi</span>
+                    <?php echo $_SESSION["nickname"]; ?>
                 </div>
             </div>
         </header>
