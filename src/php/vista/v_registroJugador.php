@@ -13,11 +13,6 @@
             <!-- Panel Izquierdo: Información del juego -->
             <section class="login-panel-info">
                 <div class="login-info-contenido">
-                    
-                    <div class="etiqueta-superior">
-                        💡 JUEGO EDUCATIVO • EQUIDAD DE GÉNERO
-                    </div>
-
                     <div class="login-marca-cabecera">
                         <img src="img/icono.png" alt="Logotipo Memory Equidad">
                         <div class="login-marca-texto">
@@ -54,15 +49,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="login-footer-ventajas">
-                        <span>✓ 100% gratuito y educativo</span>
-                        <span class="punto">•</span>
-                        <span>✓ Modo individual y multijugador</span>
-                        <span class="punto">•</span>
-                        <span>✓ Más de 15 niveles</span>
-                    </div>
-
                 </div>
             </section>
 
