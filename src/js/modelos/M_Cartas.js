@@ -1,5 +1,4 @@
 export class M_Cartas {
-  constructor() {}
   async cartaCategoria(idCategoria) {
     let form = new FormData();
     form.set("idCategoria", idCategoria);
