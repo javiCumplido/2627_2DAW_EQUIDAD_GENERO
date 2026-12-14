@@ -158,31 +158,6 @@ class M_Cartas extends Conexion
         return false;
     }
 
-    function cartasCategoria(int $idCategoria)
-    {
-        try {
-            $consulta = "SELECT c.idCarta, c.idCategoria, c.nombre, c.mensaje, c.foto, co.idCartaOpuesta, co.idCarta AS idCartaRelacionada, co.nombre AS nombreCartaOpuesta, co.mensaje AS mensajeCartaOpuesta, co.foto AS fotoCartaOpuesta  FROM Cartas AS c INNER JOIN CartasOpuestas AS co ON c.idCarta = co.idCarta WHERE c.idCategoria = {$idCategoria}";
-            $resultado = $this->conexion->query($consulta);
-            $arreglo = array();
-            if ($resultado->num_rows) {
-                while ($fila = $resultado->fetch_array(MYSQLI_ASSOC)) {
-                    $arreglo[] = $fila;
-                }
-            } else {
-                throw new mysqli_sql_exception("No ha filas para la categoria proporcionada", 1);
-            }
-            return $arreglo;
-        } catch (mysqli_sql_exception $e) {
-            switch ($e->getCode()) {
-                case 1:
-                    echo "Error: " . $e->getMessage();
-                    die();
-                default:
-                    echo "Error" . $e->getMessage();
-                    die();
-            }
-        }
-    }
 
     //Metodo para traernos una categoria en concreto por su id
     function obtenerCategoria($idCategoria)
@@ -1245,5 +1220,29 @@ class M_Cartas extends Conexion
 
         return false;
     }
-}
 
+
+    function cartasCategoria(int $idCategoria)
+    {
+        try {
+            $consulta = "SELECT c.idCarta, c.idCategoria, c.nombre, c.mensaje, c.foto, co.idCartaOpuesta, co.idCarta AS idCartaRelacionada, co.nombre AS nombreCartaOpuesta, co.mensaje AS mensajeCartaOpuesta, co.foto AS fotoCartaOpuesta  FROM Cartas AS c INNER JOIN CartasOpuestas AS co ON c.idCarta = co.idCarta WHERE c.idCategoria = {$idCategoria}";
+            $resultado = $this->conexion->query($consulta);
+            $arreglo = array();
+            if ($resultado->num_rows) {
+                while ($fila = $resultado->fetch_array(MYSQLI_ASSOC)) {
+                    $arreglo[] = $fila;
+                }
+            }
+            return $arreglo;
+        } catch (mysqli_sql_exception $e) {
+            switch ($e->getCode()) {
+                case 1:
+                    echo "Error: " . $e->getMessage();
+                    die();
+                default:
+                    echo "Error" . $e->getMessage();
+                    die();
+            }
+        }
+    }
+}

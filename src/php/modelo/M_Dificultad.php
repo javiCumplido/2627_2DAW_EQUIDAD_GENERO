@@ -4,6 +4,8 @@ require __DIR__ . "/../config/configdb.php";
 
 class M_Dificultad extends Conexion
 {
+    // funciones de api js
+
     function obtenerTiempo(int $idDificultad)
     {
         $sql = "SELECT tiempo FROM Prueba_Cartas.Dificultad WHERE Dificultad.idDificultad = {$idDificultad}";

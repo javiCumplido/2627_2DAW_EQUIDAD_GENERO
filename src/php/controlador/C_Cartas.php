@@ -283,13 +283,6 @@ class C_Cartas
         }
     }
 
-    function apiCartasCategoria()
-    {
-        header('Content-Type: application/json; charset=utf-8');
-        $cartas = new M_Cartas();
-        $datos = $cartas->cartasCategoria($_POST['idCategoria']);
-        echo json_encode($datos);
-    }
 
     //Metodo para cargar la vista de editar carta con los datos de esa carta
     function v_editarCarta()
@@ -480,6 +473,23 @@ class C_Cartas
                 echo "</br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
             }
+        }
+    }
+
+
+    // api para js
+    function apiCartasCategoria()
+    {
+
+        try {
+            $categoria = $_POST['idCategoria'] ?? throw new Error("No se ha recibido una categoria valida");
+            header('Content-Type: application/json; charset=utf-8');
+            $cartas = new M_Cartas();
+            $datos = $cartas->cartasCategoria($categoria);
+            echo json_encode($datos);
+        } catch (Error $e) {
+            echo "Error: {$e->getMessage()}. | {$e->getCode()}";
+            die();
         }
     }
 }
