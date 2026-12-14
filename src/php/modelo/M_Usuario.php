@@ -80,6 +80,21 @@
             }
         }
 
+        public function comprobarAdmin($idUsuario){
+            try{
+                //Esta consulta comprueba si existe por lo menos una fila con ese idUsuario en la tabla Admin
+                //Devuelve true o false
+                $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idUsuario = ?");
+                $stmt->bind_param("i", $idUsuario);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+                $fila = $resultado->fetch_assoc();
+                return $fila["existe_admin"];
+            }catch(mysqli_sql_exception $e){
+                $this->errores($e);
+            }
+        }
+
     }
 
 ?>

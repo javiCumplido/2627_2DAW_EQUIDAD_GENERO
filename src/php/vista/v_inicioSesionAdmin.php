@@ -16,7 +16,7 @@
                 </p>
 
                 <?php
-                    echo '<form action="index.php?controlador=C_Usuario&metodo=iniciarSesion" method="POST">';
+                    echo '<form action="index.php?controlador=C_Usuario&metodo=iniciarSesionAdmin" method="POST">';
                         echo '<div class="campo-formulario">';
                             echo '<label for="nickname">Nickname</label>';
                             echo '<input type="text" id="nickname" name="nickname" placeholder="Introduce tu nickname" required/>';
@@ -33,9 +33,10 @@
                     echo '</form>';
                 ?>
 
-                <p class="texto-registro">
+                <!-- Los admins no se registran, se registran como usuarios y un admin los habilita como admin desde gestión de usuarios -->
+                <!-- <p class="texto-registro">
                     ¿No tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrar">Regístrate</a>
-                </p>
+                </p> -->
                 
             </section>
             <!-- Botón Volver -->
