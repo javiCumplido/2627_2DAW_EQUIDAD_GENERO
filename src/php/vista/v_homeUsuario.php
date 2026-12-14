@@ -31,13 +31,13 @@
 
             <?php // Perfil del usuario y botón de ajustes ?>
             <div class="acciones-auth">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
+                <a href="index.php?controlador=C_Sla&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
                         <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
                     </span>
                     <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
                 </a>
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
+                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
             </div>
         </header>
 
