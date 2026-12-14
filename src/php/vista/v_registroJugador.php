@@ -81,7 +81,7 @@
                         </form>
 
                         <p class="texto-registro">
-                            ¿Ya tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin">Inicia sesión</a>
+                            ¿Ya tienes cuenta? <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador">Inicia sesión</a>
                         </p>
                     </section>
 
