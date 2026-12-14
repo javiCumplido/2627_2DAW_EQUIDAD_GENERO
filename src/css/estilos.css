@@ -1069,3 +1069,62 @@ header {
     border-color: rgb(134, 95, 240);
     transform: translateY(-2px);
 }
+
+
+.codigo-sala-texto {
+    color: rgb(148, 108, 245);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+}
+
+.caja-estado-partida {
+    background: rgba(18, 10, 36, 0.85);
+    border: 1px solid rgba(25, 195, 125, 0.45);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-estado-jugando {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(25, 195, 125, 0.15);
+    border: 1px solid rgba(25, 195, 125, 0.5);
+    color: rgb(46, 213, 144);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    padding: 6px 18px;
+    border-radius: 99px;
+}
+
+.punto-vivo {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgb(46, 213, 144);
+    box-shadow: 0 0 8px rgb(46, 213, 144);
+}
+
+.btn-finalizar {
+    width: 100%;
+    background-color: rgb(225, 65, 65);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-finalizar:hover {
+    background-color: rgb(196, 49, 49);
+    transform: translateY(-2px);
+}

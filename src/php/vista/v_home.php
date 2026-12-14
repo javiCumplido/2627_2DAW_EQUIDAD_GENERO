@@ -8,7 +8,7 @@
         <link rel="icon" href="img/icono.png" type="image/png">
         <?php // Esta vista sera activada al iniciar el index.php ?>
     </head>
-    <body>
+    <body id="arriba">
         
         <header>
             <?php // Icono ?>
@@ -133,6 +133,10 @@
                         </div>
                     </li>
                 </ul>
+
+                <div class="contenedor-subir">
+                    <a href="#arriba" class="btn-subir">↑ Volver arriba</a>
+                </div>
             </section>
         </main>
     </body>
