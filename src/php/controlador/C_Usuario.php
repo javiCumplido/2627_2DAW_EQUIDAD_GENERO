@@ -63,6 +63,10 @@
             }   
         }
 
+        //PARA MOSTRAR EL NICKNAME EN EL HEADER:
+        //Pon session_start(); en la primera linea de la vista (NECESITAS ABRIR Y CERRA EL <?php antes)
+        //Donde quieres poner el nombre, haz un echo $_SESSION["nickname"] (ABRE EL PHP OTRA VEZ)
+
         public function iniciarSesion(){
             $nickname = $_POST["nickname"];
             $password = $_POST["password"];
