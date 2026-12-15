@@ -3135,3 +3135,35 @@ header {
   padding: 10px 16px;
   font-size: 13px;
 }
+
+body.web-destruyendose {
+  overflow: hidden;
+  animation: terremoto-web 0.55s ease-in-out;
+}
+
+@keyframes terremoto-web {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-12px, 8px) rotate(-0.8deg); }
+  30% { transform: translate(14px, -10px) rotate(0.9deg); }
+  45% { transform: translate(-10px, -6px) rotate(-0.6deg); }
+  60% { transform: translate(10px, 8px) rotate(0.6deg); }
+  75% { transform: translate(-6px, 4px) rotate(-0.3deg); }
+}
+
+.destruccion-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(225, 65, 65, 0.35) 0%,
+    rgba(160, 20, 20, 0.7) 100%
+  );
+  animation: flash-rojo 1.1s ease-out forwards;
+}
+
+@keyframes flash-rojo {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
