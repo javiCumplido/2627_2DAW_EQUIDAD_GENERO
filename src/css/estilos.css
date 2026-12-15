@@ -16,11 +16,13 @@ body {
 
 /*Cabecera y navegación*/
 header {
+  position: relative;
   background-color: rgb(25, 20, 41);
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 60px;
+  min-height: 70px;
 }
 
 #Icono {
@@ -33,11 +35,15 @@ header {
   display: block;
 }
 
-/*Menú central*/
+/*Menú central siempre clavado en el centro*/
 #Botones {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   background-color: rgb(42, 34, 65);
   border-radius: 99px;
   display: flex;
+  align-items: center;
   padding: 5px;
   gap: 10px;
 }
@@ -53,24 +59,23 @@ header {
   transition: 0.2s;
 }
 
-.btn a:hover {
+.btn a:hover{
   background-color: rgb(134, 95, 240);
   color: white;
 }
 
-/*Perfil*/
+/*Perfil y botones de autenticación*/
 #Perfil {
   background-color: rgb(42, 34, 65);
   border: 1px solid rgb(63, 52, 94);
   border-radius: 99px;
-  padding: 8px 16px;
+  padding: 6px 16px 6px 8px;
   display: flex;
   align-items: center;
   font-size: 14px;
   font-weight: 600;
 }
 
-/*Botones de iniciar sesión y registrarse*/
 .acciones-auth {
   display: flex;
   align-items: center;
@@ -1133,10 +1138,7 @@ header {
   transform: translateY(-2px);
 }
 
-/* =========================================
-   VISTA PERFIL DE USUARIO
-   ========================================= */
-
+/* Perfil */
 .perfil-contenedor {
   max-width: 1050px;
   margin: 35px auto 70px auto;
@@ -1846,4 +1848,8 @@ header {
   font-size: 11px;
   color: rgb(200, 193, 220);
   line-height: 1.3;
+}
+
+#letra-morada{
+    color:#9d4edd;
 }

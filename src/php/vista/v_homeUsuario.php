@@ -9,14 +9,12 @@
     </head>
     <body>
         <header>
-            <?php // Logotipo ?>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
 
-            <?php // Navegación central ?>
             <nav id="Botones">
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome" class="activo">Inicio</a>
@@ -29,7 +27,6 @@
                 </div>
             </nav>
 
-            <?php // Perfil del usuario y botón de ajustes ?>
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
@@ -48,14 +45,14 @@
                 <?php // Columna izquierda: saludo y tarjetas de modos de juego ?>
                 <div class="info">
                     <h1 class="saludo-usuario">
-                        ¡Hola, <?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador'); ?>!
+                        ¡Hola, <span id="letra-morada"><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador'); ?></span>!
                     </h1>
 
                     <p class="descripcion">
                         Te damos la bienvenida a tu panel de juego. Pon a prueba tu memoria, descubre referentes históricos de la igualdad de género y compite por liderar el ranking.
                     </p>
 
-                    <span class="etiqueta-modos">🃏 MODOS DE JUEGO</span>
+                    <span class="etiqueta-modos">MODOS DE JUEGO</span>
 
                     <div class="grid-modos">
                         <?php // Tarjeta 1: Un Jugador ?>
@@ -79,14 +76,6 @@
                 <?php // Columna derecha: ilustración y tarjeta flotante de ranking ?>
                 <div class="ilustracion ilustracion-usuario">
                     <img src="img/portada.png" alt="Cartas Memory Equidad">
-                    
-                    <div class="badge-ranking-flotante">
-                        <span class="icono-trofeo">🏆</span>
-                        <div class="info-ranking-flotante">
-                            <strong>Tu posición en el Ranking:</strong>
-                            <span>#<?php echo (int)($datos['posicionRanking'] ?? 4); ?> del grupo · Próximo reto listo</span>
-                        </div>
-                    </div>
                 </div>
             </section>
         </main>
