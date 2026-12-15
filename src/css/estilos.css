@@ -445,27 +445,24 @@ header {
   margin: 0 0 30px 0;
   letter-spacing: -1px;
 }
- 
+
+/* Esta es una animacion para que se vea de fondo las letras como una sombra */
 .titulo .blanco {
   color: white;
+  text-shadow:
+    2px 0 2px rgba(255, 255, 255, 0.25),
+    -6px 6px 6px rgba(10, 7, 18, 0.85),
+    -14px 12px 14px rgba(10, 7, 18, 0.65),
+    -24px 20px 22px rgba(10, 7, 18, 0.45);
 }
- 
+
 .titulo .morado {
-  position: relative;
   color: rgb(148, 108, 245);
-  display: inline-block;
-  padding-bottom: 4px;
-}
- 
-.titulo .morado::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 340px;
-  height: 5px;
-  background-color: rgb(110, 75, 214);
-  border-radius: 99px;
+  text-shadow:
+    2px 0 2px rgba(210, 190, 255, 0.3),
+    -6px 6px 6px rgba(14, 8, 28, 0.9),
+    -14px 12px 14px rgba(55, 32, 115, 0.6),
+    -24px 20px 22px rgba(10, 7, 18, 0.5);
 }
  
 /* Texto descriptivo de la portada */
@@ -484,7 +481,7 @@ header {
   margin-bottom: 42px;
 }
 
-/* Botón destacado para comenzar a jugar */
+/* Botón destacado para comenzar a jugar (Efecto tecla) */
 .btn-jugar {
   display: inline-flex;
   align-items: center;
@@ -496,25 +493,31 @@ header {
   border-radius: 12px;
   font-size: 18px;
   font-weight: 700;
-  box-shadow: 0 4px 15px rgba(25, 195, 125, 0.25);
-  transition: 0.2s;
+  /* Sombra sólida inferior que simula el grosor de la tecla */
+  box-shadow: 0 6px 0 rgb(16, 138, 88);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s;
 }
  
 .btn-jugar:hover {
-  background-color: rgb(20, 168, 107);
-  transform: translateY(-2px);
+  background-color: rgb(28, 209, 135);
+}
+
+/* Al hacer clic (:active), el botón baja 6px y desaparece la sombra */
+.btn-jugar:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgb(16, 138, 88);
 }
  
 .triangulo-play {
   font-size: 14px;
 }
  
-/* Botón para acceder a las instrucciones */
+/* Botón para acceder a las instrucciones (Efecto tecla) */
 .btn-como-jugar {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: transparent;
+  background-color: rgb(35, 28, 56);
   border: 1px solid rgb(63, 52, 94);
   color: white;
   text-decoration: none;
@@ -522,12 +525,20 @@ header {
   border-radius: 12px;
   font-size: 18px;
   font-weight: 600;
-  transition: 0.2s;
+  /* Sombra sólida inferior del mismo grosor (6px) que el botón verde */
+  box-shadow: 0 6px 0 rgb(20, 16, 33);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
 }
- 
+
 .btn-como-jugar:hover {
   background-color: rgb(42, 34, 65);
   border-color: rgb(134, 95, 240);
+}
+
+/* Al pulsar (:active), baja los 6px y desaparece la sombra */
+.btn-como-jugar:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgb(20, 16, 33);
 }
  
 /* Distribución de las características del proyecto */
@@ -1103,7 +1114,7 @@ header {
   margin-top: 38px;
 }
  
-/* Botón para volver a la parte superior */
+/* Botón para volver a la parte superior (Efecto tecla) */
 .btn-subir {
   display: inline-flex;
   align-items: center;
@@ -1116,13 +1127,20 @@ header {
   border-radius: 12px;
   font-size: 16px;
   font-weight: 600;
-  transition: 0.2s;
+  /* Sombra sólida inferior que simula el grosor de la tecla */
+  box-shadow: 0 6px 0 rgb(20, 16, 33);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
 }
- 
+
 .btn-subir:hover {
   background-color: rgb(42, 34, 65);
   border-color: rgb(134, 95, 240);
-  transform: translateY(-2px);
+}
+
+/* Al pulsar (:active), baja los 6px y desaparece la sombra */
+.btn-subir:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgb(20, 16, 33);
 }
  
 .codigo-sala-texto {
