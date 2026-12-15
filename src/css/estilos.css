@@ -334,6 +334,22 @@ header {
   display: inline-block;
   background-color: rgb(52, 43, 80);
   color: rgb(200, 193, 220);
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+ 
+.btn-volver:hover {
+  background-color: rgb(63, 52, 94);
+  color: white;
+}
+ 
+/*Tarjetas de confirmación y error*/
+.tarjeta-mensaje {
+  text-align: center;
   padding: 40px 30px;
 }
  
@@ -366,22 +382,6 @@ header {
   text-decoration: none;
   text-align: center;
 }
- 
-/*Portada principal*/
-.contenedor:has(.seccion) {
-  max-width: 1540px;
-  padding: 0 50px;
-}
- 
-.seccion {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 80px;
-  padding: 40px 0;
-  min-height: calc(100vh - 140px);
-}
- 
 .info {
   flex: 1;
   max-width: 720px;
@@ -1889,7 +1889,7 @@ header {
   height: 100%;
   transform-style: preserve-3d;
   transform: perspective(700px) rotateY(0deg);
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.5, 1);
 }
  
 .tablero-cartas li button.volteada .interior {
@@ -1921,91 +1921,189 @@ header {
   }
 }
  
-/*Rediseño de la página de juego (el nav no se toca)*/
-.juego { max-width: 1000px; margin: 0 auto; }
+/*Caras de las cartas opacas (así no se transparenta el interrogante)*/
+.tablero-cartas li button.normal .frente { background-color: rgb(71, 40, 68); }
+.tablero-cartas li button.opuesta .frente { background-color: rgb(60, 45, 103); }
+.tablero-cartas li button.acertada .frente { background-color: rgb(40, 68, 79); }
  
-.juego-cabecera {
-  display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
-}
-.juego-subtitulo { margin: 6px 0 0; max-width: 560px; color: rgb(190, 182, 214); font-size: 14px; }
- 
-.juego-hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-.hud-item {
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
-  border-radius: 16px; color: white;
-  background: linear-gradient(160deg, rgb(48, 38, 78), rgb(33, 26, 54));
-  border: 1px solid rgb(70, 58, 108);
-}
-.hud-item > .material-symbols-outlined {
-  font-size: 26px; color: rgb(168, 140, 255); background: rgba(134, 95, 240, 0.15);
-  border-radius: 12px; padding: 8px;
-}
-.hud-item small { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(168, 160, 196); }
-.hud-item strong { font-size: 20px; }
-.hud-verde strong { color: rgb(25, 195, 125); }
-.hud-verde > .material-symbols-outlined { color: rgb(25, 195, 125); background: rgba(25, 195, 125, 0.15); }
-.hud-puntos { background: linear-gradient(160deg, rgb(98, 66, 200), rgb(60, 40, 130)); border-color: rgb(150, 120, 250); }
-.hud-puntos small { color: rgb(220, 210, 255); }
-.hud-puntos > .material-symbols-outlined { color: white; background: rgba(255, 255, 255, 0.18); }
- 
-.juego-info { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; font-size: 14px; color: rgb(190, 182, 214); }
-.juego-info strong { color: white; }
- 
-/* La mesa */
-.mesa {
-  padding: 36px 28px 30px; border-radius: 28px; border: 1px solid rgb(80, 66, 124);
-  background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 3px, transparent 3px 6px),
-    radial-gradient(ellipse at 50% 25%, rgb(70, 52, 120) 0%, rgb(40, 30, 70) 55%, rgb(22, 16, 40) 100%);
-  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.55), 0 18px 40px rgba(0, 0, 0, 0.4);
-}
-.juego .tablero-cartas { max-width: 640px; margin: 0 auto; gap: 18px; min-height: 0; }
- 
-/* Cartas */
-.juego .tablero-cartas li {
-  background: none; border: none; border-radius: 14px;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.4);
-}
-.juego .tablero-cartas li:hover { background: none; transform: translateY(-4px); box-shadow: 0 14px 24px rgba(134, 95, 240, 0.35); }
- 
-.tablero-cartas li button .dorso,
-.mazo-reparto .capa {
-  border: 2px solid rgb(176, 150, 255);
-  background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
-    linear-gradient(150deg, rgb(104, 70, 210), rgb(54, 36, 120));
-  box-shadow: inset 0 0 0 5px rgb(44, 30, 92);
-}
-.tablero-cartas li button .dorso span, .mazo-reparto .capa span { color: rgb(232, 222, 255); font-size: 44px; }
- 
-/* Frente opaco (así no se transparenta el interrogante) y dorso que se oculta a mitad del giro */
-.tablero-cartas li button.normal .frente { background: linear-gradient(160deg, rgb(92, 38, 56), rgb(52, 28, 48)); border: 2px solid rgb(225, 65, 65); }
-.tablero-cartas li button.opuesta .frente { background: linear-gradient(160deg, rgb(66, 46, 128), rgb(40, 32, 84)); border: 2px solid rgb(134, 95, 240); }
-.tablero-cartas li button.acertada .frente { background: linear-gradient(160deg, rgb(20, 100, 74), rgb(18, 62, 58)); border: 2px solid rgb(25, 195, 125); }
+/* El dorso se oculta justo a mitad del giro */
 .tablero-cartas li button .dorso { transition: opacity 0s linear 0.25s; }
 .tablero-cartas li button.volteada .dorso { opacity: 0; }
  
-/* Acciones y extras */
-.juego-acciones { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 24px 0; }
-.juego-acciones button { display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; padding: 12px 24px; font-size: 15px; }
- 
-.juego-extras { padding: 22px; border-radius: 20px; background: rgb(35, 28, 56); border: 1px solid rgb(52, 43, 80); color: white; }
-.juego-extras h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 16px; }
-.juego-extras h2 .material-symbols-outlined { color: rgb(148, 108, 245); }
-.juego-extras p { margin: 0 0 16px; font-size: 13px; color: rgb(190, 182, 214); }
-.extras-lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.extra-carta {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px;
-  border-radius: 14px; border: 2px dashed rgb(90, 74, 140); background: rgba(134, 95, 240, 0.08);
+/* Las caras no capturan el ratón: el clic siempre llega a la carta */
+.tablero-cartas li button * {
+  pointer-events: none;
 }
-.extra-carta .material-symbols-outlined { color: rgb(148, 108, 245); }
-.extra-carta small { color: rgb(168, 160, 196); }
  
-@media (max-width: 700px) {
-  .juego-hud { grid-template-columns: repeat(2, 1fr); }
-  .mesa { padding: 20px 12px; }
-  .juego .tablero-cartas { gap: 10px; }
+/*Animaciones extra*/
+/* La carta se eleva mientras gira */
+.tablero-cartas li button.girando {
+  animation: elevar 0.6s ease;
+}
+@keyframes elevar {
+  0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); }
+  45% { transform: scale(1.1) translateY(-8px); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45)); }
+}
+ 
+/* Pareja encontrada: pequeño salto y aro verde que se expande */
+.tablero-cartas li.acierto {
+  animation: acierto 0.7s ease 0.45s, aro 0.9s ease-out 0.45s;
+}
+@keyframes acierto {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) rotate(-2deg); }
+  70% { transform: scale(0.97) rotate(1deg); }
+}
+@keyframes aro {
+  0% { box-shadow: 0 0 0 0 rgba(25, 195, 125, 0.75); }
+  100% { box-shadow: 0 0 0 22px rgba(25, 195, 125, 0); }
+}
+.tablero-cartas li button.acertada .frente {
+  box-shadow: 0 0 14px rgba(25, 195, 125, 0.35);
+}
+ 
+/* Pareja fallida: sacudida */
+.tablero-cartas li button.fallo {
+  animation: sacudir 0.45s ease 0.6s;
+}
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .tablero-cartas li button.girando,
+  .tablero-cartas li.acierto,
+  .tablero-cartas li button.fallo {
+    animation: none;
+  }
+}
+ 
+/* El tablero no crece sin límite en pantalla completa */
+ 
+/*Tablero compacto: cartas más anchas y bajas para que todo quepa en pantalla*/
+.tablero-cartas {
+  grid-template-columns: repeat(var(--columnas, 4), minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+.tablero-cartas li {
+  aspect-ratio: 5 / 4;
+}
+.tablero-cartas li button .cara {
+  padding: 8px;
+  gap: 4px;
+}
+.tablero-cartas li button img {
+  width: 40px;
+  height: 40px;
+}
+.tablero-cartas li button h3 { font-size: 12.5px; }
+.tablero-cartas li button p { font-size: 10.5px; }
+ 
+/*Página de juego más compacta (todo más arriba)*/
+.juego { margin-top: 18px; margin-bottom: 18px; }
+.juego .cabecera-seccion { margin-bottom: 12px; }
+.juego .cabecera-seccion h1 { margin: 2px 0 4px; }
+.juego .perfil-cuerpo { gap: 16px; }
+.juego .expositor-datos { gap: 12px; margin-bottom: 12px; }
+.juego .expositor-numero { padding: 10px 16px; }
+.juego .tarjeta-formulario { padding: 16px 22px; }
+.juego .fila-info-cuenta { margin-bottom: 12px !important; }
+.juego .botones-formulario { margin-top: 14px; }
+ 
+/*Popup de victoria / derrota*/
+.popup-juego {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 8, 24, 0.75);
+  backdrop-filter: blur(4px);
+  animation: popup-fondo 0.3s ease;
+}
+@keyframes popup-fondo { from { opacity: 0; } }
+ 
+.popup-caja {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 30px 28px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(160deg, rgb(48, 38, 78), rgb(30, 24, 50));
+  border: 2px solid rgb(134, 95, 240);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  animation: popup-entrada 0.5s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+@keyframes popup-entrada { from { opacity: 0; transform: scale(0.7) translateY(30px); } }
+ 
+.popup-victoria { border-color: rgb(25, 195, 125); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(25, 195, 125, 0.25); }
+.popup-derrota { border-color: rgb(225, 65, 65); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(225, 65, 65, 0.2); }
+ 
+.popup-icono {
+  font-size: 64px;
+  margin-bottom: 4px;
+  animation: popup-icono 0.8s ease 0.2s both;
+}
+.popup-victoria .popup-icono { color: rgb(245, 197, 66); }
+.popup-derrota .popup-icono { color: rgb(225, 65, 65); }
+@keyframes popup-icono {
+  0% { transform: scale(0) rotate(-30deg); }
+  60% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+ 
+.popup-caja h2 { margin: 0 0 8px; font-size: 30px; }
+.popup-mensaje { margin: 0 0 20px; color: rgb(200, 193, 220); font-size: 15px; }
+ 
+.popup-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.popup-datos div {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgb(63, 52, 94);
+}
+.popup-datos small { display: block; font-size: 11px; color: rgb(168, 160, 196); text-transform: uppercase; letter-spacing: 0.05em; }
+.popup-datos strong { font-size: 16px; }
+ 
+.popup-botones { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.popup-botones button { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 12px 22px; font-size: 15px; border: none; }
+ 
+/* Confeti */
+.confeti { position: absolute; inset: 0; pointer-events: none; }
+.confeti i {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: confeti-caida;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes confeti-caida {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(520px) rotate(540deg); }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .popup-caja, .popup-icono, .popup-juego { animation: none; }
+  .confeti { display: none; }
 }
 
 .about-wrap {

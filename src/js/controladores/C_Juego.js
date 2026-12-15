@@ -28,7 +28,7 @@ export default class C_Juego {
  
   // Vista previa: las cartas se muestran boca arriba antes de empezar
   #TIEMPO_VISTA_PREVIA = 2000; // ms que se ven las cartas
-  #DURACION_GIRO = 500; // ms; debe coincidir con la transición de .interior en el CSS
+  #DURACION_GIRO = 600; // ms; debe coincidir con la transición de .interior en el CSS
  
   // Estado de la partida
   #filasOriginales = [];
@@ -59,17 +59,25 @@ export default class C_Juego {
   }
  
   #cachearDOM() {
-    const indicadores = document.querySelectorAll(".juego .hud-valor");
+    const indicadores = document.querySelectorAll(
+      ".juego .expositor-datos strong",
+    );
     this.#dom = {
-      etiquetaDificultad: document.querySelector(".juego .info-dificultad"),
+      etiquetaDificultad: document.querySelector(
+        ".juego .fila-info-cuenta span:first-child",
+      ),
       tiempo: indicadores[0],
       movimientos: indicadores[1],
       parejas: indicadores[2],
       zona: document.querySelector(".juego .zona-tablero"),
       tablero: document.querySelector(".juego .tablero-cartas"),
-      btnReiniciar: document.querySelector("#btnReiniciar"),
-      btnPausar: document.querySelector("#btnPausar"),
-      puntuacion: document.querySelector("#puntosJuego"),
+      btnReiniciar: document.querySelector(
+        ".juego .botones-formulario .btn-jugar",
+      ),
+      btnPausar: document.querySelector(
+        ".juego .botones-formulario .btn-como-jugar",
+      ),
+      puntuacion: document.querySelector(".juego .valor-puntos"),
     };
   }
  
@@ -86,6 +94,7 @@ export default class C_Juego {
   async iniciarPartida() {
     clearInterval(this.#intervaloTiempo);
     const idReparto = ++this.#idReparto;
+    document.querySelector(".popup-juego")?.remove();
     this.#dom.zona?.querySelector(".mazo-reparto")?.remove();
     if (this.#dom.zona) this.#dom.zona.style.paddingBottom = "";
  
@@ -162,7 +171,7 @@ export default class C_Juego {
     if (cancelada()) return false;
  
     botones.forEach((boton, i) =>
-      setTimeout(() => boton.classList.add("volteada"), i * escalon),
+      setTimeout(() => this.#girar(boton, true), i * escalon),
     );
     await this.#esperar(
       botones.length * escalon + this.#DURACION_GIRO + this.#TIEMPO_VISTA_PREVIA,
@@ -170,10 +179,32 @@ export default class C_Juego {
     if (cancelada()) return false;
  
     botones.forEach((boton, i) =>
-      setTimeout(() => boton.classList.remove("volteada"), i * escalon),
+      setTimeout(() => this.#girar(boton, false), i * escalon),
     );
     await this.#esperar(botones.length * escalon + this.#DURACION_GIRO);
     return !cancelada();
+  }
+ 
+  async #barajarMazo(capas, ancho, grosor, caida) {
+    const tf = (x, giro, z) =>
+      `translateX(${x}px) rotateZ(${giro}deg) translateZ(${z}px)`;
+ 
+    const animaciones = capas.map((capa, i) => {
+      const z = i * grosor;
+      const lado = i % 2 ? 1 : -1;
+      return capa.animate(
+        [
+          { offset: 0, opacity: 0, transform: tf(0, 0, z + caida) },
+          { offset: 0.22, opacity: 1, transform: tf(0, 0, z) },
+          { offset: 0.42, transform: tf(lado * ancho * 0.42, lado * 6, z + (lado > 0 ? 8 : 0)) },
+          { offset: 0.62, transform: tf(0, 0, z) },
+          { offset: 0.8, transform: tf(lado * ancho * 0.3, lado * 4, z + (lado > 0 ? 6 : 0)) },
+          { offset: 1, transform: tf(0, 0, z) },
+        ],
+        { duration: 1100, delay: i * 25, easing: "ease-in-out", fill: "backwards" },
+      );
+    });
+    await Promise.all(animaciones.map((a) => a.finished.catch(() => {})));
   }
  
   #esperar(ms) {
@@ -201,7 +232,6 @@ export default class C_Juego {
       return true;
     }
  
-    const PERSPECTIVA = 900;
     const INCLINACION = 55; // grados: cuánto "tumbado" se ve el mazo
     const GROSOR_CAPA = 2; // px entre capas del mazo
  
@@ -210,17 +240,32 @@ export default class C_Juego {
     const ancho = cartas[0].offsetWidth;
     const alto = cartas[0].offsetHeight;
  
+    // Todo se escala con el tamaño de la carta (pantalla completa, móvil, etc.)
+    const k = alto / 220;
+    const PERSPECTIVA = Math.max(900, Math.round(alto * 4));
+ 
     // Mazo centrado y debajo del tablero: se reserva hueco para que no tape cartas
-    const reserva = alto * 0.85;
+    const reserva = alto * 1.1;
     zona.style.paddingBottom = `${reserva}px`;
-    const izquierda = (zona.clientWidth - ancho) / 2;
-    const arriba = tablero.offsetTop + tablero.offsetHeight + (reserva - alto) / 2;
-    const centroMazoX = izquierda + ancho / 2;
-    const centroMazoY = arriba + alto / 2;
  
     const mazo = document.createElement("div");
     mazo.className = "mazo-reparto";
-    mazo.style.cssText = `width:${ancho}px;height:${alto}px;left:${izquierda}px;top:${arriba}px;`;
+    mazo.style.width = `${ancho}px`;
+    mazo.style.height = `${alto}px`;
+    mazo.style.transform = `perspective(${PERSPECTIVA}px) rotateX(55deg)`;
+ 
+    // Se recalcula en cada carta por si cambia el tamaño (p. ej. pantalla completa)
+    let centroMazoX = 0;
+    let centroMazoY = 0;
+    const colocarMazo = () => {
+      const izquierda = (zona.clientWidth - mazo.offsetWidth) / 2;
+      const arriba =
+        tablero.offsetTop + tablero.offsetHeight + (reserva - mazo.offsetHeight) / 2;
+      mazo.style.left = `${izquierda}px`;
+      mazo.style.top = `${arriba}px`;
+      centroMazoX = izquierda + mazo.offsetWidth / 2;
+      centroMazoY = arriba + mazo.offsetHeight / 2;
+    };
  
     const capas = [];
     for (let i = 0; i < numCapas; i++) {
@@ -232,13 +277,28 @@ export default class C_Juego {
       capas.push(capa);
     }
     zona.append(mazo);
+    colocarMazo();
+ 
+    // Si el tablero y el mazo no caben en la ventana, se centra la vista en ellos
+    const medida = zona.getBoundingClientRect();
+    if (medida.top < 0 || medida.bottom > window.innerHeight) {
+      zona.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+ 
+    // El mazo cae sobre la mesa y se baraja antes de repartir
+    await this.#barajarMazo(capas, ancho, GROSOR_CAPA, alto * 0.7);
+    if (idReparto !== this.#idReparto) {
+      mazo.remove();
+      zona.style.paddingBottom = "";
+      return false;
+    }
  
     const transformacion = (x, y, inclinacion, giro, z) =>
       `translate3d(${x}px, ${y}px, 0) perspective(${PERSPECTIVA}px) ` +
       `rotateX(${inclinacion}deg) rotateZ(${giro}deg) translateZ(${z}px)`;
  
     const paso = Math.max(60, Math.min(140, 1800 / total)); // ms entre cartas
-    const duracion = 650;
+    const duracion = 750;
     let ultimaAnimacion = null;
  
     for (let i = 0; i < total; i++) {
@@ -258,6 +318,7 @@ export default class C_Juego {
       const zInicio = (capasAntes - 1) * GROSOR_CAPA;
  
       // Desplazamiento desde el hueco final hasta el mazo
+      colocarMazo();
       const dx = centroMazoX - (carta.offsetLeft + carta.offsetWidth / 2);
       const dy = centroMazoY - (carta.offsetTop + carta.offsetHeight / 2);
       const giro = Math.random() * 10 - 5;
@@ -271,11 +332,19 @@ export default class C_Juego {
             offset: 0,
             transform: transformacion(dx, dy, INCLINACION, giro, zInicio),
             boxShadow: "0 2px 4px rgba(0, 0, 0, 0.4)",
+            easing: "cubic-bezier(0.2, 0.7, 0.3, 1)",
           },
           {
-            offset: 0.45,
-            transform: transformacion(dx * 0.45, dy * 0.45 - 40, 25, giro * 0.3, 70),
-            boxShadow: "0 24px 36px rgba(0, 0, 0, 0.45)",
+            offset: 0.5,
+            transform: transformacion(dx * 0.4, dy * 0.4 - 50 * k, 22, giro * 0.3, 80 * k),
+            boxShadow: "0 28px 40px rgba(0, 0, 0, 0.45)",
+            easing: "ease-in",
+          },
+          {
+            offset: 0.82,
+            transform: transformacion(0, 0, -6, 0, 6 * k),
+            boxShadow: "0 6px 10px rgba(0, 0, 0, 0.35)",
+            easing: "ease-out",
           },
           {
             offset: 1,
@@ -283,7 +352,7 @@ export default class C_Juego {
             boxShadow: "0 0 0 rgba(0, 0, 0, 0)",
           },
         ],
-        { duration: duracion, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+        { duration: duracion },
       );
       animacion.finished
         .then(() => (carta.style.zIndex = ""))
@@ -340,6 +409,9 @@ export default class C_Juego {
   #pintarTablero(mazo) {
     this.#dom.tablero.innerHTML = "";
  
+    // Más columnas cuantas más cartas haya, para que el tablero no crezca en alto
+    this.#dom.tablero.style.setProperty("--columnas", mazo.length <= 12 ? 4 : 5);
+ 
     mazo.forEach((carta) => {
       const caja = document.createElement("li");
       caja.classList.add("por-repartir");
@@ -355,7 +427,7 @@ export default class C_Juego {
             <span class="material-symbols-outlined">help</span>
           </span>
           <span class="cara frente">
-            <img src="img/${carta.foto}" alt="${carta.nombre}">
+            <img src="img/${carta.foto}" alt="${carta.nombre}" onerror="this.style.display='none'">
             <h3>${carta.nombre}</h3>
             <p>${carta.mensaje}</p>
           </span>
@@ -365,23 +437,55 @@ export default class C_Juego {
       caja.append(boton);
       this.#dom.tablero.append(caja);
  
-      boton.addEventListener("click", () => {
+      // Se escucha en toda la casilla (no solo en el botón) para que el clic
+      // funcione también sobre las caras en 3D
+      caja.addEventListener("click", () => {
         this.#gestionarClic(boton, carta);
       });
     });
   }
  
+  // Gira la carta; la clase "girando" la eleva un instante mientras da la vuelta
+  #girar(boton, bocaArriba) {
+    boton.classList.toggle("volteada", bocaArriba);
+    boton.classList.remove("girando");
+    void boton.offsetWidth; // reinicia la animación si ya estaba en marcha
+    boton.classList.add("girando");
+    clearTimeout(boton._temporizadorGiro);
+    boton._temporizadorGiro = setTimeout(
+      () => boton.classList.remove("girando"),
+      this.#DURACION_GIRO,
+    );
+  }
+ 
   #mostrarCarta(boton) {
-    boton.classList.add("volteada");
+    this.#girar(boton, true);
   }
  
   #taparCarta(boton) {
-    boton.classList.remove("volteada");
+    boton.classList.remove("fallo");
+    this.#girar(boton, false);
   }
  
   #gestionarClic(boton, carta) {
     if (this.#bloqueado || this.#pausado || this.#juegoTerminado) return;
-    if (boton.classList.contains("volteada")) return;
+    if (boton.disabled || boton.classList.contains("volteada")) return;
+ 
+    this.#mostrarCarta(boton);
+ 
+    if (!this.#primeraSeleccion) {
+      this.#primeraSeleccion = { boton, carta };
+      return;
+    }
+ 
+    this.#segundaSeleccion = { boton, carta };
+    this.#movimientos++;
+    this.#actualizarMarcadores();
+    this.#comprobarPareja();
+  }
+ 
+  #comprobarPareja() {
+    const { boton: btn1, carta: carta1 } = this.#primeraSeleccion;
     const { boton: btn2, carta: carta2 } = this.#segundaSeleccion;
  
     const esPareja =
@@ -393,6 +497,8 @@ export default class C_Juego {
       btn2.classList.add("acertada");
       btn1.disabled = true;
       btn2.disabled = true;
+      btn1.parentElement.classList.add("acierto");
+      btn2.parentElement.classList.add("acierto");
  
       this.#parejasEncontradas++;
       this.#puntuacion += 100 + Math.floor(this.#tiempoRestante / 10) * 5;
@@ -406,6 +512,9 @@ export default class C_Juego {
     } else {
       this.#puntuacion = Math.max(0, this.#puntuacion - 15);
       this.#actualizarMarcadores();
+ 
+      btn1.classList.add("fallo");
+      btn2.classList.add("fallo");
  
       this.#bloqueado = true;
       setTimeout(() => {
@@ -495,19 +604,85 @@ export default class C_Juego {
       const movimientosSobrantes = this.#maxMovimientos - this.#movimientos;
       this.#puntuacion += movimientosSobrantes * 20;
       this.#actualizarMarcadores();
- 
-      setTimeout(() => {
-        alert(
-          `¡Enhorabuena! Has encontrado todas las parejas.\nPuntuación final: ${this.#puntuacion} pts`,
-        );
-      }, 300);
-    } else {
-      setTimeout(() => {
-        alert(
-          `Fin de la partida. ${motivo}\nPuntuación: ${this.#puntuacion} pts`,
-        );
-      }, 300);
     }
+ 
+    // Se espera a que acabe el giro de la última carta antes de mostrar el popup
+    setTimeout(() => this.#mostrarPopup(victoria, motivo), 900);
+  }
+ 
+  #mostrarPopup(victoria, motivo) {
+    document.querySelector(".popup-juego")?.remove();
+ 
+    const config =
+      this.#configNiveles[this.dificultad] || this.#configNiveles[2];
+    const usado = Math.max(0, config.tiempoSegundos - this.#tiempoRestante);
+    const tiempo = `${String(Math.floor(usado / 60)).padStart(2, "0")}:${String(usado % 60).padStart(2, "0")}`;
+ 
+    const popup = document.createElement("div");
+    popup.className = "popup-juego";
+    popup.setAttribute("role", "dialog");
+    popup.setAttribute("aria-modal", "true");
+    popup.innerHTML = `
+      <div class="popup-caja ${victoria ? "popup-victoria" : "popup-derrota"}">
+        ${victoria ? '<div class="confeti">' + this.#confeti() + "</div>" : ""}
+        <span class="material-symbols-outlined popup-icono">
+          ${victoria ? "emoji_events" : "sentiment_dissatisfied"}
+        </span>
+        <h2>${victoria ? "¡Has ganado!" : "Has perdido"}</h2>
+        <p class="popup-mensaje">
+          ${victoria ? "Has encontrado todas las parejas. ¡Enhorabuena!" : motivo || "No has conseguido todas las parejas."}
+        </p>
+        <div class="popup-datos">
+          <div><small>Puntuación</small><strong>${this.#puntuacion} pts</strong></div>
+          <div><small>Movimientos</small><strong>${this.#movimientos} / ${this.#maxMovimientos}</strong></div>
+          <div><small>Tiempo</small><strong>${tiempo}</strong></div>
+        </div>
+        <div class="popup-botones">
+          <button type="button" class="btn-jugar" data-accion="volver">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Volver</span>
+          </button>
+          <button type="button" class="btn-como-jugar" data-accion="repetir">
+            <span class="material-symbols-outlined">refresh</span>
+            <span>Jugar de nuevo</span>
+          </button>
+        </div>
+      </div>
+    `;
+ 
+    popup.querySelector('[data-accion="volver"]').addEventListener("click", () => {
+      this.#volverAtras();
+    });
+    popup.querySelector('[data-accion="repetir"]').addEventListener("click", () => {
+      popup.remove();
+      this.iniciarPartida();
+    });
+ 
+    document.body.append(popup);
+    popup.querySelector('[data-accion="volver"]').focus();
+  }
+ 
+  // Piezas de confeti con posición, color y retardo aleatorios (solo en la victoria)
+  #confeti() {
+    const colores = ["#865ff0", "#19c37d", "#e14141", "#f5c542", "#58b8ff"];
+    return Array.from({ length: 36 }, () => {
+      const izq = Math.random() * 100;
+      const retardo = Math.random() * 0.8;
+      const duracion = 1.8 + Math.random() * 1.4;
+      const color = colores[Math.floor(Math.random() * colores.length)];
+      return `<i style="left:${izq}%;background:${color};animation-delay:${retardo}s;animation-duration:${duracion}s"></i>`;
+    }).join("");
+  }
+ 
+  // Vuelve a la vista anterior; si no hay historial, al panel del usuario
+  #volverAtras() {
+    const mismoSitio = document.referrer.startsWith(window.location.origin);
+    if (mismoSitio && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    const panel = document.querySelector(".juego .btn-atras");
+    window.location.href = panel ? panel.href : "index.php";
   }
 }
  
