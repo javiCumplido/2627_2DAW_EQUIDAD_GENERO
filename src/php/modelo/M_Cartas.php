@@ -454,4 +454,3 @@ class M_Cartas extends Conexion
         }
     }
 }
-

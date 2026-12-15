@@ -128,6 +128,7 @@
 
         public function cerrarSesion(){
             session_destroy();
+            $this->vista=__DIR__."/../vista/v_cerrarSesion.php";
         }
 
         function listarUsuarios(){
