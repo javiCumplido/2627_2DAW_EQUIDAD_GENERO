@@ -491,4 +491,3 @@ class C_Cartas
         }
     }
 }
-
