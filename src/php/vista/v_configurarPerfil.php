@@ -102,7 +102,7 @@
                     </form>
 
                     <?php // CUADRANTE 2: Datos básicos ?>
-                    <form action="index.php?controlador=C_Usuario&metodo=actualizarDatosPerfil" method="POST" class="cfg-cuadrante">
+                    <form action="index.php?controlador=C_Usuario&metodo=cambiarNombre" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
                             <h2>2. Datos de cuenta</h2>
                             <span><?php echo $esAdmin ? 'Docente' : 'Estudiante'; ?></span>
@@ -112,11 +112,6 @@
                             <div class="campo-formulario">
                                 <label for="nickname">Nombre de usuario</label>
                                 <input type="text" id="nickname" name="nickname" value="<?php echo $nicknameActual; ?>" maxlength="30" required>
-                            </div>
-
-                            <div class="campo-formulario">
-                                <label for="correo">Correo electrónico</label>
-                                <input type="email" id="correo" name="correo" value="<?php echo $correoActual; ?>" placeholder="correo@ejemplo.com">
                             </div>
                         </div>
 
@@ -141,7 +136,7 @@
 
                             <div class="campo-formulario">
                                 <label for="passwordNueva">Nueva contraseña</label>
-                                <input type="password" id="passwordNueva" name="passwordNueva" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                                <input type="password" id="passwordNueva" name="passwordNueva" placeholder="••••••••" required>
                             </div>
                         </div>
 

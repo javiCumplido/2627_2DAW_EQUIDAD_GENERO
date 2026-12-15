@@ -37,7 +37,6 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_registroJugador.php";
     }
 
-
     public function mostrarSobreNosotros()
     {
         $this->vista = __DIR__ . "/../vista/v_sobreNosotros.php";
@@ -224,6 +223,65 @@ class C_Usuario
             echo "Error al añadir admin";
             echo "<br/>";
             echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+        }
+    }
+
+    public function cambiarNombre(){
+        if(isset($_POST["nickname"]) && isset($_SESSION['id'])){
+            $nickname = trim($_POST['nickname']);
+            $idUsuario = $_SESSION['id'];
+
+            if($nickname != ""){
+                $modelo = new M_Usuario();
+                $resultado = $modelo->cambiarNombre($idUsuario, $nickname);
+
+                if($resultado){
+                    $_SESSION['nickname'] = $nickname;
+                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                    $_SESSION["mensaje"] = "Nombre modificado correctamente";
+                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                }else{
+                    $_SESSION["error"] = "Error al modificar nombre";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                }                     
+            }else{
+                $_SESSION["error"] = "Error al modificar nombre";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+            }   
+        }else{
+            $_SESSION["error"] = "Error al modificar nombre";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+        }
+    }
+
+    public function cambiarContrasena(){
+        $nickname = $_SESSION["nickname"];
+        $idUsuario = $_SESSION['id'];
+        $passwordActual = $_POST["passwordActual"];
+        $passwordNueva = $_POST["passwordNueva"];
+
+        $usuario = $this->modelo->buscarUsuario($nickname);
+
+        if($usuario && password_verify($passwordActual, $usuario['pw'])){
+            $modelo = new M_Usuario();
+            $resultado = $modelo->cambiarContrasena($idUsuario, $passwordNueva);
+
+            if($resultado){
+                $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                $_SESSION["mensaje"] = "Contraseña modificada correctamente";
+                $this->vista = __DIR__ . "/../vista/v_correcto.php";
+            }else{
+                $_SESSION["error"] = "Error al modificar contraseña";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+            }
+        }else{
+            $_SESSION["error"] = "Error al modificar contraseña";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
         }
     }
 

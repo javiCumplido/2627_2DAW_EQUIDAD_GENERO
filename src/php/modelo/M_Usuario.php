@@ -180,5 +180,40 @@ class M_Usuario extends Conexion {
             return false;
         }
     }
+
+    public function cambiarNombre($idUsuario, $nickname){
+        try{
+            $consulta = "UPDATE usuario SET nickname = ? WHERE idUsuario = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("si", $nickname, $idUsuario);
+            $resultado = $stmt->execute();
+            $stmt->close();
+
+            return $resultado;
+        }catch(mysqli_sql_exception $e){
+            $this->conexion->rollback();
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    public function cambiarContrasena($idUsuario, $password){
+        try{
+
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+                
+            $consulta = "UPDATE usuario SET pw = ? WHERE idUsuario = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("si", $passwordHash, $idUsuario);
+            $resultado = $stmt->execute();
+            $stmt->close();
+
+            return $resultado;
+        }catch(mysqli_sql_exception $e){
+            $this->conexion->rollback();
+            $this->errores($e);
+            return false;
+        }
+    }
 }
 ?>
