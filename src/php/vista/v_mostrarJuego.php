@@ -42,115 +42,73 @@
  
     <hr id="Linea-Separadora" />
  
-    <main class="contenedor juego" data-controlador="<?= $nombreControlador ?>">
-      <!-- Barra superior de navegación y etiquetas -->
-      <div class="cabecera-seccion">
-        <div>
-          <p class="migas">MODO DE JUEGO · PARTIDA ACTIVA</p>
-          <h1>Tablero de juego</h1>
-          <p class="subtitulo-formulario" style="margin-bottom: 0;">
-            Encuentra las parejas de conceptos, símbolos y referentes históricos
-            de la igualdad de género antes de agotar tus movimientos.
-          </p>
-        </div>
- 
+    <main class="contenedor juego mesa-juego" data-controlador="<?= $nombreControlador ?>">
+      <!-- Barra superior: volver, título y datos de la partida -->
+      <div class="mesa-top">
         <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-atras">
           <span>←</span> Volver al panel
         </a>
+ 
+        <div class="mesa-titulo">
+          <h1>Tablero de juego</h1>
+          <p class="mesa-sub">
+            <span class="info-dificultad">Dificultad: <strong>Normal</strong></span>
+            <span class="mesa-punto">·</span>
+            <span>Igualdad de género y referentes</span>
+          </p>
+        </div>
+ 
+        <div class="mesa-top-hueco" aria-hidden="true"></div>
       </div>
  
-      <!-- Estructura principal en 2 columnas (Tablero + Panel Lateral) -->
-      <div class="perfil-cuerpo">
-        <!-- Columna izquierda: Marcadores y Tablero -->
-        <section class="perfil-col-principal">
-          <!-- Marcadores con el estilo de tus expositores de datos -->
-          <div class="expositor-datos">
-            <div class="expositor-numero">
-              <span>
-                <span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">schedule</span>
-                Tiempo
-              </span>
-              <strong>02:15</strong>
-            </div>
+      <!-- Marcadores -->
+      <div class="hud">
+        <div class="hud-item">
+          <span class="material-symbols-outlined">schedule</span>
+          <div><small>Tiempo</small><strong class="hud-valor">02:00</strong></div>
+        </div>
+        <div class="hud-item">
+          <span class="material-symbols-outlined">touch_app</span>
+          <div><small>Movimientos</small><strong class="hud-valor">0 / 14</strong></div>
+        </div>
+        <div class="hud-item">
+          <span class="material-symbols-outlined">stars</span>
+          <div><small>Parejas</small><strong class="hud-valor hud-verde">0 / 4</strong></div>
+        </div>
+        <div class="hud-item hud-puntos-item">
+          <span class="material-symbols-outlined">emoji_events</span>
+          <div><small>Puntuación</small><strong class="hud-puntos">0 pts</strong></div>
+        </div>
+      </div>
  
-            <div class="expositor-numero">
-              <span>
-                <span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">touch_app</span>
-                Movimientos
-              </span>
-              <strong>8 / 20</strong>
-            </div>
+      <!-- Escenario: carta de fuego | mesa | carta de hielo -->
+      <div class="escenario">
+        <div class="poder poder-izq">
+          <button type="button" id="btnQuemar" class="carta-especial carta-fuego">
+            <span class="material-symbols-outlined especial-icono">local_fire_department</span>
+            <strong>Carta de fuego</strong>
+            <span class="especial-desc">Quema una carta y su opuesta: las dos salen del juego.</span>
+            <span class="especial-estado">1 uso</span>
+          </button>
+        </div>
  
-            <div class="expositor-numero">
-              <span>
-                <span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">stars</span>
-                Parejas
-              </span>
-              <strong style="color: rgb(25, 195, 125);">3 / 6</strong>
-            </div>
-          </div>
- 
-          <!-- Tarjeta del tablero -->
-          <div class="tarjeta-formulario" style="max-width: 100%;">
-            <div class="fila-info-cuenta" style="padding-top: 0; margin-bottom: 20px;">
-              <span>Dificultad: <strong>Normal</strong></span>
-              <span>Categoría: <strong>Igualdad de Género &amp; Referentes</strong></span>
-            </div>
- 
-            <!-- Lista donde main.js inyectará las cartas -->
-            <!-- La zona contiene el tablero y el mazo desde el que se reparten las cartas -->
-            <div class="zona-tablero">
-              <ul class="tablero-cartas">
-                <!-- Cartas de tablero -->
-              </ul>
-            </div>
- 
-            <div class="botones-formulario">
-              <button type="button" class="btn-jugar" style="border: none; cursor: pointer; padding: 12px 24px; font-size: 15px;">
-                <span class="material-symbols-outlined">refresh</span>
-                <span>Reiniciar partida</span>
-              </button>
-              <button type="button" class="btn-como-jugar" style="cursor: pointer; padding: 12px 24px; font-size: 15px;">
-                <span class="material-symbols-outlined">pause</span>
-                <span>Pausar</span>
-              </button>
-            </div>
+        <section class="mesa-tapete">
+          <!-- La zona contiene el tablero y el mazo desde el que se reparten las cartas -->
+          <div class="zona-tablero">
+            <ul class="tablero-cartas">
+              <!-- Las cartas las inyecta C_Juego.js -->
+            </ul>
           </div>
         </section>
  
-        <!-- Columna derecha: Cartas misteriosas y Puntuación -->
-        <aside class="perfil-col-lateral">
-          <div class="bloque-perfil">
-            <div class="perfil-puntos-box" style="text-align: center; margin-bottom: 20px;">
-              <span class="etiqueta-puntos">PUNTUACIÓN ACTUAL</span>
-              <span class="valor-puntos">450 pts</span>
-            </div>
- 
-            <h2 class="titulo-grupos" style="font-size: 15px; justify-content: flex-start; gap: 8px;">
-              <span class="material-symbols-outlined" style="color: rgb(148, 108, 245);">auto_awesome</span>
-              <span>CARTAS EXTRA MISTERIOSAS</span>
-            </h2>
- 
-            <p class="subtitulo-formulario" style="font-size: 13px; margin-bottom: 16px;">
-              Desbloquea cartas especiales al alcanzar metas o tiempo límite
-              (Desbloqueo en <strong>00:45</strong>)
-            </p>
- 
-            <ul class="lista-jugadores" style="max-height: none;">
-              <li class="item-jugador item-esperando" style="flex-direction: column; gap: 6px; padding: 18px; text-align: center;">
-                <span class="material-symbols-outlined" style="color: rgb(148, 108, 245);">lock</span>
-                <strong style="color: white; font-style: normal;">Bloqueada</strong>
-                <span style="font-size: 12px;">Próximo logro</span>
-              </li>
- 
-              <li class="item-jugador item-esperando" style="flex-direction: column; gap: 6px; padding: 18px; text-align: center;">
-                <span class="material-symbols-outlined" style="color: rgb(148, 108, 245);">lock</span>
-                <strong style="color: white; font-style: normal;">Bloqueada</strong>
-                <span style="font-size: 12px;">Desbloqueo en 00:45</span>
-              </li>
-            </ul>
-          </div>
-        </aside>
+        <div class="poder poder-der">
+          <button type="button" id="btnCongelar" class="carta-especial carta-hielo">
+            <span class="material-symbols-outlined especial-icono">ac_unit</span>
+            <strong>Carta de hielo</strong>
+            <span class="especial-desc">Congela el tiempo durante 10 segundos.</span>
+            <span class="especial-estado">1 uso · 10 s</span>
+          </button>
+        </div>
       </div>
     </main>
  

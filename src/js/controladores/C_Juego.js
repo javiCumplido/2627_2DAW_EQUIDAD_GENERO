@@ -39,6 +39,16 @@ export default class C_Juego {
   #juegoTerminado = false;
   #preparando = false;
   #idReparto = 0; // Identifica el reparto en curso (permite cancelarlo al reiniciar)
+  // Cartas especiales (un solo uso por partida)
+  #DURACION_HIELO = 10; // segundos que se congela el tiempo
+  #modoQuemar = false;
+  #quemaUsada = false;
+  #hieloUsado = false;
+  #congelado = false;
+  #temporizadorHielo = null;
+  #quemadas = 0; // parejas quemadas
+  #cartasTablero = [];
+  #capaHielo = null;
  
   // Marcadores
   #movimientos = 0;
@@ -60,11 +70,11 @@ export default class C_Juego {
  
   #cachearDOM() {
     const indicadores = document.querySelectorAll(
-      ".juego .expositor-datos strong",
+      ".juego .hud-valor",
     );
     this.#dom = {
       etiquetaDificultad: document.querySelector(
-        ".juego .fila-info-cuenta span:first-child",
+        ".juego .info-dificultad",
       ),
       tiempo: indicadores[0],
       movimientos: indicadores[1],
@@ -77,7 +87,9 @@ export default class C_Juego {
       btnPausar: document.querySelector(
         ".juego .botones-formulario .btn-como-jugar",
       ),
-      puntuacion: document.querySelector(".juego .valor-puntos"),
+      puntuacion: document.querySelector(".juego .hud-puntos"),
+      btnQuemar: document.querySelector("#btnQuemar"),
+      btnCongelar: document.querySelector("#btnCongelar"),
     };
   }
  
@@ -88,6 +100,12 @@ export default class C_Juego {
  
     this.#dom.btnPausar?.addEventListener("click", () => {
       this.#alternarPausa();
+    });
+ 
+    this.#dom.btnQuemar?.addEventListener("click", () => this.#alternarQuemar());
+    this.#dom.btnCongelar?.addEventListener("click", () => this.#congelarTiempo());
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && this.#modoQuemar) this.#alternarQuemar();
     });
   }
  
@@ -111,6 +129,16 @@ export default class C_Juego {
     this.#movimientos = 0;
     this.#parejasEncontradas = 0;
     this.#puntuacion = 0;
+ 
+    // Las cartas especiales se recuperan en cada partida nueva
+    this.#modoQuemar = false;
+    this.#quemaUsada = false;
+    this.#hieloUsado = false;
+    this.#quemadas = 0;
+    this.#descongelar();
+    this.#cartasTablero = [];
+    this.#dom.tablero?.classList.remove("modo-quemar");
+    this.#refrescarEspeciales();
  
     if (this.#dom.btnPausar) {
       this.#dom.btnPausar.innerHTML = `
@@ -145,6 +173,7 @@ export default class C_Juego {
     this.#preparando = true;
     this.#bloqueado = true;
     this.#dom.tablero.classList.add("repartiendo");
+    this.#refrescarEspeciales();
  
     const completado = await this.#repartirCartas(idReparto);
     if (!completado) return; // Otra partida ha tomado el relevo
@@ -155,6 +184,7 @@ export default class C_Juego {
     this.#preparando = false;
     this.#bloqueado = false;
     this.#dom.tablero.classList.remove("repartiendo");
+    this.#refrescarEspeciales();
     this.#iniciarCronometro();
   }
  
@@ -408,9 +438,12 @@ export default class C_Juego {
  
   #pintarTablero(mazo) {
     this.#dom.tablero.innerHTML = "";
+    this.#cartasTablero = [];
  
     // Más columnas cuantas más cartas haya, para que el tablero no crezca en alto
-    this.#dom.tablero.style.setProperty("--columnas", mazo.length <= 12 ? 4 : 5);
+    const columnas = mazo.length <= 12 ? 4 : 5;
+    this.#dom.tablero.style.setProperty("--columnas", columnas);
+    this.#dom.tablero.dataset.columnas = columnas;
  
     mazo.forEach((carta) => {
       const caja = document.createElement("li");
@@ -427,7 +460,7 @@ export default class C_Juego {
             <span class="material-symbols-outlined">help</span>
           </span>
           <span class="cara frente">
-            <img src="img/${carta.foto}" alt="${carta.nombre}" onerror="this.style.display='none'">
+            ${this.#dibujoCarta(carta)}
             <h3>${carta.nombre}</h3>
             <p>${carta.mensaje}</p>
           </span>
@@ -436,6 +469,7 @@ export default class C_Juego {
  
       caja.append(boton);
       this.#dom.tablero.append(caja);
+      this.#cartasTablero.push({ boton, caja, carta });
  
       // Se escucha en toda la casilla (no solo en el botón) para que el clic
       // funcione también sobre las caras en 3D
@@ -458,6 +492,15 @@ export default class C_Juego {
     );
   }
  
+  // La "foto" puede ser un archivo de imagen o un emoji (ideal para peques)
+  #dibujoCarta(carta) {
+    const foto = String(carta.foto ?? "");
+    if (/\.(png|jpe?g|gif|webp|svg)$/i.test(foto)) {
+      return `<img src="img/${foto}" alt="${carta.nombre}" onerror="this.style.display='none'">`;
+    }
+    return `<span class="emoji-carta">${foto}</span>`;
+  }
+ 
   #mostrarCarta(boton) {
     this.#girar(boton, true);
   }
@@ -470,6 +513,12 @@ export default class C_Juego {
   #gestionarClic(boton, carta) {
     if (this.#bloqueado || this.#pausado || this.#juegoTerminado) return;
     if (boton.disabled || boton.classList.contains("volteada")) return;
+ 
+    // Con la carta de fuego activa, el clic quema en vez de voltear
+    if (this.#modoQuemar) {
+      this.#quemar(boton, carta);
+      return;
+    }
  
     this.#mostrarCarta(boton);
  
@@ -505,7 +554,7 @@ export default class C_Juego {
       this.#actualizarMarcadores();
       this.#resetearTurno();
  
-      if (this.#parejasEncontradas === this.#totalParejas) {
+      if (this.#parejasEncontradas + this.#quemadas === this.#totalParejas) {
         this.#finalizarPartida(true);
         return;
       }
@@ -543,7 +592,7 @@ export default class C_Juego {
  
   #iniciarCronometro() {
     this.#intervaloTiempo = setInterval(() => {
-      if (this.#pausado || this.#juegoTerminado) return;
+      if (this.#pausado || this.#juegoTerminado || this.#congelado) return;
  
       this.#tiempoRestante--;
       this.#actualizarMarcadores();
@@ -588,7 +637,7 @@ export default class C_Juego {
     }
  
     if (this.#dom.parejas) {
-      this.#dom.parejas.textContent = `${this.#parejasEncontradas} / ${this.#totalParejas}`;
+      this.#dom.parejas.textContent = `${this.#parejasEncontradas} / ${this.#totalParejas - this.#quemadas}`;
     }
  
     if (this.#dom.puntuacion) {
@@ -596,9 +645,214 @@ export default class C_Juego {
     }
   }
  
+  // ---------- Cartas especiales ----------
+ 
+  // Activa o desactiva los botones según el estado de la partida
+  #refrescarEspeciales() {
+    const { btnQuemar, btnCongelar } = this.#dom;
+    const bloqueadas = this.#preparando || this.#juegoTerminado;
+ 
+    if (btnQuemar) {
+      btnQuemar.disabled = this.#quemaUsada || bloqueadas;
+      btnQuemar.classList.toggle("usada", this.#quemaUsada);
+      btnQuemar.classList.toggle("activa", this.#modoQuemar);
+      const estado = btnQuemar.querySelector(".especial-estado");
+      if (estado) {
+        estado.textContent = this.#quemaUsada
+          ? "Usada"
+          : this.#modoQuemar
+            ? "Elige una carta (Esc cancela)"
+            : "1 uso";
+      }
+    }
+ 
+    if (btnCongelar) {
+      btnCongelar.disabled = this.#hieloUsado || bloqueadas;
+      btnCongelar.classList.toggle("usada", this.#hieloUsado && !this.#congelado);
+      btnCongelar.classList.toggle("activa", this.#congelado);
+    }
+  }
+ 
+  #avisar(texto) {
+    document.querySelector(".aviso-juego")?.remove();
+    const aviso = document.createElement("div");
+    aviso.className = "aviso-juego";
+    aviso.textContent = texto;
+    document.body.append(aviso);
+    setTimeout(() => aviso.remove(), 2200);
+  }
+ 
+  #alternarQuemar() {
+    if (this.#quemaUsada || this.#preparando || this.#juegoTerminado) return;
+ 
+    if (!this.#modoQuemar && (this.#primeraSeleccion || this.#bloqueado)) {
+      this.#avisar("Usa la carta de fuego cuando no haya ninguna carta girada.");
+      return;
+    }
+ 
+    this.#modoQuemar = !this.#modoQuemar;
+    this.#dom.tablero.classList.toggle("modo-quemar", this.#modoQuemar);
+    this.#refrescarEspeciales();
+    if (this.#modoQuemar) this.#avisar("Elige la carta que quieres quemar");
+  }
+ 
+  // Quema la carta elegida y su opuesta: se muestran, arden y salen del juego
+  #quemar(boton, carta) {
+    const elegida = this.#cartasTablero.find((c) => c.boton === boton);
+    const opuesta = this.#cartasTablero.find(
+      (c) =>
+        c.carta.idPareja === carta.idPareja &&
+        c.carta.idPropia !== carta.idPropia,
+    );
+    if (!elegida || !opuesta) return;
+ 
+    const idPartida = this.#idReparto;
+    const objetivos = [elegida, opuesta];
+ 
+    this.#quemaUsada = true;
+    this.#modoQuemar = false;
+    this.#bloqueado = true; // sin clics mientras arden
+    this.#dom.tablero.classList.remove("modo-quemar");
+    this.#refrescarEspeciales();
+ 
+    // 1) Se giran para ver qué cartas se queman
+    objetivos.forEach(({ boton: b }) => {
+      b.disabled = true;
+      this.#girar(b, true);
+    });
+ 
+    // 2) Arden
+    setTimeout(() => {
+      if (idPartida !== this.#idReparto) return;
+      objetivos.forEach(({ caja }) => this.#encender(caja));
+      this.#quemadas++;
+      this.#actualizarMarcadores();
+    }, 700);
+ 
+    // 3) Se libera el tablero y se comprueba si era la última pareja
+    setTimeout(() => {
+      if (idPartida !== this.#idReparto) return;
+      this.#bloqueado = false;
+      if (
+        !this.#juegoTerminado &&
+        this.#parejasEncontradas + this.#quemadas === this.#totalParejas
+      ) {
+        this.#finalizarPartida(true);
+      }
+    }, 2400);
+  }
+ 
+  // Llamas, brasas y carbonizado sobre una casilla
+  #encender(caja) {
+    caja.classList.add("quemada");
+ 
+    const llamas = document.createElement("span");
+    llamas.className = "llamas";
+    llamas.innerHTML = "<i></i><i></i><i></i><i></i><i></i>";
+    caja.append(llamas);
+ 
+    for (let n = 0; n < 28; n++) {
+      const brasa = document.createElement("i");
+      brasa.className = "brasa";
+      brasa.style.setProperty("--x", `${8 + Math.random() * 84}%`);
+      brasa.style.setProperty("--dx", `${Math.random() * 90 - 45}px`);
+      brasa.style.setProperty("--dy", `${-(70 + Math.random() * 140)}px`);
+      brasa.style.setProperty("--d", `${(0.9 + Math.random() * 1.2).toFixed(2)}s`);
+      brasa.style.setProperty("--t", `${(Math.random() * 0.6).toFixed(2)}s`);
+      brasa.style.setProperty("--s", `${(3 + Math.random() * 5).toFixed(1)}px`);
+      caja.append(brasa);
+    }
+  }
+ 
+  // Congela el cronómetro unos segundos
+  #congelarTiempo() {
+    if (
+      this.#hieloUsado ||
+      this.#congelado ||
+      this.#preparando ||
+      this.#juegoTerminado
+    ) {
+      return;
+    }
+ 
+    if (this.#modoQuemar) this.#alternarQuemar();
+ 
+    this.#hieloUsado = true;
+    this.#congelado = true;
+    this.#dom.tablero.classList.add("congelado");
+    const chipTiempo = this.#dom.tiempo?.closest(".hud-item");
+    chipTiempo?.style.setProperty("--hielo", `${this.#DURACION_HIELO}s`);
+    chipTiempo?.classList.add("congelado");
+    this.#efectoHielo(true);
+ 
+    const fin = Date.now() + this.#DURACION_HIELO * 1000;
+    const estado = this.#dom.btnCongelar?.querySelector(".especial-estado");
+    const pintar = () => {
+      const resto = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
+      if (estado) estado.textContent = `Congelado: ${resto} s`;
+    };
+    pintar();
+    this.#refrescarEspeciales();
+ 
+    this.#temporizadorHielo = setInterval(() => {
+      if (Date.now() >= fin) {
+        this.#descongelar();
+        this.#refrescarEspeciales();
+      } else {
+        pintar();
+      }
+    }, 200);
+  }
+ 
+  // Escarcha en toda la pantalla: onda de frío, bordes helados y copos de nieve
+  #efectoHielo(activar) {
+    if (activar) {
+      this.#capaHielo?.remove();
+      const capa = document.createElement("div");
+      capa.className = "escarcha-pantalla";
+      let html = '<span class="escarcha-onda"></span>';
+      for (let n = 0; n < 26; n++) {
+        const x = Math.random() * 100;
+        const tam = 12 + Math.random() * 18;
+        const dur = 4 + Math.random() * 4;
+        const ret = -Math.random() * 6;
+        html += `<i class="copo" style="--x:${x.toFixed(1)}%;--s:${tam.toFixed(0)}px;--d:${dur.toFixed(1)}s;--t:${ret.toFixed(1)}s">❄</i>`;
+      }
+      capa.innerHTML = html;
+      document.body.append(capa);
+      this.#capaHielo = capa;
+      return;
+    }
+ 
+    const capa = this.#capaHielo;
+    if (!capa) return;
+    this.#capaHielo = null;
+    capa.classList.add("derritiendo");
+    setTimeout(() => capa.remove(), 900);
+  }
+ 
+  #descongelar() {
+    clearInterval(this.#temporizadorHielo);
+    this.#temporizadorHielo = null;
+    this.#congelado = false;
+    this.#dom.tablero?.classList.remove("congelado");
+    this.#dom.tiempo?.closest(".hud-item")?.classList.remove("congelado");
+    this.#efectoHielo(false);
+    const estado = this.#dom.btnCongelar?.querySelector(".especial-estado");
+    if (estado) {
+      estado.textContent = this.#hieloUsado
+        ? "Usada"
+        : `1 uso · ${this.#DURACION_HIELO} s`;
+    }
+  }
+ 
   #finalizarPartida(victoria, motivo = "") {
     this.#juegoTerminado = true;
     clearInterval(this.#intervaloTiempo);
+    this.#descongelar();
+    this.#modoQuemar = false;
+    this.#dom.tablero?.classList.remove("modo-quemar");
+    this.#refrescarEspeciales();
  
     if (victoria) {
       const movimientosSobrantes = this.#maxMovimientos - this.#movimientos;
@@ -638,11 +892,11 @@ export default class C_Juego {
           <div><small>Tiempo</small><strong>${tiempo}</strong></div>
         </div>
         <div class="popup-botones">
-          <button type="button" class="btn-jugar" data-accion="volver">
+          <button type="button" class="popup-btn popup-btn-principal" data-accion="volver">
             <span class="material-symbols-outlined">arrow_back</span>
             <span>Volver</span>
           </button>
-          <button type="button" class="btn-como-jugar" data-accion="repetir">
+          <button type="button" class="popup-btn popup-btn-secundario" data-accion="repetir">
             <span class="material-symbols-outlined">refresh</span>
             <span>Jugar de nuevo</span>
           </button>
