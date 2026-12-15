@@ -10,7 +10,7 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
