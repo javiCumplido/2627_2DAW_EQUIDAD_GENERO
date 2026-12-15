@@ -62,8 +62,7 @@ header {
 }
 
 /* Mantiene marcado el botón seleccionado */
-.btn a:hover,
-.btn a.activo {
+.btn a:hover{
   background-color: rgb(134, 95, 240);
   color: white;
 }

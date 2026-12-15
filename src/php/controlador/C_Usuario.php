@@ -17,10 +17,10 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
     }
 
-    public function mostrarRegistrarAdmin()
-    {
-        $this->vista = __DIR__ . "/../vista/v_registroAdmin.php";
-    }
+    // public function mostrarRegistrarAdmin()
+    // {
+    //     $this->vista = __DIR__ . "/../vista/v_registroAdmin.php";
+    // }
 
     public function mostrarAnadirAdmin()
     {
