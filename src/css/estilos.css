@@ -1780,3 +1780,123 @@ header {
   line-height: 1.6;
   color: rgb(178, 172, 203);
 }
+/*Vista del juego Memory Equidad*/
+
+/*Distribución principal del tablero y panel lateral*/
+.perfil-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 25px;
+  align-items: start;
+}
+
+.perfil-col-principal {
+  min-width: 0;
+}
+
+.perfil-col-lateral {
+  min-width: 0;
+}
+
+/*Expositores de tiempo, movimientos y parejas*/
+.expositor-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.expositor-numero {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expositor-numero > span {
+  color: rgb(168, 163, 194);
+  font-size: 13px;
+}
+
+.expositor-numero strong {
+  color: white;
+  font-size: 24px;
+}
+
+/*Panel lateral del juego*/
+.bloque-perfil {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/*Tablero de cartas*/
+.tablero-cartas {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tablero-cartas li {
+  min-width: 0;
+}
+
+/*Adaptación a pantallas medianas*/
+@media (max-width: 900px) {
+  .perfil-cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-col-lateral {
+    width: 100%;
+  }
+}
+
+/*Adaptación a móviles*/
+@media (max-width: 600px) {
+  header {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #Botones {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .acciones-auth {
+    margin-left: auto;
+  }
+
+  .contenedor {
+    margin: 25px auto;
+    padding: 0 15px;
+  }
+
+  .expositor-datos {
+    grid-template-columns: 1fr;
+  }
+
+  .tablero-cartas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cabecera-seccion {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .tarjeta-formulario {
+    padding: 20px;
+  }
+}
