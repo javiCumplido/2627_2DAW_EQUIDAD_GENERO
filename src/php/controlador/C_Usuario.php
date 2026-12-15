@@ -81,12 +81,22 @@
                 $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
 
                 if(!$admin){
-                    $_SESSION["id"] = $usuario["idUsuario"];
-                    $_SESSION["nickname"] = $usuario["nickname"];
-                    $_SESSION["admin"] = false;
-                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-                    $_SESSION["mensaje"] = "Sesión iniciada correctamente";
-                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
+
+                    $datosJugador = $this->modelo->obtenerJugador($usuario["idUsuario"]);
+
+                    if($datosJugador){
+                        $_SESSION["id"] = $usuario["idUsuario"];
+                        $_SESSION["nickname"] = $usuario["nickname"];
+                        $_SESSION["admin"] = false;
+                        $_SESSION["puntuacionTotal"] = $datosJugador["puntuacionTotal"];
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+                        $_SESSION["mensaje"] = "Sesión iniciada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                    }else{
+                        $_SESSION["error"] = "Error al iniciar sesión";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
+                    }  
                 }else{
                     $_SESSION["error"] = "Error al iniciar sesión";
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";

@@ -17,7 +17,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="https://localhost/2%C2%BAdaw/PROYECTO/2627_2DAW_EQUIDAD_GENERO/src/index.php?controlador=C_Sala&metodo=mostrarPerfil2">Inicio</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
@@ -54,7 +54,7 @@
 
                     <div class="perfil-puntos-box">
                         <span class="etiqueta-puntos">PUNTUACIÓN TOTAL</span>
-                        <strong class="valor-puntos"><?php echo (int)($datos['usuario']['puntuacionTotal'] ?? 0); ?> pts</strong>
+                        <strong class="valor-puntos"><?php echo (int)($_SESSION['puntuacionTotal'] ?? 0); ?> pts</strong>
                     </div>
                 </div>
 

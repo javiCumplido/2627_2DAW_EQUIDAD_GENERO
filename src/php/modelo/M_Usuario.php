@@ -150,10 +150,35 @@ class M_Usuario extends Conexion {
             $stmtInsert->execute();
             $stmtInsert->close();
 
+            $stmtDelete = $this->conexion->prepare("DELETE FROM jugador WHERE idUsuario = ?");
+            $stmtDelete->bind_param("i", $idUsuario);
+            $stmtDelete->execute();
+            $stmtDelete->close();
+
             $this->conexion->commit();
             return true;
         } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    public function obtenerJugador($idUsuario){
+        try{
+            $consulta = "SELECT * FROM jugador WHERE idUsuario = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("i", $idUsuario);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            $stmt->close();
+
+            if ($resultado && $resultado->num_rows > 0) {
+                return $resultado->fetch_assoc();
+            }
+            return false;
+
+        }catch(mysqli_sql_exception $e){
             $this->errores($e);
             return false;
         }

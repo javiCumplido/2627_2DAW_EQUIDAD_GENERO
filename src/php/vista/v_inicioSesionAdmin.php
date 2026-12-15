@@ -42,7 +42,7 @@
                     <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
                 </div>
 
-                <input type="submit" class="btn-guardar btn-bloque">Iniciar sesión</input>
+                <input type="submit" class="btn-guardar btn-bloque" value="Iniciar sesión"/>
             </form>
 
             <?php 
