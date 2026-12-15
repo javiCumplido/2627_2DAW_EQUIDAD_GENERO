@@ -94,6 +94,7 @@ export default class C_Juego {
   async iniciarPartida() {
     clearInterval(this.#intervaloTiempo);
     const idReparto = ++this.#idReparto;
+    document.querySelector(".popup-juego")?.remove();
     this.#dom.zona?.querySelector(".mazo-reparto")?.remove();
     if (this.#dom.zona) this.#dom.zona.style.paddingBottom = "";
  
@@ -408,6 +409,9 @@ export default class C_Juego {
   #pintarTablero(mazo) {
     this.#dom.tablero.innerHTML = "";
  
+    // Más columnas cuantas más cartas haya, para que el tablero no crezca en alto
+    this.#dom.tablero.style.setProperty("--columnas", mazo.length <= 12 ? 4 : 5);
+ 
     mazo.forEach((carta) => {
       const caja = document.createElement("li");
       caja.classList.add("por-repartir");
@@ -423,7 +427,7 @@ export default class C_Juego {
             <span class="material-symbols-outlined">help</span>
           </span>
           <span class="cara frente">
-            <img src="img/${carta.foto}" alt="${carta.nombre}">
+            <img src="img/${carta.foto}" alt="${carta.nombre}" onerror="this.style.display='none'">
             <h3>${carta.nombre}</h3>
             <p>${carta.mensaje}</p>
           </span>
@@ -600,19 +604,85 @@ export default class C_Juego {
       const movimientosSobrantes = this.#maxMovimientos - this.#movimientos;
       this.#puntuacion += movimientosSobrantes * 20;
       this.#actualizarMarcadores();
- 
-      setTimeout(() => {
-        alert(
-          `¡Enhorabuena! Has encontrado todas las parejas.\nPuntuación final: ${this.#puntuacion} pts`,
-        );
-      }, 300);
-    } else {
-      setTimeout(() => {
-        alert(
-          `Fin de la partida. ${motivo}\nPuntuación: ${this.#puntuacion} pts`,
-        );
-      }, 300);
     }
+ 
+    // Se espera a que acabe el giro de la última carta antes de mostrar el popup
+    setTimeout(() => this.#mostrarPopup(victoria, motivo), 900);
+  }
+ 
+  #mostrarPopup(victoria, motivo) {
+    document.querySelector(".popup-juego")?.remove();
+ 
+    const config =
+      this.#configNiveles[this.dificultad] || this.#configNiveles[2];
+    const usado = Math.max(0, config.tiempoSegundos - this.#tiempoRestante);
+    const tiempo = `${String(Math.floor(usado / 60)).padStart(2, "0")}:${String(usado % 60).padStart(2, "0")}`;
+ 
+    const popup = document.createElement("div");
+    popup.className = "popup-juego";
+    popup.setAttribute("role", "dialog");
+    popup.setAttribute("aria-modal", "true");
+    popup.innerHTML = `
+      <div class="popup-caja ${victoria ? "popup-victoria" : "popup-derrota"}">
+        ${victoria ? '<div class="confeti">' + this.#confeti() + "</div>" : ""}
+        <span class="material-symbols-outlined popup-icono">
+          ${victoria ? "emoji_events" : "sentiment_dissatisfied"}
+        </span>
+        <h2>${victoria ? "¡Has ganado!" : "Has perdido"}</h2>
+        <p class="popup-mensaje">
+          ${victoria ? "Has encontrado todas las parejas. ¡Enhorabuena!" : motivo || "No has conseguido todas las parejas."}
+        </p>
+        <div class="popup-datos">
+          <div><small>Puntuación</small><strong>${this.#puntuacion} pts</strong></div>
+          <div><small>Movimientos</small><strong>${this.#movimientos} / ${this.#maxMovimientos}</strong></div>
+          <div><small>Tiempo</small><strong>${tiempo}</strong></div>
+        </div>
+        <div class="popup-botones">
+          <button type="button" class="btn-jugar" data-accion="volver">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Volver</span>
+          </button>
+          <button type="button" class="btn-como-jugar" data-accion="repetir">
+            <span class="material-symbols-outlined">refresh</span>
+            <span>Jugar de nuevo</span>
+          </button>
+        </div>
+      </div>
+    `;
+ 
+    popup.querySelector('[data-accion="volver"]').addEventListener("click", () => {
+      this.#volverAtras();
+    });
+    popup.querySelector('[data-accion="repetir"]').addEventListener("click", () => {
+      popup.remove();
+      this.iniciarPartida();
+    });
+ 
+    document.body.append(popup);
+    popup.querySelector('[data-accion="volver"]').focus();
+  }
+ 
+  // Piezas de confeti con posición, color y retardo aleatorios (solo en la victoria)
+  #confeti() {
+    const colores = ["#865ff0", "#19c37d", "#e14141", "#f5c542", "#58b8ff"];
+    return Array.from({ length: 36 }, () => {
+      const izq = Math.random() * 100;
+      const retardo = Math.random() * 0.8;
+      const duracion = 1.8 + Math.random() * 1.4;
+      const color = colores[Math.floor(Math.random() * colores.length)];
+      return `<i style="left:${izq}%;background:${color};animation-delay:${retardo}s;animation-duration:${duracion}s"></i>`;
+    }).join("");
+  }
+ 
+  // Vuelve a la vista anterior; si no hay historial, al panel del usuario
+  #volverAtras() {
+    const mismoSitio = document.referrer.startsWith(window.location.origin);
+    if (mismoSitio && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    const panel = document.querySelector(".juego .btn-atras");
+    window.location.href = panel ? panel.href : "index.php";
   }
 }
  
