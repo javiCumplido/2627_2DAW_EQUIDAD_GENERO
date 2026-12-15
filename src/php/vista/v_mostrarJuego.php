@@ -3,13 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <title>Memory Equidad - Juego</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
+    <!-- Cabecera -->
     <header>
       <div id="Icono">
           <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
@@ -17,6 +15,7 @@
           </a>
       </div>
  
+      <!-- Barra de navegacion -->
       <nav id="Botones">
           <div class="btn">
               <a href="index.php?controlador=C_Usuario&metodo=mostrarHome" class="activo">Inicio</a>
@@ -28,20 +27,21 @@
               <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
           </div>
       </nav>
- 
-        <div class="acciones-auth">
-            <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
-                <span class="avatar-mini">
-                    <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
-                </span>
-                <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
-            </a>
-            <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
-        </div>
+      <div class="acciones-auth">
+          <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
+              <span class="avatar-mini">
+                  <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
+              </span>
+              <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
+          </a>
+          <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
+      </div>
     </header>
  
+    <!-- Linea que separa la cabecera del main -->
     <hr id="Linea-Separadora" />
  
+    <!-- Main -->
     <main class="contenedor juego mesa-juego" data-controlador="<?= $nombreControlador ?>">
       <!-- Barra superior: volver, título y datos de la partida -->
       <div class="mesa-top">
@@ -81,7 +81,7 @@
         </div>
       </div>
  
-      <!-- Escenario: carta de fuego | mesa | carta de hielo -->
+      <!-- Escenario: carta de fuego / carta de hielo -->
       <div class="escenario">
         <div class="poder poder-izq">
           <button type="button" id="btnQuemar" class="carta-especial carta-fuego">
@@ -100,7 +100,7 @@
             </ul>
           </div>
         </section>
- 
+
         <div class="poder poder-der">
           <button type="button" id="btnCongelar" class="carta-especial carta-hielo">
             <span class="material-symbols-outlined especial-icono">ac_unit</span>
@@ -112,6 +112,7 @@
       </div>
     </main>
  
+    <!-- Conexion con javascript -->
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

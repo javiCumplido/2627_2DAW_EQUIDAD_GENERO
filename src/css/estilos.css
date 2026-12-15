@@ -35,7 +35,7 @@ header {
   display: block;
 }
  
-/*Menú central siempre clavado en el centro*/
+/*Menú central siempre en el centro*/
 #Botones {
   position: absolute;
   left: 50%;
@@ -58,13 +58,14 @@ header {
   font-weight: 500;
   transition: 0.2s;
 }
- 
+
+/* Esto es para que al pulsar un boton se quede asignado */
 .btn a:hover,
 .btn a.activo {
   background-color: rgb(134, 95, 240);
   color: white;
 }
- 
+
 /*Perfil y botones de autenticación*/
 #Perfil {
   background-color: rgb(42, 34, 65);
@@ -94,12 +95,12 @@ header {
   font-weight: 600;
   transition: 0.2s;
 }
- 
+
 .btn-auth-login:hover {
   background-color: rgba(63, 52, 94, 0.4);
   border-color: rgb(134, 95, 240);
 }
- 
+
 .btn-auth-registro {
   background-color: rgb(124, 82, 245);
   color: white;
@@ -135,7 +136,7 @@ header {
   align-items: flex-end;
   margin-bottom: 25px;
 }
- 
+
 .migas {
   font-size: 11px;
   letter-spacing: 0.8px;
@@ -202,7 +203,7 @@ header {
   width: 70px;
   color: rgb(185, 179, 212);
 }
- 
+
 .tabla-datos th.col-acciones,
 .tabla-datos td.col-acciones {
   text-align: right;
