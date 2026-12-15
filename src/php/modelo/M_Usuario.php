@@ -135,35 +135,6 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function asignarAdmin($idUsuario) {
-        try {
-            $this->conexion->begin_transaction();
-
-            $stmtUpdate = $this->conexion->prepare("UPDATE usuario SET admin = b'1' WHERE idUsuario = ?");
-            $stmtUpdate->bind_param("i", $idUsuario);
-            $stmtUpdate->execute();
-            $stmtUpdate->close();
-
-            $superAdmin = 0;
-            $stmtInsert = $this->conexion->prepare("INSERT INTO admin (idUsuario, superAdmin) VALUES (?, ?)");
-            $stmtInsert->bind_param("ii", $idUsuario, $superAdmin);
-            $stmtInsert->execute();
-            $stmtInsert->close();
-
-            $stmtDelete = $this->conexion->prepare("DELETE FROM jugador WHERE idUsuario = ?");
-            $stmtDelete->bind_param("i", $idUsuario);
-            $stmtDelete->execute();
-            $stmtDelete->close();
-
-            $this->conexion->commit();
-            return true;
-        } catch (mysqli_sql_exception $e) {
-            $this->conexion->rollback();
-            $this->errores($e);
-            return false;
-        }
-    }
-
     public function obtenerJugador($idUsuario){
         try{
             $consulta = "SELECT * FROM jugador WHERE idUsuario = ?";
@@ -179,6 +150,32 @@ class M_Usuario extends Conexion {
             return false;
 
         }catch(mysqli_sql_exception $e){
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    public function crearAdmin($nickname, $password) {
+        try {
+            $this->conexion->begin_transaction();
+
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (nickname, pw, admin) VALUES (?, ?, b'1')");
+            $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
+            $stmtUsuario->execute();
+            $idUsuario = $this->conexion->insert_id;
+            $stmtUsuario->close();
+
+            $stmtAdmin = $this->conexion->prepare("INSERT INTO admin (idUsuario, superAdmin) VALUES (?, 0)");
+            $stmtAdmin->bind_param("i", $idUsuario);
+            $stmtAdmin->execute();
+            $stmtAdmin->close();
+
+            $this->conexion->commit();
+            return $idUsuario;
+        } catch (mysqli_sql_exception $e) {
+            $this->conexion->rollback();
             $this->errores($e);
             return false;
         }

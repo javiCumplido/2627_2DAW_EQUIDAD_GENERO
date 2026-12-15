@@ -22,6 +22,11 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_registroAdmin.php";
     }
 
+    public function mostrarAnadirAdmin()
+    {
+        $this->vista = __DIR__ . "/../vista/v_anadirAdmin.php";
+    }
+
     public function mostrarInicioSesionJugador()
     {
         $this->vista = __DIR__ . "/../vista/v_inicioSesionJugador.php";
@@ -193,30 +198,35 @@ class C_Usuario
         }
     }
 
-    function hacerAdmin()
-    {
+    function crearAdmin(){
+        if(isset($_POST["nickname"]) && isset($_POST["password"])){
+            $nickname = trim($_POST['nickname']);
+            $password = trim($_POST['password']);
 
-        if (isset($_GET['id'])) {
-            $idUsuario = $_GET['id'];
-
-            if ($idUsuario != "") {
+            if($nickname != "" && $password != ""){
                 $modelo = new M_Usuario();
-                $resultado = $modelo->asignarAdmin($idUsuario);
+                $resultado = $modelo->crearAdmin($nickname, $password);
 
-                if ($resultado) {
-                    echo "Usuario asignado como admin correctamente";
+                if($resultado){
+                    echo "Administrador añadido correctamente";
                     echo "<br/>";
                     echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
-                } else {
+                }else{
+                    echo "Error al añadir admin";
                     echo "<br/>";
                     echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
-                }
-            } else {
-                echo "No se ha introducido ningun dato";
+                }                     
+            }else{
+                echo "Error al añadir admin";
                 echo "<br/>";
                 echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
-            }
+            }   
+        }else{
+            echo "Error al añadir admin";
+            echo "<br/>";
+            echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
         }
     }
+
 }
 

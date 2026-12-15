@@ -55,6 +55,8 @@
                     <p class="migas">DASHBOARD / USUARIOS / GESTIÓN DE USUARIOS</p>
                     <h1>Usuarios</h1>
                 </div>
+
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirAdmin" class="btn-nuevo">+ Añadir Admin</a>
             </div>
 
             <!-- Tarjeta principal de la tabla -->
@@ -66,7 +68,7 @@
                             <th class="col-id">ID</th>
                             <th>Nickname</th>
                             <th>Admin</th>
-                            <th class="col-acciones" colspan="2">Acciones</th>
+                            <th class="col-acciones" colspan="1">Acciones</th>
                         </tr>
                     </thead>
 
@@ -84,7 +86,6 @@
                                     }
                                     echo "<td class='col-acciones'>";
                                         echo "<div class='grupo-acciones'>";
-                                            echo "<a href='index.php?controlador=C_Usuario&metodo=hacerAdmin&id=".$fila['idUsuario']."' class='accion-btn editar'>Hacer admin</a>";
                                             echo "<a href='index.php?controlador=C_Usuario&metodo=borrarUsuario&id=".$fila['idUsuario']."' class='accion-btn borrar'>Borrar</a>";  
                                         echo "</div>";
                                     echo "</td>";
