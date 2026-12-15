@@ -17,7 +17,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome" class="activo">Inicio</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="activo">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>

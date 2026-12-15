@@ -13,7 +13,7 @@
         <header>
             <!-- Icono -->
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
+                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
@@ -21,7 +21,7 @@
             <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadisticas</a>
