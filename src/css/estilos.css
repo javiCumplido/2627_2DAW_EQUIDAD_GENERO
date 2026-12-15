@@ -2841,3 +2841,187 @@ header {
     opacity: 0;
   }
 }
+
+/*Vista configuración del perfil por cuadrantes*/
+.cfg-wrapper {
+  max-width: 1050px;
+  margin: 40px auto 80px auto;
+}
+
+.cfg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 26px;
+}
+
+.cfg-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+}
+
+.cfg-alerta {
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.cfg-alerta.exito {
+  background-color: rgba(25, 195, 125, 0.15);
+  border: 1px solid rgba(25, 195, 125, 0.45);
+  color: rgb(46, 213, 144);
+}
+
+.cfg-alerta.error {
+  background-color: rgba(225, 65, 65, 0.15);
+  border: 1px solid rgba(225, 65, 65, 0.45);
+  color: rgb(245, 100, 100);
+}
+
+.cfg-cuadrantes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.cfg-cuadrante {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 16px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cfg-cuadrante-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgb(52, 43, 80);
+}
+
+.cfg-cuadrante-top h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+.cfg-cuadrante-top span {
+  font-size: 12px;
+  color: rgb(156, 149, 184);
+}
+
+.cfg-avatar-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.cfg-avatar {
+  overflow: hidden;
+}
+
+.cfg-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cfg-avatar-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cfg-avatar-acciones small {
+  font-size: 12.5px;
+  color: rgb(156, 149, 184);
+  line-height: 1.4;
+}
+
+.cfg-btn-archivo {
+  display: inline-block;
+  background-color: rgb(44, 36, 68);
+  border: 1px solid rgb(134, 95, 240);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cfg-btn-archivo:hover {
+  background-color: rgb(124, 82, 245);
+}
+
+.cfg-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.cfg-campos .campo-formulario {
+  margin-bottom: 0;
+}
+
+.cfg-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+
+.cfg-opcion {
+  background-color: rgb(29, 23, 46);
+  border: 1px solid rgb(46, 38, 62);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgb(220, 214, 242);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cfg-opcion:hover {
+  border-color: rgb(134, 95, 240);
+}
+
+.cfg-opcion input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(25, 195, 125);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cfg-cuadrante-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid rgb(52, 43, 80);
+}
+
+.cfg-cuadrante-footer .accion-btn.borrar {
+  padding: 10px 16px;
+  font-size: 13px;
+}

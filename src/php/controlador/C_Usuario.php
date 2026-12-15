@@ -39,6 +39,10 @@
             $this->vista = __DIR__ . "/../vista/v_home.php";
         }
 
+        public function configurarPerfil(){
+            $this->vista = __DIR__ . "/../vista/v_configurarPerfil.php";
+        }
+
         public function mostrarHomeUsuario(){
             $this->vista = __DIR__ . "/../vista/v_homeUsuario.php";
         }
@@ -124,6 +128,7 @@
 
         public function cerrarSesion(){
             session_destroy();
+            $this->vista=__DIR__."/../vista/v_cerrarSesion.php";
         }
 
         function listarUsuarios(){
