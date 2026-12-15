@@ -150,6 +150,11 @@ class M_Usuario extends Conexion {
             $stmtInsert->execute();
             $stmtInsert->close();
 
+            $stmtDelete = $this->conexion->prepare("DELETE FROM jugador WHERE idUsuario = ?");
+            $stmtDelete->bind_param("i", $idUsuario);
+            $stmtDelete->execute();
+            $stmtDelete->close();
+
             $this->conexion->commit();
             return true;
         } catch (mysqli_sql_exception $e) {
