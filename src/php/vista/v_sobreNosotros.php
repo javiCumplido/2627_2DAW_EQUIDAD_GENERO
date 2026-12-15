@@ -16,14 +16,14 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
+                <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
@@ -53,74 +53,133 @@
 
         <hr id="Linea-Separadora">
 
-        <main class="contenedor">
-            <section class="nosotros-minimal-hero">
-                <span class="etiqueta-minimal">PROYECTO DE CLASE · 1º DAW</span>
-                <h1>Cuatro mentes, mucho código y una idea clara: <span class="texto-morado">aprender jugando.</span></h1>
-                <p class="nosotros-minimal-lead">
-                    Memory Equidad nació entre apuntes de bases de datos, café y líneas de PHP. Queríamos convertir el clásico juego de parejas en una herramienta rápida, visual y competitiva para descubrir referentes reales de la igualdad de género.
-                </p>
-
-                <div class="nosotros-pildoras">
-                    <span>⚡ Partidas rápidas con PIN</span>
-                    <span>🧠 Memoria + Cultura</span>
-                    <span>💻 Hecho desde cero en 1º DAW</span>
+        <main class="about-wrap">
+            <?php // BLOQUE SUPERIOR: Manifiesto + Historia ?>
+            <section class="about-hero">
+                <div class="about-hero-izq">
+                    <span class="about-kicker">1º DAW · PROYECTO EDUCATIVO</span>
+                    <h1>Hacemos que aprender sobre <span class="about-highlight">igualdad</span> enganche.</h1>
+                    <p class="about-desc">
+                        Somos cuatro compañeros de <strong>1º de Desarrollo de Aplicaciones Web</strong>. Cambiamos las presentaciones interminables de clase por un memory competitivo con salas en tiempo real, rankings y referentes reales que hicieron historia.
+                    </p>
+                    <div class="about-botones">
+                        <a href="index.php?controlador=C_Sala&metodo=<?php echo $logueado ? 'mostrarUnirseSala' : 'mostrarRegistrarJugador'; ?>" class="btn-jugar">
+                            <span class="triangulo-play">▶</span> Probar el juego
+                        </a>
+                        <a href="#equipo" class="about-btn-sec">Conocer al equipo ↓</a>
+                    </div>
                 </div>
+
+                <aside class="about-hero-der">
+                    <div class="about-quote-card">
+                        <div class="about-quote-top">
+                            <span class="about-dot verde"></span>
+                            <span class="about-dot morado"></span>
+                            <span class="about-dot tenue"></span>
+                            <span class="about-file-name">proyecto_daw.php</span>
+                        </div>
+                        <p class="about-quote-texto">
+                            "Queríamos construir algo de lo que sentirnos orgullosos al enseñarlo en clase: una web rápida, oscura, sin plantillas copiadas y con el toque de cada uno."
+                        </p>
+                        <div class="about-stats-mini">
+                            <div>
+                                <strong>4</strong>
+                                <span>Creadores</span>
+                            </div>
+                            <div>
+                                <strong>PHP + SQL</strong>
+                                <span>Arquitectura MVC</span>
+                            </div>
+                            <div>
+                                <strong>100%</strong>
+                                <span>Hecho en clase</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
             </section>
 
-            <section class="nosotros-minimal-equipo">
-                <div class="nosotros-equipo-header">
-                    <h2>El equipo detrás de la pantalla</h2>
-                    <span class="badge-curso">Promoción 1º DAW</span>
+            <?php // BLOQUE INFERIOR: 4 Fichas de creador con banner superior y avatar flotante ?>
+            <section id="equipo" class="about-equipo">
+                <div class="about-equipo-titulo">
+                    <span class="about-kicker">EL EQUIPO</span>
+                    <h2>Cuatro formas de ser, un mismo código</h2>
                 </div>
 
-                <div class="grid-equipo-minimal">
-                    <article class="card-dev">
-                        <div class="dev-top">
-                            <span class="dev-inicial">A</span>
-                            <span class="dev-num">01</span>
+                <div class="about-cards-grid">
+                    <?php // ANGELO ?>
+                    <article class="creator-card">
+                        <div class="creator-banner banner-morado">
+                            <span class="creator-badge">DEV #01</span>
                         </div>
-                        <h3>Angelo</h3>
-                        <p class="dev-tag">Backend &amp; Arquitectura</p>
-                        <p class="dev-frase">"Si compila a la primera, desconfía."</p>
+                        <div class="creator-avatar avatar-morado">A</div>
+                        <div class="creator-body">
+                            <h3>Angelo</h3>
+                            <span class="creator-role">Perseverante · Empático · Emprendedor</span>
+                            <p>
+                                El que siempre trae una idea nueva bajo el brazo y no suelta el teclado hasta verla funcionando. Si algo falla a última hora, ahí sigue insistiendo línea por línea sin rendirse, pero pendiente siempre de que todo el grupo vaya a una.
+                            </p>
+                            <div class="creator-footer">
+                                <span>💬 "Si se puede imaginar, se puede programar."</span>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="card-dev">
-                        <div class="dev-top">
-                            <span class="dev-inicial">M</span>
-                            <span class="dev-num">02</span>
+                    <?php // IVÁN ?>
+                    <article class="creator-card">
+                        <div class="creator-banner banner-verde">
+                            <span class="creator-badge">DEV #02</span>
                         </div>
-                        <h3>Manuel</h3>
-                        <p class="dev-tag">Lógica &amp; Flujos</p>
-                        <p class="dev-frase">"Un `var_dump` a tiempo salva una entrega."</p>
+                        <div class="creator-avatar avatar-verde">I</div>
+                        <div class="creator-body">
+                            <h3>Iván</h3>
+                            <span class="creator-role">Impulsivo · Egocéntrico · Empático</span>
+                        <p>
+                            Primero lanza el código y luego pregunta qué ha pasado. Se viene arriba cuando le sale algo a la primera (y le encanta recordarlo), pero tiene un corazón enorme: en cuanto ve a un compañero atascado, deja lo suyo al instante para ayudar.
+                        </p>
+                            <div class="creator-footer">
+                                <span>💬 "Tranquilo, que esto te lo arreglo yo en dos minutos."</span>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="card-dev">
-                        <div class="dev-top">
-                            <span class="dev-inicial">I</span>
-                            <span class="dev-num">03</span>
+                    <?php // JAVIER ?>
+                    <article class="creator-card">
+                        <div class="creator-banner banner-morado">
+                            <span class="creator-badge">DEV #03</span>
                         </div>
-                        <h3>Iván</h3>
-                        <p class="dev-tag">Base de Datos &amp; Juego</p>
-                        <p class="dev-frase">"Sin `WHERE` en el `DELETE` no hay paraíso."</p>
+                        <div class="creator-avatar avatar-morado">J</div>
+                        <div class="creator-body">
+                            <h3>Javier</h3>
+                            <span class="creator-role">Soñador · Perfeccionista · A su bola</span>
+                            <p>
+                                Tiene la cabeza llena de ideas gigantes y no da una pantalla por buena hasta que el último detalle esté cuadrado al milímetro. A veces se pierde en su propio mundo, y cuando vuelve trae justo el toque visual que le faltaba a la página.
+                            </p>
+                            <div class="creator-footer">
+                                <span>💬 "Espera, que ese borde está dos píxeles movido."</span>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="card-dev">
-                        <div class="dev-top">
-                            <span class="dev-inicial">J</span>
-                            <span class="dev-num">04</span>
+                    <?php // MANUEL ?>
+                    <article class="creator-card">
+                        <div class="creator-banner banner-verde">
+                            <span class="creator-badge">DEV #04</span>
                         </div>
-                        <h3>Javier</h3>
-                        <p class="dev-tag">Interfaz &amp; Detalle</p>
-                        <p class="dev-frase">"Un píxel movido y ya no duermo tranquilo."</p>
+                        <div class="creator-avatar avatar-verde">M</div>
+                        <div class="creator-body">
+                            <h3>Manuel</h3>
+                            <span class="creator-role">Tranquilo · Constante · Resolutivo</span>
+                            <p>
+                                El cable a tierra cuando el resto nos aceleramos. Va paso a paso poniendo orden en el caos, revisando cada pantalla con paciencia y asegurándose de que todo encaje fino antes de dar la entrega por cerrada.
+                            </p>
+                            <div class="creator-footer">
+                                <span>💬 "Paso a paso, que así no rompe nada."</span>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
-
-            <div class="nosotros-minimal-footer">
-                <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>" class="btn-volver">← Volver al inicio</a>
-                <a href="index.php?controlador=C_Sala&metodo=<?php echo $logueado ? 'mostrarUnirseSala' : 'mostrarRegistrarJugador'; ?>" class="btn-jugar">Probar el juego</a>
-            </div>
         </main>
     </body>
 </html>
