@@ -13,7 +13,7 @@
         <!-- Cabecera -->
         <header>
             <div id="Icono">
-                <a href=""><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
             <nav id="Botones">

@@ -1,7 +1,5 @@
 <?php
 
-    session_start();
-
     require_once __DIR__."/../modelo/M_Usuario.php";
 
     Class C_Usuario{
@@ -11,7 +9,6 @@
         public function __construct(){
             $this->modelo = new M_Usuario();
         }
-
 
         public function mostrarInicioSesionAdmin(){
             $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
@@ -38,9 +35,12 @@
             $this->vista = __DIR__ . "/../vista/v_estadisticas.php";
         }
 
-
         public function mostrarHome(){
             $this->vista = __DIR__ . "/../vista/v_home.php";
+        }
+
+        public function mostrarHomeUsuario(){
+            $this->vista = __DIR__ . "/../vista/v_homeUsuario.php";
         }
 
         public function registrar(){
@@ -48,7 +48,12 @@
             $password = $_POST["password"];
             $repetir = $_POST["repetir"];
             if($password == $repetir){
-                if($this->modelo->registrar($nickname, $password)){
+                $idNuevo = $this->modelo->registrar($nickname, $password);
+                if($idNuevo){
+                    $_SESSION["id"] = $idNuevo;
+                    $_SESSION["nickname"] = $nickname;
+                    $_SESSION["admin"] = false;
+                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
                     $_SESSION["mensaje"] = "Usuario registrado con éxito";
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{
@@ -62,10 +67,6 @@
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }   
         }
-        
-        //PARA MOSTRAR EL NICKNAME EN EL HEADER:
-        //Pon session_start(); en la primera linea de la vista (NECESITAS ABRIR Y CERRA EL <?php antes)
-        //Donde quieres poner el nombre, haz un echo $_SESSION["nickname"] (ABRE EL PHP OTRA VEZ)
 
         public function iniciarSesion(){
             $nickname = $_POST["nickname"];
@@ -73,12 +74,13 @@
             $usuario = $this->modelo->buscarUsuario($nickname);
 
             if($usuario && password_verify($password, $usuario["pw"])){
-                 //La variable admin es un booleano, no un objeto; solo sirve para comprobar si está en la tabla
                 $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
 
                 if(!$admin){
                     $_SESSION["id"] = $usuario["idUsuario"];
                     $_SESSION["nickname"] = $usuario["nickname"];
+                    $_SESSION["admin"] = false;
+                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
                     $_SESSION["mensaje"] = "Sesión iniciada correctamente";
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{
@@ -99,13 +101,13 @@
             $usuario = $this->modelo->buscarUsuario($nickname);
 
             if($usuario && password_verify($password, $usuario["pw"])){
-
-                //La variable admin es un booleano, no un objeto; solo sirve para comprobar si está en la tabla
                 $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
 
                 if($admin){
                     $_SESSION["id"] = $usuario["idUsuario"];
                     $_SESSION["nickname"] = $usuario["nickname"];
+                    $_SESSION["admin"] = true;
+                    $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
                     $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
                 }else{

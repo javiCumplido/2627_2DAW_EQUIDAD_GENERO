@@ -29,6 +29,26 @@
             ];
         }
 
+        public function mostrarPerfil() {
+            $this->vista = __DIR__ . "/../vista/v_perfil.php";
+
+            return [];
+        }
+
+        public function mostrarPerfil2() {
+            $this->vista = __DIR__ . "/../vista/v_homeUsuario.php";
+
+            return [];
+        }
+
+        public function mostrarJuegoTemporal(){
+
+            $this->vista = __DIR__ . "/../vista/juego.html";
+
+            return [];
+
+        }
+
         public function seleccionarCartas() {
             if (!isset($_POST['idDificultad']) || !isset($_POST['idCategoria']) || empty($_POST['idDificultad']) || empty($_POST['idCategoria'])) {
                 echo "Debes seleccionar una dificultad y una categoría.";

@@ -1,5 +1,3 @@
-<?php session_start(); ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -38,7 +36,7 @@
             <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
-                    <?php echo $_SESSION["nickname"]; ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
             </div>
         </header>
