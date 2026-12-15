@@ -12,31 +12,32 @@
   <body>
     <header>
       <div id="Icono">
-        <a href="inicio-usuario.html">
-          <img
-            src="img/logo-memory-equidad.png"
-            alt="Logotipo de Memory Equidad"
-          />
-        </a>
+          <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
+              <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+          </a>
       </div>
 
       <nav id="Botones">
-        <div class="btn"><a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">Inicio</a></div>
-        <div class="btn"><a href="estadisticas.html">Estadísticas</a></div>
-        <div class="btn"><a href="historial.html">Historial</a></div>
-        <div class="btn"><a href="categorias.html">Categorías</a></div>
+          <div class="btn">
+              <a href="index.php?controlador=C_Usuario&metodo=mostrarHome" class="activo">Inicio</a>
+          </div>
+          <div class="btn">
+              <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
+          </div>
+          <div class="btn">
+              <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
+          </div>
       </nav>
 
-      <div class="acciones-auth">
-        <a href="perfil.html" id="Perfil" class="enlace-perfil-header">
-          <span class="avatar-mini">I</span>
-          <span>Ivanchi</span>
-        </a>
-        <a href="ajustes.html" class="btn-ajustes-header" title="Ajustes">
-          <span class="material-symbols-outlined">settings</span>
-        </a>
-        <a href="index.html" class="btn-auth-login">Cerrar sesión</a>
-      </div>
+        <div class="acciones-auth">
+            <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
+                <span class="avatar-mini">
+                    <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
+                </span>
+                <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
+            </a>
+            <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
+        </div>
     </header>
 
     <hr id="Linea-Separadora" />
