@@ -573,9 +573,15 @@ header {
  
 .ilustracion img {
   width: 100%;
-  max-width: 680px;
+  max-width: 780px; /* Aumentamos el tamaño máximo (antes era 680px) */
   height: auto;
   display: block;
+  /* Aumenta el tamaño un 20% y lo gira 40 grados hacia la derecha */
+  transform: scale(1.2) rotate(40deg);
+  -webkit-mask-image: radial-gradient(ellipse 68% 65% at 50% 48%, black 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 65% at 50% 48%, black 55%, transparent 100%);
+  mix-blend-mode: lighten;
+  filter: contrast(1.08);
 }
  
 /* Inicio de sesión y registro */

@@ -82,7 +82,7 @@
             </div>
 
             <div class="ilustracion">
-                <img src="img/portada.png" alt="Cartas Memory Equidad">
+                <img src="img/gif.gif" alt="Cartas Memory Equidad">
             </div>
         </section>
 
