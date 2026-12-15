@@ -1768,288 +1768,118 @@ header {
 }
  
 /* Sección sobre nosotros */
-.about-wrap {
-  max-width: 1180px;
-  margin: 48px auto 85px auto;
-  padding: 0 24px;
+.sobre-simple {
+  max-width: 780px;
+  margin: 55px auto 80px;
+  padding: 0 20px;
 }
 
-/* Bloque principal de presentación del proyecto */
-.about-hero {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 44px;
-  align-items: center;
-  margin-bottom: 72px;
+.sobre-intro {
+  text-align: center;
+  margin-bottom: 55px;
 }
 
-.about-kicker {
+.sobre-etiqueta {
   display: inline-block;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   color: rgb(46, 213, 144);
-  background-color: rgba(25, 195, 125, 0.1);
-  border: 1px solid rgba(25, 195, 125, 0.32);
-  padding: 5px 14px;
-  border-radius: 99px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
-.about-hero-izq h1 {
-  font-size: 46px;
+.sobre-intro h1 {
+  font-size: 38px;
   font-weight: 900;
-  line-height: 1.1;
   color: white;
-  margin: 0 0 20px 0;
-  letter-spacing: -0.8px;
+  margin: 0 0 16px;
 }
 
-.about-highlight {
+.sobre-morado {
   color: rgb(148, 108, 245);
-  border-bottom: 4px solid rgb(124, 82, 245);
-  padding-bottom: 2px;
 }
 
-.about-desc {
-  font-size: 16.5px;
-  line-height: 1.65;
+.sobre-intro p {
+  font-size: 16px;
+  line-height: 1.6;
   color: rgb(178, 172, 203);
-  margin: 0 0 30px 0;
+  margin: 0 0 26px;
 }
 
-.about-desc strong {
-  color: white;
-}
-
-.about-botones {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.about-botones .btn-jugar {
+.sobre-acciones .btn-jugar {
   padding: 14px 26px;
   font-size: 15px;
 }
 
-.about-btn-sec {
-  display: inline-flex;
-  align-items: center;
-  background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(63, 52, 94);
-  color: rgb(220, 214, 242);
-  text-decoration: none;
-  padding: 14px 22px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.about-btn-sec:hover {
-  border-color: rgb(134, 95, 240);
+.sobre-equipo h2 {
+  font-size: 22px;
   color: white;
+  margin: 0 0 18px;
 }
 
-.about-quote-card {
-  background-color: rgb(25, 20, 41);
-  border: 1px solid rgb(58, 48, 88);
-  border-radius: 16px;
-  padding: 24px 26px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-
-.about-quote-top {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid rgb(46, 38, 62);
-}
-
-.about-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.about-dot.verde {
-  background-color: rgb(25, 195, 125);
-}
-
-.about-dot.morado {
-  background-color: rgb(148, 108, 245);
-}
-
-.about-dot.tenue {
-  background-color: rgb(75, 65, 102);
-}
-
-.about-file-name {
-  margin-left: auto;
-  font-size: 12px;
-  color: rgb(142, 134, 173);
-  font-family: monospace;
-}
-
-.about-quote-texto {
-  margin: 0 0 22px 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: rgb(220, 214, 242);
-  font-style: italic;
-}
-
-.about-stats-mini {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 12px;
-  padding: 14px 12px;
-  text-align: center;
-}
-
-.about-stats-mini strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  color: white;
-  margin-bottom: 2px;
-}
-
-.about-stats-mini span {
-  font-size: 11px;
-  color: rgb(156, 149, 184);
-}
-
-/* Sección que presenta al equipo */
-.about-equipo {
-  scroll-margin-top: 30px;
-}
-
-.about-equipo-titulo {
-  margin-bottom: 28px;
-}
-
-.about-equipo-titulo h2 {
-  margin: 0;
-  font-size: 32px;
-  font-weight: 900;
-  color: white;
-}
-
-/* Cuadrícula de tarjetas de los integrantes */
-.about-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-/* Tarjeta individual de cada integrante */
-.creator-card {
-  background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 16px;
-  overflow: hidden;
+.equipo-lista {
   display: flex;
   flex-direction: column;
-  transition: 0.25s;
+  gap: 14px;
 }
 
-.creator-card:hover {
-  border-color: rgb(134, 95, 240);
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-}
-
-.creator-banner {
-  height: 76px;
-  padding: 12px 16px;
+.equipo-fila {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 12px;
+  padding: 18px 20px;
   display: flex;
-  justify-content: flex-end;
   align-items: flex-start;
+  gap: 16px;
 }
 
-.banner-morado {
-  background: linear-gradient(135deg, rgb(85, 52, 185), rgb(134, 95, 240));
-}
-
-.banner-verde {
-  background: linear-gradient(135deg, rgb(16, 128, 82), rgb(25, 195, 125));
-}
-
-.creator-badge {
-  background-color: rgba(25, 20, 41, 0.75);
-  color: white;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 4px 10px;
-  border-radius: 99px;
-}
-
-.creator-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
-  margin: -32px 0 0 22px;
-  border: 4px solid rgb(35, 28, 56);
+.equipo-letra {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 900;
   color: white;
+  flex-shrink: 0;
 }
 
-.avatar-morado {
-  background-color: rgb(124, 82, 245);
-}
+.equipo-letra.morado { background-color: rgb(124, 82, 245); }
+.equipo-letra.verde { background-color: rgb(25, 195, 125); }
 
-.avatar-verde {
-  background-color: rgb(25, 195, 125);
-}
-
-.creator-body {
-  padding: 14px 22px 22px 22px;
+.equipo-cabecera {
   display: flex;
-  flex-direction: column;
-  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
-.creator-body h3 {
-  margin: 0 0 4px 0;
-  font-size: 22px;
-  font-weight: 800;
+.equipo-cabecera h3 {
+  margin: 0;
+  font-size: 18px;
   color: white;
 }
 
-.creator-role {
-  display: block;
+.equipo-cabecera span {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgb(148, 108, 245);
-  margin-bottom: 14px;
 }
 
-.creator-body p {
-  margin: 0 0 18px 0;
-  font-size: 13.5px;
-  line-height: 1.6;
+.equipo-info p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
   color: rgb(178, 172, 203);
-  flex: 1;
 }
 
-.creator-footer {
-  padding-top: 12px;
-  border-top: 1px solid rgb(46, 38, 62);
+.equipo-info small {
   font-size: 12px;
   font-style: italic;
-  color: rgb(156, 149, 184);
+  color: rgb(142, 134, 173);
 }
 /* Estilos de la partida de Memory Equidad */
  
