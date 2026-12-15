@@ -63,7 +63,7 @@
                             <div class="icono-modo">👤</div>
                             <h3>Un Jugador</h3>
                             <p>Supera niveles y aprende a tu propio ritmo.</p>
-                            <a href="index.php?controlador=C_Sala&metodo=mostrarJuegoTemporal" class="btn-modo-verde">Jugar</a>
+                            <a href="index.php?controlador=C_Juego&metodo=inicio" class="btn-modo-verde">Jugar</a>
                         </div>
 
                         <?php // Tarjeta 2: Multijugador ?>

@@ -2,7 +2,7 @@ import { M_Cartas } from "../modelos/M_Cartas.js";
 
 export default class C_Juego {
   dificultad = 1;
-  categoria = 69;
+  categoria = 76; // Cambiado de 69 a 76 (Corresponsabilidad) para que coincida con tu BD
 
   // Configuración por nivel de dificultad
   #configNiveles = {
@@ -51,21 +51,26 @@ export default class C_Juego {
     this.#registrarEventosBotones();
     this.iniciarPartida();
   }
+
   #cachearDOM() {
     const indicadores = document.querySelectorAll(
-      ".juego section > div:nth-child(2) strong",
+      ".juego .expositor-datos strong",
     );
     this.#dom = {
       etiquetaDificultad: document.querySelector(
-        ".juego section > div:nth-child(1) div span:first-child",
+        ".juego .fila-info-cuenta span:first-child",
       ),
       tiempo: indicadores[0],
       movimientos: indicadores[1],
       parejas: indicadores[2],
-      tablero: document.querySelector(".juego section ul"),
-      btnReiniciar: document.querySelector(".juego section .boton-verde"),
-      btnPausar: document.querySelector(".juego section .boton-morado"),
-      puntuacion: document.querySelector(".juego aside > div strong"),
+      tablero: document.querySelector(".juego .tablero-cartas"),
+      btnReiniciar: document.querySelector(
+        ".juego .botones-formulario .btn-jugar",
+      ),
+      btnPausar: document.querySelector(
+        ".juego .botones-formulario .btn-como-jugar",
+      ),
+      puntuacion: document.querySelector(".juego .valor-puntos"),
     };
   }
 
@@ -80,16 +85,13 @@ export default class C_Juego {
   }
 
   async iniciarPartida() {
-    // Detener cronómetro previo si existía
     clearInterval(this.#intervaloTiempo);
 
-    // Cargar configuración según this.dificultad
     const config =
       this.#configNiveles[this.dificultad] || this.#configNiveles[2];
     this.#maxMovimientos = config.maxMovimientos;
     this.#tiempoRestante = config.tiempoSegundos;
 
-    // Resetear estados
     this.#primeraSeleccion = null;
     this.#segundaSeleccion = null;
     this.#bloqueado = false;
@@ -99,7 +101,6 @@ export default class C_Juego {
     this.#parejasEncontradas = 0;
     this.#puntuacion = 0;
 
-    // Restaurar apariencia del botón de pausa por si se reinició estando pausado
     if (this.#dom.btnPausar) {
       this.#dom.btnPausar.innerHTML = `
         <span class="material-symbols-outlined">pause</span>
@@ -108,16 +109,14 @@ export default class C_Juego {
     }
 
     if (this.#dom.etiquetaDificultad) {
-      this.#dom.etiquetaDificultad.textContent = `Dificultad: ${config.etiqueta}`;
+      this.#dom.etiquetaDificultad.innerHTML = `Dificultad: <strong>${config.etiqueta}</strong>`;
     }
 
-    // Traer cartas del modelo solo la primera vez (en reinicios reutilizamos)
     if (this.#filasOriginales.length === 0) {
       const modeloCartas = new M_Cartas();
       this.#filasOriginales = await modeloCartas.cartaCategoria(this.categoria);
     }
 
-    // Barajar filas y quedarnos con el número de parejas del nivel
     const filasSeleccionadas = this.#barajar(this.#filasOriginales).slice(
       0,
       config.parejas,
@@ -171,6 +170,7 @@ export default class C_Juego {
     mazo.forEach((carta) => {
       const caja = document.createElement("li");
       const boton = document.createElement("button");
+      boton.type = "button";
       boton.classList.add("reverso");
 
       const reverso = document.createElement("span");
@@ -191,7 +191,7 @@ export default class C_Juego {
     boton.classList.remove("reverso");
     boton.classList.add(carta.tipo);
     boton.innerHTML = `
-      <img src="./img/${carta.foto}" alt="${carta.nombre}">
+      <img src="img/${carta.foto}" alt="${carta.nombre}">
       <h3>${carta.nombre}</h3>
       <p>${carta.mensaje}</p>
     `;
@@ -235,18 +235,15 @@ export default class C_Juego {
       btn2.disabled = true;
 
       this.#parejasEncontradas++;
-      // +100 pts base por pareja + bonus por tiempo restante
       this.#puntuacion += 100 + Math.floor(this.#tiempoRestante / 10) * 5;
       this.#actualizarMarcadores();
       this.#resetearTurno();
 
-      // Comprobar victoria
       if (this.#parejasEncontradas === this.#totalParejas) {
         this.#finalizarPartida(true);
         return;
       }
     } else {
-      // Penalización leve por fallo (mínimo 0 pts)
       this.#puntuacion = Math.max(0, this.#puntuacion - 15);
       this.#actualizarMarcadores();
 
@@ -335,7 +332,6 @@ export default class C_Juego {
     clearInterval(this.#intervaloTiempo);
 
     if (victoria) {
-      // Bonus final por movimientos sobrantes
       const movimientosSobrantes = this.#maxMovimientos - this.#movimientos;
       this.#puntuacion += movimientosSobrantes * 20;
       this.#actualizarMarcadores();
