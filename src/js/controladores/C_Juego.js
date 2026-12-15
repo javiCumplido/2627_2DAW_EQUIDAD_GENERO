@@ -1,9 +1,9 @@
 import { M_Cartas } from "../modelos/M_Cartas.js";
- 
+
 export default class C_Juego {
   dificultad = 1;
   categoria = 76; // Cambiado de 69 a 76 (Corresponsabilidad) para que coincida con tu BD
- 
+  
   // Configuración por nivel de dificultad
   #configNiveles = {
     1: {
