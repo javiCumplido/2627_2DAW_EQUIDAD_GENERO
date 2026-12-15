@@ -104,6 +104,7 @@ class C_Usuario
                     $_SESSION["id"] = $usuario["idUsuario"];
                     $_SESSION["nickname"] = $usuario["nickname"];
                     $_SESSION["admin"] = false;
+                    $_SESSION["fotoActual"] = $usuario["foto"];
                     $_SESSION["puntuacionTotal"] = $datosJugador["puntuacionTotal"];
                     $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
                     $_SESSION["mensaje"] = "Sesión iniciada correctamente";
@@ -273,6 +274,69 @@ class C_Usuario
                 $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $_SESSION["mensaje"] = "Contraseña modificada correctamente";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
+            }else{
+                $_SESSION["error"] = "Error al modificar contraseña";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+            }
+        }else{
+            $_SESSION["error"] = "Error al modificar contraseña";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+        }
+    }
+
+    public function actualizarFotoPerfil(){
+        if(isset($_FILES["fotoPerfil"])){
+            $foto = $_FILES['fotoPerfil'];
+
+            $tamañoMax = 2 * 1024 * 1024;
+            if($foto['size'] < $tamañoMax){
+                $finfo = new finfo(FILEINFO_MIME_TYPE); //Guarda la información de la foto
+                $mimeType = $finfo->file($foto['tmp_name']); //Guarda el tipo de imagen
+                //Array con tipos de imagen y su extension
+                $permitidos = [
+                    'image/jpeg' => 'jpg',
+                    'image/png'  => 'png',
+                    'image/webp' => 'webp'
+                ];
+
+                if(array_key_exists($mimeType, $permitidos)){
+                    $directorioDestino = 'img/uploads/perfiles/';
+                    //Si no existe el directorio, lo crea con permisos wrr y recursivamente (indicado por true)
+                    if (!is_dir($directorioDestino)) {
+                        mkdir($directorioDestino, 0755, true);
+                    }
+
+                    $extension = $permitidos[$mimeType];
+                    $nombreUnico = uniqid('avatar_', true) . '.' . $extension;
+                    $rutaFinal = $directorioDestino . $nombreUnico;
+
+                    if(move_uploaded_file($foto['tmp_name'], $rutaFinal)){
+                        $idUsuario = $_SESSION['id'];
+                        $modelo = new M_Usuario();
+                        $resultado = $modelo->guardarRutaFoto($idUsuario, $rutaFinal);
+
+                        if($resultado){
+                            $_SESSION["fotoActual"] = $usuario["foto"];
+                            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                            $_SESSION["mensaje"] = "Foto modificada correctamente";
+                            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                        }else{
+                            $_SESSION["error"] = "Error al modificar foto";
+                            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                            $this->vista = __DIR__ . "/../vista/v_error.php";
+                        }
+                    }else{
+                        $_SESSION["error"] = "Error al modificar contraseña";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
+                    }
+                }else{
+                    $_SESSION["error"] = "Error al modificar contraseña";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                }
             }else{
                 $_SESSION["error"] = "Error al modificar contraseña";
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";

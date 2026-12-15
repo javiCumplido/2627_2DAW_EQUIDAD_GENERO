@@ -215,5 +215,23 @@ class M_Usuario extends Conexion {
             return false;
         }
     }
+
+    public function guardarRutaFoto($idUsuario, $foto){
+        //ALTER TABLE usuario ADD COLUMN foto VARCHAR(255) NULL DEFAULT NULL
+
+        try{
+            $consulta = "UPDATE usuario SET foto = ? WHERE idUsuario = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("si", $foto, $idUsuario);
+            $resultado = $stmt->execute();
+            $stmt->close();
+
+            return $resultado;
+        }catch(mysqli_sql_exception $e){
+            $this->conexion->rollback();
+            $this->errores($e);
+            return false;
+        }
+    }
 }
 ?>
