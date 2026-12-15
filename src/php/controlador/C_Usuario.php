@@ -156,7 +156,6 @@ class C_Usuario
 
     public function cerrarSesion()
     {
-        session_start();
         session_destroy();
         $this->vista = __DIR__ . "/../vista/v_cerrarSesion.php";
     }
