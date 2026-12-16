@@ -4,15 +4,11 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Memory Equidad - Inicio</title>
-
-        <!-- CSS y favicon -->
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
 
     <body id="arriba">
-
-        <!-- Cabecera y menú -->
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
@@ -32,7 +28,6 @@
                 </div>
             </nav>
 
-            <!-- Perfil del usuario autenticado -->
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
@@ -44,15 +39,13 @@
                     </span>
                     <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? 'Jugador'); ?></span>
                 </a>
-                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
             </div>
         </header>
 
         <hr id="Linea-Separadora">
 
         <main class="contenedor">
-
-            <!-- Presentación del juego -->
             <section class="seccion">
                 <div class="info">
                     <h1 class="titulo">
@@ -64,7 +57,6 @@
                         Te damos la bienvenida a tu panel de juego. Pon a prueba tu memoria, descubre referentes históricos de la igualdad de género y compite por liderar el ranking.
                     </p>
 
-                    <!-- Botones principales de modos de juego -->
                     <div class="botones">
                         <a href="index.php?controlador=C_Juego&metodo=inicio" id="btnAbrirDialogSolitario" class="btn-jugar">
                             <span class="triangulo-play">▶</span> Solitario
@@ -81,7 +73,6 @@
             </section>
         </main>
 
-        <!-- Dialog para configurar la partida en solitario -->
         <dialog id="dialogConfigurarPartida" class="popup-caja">
             <form id="formConfigurarPartida" method="dialog">
                 <h2>Configurar partida</h2>
@@ -118,7 +109,6 @@
             </form>
         </dialog>
 
-        <!-- Enlace al archivo JS separado -->
         <script type="module" src="js/controladores/C_Inicio.js"></script>
     </body>
 </html>

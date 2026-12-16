@@ -1,251 +1,296 @@
-import { M_Cartas } from "../modelos/M_Cartas.js";
 export default class C_Juego {
-  #modelo = new M_Cartas();
+    #categoria = 76;
+    #totalParejas = 6;
+    #tiempoRestante = 120;
 
-  #categoria = 76;
-  #totalParejas = 6;
-  #tiempoRestante = 120;
+    #primeraCarta = null;
+    #segundaCarta = null;
+    #bloqueado = false;
+    #pausado = false;
+    #terminado = false;
+    #movimientos = 0;
+    #parejasEncontradas = 0;
+    #puntuacion = 0;
+    #intervalo = null;
 
-  #primeraCarta = null;
-  #segundaCarta = null;
-  #bloqueado = false;
-  #pausado = false;
-  #terminado = false;
-  #movimientos = 0;
-  #parejasEncontradas = 0;
-  #puntuacion = 0;
-  #intervalo = null;
+    #dom = {};
 
-  #dom = {};
-
-  constructor() {
-    this.#cachearDOM();
-    this.#leerParametrosURL();
-    this.#registrarEventos();
-    this.iniciarPartida();
-  }
-
-  #cachearDOM() {
-    const indicadores = document.querySelectorAll(".juego .hud-valor");
-    this.#dom = {
-      tiempo: indicadores[0],
-      movimientos: indicadores[1],
-      parejas: indicadores[2],
-      puntuacion: document.querySelector(".juego .hud-puntos"),
-      tablero: document.querySelector(".juego .tablero-cartas"),
-      btnReiniciar: document.querySelector(".juego .btn-jugar"),
-      btnPausar: document.querySelector(".juego .btn-como-jugar"),
-    };
-  }
-
-  #leerParametrosURL() {
-    const params = new URLSearchParams(window.location.search);
-    this.#categoria = Number(params.get("categoria")) || 76;
-    this.#totalParejas = Number(params.get("parejas")) || 6;
-    this.#tiempoRestante = Number(params.get("tiempo")) || 120;
-  }
-
-  #registrarEventos() {
-    this.#dom.btnReiniciar?.addEventListener("click", () => {
-      this.#leerParametrosURL();
-      this.iniciarPartida();
-    });
-
-    this.#dom.btnPausar?.addEventListener("click", () => {
-      if (this.#terminado) return;
-      this.#pausado = !this.#pausado;
-      this.#dom.tablero?.classList.toggle("pausado", this.#pausado);
-      if (this.#dom.btnPausar) {
-        this.#dom.btnPausar.textContent = this.#pausado ? "Reanudar" : "Pausar";
-      }
-    });
-  }
-
-  async iniciarPartida() {
-    clearInterval(this.#intervalo);
-    document.querySelector(".popup-juego")?.remove();
-
-    this.#primeraCarta = null;
-    this.#segundaCarta = null;
-    this.#bloqueado = false;
-    this.#pausado = false;
-    this.#terminado = false;
-    this.#movimientos = 0;
-    this.#parejasEncontradas = 0;
-    this.#puntuacion = 0;
-
-    // 1. Traer cartas y cartas opuestas de la BD
-    const filas = await this.#modelo.obtenerCartasPorCategoria(this.#categoria);
-    const seleccionadas = filas.slice(0, this.#totalParejas);
-    this.#totalParejas = seleccionadas.length;
-
-    // 2. Crear el mazo con cada carta y su opuesta, y barajarlo
-    const mazo = [];
-    seleccionadas.forEach((f) => {
-      mazo.push({
-        idPareja: f.idCarta,
-        tipo: "normal",
-        nombre: f.nombre,
-        mensaje: f.mensaje,
-        foto: f.foto,
-      });
-      mazo.push({
-        idPareja: f.idCarta,
-        tipo: "opuesta",
-        nombre: f.nombreCartaOpuesta,
-        mensaje: f.mensajeCartaOpuesta,
-        foto: f.fotoCartaOpuesta,
-      });
-    });
-    mazo.sort(() => Math.random() - 0.5);
-
-    // 3. Pintar tablero y arrancar cronómetro
-    this.#pintarTablero(mazo);
-    this.#actualizarHUD();
-    this.#iniciarCronometro();
-  }
-
-  #pintarTablero(mazo) {
-    if (!this.#dom.tablero) return;
-    this.#dom.tablero.innerHTML = "";
-    const columnas = mazo.length <= 12 ? 4 : 5;
-    this.#dom.tablero.style.setProperty("--columnas", columnas);
-
-    mazo.forEach((carta) => {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `carta ${carta.tipo}`;
-
-      const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(carta.foto ?? "");
-      const media = esImagen
-        ? `<img src="img/${carta.foto}" alt="${carta.nombre}">`
-        : `<span class="emoji-carta">${carta.foto}</span>`;
-
-      btn.innerHTML = `
-        <span class="interior">
-          <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
-          <span class="cara frente">
-            ${media}
-            <h3>${carta.nombre}</h3>
-            <p>${carta.mensaje}</p>
-          </span>
-        </span>
-      `;
-
-      btn.addEventListener("click", () => this.#voltearCarta(btn, carta));
-      li.append(btn);
-      this.#dom.tablero.append(li);
-    });
-  }
-
-  #voltearCarta(btn, carta) {
-    if (this.#bloqueado || this.#pausado || this.#terminado) return;
-    if (btn.disabled || btn.classList.contains("volteada")) return;
-
-    btn.classList.add("volteada");
-
-    if (!this.#primeraCarta) {
-      this.#primeraCarta = { btn, carta };
-      return;
+    constructor() {
+        this.#cachearDOM();
+        this.#leerParametrosURL();
+        this.#registrarEventos();
+        this.iniciarPartida();
     }
 
-    this.#segundaCarta = { btn, carta };
-    this.#bloqueado = true;
-    this.#movimientos++;
-    this.#actualizarHUD();
-    this.#comprobarPareja();
-  }
-
-  #comprobarPareja() {
-    const { btn: b1, carta: c1 } = this.#primeraCarta;
-    const { btn: b2, carta: c2 } = this.#segundaCarta;
-
-    const esPareja = c1.idPareja === c2.idPareja && c1.tipo !== c2.tipo;
-
-    if (esPareja) {
-      b1.disabled = true;
-      b2.disabled = true;
-      b1.classList.add("acertada");
-      b2.classList.add("acertada");
-
-      this.#parejasEncontradas++;
-      this.#puntuacion += 100;
-      this.#resetearTurno();
-      this.#actualizarHUD();
-
-      if (this.#parejasEncontradas === this.#totalParejas) {
-        this.#finalizarPartida(true);
-      }
-    } else {
-      setTimeout(() => {
-        b1.classList.remove("volteada");
-        b2.classList.remove("volteada");
-        this.#resetearTurno();
-      }, 1000);
+    #cachearDOM() {
+        const indicadores = document.querySelectorAll(".juego .hud-valor");
+        this.#dom = {
+            etiquetaDificultad: document.querySelector(".juego .info-dificultad"),
+            tiempo: indicadores[0],
+            movimientos: indicadores[1],
+            parejas: indicadores[2],
+            puntuacion: document.querySelector(".juego .hud-puntos"),
+            tablero: document.querySelector(".juego .tablero-cartas"),
+        };
     }
-  }
 
-  #resetearTurno() {
-    this.#primeraCarta = null;
-    this.#segundaCarta = null;
-    this.#bloqueado = false;
-  }
+    #leerParametrosURL() {
+        const params = new URLSearchParams(window.location.search);
+        const dif = Number(params.get("dificultad"));
+        const parejasPorDif = { 1: 4, 2: 6, 3: 8 };
+        const tiempoPorDif = { 1: 90, 2: 120, 3: 150 };
+        const nombreDif = { 1: "Fácil", 2: "Normal", 3: "Difícil" };
 
-  #iniciarCronometro() {
-    this.#intervalo = setInterval(() => {
-      if (this.#pausado || this.#terminado) return;
+        this.#categoria = Number(params.get("categoria")) || 76;
+        this.#totalParejas = Number(params.get("parejas")) || parejasPorDif[dif] || 6;
+        this.#tiempoRestante = Number(params.get("tiempo")) || tiempoPorDif[dif] || 120;
 
-      this.#tiempoRestante--;
-      this.#actualizarHUD();
-
-      if (this.#tiempoRestante <= 0) {
-        this.#finalizarPartida(false);
-      }
-    }, 1000);
-  }
-
-  #actualizarHUD() {
-    if (this.#dom.tiempo) {
-      const min = String(Math.floor(this.#tiempoRestante / 60)).padStart(2, "0");
-      const seg = String(this.#tiempoRestante % 60).padStart(2, "0");
-      this.#dom.tiempo.textContent = `${min}:${seg}`;
+        if (this.#dom.etiquetaDificultad && nombreDif[dif]) {
+            this.#dom.etiquetaDificultad.innerHTML = `Dificultad: <strong>${nombreDif[dif]}</strong>`;
+        }
     }
-    if (this.#dom.movimientos) {
-      this.#dom.movimientos.textContent = this.#movimientos;
+
+    #registrarEventos() {
+        document.querySelectorAll(".juego .poder").forEach((el) => {
+            el.style.visibility = "hidden";
+            el.style.pointerEvents = "none";
+        });
     }
-    if (this.#dom.parejas) {
-      this.#dom.parejas.textContent = `${this.#parejasEncontradas} / ${this.#totalParejas}`;
+
+    async iniciarPartida() {
+        clearInterval(this.#intervalo);
+        document.querySelector(".popup-juego")?.remove();
+
+        this.#primeraCarta = null;
+        this.#segundaCarta = null;
+        this.#bloqueado = false;
+        this.#pausado = false;
+        this.#terminado = false;
+        this.#movimientos = 0;
+        this.#parejasEncontradas = 0;
+        this.#puntuacion = 0;
+
+        try {
+            const datos = new FormData();
+            datos.append("idCategoria", this.#categoria);
+
+            const res = await fetch("index.php?controlador=C_Cartas&metodo=apiCartasCategoria", {
+                method: "POST",
+                body: datos,
+            });
+
+            if (!res.ok) throw new Error("Error al conectar con el servidor.");
+            const filas = await res.json();
+
+            if (!Array.isArray(filas) || filas.length === 0) {
+                throw new Error(`No hay cartas con carta opuesta en la categoría ${this.#categoria}.`);
+            }
+
+            const seleccionadas = filas.slice(0, this.#totalParejas);
+            this.#totalParejas = seleccionadas.length;
+
+            const mazo = [];
+            seleccionadas.forEach((f) => {
+                mazo.push({
+                    idPareja: f.idCarta,
+                    tipo: "normal",
+                    nombre: f.nombre,
+                    mensaje: f.mensaje,
+                    foto: f.foto,
+                });
+                mazo.push({
+                    idPareja: f.idCarta,
+                    tipo: "opuesta",
+                    nombre: f.nombreCartaOpuesta,
+                    mensaje: f.mensajeCartaOpuesta,
+                    foto: f.fotoCartaOpuesta,
+                });
+            });
+            mazo.sort(() => Math.random() - 0.5);
+
+            this.#pintarTablero(mazo);
+            this.#actualizarHUD();
+            this.#iniciarCronometro();
+        } catch (error) {
+            console.error(error);
+            if (this.#dom.tablero) {
+                this.#dom.tablero.innerHTML = `<li style="grid-column:1/-1;color:#fff;text-align:center;padding:20px;">${error.message}</li>`;
+            }
+        }
     }
-    if (this.#dom.puntuacion) {
-      this.#dom.puntuacion.textContent = `${this.#puntuacion} pts`;
+
+    #pintarTablero(mazo) {
+        if (!this.#dom.tablero) return;
+        this.#dom.tablero.innerHTML = "";
+
+        const columnas = 4;
+        const filas = Math.ceil(mazo.length / columnas);
+
+        // Mismo ancho en las 3 dificultades para llenar todo el tapete; menos alto en 4 filas para que no haga scroll
+        const anchoCarta = "155px";
+        const altoCarta = filas >= 4 ? "128px" : "180px";
+
+        this.#dom.tablero.style.setProperty("--columnas", columnas);
+        this.#dom.tablero.dataset.columnas = columnas;
+        this.#dom.tablero.style.gridTemplateColumns = `repeat(${columnas}, ${anchoCarta})`;
+        this.#dom.tablero.style.gap = filas >= 4 ? "10px" : "14px";
+
+        mazo.forEach((carta) => {
+            const li = document.createElement("li");
+            li.style.width = anchoCarta;
+            li.style.height = altoCarta;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `carta ${carta.tipo}`;
+            btn.style.width = "100%";
+            btn.style.height = "100%";
+
+            const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(carta.foto ?? "");
+            const media = esImagen
+                ? `<img src="img/${carta.foto}" alt="${carta.nombre}" style="max-height: ${filas >= 4 ? "40px" : "56px"};">`
+                : `<span class="emoji-carta" style="font-size: ${filas >= 4 ? "1.6rem" : "2rem"};">${carta.foto}</span>`;
+
+            btn.innerHTML = `
+                <span class="interior">
+                    <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
+                    <span class="cara frente" style="padding: 6px 8px; gap: 3px;">
+                        ${media}
+                        <h3 style="font-size: ${filas >= 4 ? "0.8rem" : "0.9rem"}; margin: 0;">${carta.nombre}</h3>
+                        <p style="font-size: ${filas >= 4 ? "0.68rem" : "0.78rem"}; margin: 0; line-height: 1.15;">${carta.mensaje}</p>
+                    </span>
+                </span>
+            `;
+
+            btn.addEventListener("click", () => this.#voltearCarta(btn, carta));
+            li.append(btn);
+            this.#dom.tablero.append(li);
+        });
     }
-  }
 
-  #finalizarPartida(victoria) {
-    this.#terminado = true;
-    clearInterval(this.#intervalo);
+    #voltearCarta(btn, carta) {
+        if (this.#bloqueado || this.#pausado || this.#terminado) return;
+        if (btn.disabled || btn.classList.contains("volteada")) return;
 
-    const popup = document.createElement("div");
-    popup.className = "popup-juego";
-    popup.innerHTML = `
-      <div class="popup-caja">
-        <h2>${victoria ? "¡Has ganado!" : "Tiempo agotado"}</h2>
-        <p>Puntuación: <strong>${this.#puntuacion} pts</strong> · Movimientos: <strong>${this.#movimientos}</strong></p>
-        <div class="popup-botones">
-          <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="popup-btn popup-btn-secundario">Volver</a>
-          <button type="button" id="btnReintentar" class="popup-btn popup-btn-principal">Jugar de nuevo</button>
-        </div>
-      </div>
-    `;
+        btn.classList.add("volteada");
 
-    popup.querySelector("#btnReintentar").addEventListener("click", () => {
-      this.#leerParametrosURL();
-      this.iniciarPartida();
-    });
+        if (!this.#primeraCarta) {
+            this.#primeraCarta = { btn, carta };
+            return;
+        }
 
-    document.body.append(popup);
-  }
+        this.#segundaCarta = { btn, carta };
+        this.#bloqueado = true;
+        this.#movimientos++;
+        this.#actualizarHUD();
+        this.#comprobarPareja();
+    }
+
+    #comprobarPareja() {
+        const { btn: b1, carta: c1 } = this.#primeraCarta;
+        const { btn: b2, carta: c2 } = this.#segundaCarta;
+
+        const esPareja = c1.idPareja === c2.idPareja && c1.tipo !== c2.tipo;
+
+        if (esPareja) {
+            b1.disabled = true;
+            b2.disabled = true;
+            b1.classList.add("acertada");
+            b2.classList.add("acertada");
+
+            this.#parejasEncontradas++;
+            this.#puntuacion += 100;
+            this.#resetearTurno();
+            this.#actualizarHUD();
+
+            if (this.#parejasEncontradas === this.#totalParejas) {
+                this.#finalizarPartida(true);
+            }
+        } else {
+            setTimeout(() => {
+                b1.classList.remove("volteada");
+                b2.classList.remove("volteada");
+                this.#resetearTurno();
+            }, 1000);
+        }
+    }
+
+    #resetearTurno() {
+        this.#primeraCarta = null;
+        this.#segundaCarta = null;
+        this.#bloqueado = false;
+    }
+
+    #iniciarCronometro() {
+        this.#intervalo = setInterval(() => {
+            if (this.#pausado || this.#terminado) return;
+
+            this.#tiempoRestante--;
+            this.#actualizarHUD();
+
+            if (this.#tiempoRestante <= 0) {
+                this.#finalizarPartida(false);
+            }
+        }, 1000);
+    }
+
+    #actualizarHUD() {
+        if (this.#dom.tiempo) {
+            const min = String(Math.floor(this.#tiempoRestante / 60)).padStart(2, "0");
+            const seg = String(this.#tiempoRestante % 60).padStart(2, "0");
+            this.#dom.tiempo.textContent = `${min}:${seg}`;
+        }
+        if (this.#dom.movimientos) {
+            this.#dom.movimientos.textContent = this.#movimientos;
+        }
+        if (this.#dom.parejas) {
+            this.#dom.parejas.textContent = `${this.#parejasEncontradas} / ${this.#totalParejas}`;
+        }
+        if (this.#dom.puntuacion) {
+            this.#dom.puntuacion.textContent = `${this.#puntuacion} pts`;
+        }
+    }
+
+    async #guardarPuntuacionBD() {
+        if (this.#puntuacion <= 0) return;
+
+        try {
+            const datos = new FormData();
+            datos.append("puntos", this.#puntuacion);
+
+            await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
+                method: "POST",
+                body: datos,
+            });
+        } catch (error) {
+            console.error("Error al guardar la puntuación:", error);
+        }
+    }
+
+    async #finalizarPartida(victoria) {
+        this.#terminado = true;
+        clearInterval(this.#intervalo);
+
+        await this.#guardarPuntuacionBD();
+
+        const popup = document.createElement("div");
+        popup.className = "popup-juego";
+        popup.innerHTML = `
+            <div class="popup-caja">
+                <h2>${victoria ? "¡Has ganado!" : "Tiempo agotado"}</h2>
+                <p>Puntuación: <strong>${this.#puntuacion} pts</strong> · Movimientos: <strong>${this.#movimientos}</strong></p>
+                <div class="popup-botones">
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="popup-btn popup-btn-secundario">Volver</a>
+                    <button type="button" id="btnReintentar" class="popup-btn popup-btn-principal">Jugar de nuevo</button>
+                </div>
+            </div>
+        `;
+
+        popup.querySelector("#btnReintentar").addEventListener("click", () => {
+            this.#leerParametrosURL();
+            this.iniciarPartida();
+        });
+
+        document.body.append(popup);
+    }
 }
-
-new C_Juego();

@@ -31,7 +31,7 @@
                     </div>
                 </form>
 
-                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="btn-atras">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-atras">
                     <span>←</span> Volver
                 </a>
             </section>

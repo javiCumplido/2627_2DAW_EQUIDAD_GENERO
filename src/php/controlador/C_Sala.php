@@ -23,7 +23,7 @@ class C_Sala
 
     public function listarSalas()
     {
-            $idAdmin = 0;
+        $idAdmin = 0;
         if (isset($_SESSION['id'])) {
             $idAdmin = (int)$_SESSION['id'];
         } elseif (isset($_SESSION['idUsuario'])) {
@@ -42,11 +42,11 @@ class C_Sala
             return;
         }
 
-            $this->vista = __DIR__ . "/../vista/v_listarSalas.php";
+        $this->vista = __DIR__ . "/../vista/v_listarSalas.php";
 
-            return [
-                'salas' => $salas ? $salas : []
-            ];
+        return [
+            'salas' => $salas ? $salas : []
+        ];
     }
 
     function borrarSala()
