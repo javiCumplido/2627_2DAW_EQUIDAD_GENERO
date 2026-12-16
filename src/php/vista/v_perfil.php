@@ -40,9 +40,13 @@
                 <?php // Cabecera superior del perfil ?>
                 <div class="perfil-top">
                     <div class="perfil-identidad">
-                        <div class="perfil-avatar-cuadrado">
-                            <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
-                        </div>
+                        <div class="perfil-avatar-cuadrado cfg-avatar">
+                                <?php if (!empty($_SESSION["fotoActual"])): ?>
+                                    <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                                <?php else: ?>
+                                    <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                                <?php endif; ?>
+                            </div>
                         <div class="perfil-textos">
                             <h1><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador'); ?></h1>
                             <p class="perfil-rol-texto">
