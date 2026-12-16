@@ -8,22 +8,22 @@ export default class C_Juego {
     1: {
       parejas: 4,
       maxMovimientos: 14,
-      tiempoSegundos: 90,
-      penalizacionTiempo: 3,
+      tiempoSegundos: 120,
+      penalizacionTiempo: 10,
       etiqueta: "Fácil",
     },
     2: {
       parejas: 6,
       maxMovimientos: 20,
-      tiempoSegundos: 120,
-      penalizacionTiempo: 6,
+      tiempoSegundos: 150,
+      penalizacionTiempo: 20,
       etiqueta: "Normal",
     },
     3: {
       parejas: 10,
       maxMovimientos: 32,
-      tiempoSegundos: 150,
-      penalizacionTiempo: 10,
+      tiempoSegundos: 210,
+      penalizacionTiempo: 25,
       etiqueta: "Difícil",
     },
   };
@@ -56,7 +56,7 @@ export default class C_Juego {
   #parejasEncontradas = 0;
   #totalParejas = 6;
   #puntuacion = 0;
-  #tiempoRestante = 90;
+  #tiempoRestante = 150;
   #penalizacionTiempo = 3;
   #intervaloTiempo = null;
 
@@ -684,7 +684,7 @@ export default class C_Juego {
         this.#tiempoRestante - this.#penalizacionTiempo,
       );
       this.#actualizarMarcadores();
-      this.#avisar(`-${this.#penalizacionTiempo}s por fallo`);
+      this.#mostrarPenalizacionTiempo();
 
       btn1.classList.add("fallo");
       btn2.classList.add("fallo");
@@ -773,6 +773,27 @@ export default class C_Juego {
     if (this.#dom.puntuacion) {
       this.#dom.puntuacion.textContent = `${this.#puntuacion} pts`;
     }
+  }
+
+  #mostrarPenalizacionTiempo() {
+    const chipTiempo = this.#dom.tiempo?.closest(".hud-item");
+    if (!chipTiempo) return;
+
+    chipTiempo.classList.remove("penalizacion-tiempo");
+    void chipTiempo.offsetWidth;
+    chipTiempo.classList.add("penalizacion-tiempo");
+
+    chipTiempo.querySelector(".hud-penalizacion")?.remove();
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "hud-penalizacion";
+    etiqueta.textContent = `-${this.#penalizacionTiempo}s`;
+    chipTiempo.append(etiqueta);
+
+    clearTimeout(chipTiempo._temporizadorPenalizacion);
+    chipTiempo._temporizadorPenalizacion = setTimeout(() => {
+      chipTiempo.classList.remove("penalizacion-tiempo");
+      etiqueta.remove();
+    }, 1100);
   }
 
   #refrescarEspeciales() {
@@ -972,10 +993,6 @@ export default class C_Juego {
     }
   }
 
-  /**
-   * Destruye visualmente los bloques de la interfaz cuando se acaba el tiempo:
-   * sacudida, destello rojo y caída por gravedad de cartas, marcadores y botones.
-   */
   #destruirWeb() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
