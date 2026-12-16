@@ -3264,3 +3264,25 @@ body.web-destruyendose {
 .btn-borrar:hover {
   background: rgba(225, 65, 65, 0.26);
 }
+
+#btn-musica-global {
+  position: fixed;
+  top: 90px;
+  left: 20px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgb(134, 95, 240);
+  background-color: rgb(35, 28, 56);
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+#btn-musica-global:hover {
+  background-color: rgb(124, 82, 245);
+  transform: scale(1.08);
+}
