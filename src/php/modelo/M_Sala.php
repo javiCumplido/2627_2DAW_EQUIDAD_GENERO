@@ -274,30 +274,61 @@ class M_Sala extends Conexion {
         }
     }
 
-    public function listarSalasPorAdmin($idAdmin) {
-            $idAdmin = (int)$idAdmin;
-            $sql = "SELECT s.*, c.nombre AS categoria, d.nombre AS dificultad,
-                           (SELECT COUNT(*) FROM jugador_sala js WHERE js.idSala = s.idSala) AS totalJugadores
-                    FROM sala s
-                    LEFT JOIN categoria c ON s.idCategoria = c.idCategoria
-                    LEFT JOIN dificultad d ON s.idDificultad = d.idDificultad
-                    WHERE s.idAdmin = $idAdmin
-                    ORDER BY s.idSala DESC";
+    function listarSalasPorAdmin($idAdmin) {
+        try {
+            $consulta = "SELECT s.*, c.nombre AS categoria, d.nombre AS dificultad,
+                                (SELECT COUNT(*) FROM jugador_sala js WHERE js.idSala = s.idSala) AS totalJugadores
+                         FROM sala s
+                         LEFT JOIN categorias c ON s.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON s.idDificultad = d.idDificultad
+                         WHERE s.idAdmin = ?
+                         ORDER BY s.idSala DESC";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("i", $idAdmin);
+            $stmt->execute();
 
-            $resultado = $this->conexion->query($sql);
-
-            if (!$resultado) {
-                $this->error = $this->conexion->error;
-                return false;
-            }
-
-            $salas = [];
+            $resultado = $stmt->get_result();
+            $datos = [];
             while ($fila = $resultado->fetch_assoc()) {
-                $salas[] = $fila;
+                $datos[] = $fila;
             }
 
-            return $salas;
+            $stmt->close();
+            return $datos;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
         }
+    }
 
+    function actualizarSala($idSala, $idAdmin, $idDificultad, $idCategoria) {
+        try {
+            $consulta = "UPDATE sala SET idDificultad = ?, idCategoria = ? WHERE idSala = ? AND idAdmin = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("iiii", $idDificultad, $idCategoria, $idSala, $idAdmin);
+            $resultado = $stmt->execute();
+            $stmt->close();
+
+            return $resultado;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    function borrarSala($idSala, $idAdmin) {
+        try {
+            $consulta = "DELETE FROM sala WHERE idSala = ? AND idAdmin = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("ii", $idSala, $idAdmin);
+            $resultado = $stmt->execute();
+            $stmt->close();
+
+            return $resultado;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
 }
 ?>
