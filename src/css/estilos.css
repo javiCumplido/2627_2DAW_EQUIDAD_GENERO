@@ -1,4 +1,4 @@
-/* Estilos generales */
+/*Estilos generales*/
 * {
   box-sizing: border-box;
 }
@@ -14,7 +14,7 @@ body {
   margin: 0;
 }
  
-/* Cabecera y navegación */
+/*Cabecera y navegación*/
 header {
   position: relative;
   background-color: rgb(25, 20, 41);
@@ -25,7 +25,6 @@ header {
   min-height: 70px;
 }
  
-/* Tamaño y colocación del logotipo */
 #Icono {
   width: 125px;
 }
@@ -36,7 +35,7 @@ header {
   display: block;
 }
  
-/* Mantiene el menú centrado en la cabecera */
+/*Menú central siempre en el centro*/
 #Botones {
   position: absolute;
   left: 50%;
@@ -49,7 +48,6 @@ header {
   gap: 10px;
 }
  
-/* Aspecto de los enlaces del menú */
 .btn a {
   text-decoration: none;
   color: rgb(168, 163, 194);
@@ -61,13 +59,23 @@ header {
   transition: 0.2s;
 }
 
-/* Mantiene marcado el botón seleccionado */
-.btn a:hover{
+/* Esto es para que al pulsar un boton se quede asignado */
+.btn a:hover,
+.btn a.activo {
   background-color: rgb(134, 95, 240);
   color: white;
 }
 
-/* Perfil y botones de autenticación */
+/*Zona derecha del encabezado*/
+.zona-usuario {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/*Perfil y botones de autenticación*/
 #Perfil {
   background-color: rgb(42, 34, 65);
   border: 1px solid rgb(63, 52, 94);
@@ -79,7 +87,6 @@ header {
   font-weight: 600;
 }
  
-/* Alineación de los botones de acceso y registro */
 .acciones-auth {
   display: flex;
   align-items: center;
@@ -98,7 +105,6 @@ header {
   transition: 0.2s;
 }
 
-/* Cambio visual al pasar por el botón de inicio de sesión */
 .btn-auth-login:hover {
   background-color: rgba(63, 52, 94, 0.4);
   border-color: rgb(134, 95, 240);
@@ -115,26 +121,24 @@ header {
   transition: 0.2s;
 }
  
-/* Cambio visual al pasar por el botón de registro */
 .btn-auth-registro:hover {
   background-color: rgb(105, 63, 224);
 }
  
-/* Línea separadora de la cabecera */
+/*Línea separadora del header*/
 #Linea-Separadora {
   margin: 0;
   border: none;
   border-top: 1px solid rgb(46, 38, 62);
 }
  
-/* Contenedores y panel principal */
+/*Contenedores y dashboard*/
 .contenedor {
   max-width: 1150px;
   margin: 40px auto;
   padding: 0 20px;
 }
  
-/* Distribución del título y las acciones de cada sección */
 .cabecera-seccion {
   display: flex;
   justify-content: space-between;
@@ -142,7 +146,6 @@ header {
   margin-bottom: 25px;
 }
 
-/* Texto pequeño de navegación o ruta */
 .migas {
   font-size: 11px;
   letter-spacing: 0.8px;
@@ -151,14 +154,13 @@ header {
   font-weight: 600;
 }
  
-/* Título principal de cada apartado */
 .cabecera-seccion h1 {
   font-size: 28px;
   margin: 0 0 6px 0;
   color: white;
 }
  
-/* Botón para añadir elementos */
+/*Botón de añadir en dashboard*/
 .btn-nuevo {
   background-color: rgb(25, 195, 125);
   color: white;
@@ -170,12 +172,11 @@ header {
   transition: 0.2s;
 }
  
-/* Color del botón de añadir al pasar el cursor */
 .btn-nuevo:hover {
   background-color: rgb(20, 168, 107);
 }
  
-/* Tabla de datos */
+/*Tabla de datos*/
 .tarjeta-tabla {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -190,7 +191,6 @@ header {
   font-size: 14px;
 }
  
-/* Estilo de los encabezados de la tabla */
 .tabla-datos th {
   text-align: left;
   color: rgb(168, 163, 194);
@@ -199,18 +199,15 @@ header {
   border-bottom: 1px solid rgb(52, 43, 80);
 }
  
-/* Espaciado de las celdas de datos */
 .tabla-datos td {
   padding: 14px 15px;
   border-bottom: 1px solid rgb(46, 38, 70);
 }
  
-/* Resaltado de la fila seleccionada con el cursor */
 .tabla-datos tbody tr:hover {
   background-color: rgb(41, 33, 64);
 }
  
-/* Ancho y color de la columna identificadora */
 .col-id {
   width: 70px;
   color: rgb(185, 179, 212);
@@ -221,13 +218,12 @@ header {
   text-align: right;
 }
  
-/* Botones de acción de cada fila */
+/*Botones de acción en fila*/
 .grupo-acciones {
   display: inline-flex;
   gap: 8px;
 }
  
-/* Estilo común para los botones de cada registro */
 .accion-btn {
   text-decoration: none;
   padding: 6px 12px;
@@ -237,7 +233,6 @@ header {
   transition: 0.2s;
 }
  
-/* Botón para consultar un registro */
 .ver {
   background-color: rgba(25, 195, 125, 0.15);
   color: rgb(46, 213, 144);
@@ -248,7 +243,6 @@ header {
   background-color: rgba(25, 195, 125, 0.3);
 }
  
-/* Botón para modificar un registro */
 .editar {
   background-color: rgb(124, 82, 245);
   color: white;
@@ -258,7 +252,6 @@ header {
   background-color: rgb(105, 63, 224);
 }
  
-/* Botón para eliminar un registro */
 .borrar {
   background-color: rgb(225, 65, 65);
   color: white;
@@ -268,14 +261,13 @@ header {
   background-color: rgb(196, 49, 49);
 }
  
-/* Formularios y tarjetas de estado */
+/*Formularios y tarjetas de estado*/
 .contenedor-formulario {
   max-width: 600px;
   margin: 70px auto;
   padding: 0 20px;
 }
  
-/* Fondo y bordes de la tarjeta del formulario */
 .tarjeta-formulario {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -296,12 +288,10 @@ header {
   line-height: 1.5;
 }
  
-/* Separación entre los campos del formulario */
 .campo-formulario {
   margin-bottom: 20px;
 }
  
-/* Texto que identifica cada campo */
 .campo-formulario label {
   display: block;
   color: rgb(200, 193, 220);
@@ -310,7 +300,6 @@ header {
 }
  
 .campo-formulario input,
-/* Aspecto de las listas desplegables */
 .campo-formulario select {
   width: 100%;
   background-color: rgb(44, 36, 68);
@@ -328,7 +317,6 @@ header {
   border-color: rgb(134, 95, 240);
 }
  
-/* Distribución de los botones del formulario */
 .botones-formulario {
   margin-top: 28px;
   display: flex;
@@ -336,7 +324,6 @@ header {
   gap: 12px;
 }
  
-/* Botón principal para enviar los datos */
 .btn-guardar {
   background-color: rgb(124, 82, 245);
   color: white;
@@ -353,7 +340,6 @@ header {
   background-color: rgb(105, 63, 224);
 }
  
-/* Botón para regresar al apartado anterior */
 .btn-volver {
   display: inline-block;
   background-color: rgb(52, 43, 80);
@@ -371,7 +357,7 @@ header {
   color: white;
 }
  
-/* Mensajes de confirmación y error */
+/*Tarjetas de confirmación y error*/
 .tarjeta-mensaje {
   text-align: center;
   padding: 40px 30px;
@@ -389,14 +375,12 @@ header {
   margin: 0 auto 20px auto;
 }
  
-/* Icono para indicar una operación correcta */
 .icono-estado.exito {
   background-color: rgba(25, 195, 125, 0.15);
   color: rgb(46, 213, 144);
   border: 1px solid rgba(25, 195, 125, 0.4);
 }
  
-/* Icono para indicar que se ha producido un error */
 .icono-estado.error {
   background-color: rgba(225, 65, 65, 0.15);
   color: rgb(245, 100, 100);
@@ -409,13 +393,12 @@ header {
   text-align: center;
 }
  
-/* Portada principal */
+/*Portada principal*/
 .contenedor:has(.seccion) {
   max-width: 1540px;
   padding: 0 50px;
 }
  
-/* Distribución general del contenido de portada */
 .seccion {
   display: flex;
   align-items: center;
@@ -425,7 +408,6 @@ header {
   min-height: calc(100vh - 140px);
 }
  
-/* Bloque de información principal de la portada */
 .info {
   flex: 1;
   max-width: 720px;
@@ -434,7 +416,6 @@ header {
   justify-content: center;
 }
  
-/* Estilo del título destacado de la portada */
 .titulo {
   display: flex;
   flex-direction: column;
@@ -444,27 +425,29 @@ header {
   margin: 0 0 30px 0;
   letter-spacing: -1px;
 }
-
-/* Esta es una animacion para que se vea de fondo las letras como una sombra */
+ 
 .titulo .blanco {
   color: white;
-  text-shadow:
-    2px 0 2px rgba(255, 255, 255, 0.25),
-    -6px 6px 6px rgba(10, 7, 18, 0.85),
-    -14px 12px 14px rgba(10, 7, 18, 0.65),
-    -24px 20px 22px rgba(10, 7, 18, 0.45);
-}
-
-.titulo .morado {
-  color: rgb(148, 108, 245);
-  text-shadow:
-    2px 0 2px rgba(210, 190, 255, 0.3),
-    -6px 6px 6px rgba(14, 8, 28, 0.9),
-    -14px 12px 14px rgba(55, 32, 115, 0.6),
-    -24px 20px 22px rgba(10, 7, 18, 0.5);
 }
  
-/* Texto descriptivo de la portada */
+.titulo .morado {
+  position: relative;
+  color: rgb(148, 108, 245);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+ 
+.titulo .morado::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 340px;
+  height: 5px;
+  background-color: rgb(110, 75, 214);
+  border-radius: 99px;
+}
+ 
 .descripcion {
   color: rgb(178, 172, 203);
   font-size: 21px;
@@ -472,7 +455,6 @@ header {
   margin: 0 0 40px 0;
 }
  
-/* Alineación de los botones principales */
 .botones {
   display: flex;
   align-items: center;
@@ -480,7 +462,6 @@ header {
   margin-bottom: 42px;
 }
 
-/* Botón destacado para comenzar a jugar (Efecto tecla) */
 .btn-jugar {
   display: inline-flex;
   align-items: center;
@@ -492,31 +473,24 @@ header {
   border-radius: 12px;
   font-size: 18px;
   font-weight: 700;
-  /* Sombra sólida inferior que simula el grosor de la tecla */
-  box-shadow: 0 6px 0 rgb(16, 138, 88);
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s;
+  box-shadow: 0 4px 15px rgba(25, 195, 125, 0.25);
+  transition: 0.2s;
 }
  
 .btn-jugar:hover {
-  background-color: rgb(28, 209, 135);
-}
-
-/* Al hacer clic (:active), el botón baja 6px y desaparece la sombra */
-.btn-jugar:active {
-  transform: translateY(6px);
-  box-shadow: 0 0 0 rgb(16, 138, 88);
+  background-color: rgb(20, 168, 107);
+  transform: translateY(-2px);
 }
  
 .triangulo-play {
   font-size: 14px;
 }
  
-/* Botón para acceder a las instrucciones (Efecto tecla) */
 .btn-como-jugar {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: rgb(35, 28, 56);
+  background-color: transparent;
   border: 1px solid rgb(63, 52, 94);
   color: white;
   text-decoration: none;
@@ -524,23 +498,14 @@ header {
   border-radius: 12px;
   font-size: 18px;
   font-weight: 600;
-  /* Sombra sólida inferior del mismo grosor (6px) que el botón verde */
-  box-shadow: 0 6px 0 rgb(20, 16, 33);
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
+  transition: 0.2s;
 }
-
+ 
 .btn-como-jugar:hover {
   background-color: rgb(42, 34, 65);
   border-color: rgb(134, 95, 240);
 }
-
-/* Al pulsar (:active), baja los 6px y desaparece la sombra */
-.btn-como-jugar:active {
-  transform: translateY(6px);
-  box-shadow: 0 0 0 rgb(20, 16, 33);
-}
  
-/* Distribución de las características del proyecto */
 .caracteristicas {
   display: flex;
   align-items: center;
@@ -562,29 +527,21 @@ header {
   gap: 6px;
 }
  
-/* Contenedor de la imagen decorativa */
 .ilustracion {
   flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
-/* Todo lo que se ve abajo es una animacion para que se gire 40 grados y que se adhiera bien al fondo de pantalla ya que los gifs no son transparentes */
+ 
 .ilustracion img {
   width: 100%;
-  max-width: 900px; 
+  max-width: 680px;
   height: auto;
   display: block;
-
-  transform: scale(1.2) rotate(40deg);
-  -webkit-mask-image: radial-gradient(ellipse 68% 65% at 50% 48%, black 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 68% 65% at 50% 48%, black 55%, transparent 100%);
-  mix-blend-mode: lighten;
-  filter: contrast(1.08);
 }
  
-/* Inicio de sesión y registro */
+/*Login y registro*/
 .contenedor-login {
   max-width: 440px;
   margin: 90px auto;
@@ -596,7 +553,6 @@ header {
   padding: 13px;
 }
  
-/* Texto que enlaza con el registro */
 .texto-registro {
   text-align: center;
   color: rgb(168, 163, 194);
@@ -614,7 +570,6 @@ header {
   text-decoration: underline;
 }
  
-/* Botón para volver desde una pantalla secundaria */
 .btn-atras {
   display: inline-flex;
   align-items: center;
@@ -647,14 +602,13 @@ header {
   transform: translateX(-3px);
 }
  
-/* Diseño de pantalla dividida */
+/*Pantalla dividida*/
 .pantalla-login-dividida {
   display: flex;
   min-height: 100vh;
   width: 100%;
 }
  
-/* Panel informativo de la pantalla de acceso */
 .login-panel-info {
   flex: 1.1;
   background-color: rgb(25, 20, 41);
@@ -712,14 +666,12 @@ header {
   margin: 0 0 28px 0;
 }
  
-/* Lista de pasos explicativos del proyecto */
 .login-lista-pasos {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
  
-/* Distribución de cada paso informativo */
 .login-paso-item {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -751,7 +703,7 @@ header {
   margin: 0;
 }
  
-/* Panel del formulario de inicio de sesión */
+/*Panel derecho del login dividido*/
 .login-panel-formulario {
   flex: 1;
   background-color: rgb(29, 23, 46);
@@ -810,7 +762,7 @@ header {
   margin-top: 28px;
 }
  
-/* Selección de cartas para la sala */
+/*Vista seleccionar cartas para la sala*/
 #formCartas {
   display: flex;
   flex-direction: column;
@@ -838,7 +790,6 @@ header {
   color: rgb(240, 236, 252);
 }
  
-/* Indicador del número de cartas seleccionadas */
 .badge-contador {
   display: inline-block;
   background-color: rgba(124, 82, 245, 0.2);
@@ -850,7 +801,6 @@ header {
   margin-left: 6px;
 }
  
-/* Lista de cartas con desplazamiento vertical */
 .lista-cartas-scroll {
   display: flex;
   flex-direction: column;
@@ -860,7 +810,6 @@ header {
   padding-right: 4px;
 }
  
-/* Tarjeta individual de selección de carta */
 .item-carta {
   background-color: rgb(44, 36, 68);
   border: 1px solid rgb(63, 52, 94);
@@ -873,7 +822,6 @@ header {
   background-color: rgb(49, 40, 76);
 }
  
-/* Resaltado de las cartas marcadas */
 .item-carta:has(.check-carta:checked) {
   background-color: rgba(124, 82, 245, 0.18);
   border-color: rgb(134, 95, 240);
@@ -910,7 +858,6 @@ header {
   font-size: 13px;
 }
  
-/* Posición y tamaño de la casilla de selección */
 .check-carta {
   width: 18px;
   height: 18px;
@@ -925,13 +872,12 @@ header {
   cursor: not-allowed;
 }
  
-/* Sala de espera */
+/*Lobby y sala*/
 .tarjeta-lobby {
   max-width: 620px;
   text-align: center;
 }
  
-/* Caja donde se muestra el PIN de la sala */
 .caja-pin {
   background: rgba(18, 10, 36, 0.85);
   border: 2px solid #9d4edd;
@@ -949,7 +895,6 @@ header {
   margin-bottom: 8px;
 }
  
-/* Tamaño y espaciado del código de acceso */
 .codigo-pin {
   font-family: "Bitcount Prop Single", monospace, sans-serif;
   font-size: 3rem;
@@ -965,7 +910,6 @@ header {
   margin: 22px 0;
 }
  
-/* Bloque que agrupa a los participantes */
 .bloque-jugadores {
   text-align: left;
   margin-bottom: 24px;
@@ -980,7 +924,6 @@ header {
   justify-content: space-between;
 }
  
-/* Distribución de los jugadores conectados */
 .lista-jugadores {
   list-style: none;
   padding: 0;
@@ -992,7 +935,6 @@ header {
   gap: 10px;
 }
  
-/* Aspecto de cada jugador de la sala */
 .item-jugador {
   background: rgba(36, 20, 66, 0.85);
   border: 1px solid rgba(157, 78, 221, 0.45);
@@ -1024,7 +966,7 @@ header {
   font-size: 0.9rem;
 }
  
-/* Sección de instrucciones del juego */
+/*Sección ¿Cómo funciona? en formato lista*/
 .seccion-como-jugar {
   max-width: 1150px;
   margin: 70px auto 90px auto;
@@ -1056,7 +998,6 @@ header {
   line-height: 1.6;
 }
  
-/* Lista de pasos para aprender a jugar */
 .lista-como-jugar {
   list-style: none;
   padding: 0;
@@ -1066,7 +1007,6 @@ header {
   gap: 18px;
 }
  
-/* Tarjeta individual de las instrucciones */
 .item-como-jugar {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -1120,7 +1060,6 @@ header {
   margin-top: 38px;
 }
  
-/* Botón para volver a la parte superior (Efecto tecla) */
 .btn-subir {
   display: inline-flex;
   align-items: center;
@@ -1133,20 +1072,13 @@ header {
   border-radius: 12px;
   font-size: 16px;
   font-weight: 600;
-  /* Sombra sólida inferior que simula el grosor de la tecla */
-  box-shadow: 0 6px 0 rgb(20, 16, 33);
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
+  transition: 0.2s;
 }
-
+ 
 .btn-subir:hover {
   background-color: rgb(42, 34, 65);
   border-color: rgb(134, 95, 240);
-}
-
-/* Al pulsar (:active), baja los 6px y desaparece la sombra */
-.btn-subir:active {
-  transform: translateY(6px);
-  box-shadow: 0 0 0 rgb(20, 16, 33);
+  transform: translateY(-2px);
 }
  
 .codigo-sala-texto {
@@ -1207,7 +1139,7 @@ header {
   transform: translateY(-2px);
 }
  
-/* Cabecera y página de inicio del usuario */
+/*Header usuario logueado y home usuario*/
 .enlace-perfil-header {
   text-decoration: none;
   color: rgb(240, 236, 252);
@@ -1224,26 +1156,14 @@ header {
 .avatar-mini {
   width: 28px;
   height: 28px;
-  min-width: 28px; 
-  min-height: 28px;
   border-radius: 50%;
   background: linear-gradient(135deg, rgb(124, 82, 245), rgb(148, 108, 245));
   color: white;
   font-size: 13px;
   font-weight: 800;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-}
-
-.avatar-mini img {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: cover;
-  display: block;
 }
  
 .btn-ajustes-header {
@@ -1284,14 +1204,12 @@ header {
   margin-bottom: 16px;
 }
  
-/* Cuadrícula de modos de juego disponibles */
 .grid-modos {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
  
-/* Tarjeta que representa cada modo de juego */
 .tarjeta-modo {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -1334,7 +1252,6 @@ header {
   flex: 1;
 }
  
-/* Variante verde del botón de modo */
 .btn-modo-verde {
   display: block;
   text-align: center;
@@ -1352,7 +1269,6 @@ header {
   background-color: rgb(20, 168, 107);
 }
  
-/* Variante morada del botón de modo */
 .btn-modo-morado {
   display: block;
   text-align: center;
@@ -1409,7 +1325,7 @@ header {
   font-size: 12px;
 }
  
-/* Perfil del usuario */
+/*Vista perfil minimalista*/
 .perfil-tarjeta-principal {
   max-width: 860px;
   margin: 40px auto 70px auto;
@@ -1419,7 +1335,6 @@ header {
   padding: 36px;
 }
  
-/* Distribución de la parte superior del perfil */
 .perfil-top {
   display: flex;
   justify-content: space-between;
@@ -1428,14 +1343,12 @@ header {
   border-bottom: 1px solid rgb(52, 43, 80);
 }
  
-/* Bloque con el avatar y el nombre del usuario */
 .perfil-identidad {
   display: flex;
   align-items: center;
   gap: 22px;
 }
  
-/* Tamaño y forma del avatar del perfil */
 .perfil-avatar-cuadrado {
   width: 96px;
   height: 96px;
@@ -1475,7 +1388,6 @@ header {
   border-radius: 99px;
 }
  
-/* Caja que destaca la puntuación del usuario */
 .perfil-puntos-box {
   background-color: rgb(29, 23, 46);
   border: 1px solid rgb(63, 52, 94);
@@ -1500,7 +1412,6 @@ header {
   color: rgb(148, 108, 245);
 }
  
-/* Distribución de las estadísticas del perfil */
 .perfil-metricas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1540,7 +1451,6 @@ header {
   margin: 0 0 14px 0;
 }
  
-/* Lista con los datos de la cuenta */
 .lista-info-cuenta {
   background-color: rgb(29, 23, 46);
   border: 1px solid rgb(46, 38, 62);
@@ -1569,7 +1479,6 @@ header {
   color: white;
 }
  
-/* Botones de acción al final del perfil */
 .perfil-footer-acciones {
   display: flex;
   justify-content: space-between;
@@ -1584,7 +1493,7 @@ header {
   font-size: 15px;
 }
  
-/* Tablero de juego */
+/*Tablero de juego*/
 .tablero-cartas {
   list-style: none;
   padding: 0;
@@ -1595,7 +1504,6 @@ header {
   min-height: 320px;
 }
  
-/* Elemento individual que contiene una carta */
 .tablero-cartas li {
   background-color: rgb(44, 36, 68);
   border: 2px solid rgb(63, 52, 94);
@@ -1619,7 +1527,6 @@ header {
   pointer-events: none;
 }
  
-/* Botón que permite girar cada carta */
 .tablero-cartas li button {
   width: 100%;
   height: 100%;
@@ -1677,7 +1584,7 @@ header {
   color: #9d4edd;
 }
  
-/* Estadísticas e historial */
+/*Vista estadísticas e historial*/
 .estadisticas-resumen {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1685,7 +1592,6 @@ header {
   margin-bottom: 24px;
 }
  
-/* Tarjeta individual de una estadística */
 .tarjeta-resumen-stat {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -1703,7 +1609,6 @@ header {
   color: rgb(142, 134, 173);
 }
  
-/* Valor numérico destacado de la estadística */
 .numero-stat {
   font-size: 28px;
   font-weight: 800;
@@ -1779,123 +1684,289 @@ header {
   font-weight: 600;
 }
  
-/* Sección sobre nosotros */
-.sobre-simple {
-  max-width: 780px;
-  margin: 55px auto 80px;
-  padding: 0 20px;
+/*Vista sobre nosotros*/
+.about-wrap {
+  max-width: 1180px;
+  margin: 48px auto 85px auto;
+  padding: 0 24px;
 }
 
-.sobre-intro {
-  text-align: center;
-  margin-bottom: 55px;
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 72px;
 }
 
-.sobre-etiqueta {
+.about-kicker {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
   color: rgb(46, 213, 144);
-  margin-bottom: 12px;
+  background-color: rgba(25, 195, 125, 0.1);
+  border: 1px solid rgba(25, 195, 125, 0.32);
+  padding: 5px 14px;
+  border-radius: 99px;
+  margin-bottom: 18px;
 }
 
-.sobre-intro h1 {
-  font-size: 38px;
+.about-hero-izq h1 {
+  font-size: 46px;
   font-weight: 900;
+  line-height: 1.1;
   color: white;
-  margin: 0 0 16px;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.8px;
 }
 
-.sobre-morado {
+.about-highlight {
   color: rgb(148, 108, 245);
+  border-bottom: 4px solid rgb(124, 82, 245);
+  padding-bottom: 2px;
 }
 
-.sobre-intro p {
-  font-size: 16px;
-  line-height: 1.6;
+.about-desc {
+  font-size: 16.5px;
+  line-height: 1.65;
   color: rgb(178, 172, 203);
-  margin: 0 0 26px;
+  margin: 0 0 30px 0;
 }
 
-.sobre-acciones .btn-jugar {
+.about-desc strong {
+  color: white;
+}
+
+.about-botones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-botones .btn-jugar {
   padding: 14px 26px;
   font-size: 15px;
 }
 
-.sobre-equipo h2 {
-  font-size: 22px;
+.about-btn-sec {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(63, 52, 94);
+  color: rgb(220, 214, 242);
+  text-decoration: none;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.about-btn-sec:hover {
+  border-color: rgb(134, 95, 240);
   color: white;
-  margin: 0 0 18px;
 }
 
-.equipo-lista {
+.about-quote-card {
+  background-color: rgb(25, 20, 41);
+  border: 1px solid rgb(58, 48, 88);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.about-quote-top {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgb(46, 38, 62);
 }
 
-.equipo-fila {
+.about-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.about-dot.verde {
+  background-color: rgb(25, 195, 125);
+}
+
+.about-dot.morado {
+  background-color: rgb(148, 108, 245);
+}
+
+.about-dot.tenue {
+  background-color: rgb(75, 65, 102);
+}
+
+.about-file-name {
+  margin-left: auto;
+  font-size: 12px;
+  color: rgb(142, 134, 173);
+  font-family: monospace;
+}
+
+.about-quote-texto {
+  margin: 0 0 22px 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgb(220, 214, 242);
+  font-style: italic;
+}
+
+.about-stats-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
   border-radius: 12px;
-  padding: 18px 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  padding: 14px 12px;
+  text-align: center;
 }
 
-.equipo-letra {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+.about-stats-mini strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.about-stats-mini span {
+  font-size: 11px;
+  color: rgb(156, 149, 184);
+}
+
+.about-equipo {
+  scroll-margin-top: 30px;
+}
+
+.about-equipo-titulo {
+  margin-bottom: 28px;
+}
+
+.about-equipo-titulo h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: white;
+}
+
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.creator-card {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: 0.25s;
+}
+
+.creator-card:hover {
+  border-color: rgb(134, 95, 240);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.creator-banner {
+  height: 76px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.banner-morado {
+  background: linear-gradient(135deg, rgb(85, 52, 185), rgb(134, 95, 240));
+}
+
+.banner-verde {
+  background: linear-gradient(135deg, rgb(16, 128, 82), rgb(25, 195, 125));
+}
+
+.creator-badge {
+  background-color: rgba(25, 20, 41, 0.75);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.creator-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  margin: -32px 0 0 22px;
+  border: 4px solid rgb(35, 28, 56);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 900;
   color: white;
-  flex-shrink: 0;
 }
 
-.equipo-letra.morado { background-color: rgb(124, 82, 245); }
-.equipo-letra.verde { background-color: rgb(25, 195, 125); }
+.avatar-morado {
+  background-color: rgb(124, 82, 245);
+}
 
-.equipo-cabecera {
+.avatar-verde {
+  background-color: rgb(25, 195, 125);
+}
+
+.creator-body {
+  padding: 14px 22px 22px 22px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 6px;
+  flex-direction: column;
+  flex: 1;
 }
 
-.equipo-cabecera h3 {
-  margin: 0;
-  font-size: 18px;
+.creator-body h3 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  font-weight: 800;
   color: white;
 }
 
-.equipo-cabecera span {
+.creator-role {
+  display: block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: rgb(148, 108, 245);
+  margin-bottom: 14px;
 }
 
-.equipo-info p {
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 1.5;
+.creator-body p {
+  margin: 0 0 18px 0;
+  font-size: 13.5px;
+  line-height: 1.6;
   color: rgb(178, 172, 203);
+  flex: 1;
 }
 
-.equipo-info small {
+.creator-footer {
+  padding-top: 12px;
+  border-top: 1px solid rgb(46, 38, 62);
   font-size: 12px;
   font-style: italic;
-  color: rgb(142, 134, 173);
+  color: rgb(156, 149, 184);
 }
-/* Estilos de la partida de Memory Equidad */
+/*Vista del juego Memory Equidad*/
  
-/* Distribución del tablero y del panel lateral */
+/*Distribución principal del tablero y panel lateral*/
 .perfil-cuerpo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
@@ -1911,7 +1982,7 @@ header {
   min-width: 0;
 }
  
-/* Indicadores de tiempo, movimientos y parejas */
+/*Expositores de tiempo, movimientos y parejas*/
 .expositor-datos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1919,7 +1990,6 @@ header {
   margin-bottom: 20px;
 }
  
-/* Caja individual de tiempo, movimientos o parejas */
 .expositor-numero {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -1940,7 +2010,7 @@ header {
   font-size: 24px;
 }
  
-/* Panel lateral del juego */
+/*Panel lateral del juego*/
 .bloque-perfil {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -1948,26 +2018,25 @@ header {
   padding: 20px;
 }
  
-/* Cartas del tablero */
+/*Tablero de cartas*/
 .tablero-cartas {
   width: 100%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
  
-/* Elemento individual que contiene una carta */
 .tablero-cartas li {
   min-width: 0;
 }
  
  
  
-/* Animación al repartir las cartas */
+/*Animación de reparto de cartas*/
 .zona-tablero {
   position: relative;
   transition: padding-bottom 0.4s ease;
 }
  
-/* Aspecto del mazo antes de repartir las cartas */
+/* Mazo visto en primera persona: apoyado en la mesa, inclinado hacia el jugador */
 .mazo-reparto {
   position: absolute;
   z-index: 20;
@@ -2006,17 +2075,17 @@ header {
   color: rgb(148, 108, 245);
 }
  
-/* Cartas que todavía están en el mazo */
+/* Cartas todavía en el mazo (aún sin repartir) */
 .tablero-cartas li.por-repartir {
   visibility: hidden;
 }
  
-/* Desactiva el tablero mientras se reparten las cartas */
+/* Mientras se reparte no se puede interactuar con el tablero */
 .tablero-cartas.repartiendo {
   pointer-events: none;
 }
  
-/* Giro de las cartas */
+/*Giro de las cartas*/
 .tablero-cartas li button .interior {
   position: relative;
   display: block;
@@ -2031,7 +2100,6 @@ header {
   transform: perspective(700px) rotateY(180deg);
 }
  
-/* Cara frontal y trasera de cada carta */
 .tablero-cartas li button .cara {
   position: absolute;
   inset: 0;
@@ -2047,33 +2115,31 @@ header {
   backface-visibility: hidden;
 }
  
-/* Contenido visible al descubrir una carta */
 .tablero-cartas li button .frente {
   transform: rotateY(180deg);
 }
  
 @media (prefers-reduced-motion: reduce) {
-/* Parte interior que gira al voltear una carta */
   .tablero-cartas li button .interior {
     transition: none;
   }
 }
  
-/* Evita que el contenido de las cartas se transparente */
+/*Caras de las cartas opacas (así no se transparenta el interrogante)*/
 .tablero-cartas li button.normal .frente { background-color: rgb(71, 40, 68); }
 .tablero-cartas li button.opuesta .frente { background-color: rgb(60, 45, 103); }
 .tablero-cartas li button.acertada .frente { background-color: rgb(40, 68, 79); }
  
-/* Oculta el dorso a mitad del giro */
+/* El dorso se oculta justo a mitad del giro */
 .tablero-cartas li button .dorso { transition: opacity 0s linear 0.25s; }
 .tablero-cartas li button.volteada .dorso { opacity: 0; }
  
-/* Permite que el clic llegue siempre a la carta */
+/* Las caras no capturan el ratón: el clic siempre llega a la carta */
 .tablero-cartas li button * {
   pointer-events: none;
 }
  
-/* Animaciones adicionales */
+/*Animaciones extra*/
 /* La carta se eleva mientras gira */
 .tablero-cartas li button.girando {
   animation: elevar 0.6s ease;
@@ -2083,7 +2149,7 @@ header {
   45% { transform: scale(1.1) translateY(-8px); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45)); }
 }
  
-/* Animación cuando se encuentra una pareja */
+/* Pareja encontrada: pequeño salto y aro verde que se expande */
 .tablero-cartas li.acierto {
   animation: acierto 0.7s ease 0.45s, aro 0.9s ease-out 0.45s;
 }
@@ -2100,7 +2166,7 @@ header {
   box-shadow: 0 0 14px rgba(25, 195, 125, 0.35);
 }
  
-/* Animación cuando las cartas no coinciden */
+/* Pareja fallida: sacudida */
 .tablero-cartas li button.fallo {
   animation: sacudir 0.45s ease 0.6s;
 }
@@ -2115,25 +2181,22 @@ header {
 @media (prefers-reduced-motion: reduce) {
   .tablero-cartas li button.girando,
   .tablero-cartas li.acierto,
-/* Animación aplicada cuando las cartas no coinciden */
   .tablero-cartas li button.fallo {
     animation: none;
   }
 }
  
-/* Limita el tamaño del tablero en pantalla completa */
+/* El tablero no crece sin límite en pantalla completa */
  
-/* Ajusta el tablero para que todas las cartas quepan en pantalla */
+/*Tablero compacto: cartas más anchas y bajas para que todo quepa en pantalla*/
 .tablero-cartas {
   grid-template-columns: repeat(var(--columnas, 4), minmax(0, 1fr));
   gap: 12px;
   min-height: 0;
 }
-/* Elemento individual que contiene una carta */
 .tablero-cartas li {
   aspect-ratio: 4 / 5; /* cartas menos largas */
 }
-/* Cara frontal y trasera de cada carta */
 .tablero-cartas li button .cara {
   padding: 8px;
   gap: 4px;
@@ -2145,7 +2208,7 @@ header {
 .tablero-cartas li button h3 { font-size: 12.5px; }
 .tablero-cartas li button p { font-size: 10.5px; }
  
-/* Reduce el espacio de la página de juego */
+/*Página de juego más compacta (todo más arriba)*/
 .juego { margin-top: 18px; margin-bottom: 18px; }
 .juego .cabecera-seccion { margin-bottom: 12px; }
 .juego .cabecera-seccion h1 { margin: 2px 0 4px; }
@@ -2156,7 +2219,7 @@ header {
 .juego .fila-info-cuenta { margin-bottom: 12px !important; }
 .juego .botones-formulario { margin-top: 14px; }
  
-/* Ventana de victoria o derrota */
+/*Popup de victoria / derrota*/
 .popup-juego {
   position: fixed;
   inset: 0;
@@ -2171,7 +2234,6 @@ header {
 }
 @keyframes popup-fondo { from { opacity: 0; } }
  
-/* Caja central con el resultado de la partida */
 .popup-caja {
   position: relative;
   overflow: hidden;
@@ -2207,7 +2269,6 @@ header {
 .popup-caja h2 { margin: 0 0 8px; font-size: 30px; }
 .popup-mensaje { margin: 0 0 20px; color: rgb(200, 193, 220); font-size: 15px; }
  
-/* Resumen de los datos al terminar la partida */
 .popup-datos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2226,7 +2287,7 @@ header {
 .popup-botones { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .popup-botones button { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 12px 22px; font-size: 15px; border: none; }
  
-/* Animación de confeti */
+/* Confeti */
 .confeti { position: absolute; inset: 0; pointer-events: none; }
 .confeti i {
   position: absolute;
@@ -2249,7 +2310,7 @@ header {
   .confeti { display: none; }
 }
  
-/* Cartas con iconos grandes y textos legibles */
+/*Cartas para peques: emoji grande y textos legibles*/
 .tablero-cartas li button .emoji-carta {
   font-size: 46px;
   line-height: 1;
@@ -2258,16 +2319,15 @@ header {
 .tablero-cartas li button h3 { font-size: 14px; }
 .tablero-cartas li button p { font-size: 11.5px; }
  
-/* Oculta el texto pequeño cuando hay cinco columnas */
+/* Con 5 columnas (partidas largas) se oculta el texto pequeño para que quepa */
 .tablero-cartas[data-columnas="5"] li button p { display: none; }
 .tablero-cartas[data-columnas="5"] li button .emoji-carta { font-size: 38px; }
  
-/* Cartas especiales de fuego y hielo */
+/*Cartas especiales (fuego y hielo)*/
 .cartas-especiales {
   display: grid;
   gap: 14px;
 }
-/* Estilo común de las tarjetas de poder */
 .carta-especial {
   display: flex;
   flex-direction: column;
@@ -2284,12 +2344,10 @@ header {
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
-/* Apariencia del poder de fuego */
 .carta-fuego {
   --color-especial: rgb(255, 138, 61);
   --fondo-especial: rgba(255, 110, 40, 0.28);
 }
-/* Apariencia del poder de hielo */
 .carta-hielo {
   --color-especial: rgb(88, 184, 255);
   --fondo-especial: rgba(70, 160, 255, 0.28);
@@ -2319,7 +2377,6 @@ header {
   transform: translateY(-3px);
   box-shadow: 0 8px 22px -6px var(--color-especial);
 }
-/* Resaltado del poder que está seleccionado */
 .carta-especial.activa {
   animation: pulso-especial 1s ease-in-out infinite;
 }
@@ -2327,7 +2384,6 @@ header {
   0%, 100% { box-shadow: 0 0 0 0 transparent; }
   50% { box-shadow: 0 0 22px 2px var(--color-especial); }
 }
-/* Aspecto de los poderes que no se pueden usar */
 .carta-especial:disabled {
   cursor: not-allowed;
 }
@@ -2336,7 +2392,7 @@ header {
   filter: grayscale(1);
 }
 
-/* Resalta las cartas cuando el poder de fuego está activo */
+/* Con la carta de fuego activa, las cartas se iluminan al pasar el ratón */
 .tablero-cartas.modo-quemar li:not(.quemada) {
   cursor: crosshair;
 }
@@ -2345,7 +2401,7 @@ header {
   box-shadow: 0 0 18px rgba(255, 138, 61, 0.6);
 }
 
-/* La carta quemada desaparece, pero mantiene su espacio */
+/* Carta quemada: arde y se desvanece (el hueco se mantiene) */
 .tablero-cartas li.quemada {
   pointer-events: none;
   animation: quemar 1s ease-in forwards;
@@ -2356,7 +2412,7 @@ header {
   100% { box-shadow: 0 0 10px rgba(255, 138, 61, 0); filter: brightness(0.2) blur(2px); opacity: 0; transform: scale(0.55) rotate(6deg); }
 }
 
-/* Efecto de tiempo congelado */
+/* Tiempo congelado */
 .expositor-numero.congelado {
   border-color: rgb(88, 184, 255);
   box-shadow: 0 0 18px rgba(88, 184, 255, 0.55);
@@ -2369,7 +2425,6 @@ header {
   0%, 100% { box-shadow: 0 0 10px rgba(88, 184, 255, 0.4); }
   50% { box-shadow: 0 0 24px rgba(88, 184, 255, 0.8); }
 }
-/* Efecto general de congelación sobre el tablero */
 .tablero-cartas.congelado {
   outline: 2px solid rgba(88, 184, 255, 0.5);
   outline-offset: 8px;
@@ -2377,7 +2432,7 @@ header {
   box-shadow: 0 0 40px rgba(88, 184, 255, 0.2);
 }
 
-/* Aviso temporal */
+/* Aviso breve */
 .aviso-juego {
   position: fixed;
   left: 50%;
@@ -2397,22 +2452,21 @@ header {
 @media (prefers-reduced-motion: reduce) {
   .carta-especial.activa,
   .expositor-numero.congelado,
-/* Espacio reservado para una carta eliminada por el poder */
   .tablero-cartas li.quemada {
     animation: none;
   }
-/* Espacio reservado para una carta eliminada por el poder */
   .tablero-cartas li.quemada {
     opacity: 0;
   }
 }
 
-/* Nuevo diseño de la página de juego */
+/* =========================================================
+   Nuevo diseño de la página de juego: HUD + mesa con poderes
+   ========================================================= */
 .mesa-juego {
   max-width: 1240px;
 }
 
-/* Cabecera de la mesa de juego */
 .mesa-top {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -2424,7 +2478,6 @@ header {
   margin: 0;
   justify-self: start;
 }
-/* Título y subtítulo de la partida */
 .mesa-titulo {
   text-align: center;
 }
@@ -2445,14 +2498,13 @@ header {
   margin: 0 6px;
 }
 
-/* Coloca los indicadores en una sola fila */
+/* Marcadores en una sola fila */
 .hud {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
-/* Caja individual de un indicador del HUD */
 .hud-item {
   position: relative;
   overflow: hidden;
@@ -2494,14 +2546,13 @@ header {
   color: rgb(255, 214, 102);
 }
 
-/* Distribución de los poderes y la mesa */
+/* Escenario: poder | mesa | poder */
 .escenario {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr) 200px;
   gap: 22px;
   align-items: center;
 }
-/* Superficie que contiene el tablero de cartas */
 .mesa-tapete {
   padding: 24px;
   border-radius: 28px;
@@ -2516,42 +2567,22 @@ header {
   max-width: 680px;
   margin-inline: auto;
 }
-/* Elemento individual que contiene una carta */
 .tablero-cartas li {
   position: relative;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* Coloca las cartas especiales a los lados del tablero */
-.poder .carta-especial {
-  min-height: 270px;
-  justify-content: center;
-  gap: 10px;
-  padding: 22px 16px;
-}
-.poder .carta-especial .especial-icono {
-  font-size: 54px;
-}
-
 @media (max-width: 960px) {
-/* Distribución de la mesa y los poderes laterales */
   .escenario {
     grid-template-columns: 1fr 1fr;
   }
-/* Superficie que contiene el tablero de cartas */
   .mesa-tapete {
     grid-column: 1 / -1;
     order: -1;
   }
-/* Ajuste de las tarjetas de poder en los laterales */
-  .poder .carta-especial {
-    min-height: 0;
-  }
-/* Fila de indicadores o HUD de la partida */
   .hud {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-/* Cabecera de la mesa de juego */
   .mesa-top {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -2561,7 +2592,8 @@ header {
   }
 }
 
-/* Botones redondeados de las ventanas emergentes */
+
+/* ---------- Popup: botones redondeados ---------- */
 .popup-botones .popup-btn {
   display: inline-flex;
   align-items: center;
@@ -2595,226 +2627,12 @@ header {
   background: rgba(134, 95, 240, 0.2);
 }
 
-/* Efectos del poder de fuego */
-.tablero-cartas li.quemada {
-  pointer-events: none;
-  animation: li-ceniza 1.7s ease-in forwards, calor 1.2s ease-in-out;
-}
-.tablero-cartas li.quemada > button {
-  animation: carbonizar 1.7s ease-in forwards;
-}
-@keyframes carbonizar {
-  0% { filter: none; opacity: 1; transform: scale(1); }
-  35% { filter: brightness(0.75) sepia(0.9) saturate(2.5); transform: scale(1.03); }
-  70% { filter: brightness(0.25) contrast(1.3); opacity: 1; transform: scale(0.98); }
-  100% { filter: brightness(0.1) blur(2px); opacity: 0; transform: scale(0.82) translateY(6px); }
-}
-@keyframes li-ceniza {
-  0% { background-color: rgb(44, 36, 68); border-color: rgb(63, 52, 94); }
-  60% { background-color: rgb(40, 22, 12); border-color: rgb(255, 120, 30); }
-  100% { background-color: transparent; border-color: transparent; box-shadow: none; }
-}
-@keyframes calor {
-  0%, 100% { box-shadow: 0 0 0 rgba(255, 138, 61, 0); }
-  40% { box-shadow: 0 0 34px 10px rgba(255, 138, 61, 0.85); }
-}
-
-/* Contenedor de las llamas del efecto de fuego */
-.llamas {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 12px;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-/* Partículas individuales que forman las llamas */
-.llamas i {
-  position: absolute;
-  bottom: -25%;
-  width: 58%;
-  height: 85%;
-  border-radius: 50% 50% 42% 42% / 70% 70% 30% 30%;
-  background: radial-gradient(
-    ellipse at 50% 85%,
-    #fff6c2 0%,
-    #ffc233 28%,
-    #ff6a00 58%,
-    rgba(255, 40, 0, 0) 74%
-  );
-  filter: blur(5px);
-  opacity: 0;
-  animation: llama 1.5s ease-out forwards;
-}
-.llamas i:nth-child(1) { left: -10%; animation-delay: 0s; }
-.llamas i:nth-child(2) { left: 22%; animation-delay: 0.12s; height: 100%; }
-.llamas i:nth-child(3) { left: 52%; animation-delay: 0.05s; }
-.llamas i:nth-child(4) { left: 8%; animation-delay: 0.32s; width: 45%; }
-.llamas i:nth-child(5) { left: 40%; animation-delay: 0.26s; width: 50%; }
-@keyframes llama {
-  0% { opacity: 0; transform: translateY(35%) scale(0.7); }
-  25% { opacity: 1; }
-  60% { opacity: 0.95; transform: translateY(-25%) scaleY(1.25); }
-  100% { opacity: 0; transform: translateY(-75%) scaleY(1.7); }
-}
-
-/* Partículas incandescentes del efecto de fuego */
-.brasa {
-  position: absolute;
-  z-index: 4;
-  left: var(--x);
-  bottom: 12%;
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffe9a0 0%, #ff8a1f 55%, #ff3d00 100%);
-  box-shadow: 0 0 8px 2px rgba(255, 120, 20, 0.9);
-  opacity: 0;
-  pointer-events: none;
-  animation: brasa var(--d) ease-out var(--t) forwards;
-}
-@keyframes brasa {
-  0% { opacity: 0; transform: translate(0, 0) scale(1); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
-}
-
-/* Efectos del poder de hielo */
-.escarcha-pantalla {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  overflow: hidden;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(120, 190, 255, 0) 45%,
-    rgba(150, 210, 255, 0.28) 78%,
-    rgba(225, 242, 255, 0.55) 100%
-  );
-  box-shadow: inset 0 0 140px 36px rgba(110, 185, 255, 0.55);
-  animation: escarcha-entra 0.8s ease-out both;
-}
-.escarcha-pantalla.derritiendo {
-  animation: escarcha-sale 0.9s ease-in forwards;
-}
-@keyframes escarcha-entra {
-  from { opacity: 0; transform: scale(1.08); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes escarcha-sale {
-  from { opacity: 1; }
-  to { opacity: 0; transform: scale(1.04); }
-}
-
-/* Onda visual del efecto de hielo */
-.escarcha-onda {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 4px solid rgba(200, 235, 255, 0.95);
-  box-shadow: 0 0 40px 10px rgba(130, 200, 255, 0.7), inset 0 0 30px rgba(200, 235, 255, 0.6);
-  transform: translate(-50%, -50%);
-  animation: onda-hielo 1.1s ease-out forwards;
-}
-@keyframes onda-hielo {
-  to { width: 220vmax; height: 220vmax; opacity: 0; }
-}
-
-/* Partículas que representan los copos de nieve */
-.copo {
-  position: absolute;
-  top: -8%;
-  left: var(--x);
-  font-style: normal;
-  font-size: var(--s);
-  color: #e6f5ff;
-  text-shadow: 0 0 8px rgba(150, 210, 255, 0.95);
-  opacity: 0.9;
-  animation: copo-cae var(--d) linear var(--t) infinite;
-}
-@keyframes copo-cae {
-  0% { transform: translate(0, -5vh) rotate(0deg); }
-  50% { transform: translate(24px, 55vh) rotate(180deg); }
-  100% { transform: translate(-14px, 110vh) rotate(360deg); }
-}
-
-/* Efecto de hielo en el indicador de tiempo */
-.hud-item.congelado {
-  border-color: rgb(120, 200, 255);
-  background: linear-gradient(135deg, rgba(88, 184, 255, 0.35), rgb(35, 28, 56));
-  animation: escarcha 1.2s ease-in-out infinite;
-}
-.hud-item.congelado strong {
-  color: rgb(170, 225, 255);
-  text-shadow: 0 0 10px rgba(130, 210, 255, 0.9);
-}
-.hud-item.congelado::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(90deg, #8fd3ff, #e6f5ff);
-  box-shadow: 0 0 10px #8fd3ff;
-  animation: hielo-barra var(--hielo, 10s) linear forwards;
-}
-@keyframes hielo-barra {
-  from { width: 100%; }
-  to { width: 0; }
-}
-
-/* Efecto de escarcha sobre las cartas */
-.tablero-cartas.congelado li {
-  border-color: rgb(150, 215, 255);
-  box-shadow: 0 0 16px rgba(130, 200, 255, 0.6), inset 0 0 14px rgba(200, 235, 255, 0.55);
-}
-.tablero-cartas.congelado li:not(.quemada)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border-radius: 10px;
-  pointer-events: none;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(150, 210, 255, 0.2) 45%, rgba(255, 255, 255, 0.38)),
-    repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 10px);
-  animation: hielo-cubre 0.9s ease-out both;
-}
-@keyframes hielo-cubre {
-  from { opacity: 0; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .escarcha-onda,
-  .copo,
-  .llamas,
-/* Partículas incandescentes del efecto de fuego */
-  .brasa {
-    display: none;
-  }
-  .tablero-cartas li.quemada,
-  .tablero-cartas li.quemada > button {
-    animation: none;
-  }
-  .tablero-cartas li.quemada > button {
-    opacity: 0;
-  }
-}
-
-/* Configuración del perfil */
+/*Vista configuración del perfil por cuadrantes*/
 .cfg-wrapper {
   max-width: 1050px;
   margin: 40px auto 80px auto;
 }
 
-/* Cabecera de la pantalla de configuración */
 .cfg-header {
   display: flex;
   justify-content: space-between;
@@ -2829,7 +2647,6 @@ header {
   color: white;
 }
 
-/* Mensaje de confirmación o error de configuración */
 .cfg-alerta {
   padding: 14px 20px;
   border-radius: 12px;
@@ -2850,14 +2667,12 @@ header {
   color: rgb(245, 100, 100);
 }
 
-/* Distribución de los bloques de configuración */
 .cfg-cuadrantes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 
-/* Tarjeta individual de configuración */
 .cfg-cuadrante {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
@@ -2889,7 +2704,6 @@ header {
   color: rgb(156, 149, 184);
 }
 
-/* Zona que muestra el avatar actual */
 .cfg-avatar-box {
   display: flex;
   align-items: center;
@@ -2908,7 +2722,6 @@ header {
   display: block;
 }
 
-/* Acciones disponibles para cambiar el avatar */
 .cfg-avatar-acciones {
   display: flex;
   flex-direction: column;
@@ -2939,7 +2752,6 @@ header {
   background-color: rgb(124, 82, 245);
 }
 
-/* Agrupación de los campos editables del perfil */
 .cfg-campos {
   display: flex;
   flex-direction: column;
@@ -2951,7 +2763,6 @@ header {
   margin-bottom: 0;
 }
 
-/* Lista de opciones de configuración */
 .cfg-opciones {
   display: flex;
   flex-direction: column;
@@ -2960,7 +2771,6 @@ header {
   justify-content: center;
 }
 
-/* Opción individual dentro de la configuración */
 .cfg-opcion {
   background-color: rgb(29, 23, 46);
   border: 1px solid rgb(46, 38, 62);
@@ -2988,7 +2798,6 @@ header {
   flex-shrink: 0;
 }
 
-/* Acciones situadas al final de cada bloque */
 .cfg-cuadrante-footer {
   display: flex;
   justify-content: space-between;
@@ -3002,34 +2811,95 @@ header {
   font-size: 13px;
 }
 
-body.web-destruyendose {
-  overflow: hidden;
-  animation: terremoto-web 0.55s ease-in-out;
+/*Ajustes para pantallas medianas y pequeñas*/
+@media (max-width: 1000px) {
+  header {
+    padding: 12px 25px;
+  }
+
+  #Botones {
+    gap: 4px;
+  }
+
+  .btn a {
+    padding: 8px 13px;
+  }
 }
 
-@keyframes terremoto-web {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  15% { transform: translate(-12px, 8px) rotate(-0.8deg); }
-  30% { transform: translate(14px, -10px) rotate(0.9deg); }
-  45% { transform: translate(-10px, -6px) rotate(-0.6deg); }
-  60% { transform: translate(10px, 8px) rotate(0.6deg); }
-  75% { transform: translate(-6px, 4px) rotate(-0.3deg); }
+@media (max-width: 760px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+  }
+
+  #Icono {
+    width: 105px;
+  }
+
+  #Botones {
+    position: static;
+    order: 3;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .zona-usuario {
+    gap: 8px;
+  }
+
+  .contenedor {
+    margin: 28px auto;
+  }
+
+  .cabecera-seccion {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tarjeta-tabla {
+    padding: 12px;
+  }
+
+  .tabla-datos {
+    min-width: 600px;
+  }
 }
 
-.destruccion-flash {
-  position: fixed;
-  inset: 0;
-  z-index: 950;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at center,
-    rgba(225, 65, 65, 0.35) 0%,
-    rgba(160, 20, 20, 0.7) 100%
-  );
-  animation: flash-rojo 1.1s ease-out forwards;
-}
+@media (max-width: 480px) {
+  header {
+    padding: 12px 14px;
+  }
 
-@keyframes flash-rojo {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
+  #Icono {
+    width: 90px;
+  }
+
+  .btn a {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .btn-auth-login,
+  .btn-auth-registro {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  #Perfil {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .contenedor {
+    padding: 0 14px;
+  }
+
+  .cabecera-seccion h1 {
+    font-size: 24px;
+  }
 }

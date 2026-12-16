@@ -38,7 +38,11 @@
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
+                <div class="acciones-auth">
+                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                </div>
             </div>
+            
         </header>
 
         <!-- Linea del medio -->
