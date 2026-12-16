@@ -4,10 +4,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Memory Equidad - Inicio</title>
+
+        <!-- CSS y favicon -->
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
-    <body>
+
+    <body id="arriba">
+
+        <!-- Cabecera y menú -->
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
@@ -27,57 +32,93 @@
                 </div>
             </nav>
 
+            <!-- Perfil del usuario autenticado -->
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
-                        <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
+                        <?php if (!empty($_SESSION["fotoActual"])): ?>
+                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                        <?php else: ?>
+                            <?php echo strtoupper(substr($nicknameActual ?? 'J', 0, 1)); ?>
+                        <?php endif; ?>
                     </span>
-                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
+                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? 'Jugador'); ?></span>
                 </a>
-                <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
             </div>
         </header>
 
         <hr id="Linea-Separadora">
 
         <main class="contenedor">
+
+            <!-- Presentación del juego -->
             <section class="seccion">
-                <?php // Columna izquierda: saludo y tarjetas de modos de juego ?>
                 <div class="info">
-                    <h1 class="saludo-usuario">
-                        ¡Hola, <span id="letra-morada"><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador'); ?></span>!
+                    <h1 class="titulo">
+                        <span class="blanco">¡HOLA,</span>
+                        <span class="morado"><?php echo strtoupper(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'JUGADOR')); ?></span>!
                     </h1>
 
                     <p class="descripcion">
                         Te damos la bienvenida a tu panel de juego. Pon a prueba tu memoria, descubre referentes históricos de la igualdad de género y compite por liderar el ranking.
                     </p>
 
-                    <span class="etiqueta-modos">MODOS DE JUEGO</span>
-
-                    <div class="grid-modos">
-                        <?php // Tarjeta 1: Un Jugador ?>
-                        <div class="tarjeta-modo">
-                            <div class="icono-modo">👤</div>
-                            <h3>Un Jugador</h3>
-                            <p>Supera niveles y aprende a tu propio ritmo.</p>
-                            <a href="index.php?controlador=C_Juego&metodo=inicio" class="btn-modo-verde">Jugar</a>
-                        </div>
-
-                        <?php // Tarjeta 2: Multijugador ?>
-                        <div class="tarjeta-modo">
-                            <div class="icono-modo">👥</div>
-                            <h3>Multijugador</h3>
-                            <p>Desafía a tus amigos o entra con un PIN de grupo.</p>
-                            <a href="index.php?controlador=C_Sala&metodo=mostrarUnirseSala" class="btn-modo-morado">Unirse / Crear</a>
-                        </div>
+                    <!-- Botones principales de modos de juego -->
+                    <div class="botones">
+                        <a href="index.php?controlador=C_Juego&metodo=inicio" id="btnAbrirDialogSolitario" class="btn-jugar">
+                            <span class="triangulo-play">▶</span> Solitario
+                        </a>
+                        <a href="index.php?controlador=C_Sala&metodo=mostrarUnirseSala" class="btn-como-jugar">
+                            Multijugador
+                        </a>
                     </div>
                 </div>
 
-                <?php // Columna derecha: ilustración y tarjeta flotante de ranking ?>
-                <div class="ilustracion ilustracion-usuario">
-                    <img src="img/portada.png" alt="Cartas Memory Equidad">
+                <div class="ilustracion">
+                    <img src="img/gif.gif" alt="Cartas Memory Equidad">
                 </div>
             </section>
         </main>
+
+        <!-- Dialog para configurar la partida en solitario -->
+        <dialog id="dialogConfigurarPartida" class="popup-caja">
+            <form id="formConfigurarPartida" method="dialog">
+                <h2>Configurar partida</h2>
+                <p class="popup-mensaje">Elige la dificultad y la categoría antes de empezar.</p>
+
+                <div class="campo-formulario">
+                    <label for="selectDificultadInicio">Dificultad</label>
+                    <select id="selectDificultadInicio" name="dificultad" required>
+                        <option value="1">Fácil (4 parejas · 90s)</option>
+                        <option value="2" selected>Medio (6 parejas · 120s)</option>
+                        <option value="3">Difícil (8 parejas · 150s)</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="selectCategoriaInicio">Categoría</label>
+                    <select id="selectCategoriaInicio" name="categoria" required>
+                        <option value="76">Corresponsabilidad</option>
+                        <option value="77">Ámbito Laboral</option>
+                        <option value="78">Educación y Ciencia</option>
+                        <option value="79">Deporte y Cultura</option>
+                        <option value="200">Todos podemos (peques)</option>
+                    </select>
+                </div>
+
+                <div class="popup-botones">
+                    <button type="button" id="btnCancelarDialog" class="btn-como-jugar">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-jugar">
+                        <span class="triangulo-play">▶</span> Empezar partida
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- Enlace al archivo JS separado -->
+        <script type="module" src="js/controladores/C_Inicio.js"></script>
     </body>
 </html>

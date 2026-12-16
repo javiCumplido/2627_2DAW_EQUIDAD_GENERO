@@ -30,6 +30,9 @@
                 <div class="btn">
                     <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
                 </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
+                </div>
             </nav>
 
             <!-- Todo lo de usuario -->

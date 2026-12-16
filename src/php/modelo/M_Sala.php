@@ -2,11 +2,12 @@
 
 require_once __DIR__ . "/../config/configdb.php";
 
-class M_Sala extends Conexion {
-
+class M_Sala extends Conexion
+{
     public $error = "";
 
-    private function manejarError(mysqli_sql_exception $e) {
+    private function manejarError(mysqli_sql_exception $e)
+    {
         switch ($e->getCode()) {
             case 1062:
                 $this->error = "Dato repetido en la base de datos";
@@ -41,8 +42,12 @@ class M_Sala extends Conexion {
         }
     }
 
+
+
+
     // PONDRE SOLO LOS COMENTARIOS UNA VEZ, SI SE REPITE MUCHAS VECES SOLO SE PONDRA EN EL PRIMER METODO
-    function listarDificultades() {
+    function listarDificultades()
+    {
         try {
             // ENVIA LA CONSULTA
             $consulta = "SELECT * FROM dificultad";
@@ -63,7 +68,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function listarCategorias() {
+    function listarCategorias()
+    {
         try {
             $consulta = "SELECT * FROM categorias";
             $resultado = $this->conexion->query($consulta);
@@ -80,7 +86,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function listarCartasPorCategoria($idCategoria) {
+    function listarCartasPorCategoria($idCategoria)
+    {
         // HACEMOS LA ESTRUCTURA DE LA CONSULTA Y USAMOS LAS CONSULTAS PREPARADAS PARA RELLENAR LOS DATOS
         try {
             $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
@@ -105,7 +112,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function guardarSala($codigo, $idAdmin, $idDificultad, $idCategoria, $cartasSeleccionadas) {
+    function guardarSala($codigo, $idAdmin, $idDificultad, $idCategoria, $cartasSeleccionadas)
+    {
         try {
             $this->conexion->begin_transaction();
 
@@ -144,7 +152,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function buscarSalaPorCodigo($codigo) {
+    function buscarSalaPorCodigo($codigo)
+    {
         try {
             $consulta = "SELECT * FROM sala WHERE codigo = ? AND estado = 'ESPERANDO'";
             $stmt = $this->conexion->prepare($consulta);
@@ -161,7 +170,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function obtenerSalaPorId($idSala) {
+    function obtenerSalaPorId($idSala)
+    {
         try {
             $consulta = "SELECT * FROM sala WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -179,7 +189,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function unirJugadorSala($idJugador, $idSala, $nombreGrupo) {
+    function unirJugadorSala($idJugador, $idSala, $nombreGrupo)
+    {
         try {
             $consulta = "INSERT INTO jugador_sala (idJugador, idSala, nombreGrupo) VALUES (?, ?, ?)";
             $stmt = $this->conexion->prepare($consulta);
@@ -194,7 +205,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function listarJugadoresSala($idSala) {
+    function listarJugadoresSala($idSala)
+    {
         try {
             $consulta = "SELECT js.idJugador, js.nombreGrupo, u.nickname 
                          FROM jugador_sala js
@@ -219,7 +231,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function cambiarEstadoSala($idSala, $nuevoEstado) {
+    function cambiarEstadoSala($idSala, $nuevoEstado)
+    {
         try {
             $consulta = "UPDATE sala SET estado = ? WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -234,7 +247,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function modificarCodigoSala($idSala, $nuevoCodigo) {
+    function modificarCodigoSala($idSala, $nuevoCodigo)
+    {
         try {
             $consulta = "UPDATE sala SET codigo = ? WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -249,7 +263,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function listarCartasSala($idSala) {
+    function listarCartasSala($idSala)
+    {
         try {
             $consulta = "SELECT c.*, co.idCartaOpuesta, co.nombre AS nombreOpuesta, co.mensaje AS mensajeOpuesta, co.foto AS fotoOpuesta 
                          FROM sala_carta sc 
@@ -274,7 +289,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function listarSalasPorAdmin($idAdmin) {
+    function listarSalasPorAdmin($idAdmin)
+    {
         try {
             $consulta = "SELECT s.*, c.nombre AS categoria, d.nombre AS dificultad,
                                 (SELECT COUNT(*) FROM jugador_sala js WHERE js.idSala = s.idSala) AS totalJugadores
@@ -301,7 +317,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function actualizarSala($idSala, $idAdmin, $idDificultad, $idCategoria) {
+    function actualizarSala($idSala, $idAdmin, $idDificultad, $idCategoria)
+    {
         try {
             $consulta = "UPDATE sala SET idDificultad = ?, idCategoria = ? WHERE idSala = ? AND idAdmin = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -316,7 +333,8 @@ class M_Sala extends Conexion {
         }
     }
 
-    function borrarSala($idSala, $idAdmin) {
+    function borrarSala($idSala, $idAdmin)
+    {
         try {
             $consulta = "DELETE FROM sala WHERE idSala = ? AND idAdmin = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -331,4 +349,3 @@ class M_Sala extends Conexion {
         }
     }
 }
-?>
