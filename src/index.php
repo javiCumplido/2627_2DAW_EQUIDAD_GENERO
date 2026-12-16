@@ -22,5 +22,5 @@ if (isset($_GET['metodo'])) {
 
 if (isset($controlador->vista)) {
     require_once $controlador->vista;
+    echo '<script src="js/musica.js"></script>';
 }
-
