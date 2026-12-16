@@ -457,3 +457,4 @@ class C_Cartas
         }
     }
 }
+?>

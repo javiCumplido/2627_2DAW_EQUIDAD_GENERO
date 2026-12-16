@@ -31,7 +31,7 @@ class C_Inicio {
 
         this.#dialog?.addEventListener("click", (e) => {
             if (e.target === this.#dialog) {
-              this.#dialog.close();
+                this.#dialog.close();
             }
         });
 
@@ -39,12 +39,12 @@ class C_Inicio {
             e.preventDefault();
             const opcionDif = this.#selectDif.selectedOptions[0];
             const params = new URLSearchParams({
-              controlador: "C_Juego",
-              metodo: "inicio",
-              dificultad: this.#selectDif.value,
-              parejas: opcionDif?.dataset.parejas || 6,
-              tiempo: opcionDif?.dataset.tiempo || 120,
-              categoria: this.#selectCat.value,
+                controlador: "C_Juego",
+                metodo: "inicio",
+                dificultad: this.#selectDif.value,
+                parejas: opcionDif?.dataset.parejas || 6,
+                tiempo: opcionDif?.dataset.tiempo || 120,
+                categoria: this.#selectCat.value,
             });
 
             window.location.href = `index.php?${params.toString()}`;
@@ -62,22 +62,22 @@ class C_Inicio {
             if (Array.isArray(config?.dificultades) && config.dificultades.length > 0) {
                 this.#selectDif.innerHTML = config.dificultades
                     .map((d) => {
-                      const parejas = Math.floor(Number(d.cuadricula) / 2);
-                      const selected = Number(d.idDificultad) === 2 ? "selected" : "";
-                      return `<option value="${d.idDificultad}" data-parejas="${parejas}" data-tiempo="${d.tiempo}" ${selected}>${d.nombre} (${parejas} parejas · ${d.tiempo}s)</option>`;
+                        const parejas = Math.floor(Number(d.cuadricula) / 2);
+                        const selected = Number(d.idDificultad) === 2 ? "selected" : "";
+                        return `<option value="${d.idDificultad}" data-parejas="${parejas}" data-tiempo="${d.tiempo}" ${selected}>${d.nombre} (${parejas} parejas · ${d.tiempo}s)</option>`;
                     })
                     .join("");
             }
 
             if (Array.isArray(config?.categorias) && config.categorias.length > 0) {
                 this.#selectCat.innerHTML = config.categorias
-                  .map((c) => `<option value="${c.idCategoria}">${c.nombre}</option>`)
-                  .join("");
+                    .map((c) => `<option value="${c.idCategoria}">${c.nombre}</option>`)
+                    .join("");
             }
 
             this.#opcionesCargadas = true;
         } catch (_) {
-          // Si falla la petición, mantiene las opciones por defecto del HTML
+            // Mantiene las opciones por defecto del HTML si falla la petición
         }
     }
 }

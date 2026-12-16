@@ -358,7 +358,6 @@ class M_Cartas extends Conexion
         return false;
     }
 
-    // Devuelve las dificultades de la BD usando mysqli
     public function listarDificultades()
     {
         try {
@@ -381,7 +380,6 @@ class M_Cartas extends Conexion
         return [];
     }
 
-    // Devuelve las cartas de una categoría junto con su carta opuesta aleatoria (mysqli)
     public function cartasCategoria(int $idCategoria)
     {
         try {
