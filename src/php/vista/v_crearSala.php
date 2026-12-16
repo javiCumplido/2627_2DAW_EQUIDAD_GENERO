@@ -74,7 +74,7 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Siguiente" class="btn-guardar">
-                        <a href="index.php" class="btn-volver">Volver</a>
+                        <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="btn-volver">Volver</a>
                     </div>
 
                 </form>

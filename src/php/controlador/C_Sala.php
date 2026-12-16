@@ -295,8 +295,6 @@
             }
         }
 
-    }
-
     public function listarSalas() {
             $idAdmin = 0;
             if (isset($_SESSION['id'])) {
@@ -323,6 +321,6 @@
                 'salas' => $salas ? $salas : []
             ];
         }
-
-        
+    }
+     
 ?>
