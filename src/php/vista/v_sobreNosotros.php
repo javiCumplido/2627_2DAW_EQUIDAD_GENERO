@@ -37,7 +37,11 @@
                 <div class="acciones-auth">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
                         <span class="avatar-mini">
-                            <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname']), 0, 1)); ?>
+                            <?php if (!empty($_SESSION["fotoActual"])): ?>
+                                <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                            <?php else: ?>
+                                <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                            <?php endif; ?>
                         </span>
                         <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
                     </a>
@@ -55,7 +59,7 @@
 
         <main class="sobre-simple">
             <section class="sobre-intro">
-                <span class="sobre-etiqueta">1º DAW · PROYECTO EDUCATIVO</span>
+                <span class="sobre-etiqueta">2º DAW · PROYECTO EDUCATIVO</span>
                 <h1>Aprender sobre <span class="sobre-morado">igualdad</span> jugando.</h1>
                 <p>
                     Somos cuatro compañeros de <strong>1º de Desarrollo de Aplicaciones Web</strong>. Creamos Memory Equidad como una alternativa rápida y visual a las presentaciones de clase: un juego en tiempo real con salas, rankings y referentes reales que hicieron historia.

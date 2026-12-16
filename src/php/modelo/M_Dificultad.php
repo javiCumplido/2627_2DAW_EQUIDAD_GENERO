@@ -2,7 +2,7 @@
 
 require_once __DIR__ . "/../config/configdb.php";
 
-class M_Usuario extends Conexion {
+class M_Dificultad extends Conexion {
 
     private function errores(mysqli_sql_exception $e) {
         switch ($e->getCode()) {
@@ -42,118 +42,55 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function registrar($nickname, $password) {
-        try {
-            $this->conexion->begin_transaction();
-
-            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (nickname, pw, admin) VALUES (?, ?, b'0')");
-            $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
-            $stmtUsuario->execute();
-            $idUsuario = $this->conexion->insert_id;
-            $stmtUsuario->close();
-
-            $stmtJugador = $this->conexion->prepare("INSERT INTO jugador (idUsuario, puntuacionTotal) VALUES (?, 0)");
-            $stmtJugador->bind_param("i", $idUsuario);
-            $stmtJugador->execute();
-            $stmtJugador->close();
-
-            $this->conexion->commit();
-            return $idUsuario;
-        } catch (mysqli_sql_exception $e) {
-            $this->conexion->rollback();
-            $this->errores($e);
-            return false;
-        }
-    }
-
-    public function buscarUsuario($nickname) {
-        try {
-            $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE nickname = ?");
-            $stmt->bind_param("s", $nickname);
-            $stmt->execute();
-            $resultado = $stmt->get_result();
-            $usuario = $resultado->fetch_assoc();
-            $stmt->close();
-
-            return $usuario ?: false;
-        } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
-            return false;
-        }
-    }
-
-    public function comprobarAdmin($idUsuario) {
-        try {
-            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idUsuario = ?");
-            $stmt->bind_param("i", $idUsuario);
-            $stmt->execute();
-            $resultado = $stmt->get_result();
-            $fila = $resultado->fetch_assoc();
-            $stmt->close();
-
-            return (bool)$fila["existe_admin"];
-        } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
-            return false;
-        }
-    }
-
-    public function listarUsuarios() {
-        try {
-            $consulta = "SELECT * FROM usuario ORDER BY idUsuario";
+    public function obtenerDificultades(){
+        try{
+            $consulta = "SELECT * FROM dificultad";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
 
             $datos = [];
-            while ($fila = $resultado->fetch_assoc()) {
+            while($fila = $resultado->fetch_assoc()){
                 $datos[] = $fila;
             }
 
             $stmt->close();
             return $datos;
-        } catch (mysqli_sql_exception $e) {
+        }catch(mysqli_sql_exception $e){
             $this->errores($e);
             return false;
         }
     }
 
-    public function borrarUsuario($idUsuario) {
-        try {
-            $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
+    public function obtenerDificultad($idDificultad){
+        try{
+            $consulta = "SELECT * FROM dificultad WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
-            $stmt->bind_param("i", $idUsuario);
+            $stmt->bind_param("i", $idDificultad);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            $stmt->close();
+
+            if($resultado && $resultado->num_rows > 0){
+                return $resultado->fetch_assoc();
+            }
+            return false;
+        }catch(mysqli_sql_exception $e){
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    public function modificarDificultad($idDificultad, $cuadricula, $tiempo){
+        try{
+            $consulta = "UPDATE dificultad SET cuadricula = ?, tiempo = ? WHERE idDificultad = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("iii", $cuadricula, $tiempo, $idDificultad);
             $resultado = $stmt->execute();
             $stmt->close();
 
             return $resultado;
-        } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
-            return false;
-        }
-    }
-
-    public function asignarAdmin($idUsuario) {
-        try {
-            $this->conexion->begin_transaction();
-
-            $stmtUpdate = $this->conexion->prepare("UPDATE usuario SET admin = b'1' WHERE idUsuario = ?");
-            $stmtUpdate->bind_param("i", $idUsuario);
-            $stmtUpdate->execute();
-            $stmtUpdate->close();
-
-            $superAdmin = 0;
-            $stmtInsert = $this->conexion->prepare("INSERT INTO admin (idUsuario, superAdmin) VALUES (?, ?)");
-            $stmtInsert->bind_param("ii", $idUsuario, $superAdmin);
-            $stmtInsert->execute();
-            $stmtInsert->close();
-
-            $this->conexion->commit();
-            return true;
-        } catch (mysqli_sql_exception $e) {
-            $this->conexion->rollback();
+        }catch(mysqli_sql_exception $e){
             $this->errores($e);
             return false;
         }

@@ -18,16 +18,16 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="">Inicio</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="">Estadísticas</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
                 </div>
                 <div class="btn">
-                    <a href="">Historial</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
                 </div>
                 <div class="btn">
-                    <a href="" class="activo">Categorías</a>
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
                 </div>
             </nav>
 

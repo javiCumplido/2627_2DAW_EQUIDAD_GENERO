@@ -25,7 +25,7 @@
             </a>
         </div>
 
-        <?php if (empty($datos['salas'])): ?>
+        <?php if (empty($datos['salas'])) : ?>
             <div class="tarjeta-vacia">
                 <span class="material-symbols-outlined icono-vacio">meeting_room</span>
                 <h2>Todavía no has creado ninguna sala</h2>
@@ -35,17 +35,17 @@
                     <span>Crear mi primera sala</span>
                 </a>
             </div>
-        <?php else: ?>
+        <?php else : ?>
             <div class="grid-salas">
-                <?php foreach ($datos['salas'] as $sala): ?>
+                <?php foreach ($datos['salas'] as $sala) : ?>
                     <?php
                         $estado = strtoupper($sala['estado'] ?? 'ESPERANDO');
                         $claseEstado = 'estado-esperando';
-                        if ($estado === 'JUGANDO') {
-                            $claseEstado = 'estado-jugando';
-                        } elseif ($estado === 'FINALIZADA') {
-                            $claseEstado = 'estado-finalizada';
-                        }
+                    if ($estado === 'JUGANDO') {
+                        $claseEstado = 'estado-jugando';
+                    } elseif ($estado === 'FINALIZADA') {
+                        $claseEstado = 'estado-finalizada';
+                    }
                     ?>
                     <article class="tarjeta-sala">
                         <div class="tarjeta-sala-top">
@@ -69,12 +69,12 @@
                         </div>
 
                         <div class="tarjeta-sala-acciones">
-                            <?php if ($estado === 'JUGANDO'): ?>
+                            <?php if ($estado === 'JUGANDO') : ?>
                                 <a href="index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=<?= (int)$sala['idSala'] ?>" class="btn-accion-sala btn-entrar">
                                     <span class="material-symbols-outlined">visibility</span>
                                     <span>Seguimiento</span>
                                 </a>
-                            <?php elseif ($estado === 'ESPERANDO'): ?>
+                            <?php elseif ($estado === 'ESPERANDO') : ?>
                                 <a href="index.php?controlador=C_Sala&metodo=mostrarLobby&idSala=<?= (int)$sala['idSala'] ?>" class="btn-accion-sala btn-entrar">
                                     <span class="material-symbols-outlined">login</span>
                                     <span>Entrar</span>

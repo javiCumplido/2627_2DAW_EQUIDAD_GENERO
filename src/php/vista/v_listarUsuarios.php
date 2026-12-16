@@ -28,10 +28,13 @@
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades">Dificultades</a>
                 </div>
             </nav>
 

@@ -2,9 +2,10 @@
 
 require_once __DIR__ . "/../config/configdb.php";
 
-class M_Usuario extends Conexion {
-
-    private function errores(mysqli_sql_exception $e) {
+class M_Usuario extends Conexion
+{
+    private function errores(mysqli_sql_exception $e)
+    {
         switch ($e->getCode()) {
             case 1062:
                 echo "Ese nickname ya está en uso";
@@ -42,7 +43,8 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function registrar($nickname, $password) {
+    public function registrar($nickname, $password)
+    {
         try {
             $this->conexion->begin_transaction();
 
@@ -68,7 +70,8 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function buscarUsuario($nickname) {
+    public function buscarUsuario($nickname)
+    {
         try {
             $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE nickname = ?");
             $stmt->bind_param("s", $nickname);
@@ -84,7 +87,8 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function comprobarAdmin($idUsuario) {
+    public function comprobarAdmin($idUsuario)
+    {
         try {
             $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idUsuario = ?");
             $stmt->bind_param("i", $idUsuario);
@@ -100,7 +104,8 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function listarUsuarios() {
+    public function listarUsuarios()
+    {
         try {
             $consulta = "SELECT * FROM usuario ORDER BY idUsuario";
             $stmt = $this->conexion->prepare($consulta);
@@ -120,11 +125,12 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function borrarUsuario($idUsuario) {
+    public function borrarSala($idSala)
+    {
         try {
-            $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
+            $consulta = "DELETE FROM sala WHERE idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
-            $stmt->bind_param("i", $idUsuario);
+            $stmt->bind_param("i", $idSala);
             $resultado = $stmt->execute();
             $stmt->close();
 
@@ -135,8 +141,9 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function obtenerJugador($idUsuario){
-        try{
+    public function obtenerJugador($idUsuario)
+    {
+        try {
             $consulta = "SELECT * FROM jugador WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
@@ -148,14 +155,14 @@ class M_Usuario extends Conexion {
                 return $resultado->fetch_assoc();
             }
             return false;
-
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
     }
 
-    public function crearAdmin($nickname, $password) {
+    public function crearAdmin($nickname, $password)
+    {
         try {
             $this->conexion->begin_transaction();
 
@@ -181,8 +188,9 @@ class M_Usuario extends Conexion {
         }
     }
 
-    public function cambiarNombre($idUsuario, $nickname){
-        try{
+    public function cambiarNombre($idUsuario, $nickname)
+    {
+        try {
             $consulta = "UPDATE usuario SET nickname = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $nickname, $idUsuario);
@@ -190,18 +198,18 @@ class M_Usuario extends Conexion {
             $stmt->close();
 
             return $resultado;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
             $this->errores($e);
             return false;
         }
     }
 
-    public function cambiarContrasena($idUsuario, $password){
-        try{
-
+    public function cambiarContrasena($idUsuario, $password)
+    {
+        try {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-                
+
             $consulta = "UPDATE usuario SET pw = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $passwordHash, $idUsuario);
@@ -209,17 +217,18 @@ class M_Usuario extends Conexion {
             $stmt->close();
 
             return $resultado;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
             $this->errores($e);
             return false;
         }
     }
 
-    public function guardarRutaFoto($idUsuario, $foto){
+    public function guardarRutaFoto($idUsuario, $foto)
+    {
         //ALTER TABLE usuario ADD COLUMN foto VARCHAR(255) NULL DEFAULT NULL
 
-        try{
+        try {
             $consulta = "UPDATE usuario SET foto = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $foto, $idUsuario);
@@ -227,11 +236,11 @@ class M_Usuario extends Conexion {
             $stmt->close();
 
             return $resultado;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
             $this->errores($e);
             return false;
         }
     }
 }
-?>
+

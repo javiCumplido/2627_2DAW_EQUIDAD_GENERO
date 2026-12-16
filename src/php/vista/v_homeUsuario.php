@@ -36,9 +36,13 @@
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
-                        <?php echo strtoupper(substr(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'U'), 0, 1)); ?>
+                        <?php if (!empty($_SESSION["fotoActual"])): ?>
+                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                        <?php else: ?>
+                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                        <?php endif; ?>
                     </span>
-                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
+                    <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
             </div>
