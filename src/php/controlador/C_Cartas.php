@@ -1,13 +1,11 @@
 <?php
 
-    require_once __DIR__ . "/../modelo/M_Cartas.php";
+require_once __DIR__ . "/../modelo/M_Cartas.php";
 
 class C_Cartas
 {
-    //Variable publica para asignar las vistas
     public $vista;
 
-    //Este metodo estara por defecto si no se le pasa ningun metodo por GET o POST, simplemente asigna una vista
     function inicio()
     {
         $modelo = new M_Cartas();
@@ -17,56 +15,39 @@ class C_Cartas
         return $datos;
     }
 
-        //Este metodo sirve para llamar a una vista diferente
     function v_guardarCategoria()
     {
-
         $this->vista = __DIR__ . "/../vista/v_guardarCategoria.html";
     }
 
-        //Este metodo sirve para llamar a una vista diferente
     function v_listarCartas()
     {
-
         $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
     }
 
-        //Este metodo sirve para llamar a una vista diferente
     function v_listarCartasOpuestas()
     {
-
         $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
     }
 
-        //Este metodo guardara en la base de datos las categorias
     function guardarCategoria()
     {
-
-        //Si hay datos en el $_POST que nos traemos del formulario
         if (isset($_POST['categoria'])) {
-            //Lo metemos en la variable categoria, trim sirve para validar que no tenga espacios innecesarios
             $categoria = trim($_POST['categoria']);
 
-            //Si no esta vacia
             if ($categoria != "") {
-                //Creamos el modelo y llamamos al metodo guardarCategoria
                 $modelo = new M_Cartas();
                 $resultado = $modelo->guardarCategoria($categoria);
 
-                //Si resultado tiene algo dentro quiere decir que se ha insertado correctamente
                 if ($resultado) {
                     echo "Categoria añadida correctamente";
                     echo "</br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Siguiente</a>";
-                }
-                //Sino nos mostrara un mensaje de error
-                else {
+                } else {
                     echo "</br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
-            }
-            //Sino nos mostrara un mensaje de error
-            else {
+            } else {
                 echo "No se ha introducido ningun dato";
                 echo "</br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
@@ -74,10 +55,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para listarCategorias dentro de un select, creamos el modelo y utilizamos el metodo, lo que nos devuelva lo retornamos para utilizarlo en la vista
     function listarCategorias()
     {
-
         $this->vista = __DIR__ . "/../vista/v_guardarCartas.php";
 
         $modelo = new M_Cartas();
@@ -86,10 +65,8 @@ class C_Cartas
         return $datos;
     }
 
-        //Este metodo sirve para llamar a la vista de editar y traerse los datos de esa categoria
     function v_editarCategoria()
     {
-
         if (isset($_GET['id'])) {
             $idCategoria = $_GET['id'];
 
@@ -108,10 +85,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para modificar Categorias
     function editarCategoria()
     {
-
         if (isset($_POST['idCategoria']) && isset($_POST['categoria'])) {
             $idCategoria = trim($_POST['idCategoria']);
             $categoria = trim($_POST['categoria']);
@@ -141,10 +116,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para borrar Categorias
     function borrarCategoria()
     {
-
         if (isset($_GET['id'])) {
             $idCategoria = $_GET['id'];
 
@@ -168,10 +141,8 @@ class C_Cartas
         }
     }
 
-        //Metodo que llama al modelo para guardar las cartas en la base de datos
     function guardarCartas()
     {
-
         if (isset($_POST['categoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['foto'])) {
             $idCategoria = trim($_POST['categoria']);
             $nombreCarta = trim($_POST['nombre']);
@@ -182,21 +153,16 @@ class C_Cartas
                 $modelo = new M_Cartas();
                 $resultado = $modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
 
-                //Si resultado tiene algo dentro quiere decir que se ha insertado correctamente
                 if ($resultado) {
                     echo "Carta añadida correctamente";
                     echo "</br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Siguiente</a>";
-                }
-                //Sino nos mostrara un mensaje de error
-                else {
+                } else {
                     echo "Ha habido un error al insertar la carta";
                     echo "</br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
                 }
-            }
-            //Sino nos mostrara un mensaje de error
-            else {
+            } else {
                 echo "No se ha introducido ningun dato";
                 echo "</br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
@@ -208,10 +174,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para listarCartas dentro de un select, creamos el modelo y utilizamos el metodo, lo que nos devuelva lo retornamos para utilizarlo en la vista
     function listarCartas()
     {
-
         $this->vista = __DIR__ . "/../vista/v_guardarCartasOpuestas.php";
 
         $modelo = new M_Cartas();
@@ -220,10 +184,8 @@ class C_Cartas
         return $datos;
     }
 
-        //Metodo para guardar las cartas Opuestas
     function guardarCartasOpuestas()
     {
-
         if (isset($_POST['carta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['foto'])) {
             $idCarta = trim($_POST['carta']);
             $nombreCarta = trim($_POST['nombre']);
@@ -234,21 +196,16 @@ class C_Cartas
                 $modelo = new M_Cartas();
                 $resultado = $modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
-                //Si resultado tiene algo dentro quiere decir que se ha insertado correctamente
                 if ($resultado) {
                     echo "Carta opuesta añadida correctamente";
                     echo "</br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Inicio</a>";
-                }
-                //Sino nos mostrara un mensaje de error
-                else {
+                } else {
                     echo "Ha habido un error al insertar la carta opuesta";
                     echo "</br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
                 }
-            }
-            //Sino nos mostrara un mensaje de error
-            else {
+            } else {
                 echo "No se ha introducido ningun dato";
                 echo "</br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
@@ -260,10 +217,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para mostrar las cartas de una categoria en concreto
     function verCartasCategoria()
     {
-
         if (isset($_GET['id'])) {
             $idCategoria = $_GET['id'];
 
@@ -282,10 +237,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para cargar la vista de editar carta con los datos de esa carta
     function v_editarCarta()
     {
-
         if (isset($_GET['id'])) {
             $idCarta = $_GET['id'];
 
@@ -304,10 +257,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para modificar Cartas
     function editarCarta()
     {
-
         if (isset($_POST['idCarta']) && isset($_POST['idCategoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['foto'])) {
             $idCarta = trim($_POST['idCarta']);
             $idCategoria = trim($_POST['idCategoria']);
@@ -340,10 +291,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para borrar Cartas
     function borrarCarta()
     {
-
         if (isset($_GET['id'])) {
             $idCarta = $_GET['id'];
 
@@ -367,10 +316,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para mostrar las cartas opuestas de una carta en concreto
     function verCartasOpuestas()
     {
-
         if (isset($_GET['id'])) {
             $idCarta = $_GET['id'];
 
@@ -389,10 +336,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para cargar la vista de editar carta opuesta con los datos de esa carta
     function v_editarCartaOpuesta()
     {
-
         if (isset($_GET['id'])) {
             $idCartaOpuesta = $_GET['id'];
 
@@ -411,10 +356,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para modificar Cartas Opuestas
     function editarCartaOpuesta()
     {
-
         if (isset($_POST['idCartaOpuesta']) && isset($_POST['idCarta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['foto'])) {
             $idCartaOpuesta = trim($_POST['idCartaOpuesta']);
             $idCarta = trim($_POST['idCarta']);
@@ -447,10 +390,8 @@ class C_Cartas
         }
     }
 
-        //Metodo para borrar Cartas Opuestas
     function borrarCartaOpuesta()
     {
-
         if (isset($_GET['id'])) {
             $idCartaOpuesta = $_GET['id'];
 
@@ -474,20 +415,45 @@ class C_Cartas
         }
     }
 
-        // api para js
+    // API para obtener categorías y dificultades en el dialog de inicio
+    function apiConfiguracion()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        try {
+            $modelo = new M_Cartas();
+            $categorias = $modelo->listarCategorias();
+            $dificultades = $modelo->listarDificultades();
+
+            echo json_encode([
+                'categorias'   => $categorias,
+                'dificultades' => $dificultades
+            ]);
+            exit;
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['error' => $e->getMessage()]);
+            exit;
+        }
+    }
+
+    // API para obtener cartas y cartas opuestas por categoría
     function apiCartasCategoria()
     {
-
+        header('Content-Type: application/json; charset=utf-8');
         try {
-            $categoria = $_POST['idCategoria'] ?? throw new Error("No se ha recibido una categoria valida");
-            header('Content-Type: application/json; charset=utf-8');
+            $categoria = isset($_POST['idCategoria']) ? (int) $_POST['idCategoria'] : 0;
+            if ($categoria <= 0) {
+                throw new Exception("No se ha recibido una categoria valida");
+            }
+
             $cartas = new M_Cartas();
             $datos = $cartas->cartasCategoria($categoria);
             echo json_encode($datos);
-            return [];
-        } catch (Error $e) {
-            echo "Error: {$e->getMessage()}. | {$e->getCode()}";
-            die();
+            exit;
+        } catch (Throwable $e) {
+            http_response_code(400);
+            echo json_encode(['error' => $e->getMessage()]);
+            exit;
         }
     }
 }

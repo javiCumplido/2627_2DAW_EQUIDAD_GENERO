@@ -223,7 +223,7 @@ class M_Usuario extends Conexion
             return false;
         }
     }
-
+    
     public function guardarRutaFoto($idUsuario, $foto)
     {
         //ALTER TABLE usuario ADD COLUMN foto VARCHAR(255) NULL DEFAULT NULL
