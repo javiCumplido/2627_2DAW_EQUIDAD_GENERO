@@ -296,4 +296,33 @@
         }
 
     }
+
+    public function listarSalas() {
+            $idAdmin = 0;
+            if (isset($_SESSION['id'])) {
+                $idAdmin = (int)$_SESSION['id'];
+            } elseif (isset($_SESSION['idUsuario'])) {
+                $idAdmin = (int)$_SESSION['idUsuario'];
+            }
+
+            if ($idAdmin <= 0) {
+                echo "No se ha detectado sesión iniciada. Vuelve a iniciar sesión.";
+                return;
+            }
+
+            $salas = $this->modeloSala->listarSalasPorAdmin($idAdmin);
+
+            if ($salas === false) {
+                echo "Error al cargar las salas: " . $this->modeloSala->error;
+                return;
+            }
+
+            $this->vista = __DIR__ . "/../vista/v_listarSalas.php";
+
+            return [
+                'salas' => $salas ? $salas : []
+            ];
+        }
+
+        
 ?>

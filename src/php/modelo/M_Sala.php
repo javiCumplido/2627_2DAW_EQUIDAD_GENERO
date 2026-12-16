@@ -274,5 +274,30 @@ class M_Sala extends Conexion {
         }
     }
 
+    public function listarSalasPorAdmin($idAdmin) {
+            $idAdmin = (int)$idAdmin;
+            $sql = "SELECT s.*, c.nombre AS categoria, d.nombre AS dificultad,
+                           (SELECT COUNT(*) FROM jugador_sala js WHERE js.idSala = s.idSala) AS totalJugadores
+                    FROM sala s
+                    LEFT JOIN categoria c ON s.idCategoria = c.idCategoria
+                    LEFT JOIN dificultad d ON s.idDificultad = d.idDificultad
+                    WHERE s.idAdmin = $idAdmin
+                    ORDER BY s.idSala DESC";
+
+            $resultado = $this->conexion->query($sql);
+
+            if (!$resultado) {
+                $this->error = $this->conexion->error;
+                return false;
+            }
+
+            $salas = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $salas[] = $fila;
+            }
+
+            return $salas;
+        }
+
 }
 ?>
