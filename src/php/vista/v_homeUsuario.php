@@ -57,9 +57,7 @@
                 <div class="info">
                     <h1 class="titulo">
                         <span class="blanco">¡HOLA,</span>
-                        <span class="morado">
-                            <?php echo strtoupper(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'JUGADOR')); ?>!
-                        </span>
+                        <span class="morado"><?php echo strtoupper(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'JUGADOR')); ?></span>!
                     </h1>
 
                     <p class="descripcion">
@@ -74,21 +72,6 @@
                         <a href="index.php?controlador=C_Sala&metodo=mostrarUnirseSala" class="btn-como-jugar">
                             Multijugador
                         </a>
-                    </div>
-
-                    <!-- Características del juego + enlace de ayuda -->
-                    <div class="caracteristicas">
-                        <div class="item-caracteristica">
-                            <span>Partidas rápidas</span>
-                        </div>
-                        <p>-</p>
-                        <div class="item-caracteristica">
-                            <span>1-4 Jugadores en Equipos</span>
-                        </div>
-                        <p>-</p>
-                        <div class="item-caracteristica">
-                            <a href="#como-se-juega" style="color: inherit; text-decoration: underline;">¿Cómo se juega?</a>
-                        </div>
                     </div>
                 </div>
 
