@@ -63,7 +63,6 @@
                         <p class="migas">CUENTA / AJUSTES</p>
                         <h1>Configurar perfil</h1>
                     </div>
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" class="btn-volver">← Volver al perfil</a>
                 </div>
 
                 <?php if (!empty($datos['mensaje'])): ?>
