@@ -10,14 +10,14 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
@@ -95,8 +95,7 @@
 
                 <?php // Botones inferiores ?>
                 <div class="perfil-footer-acciones">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2" class="btn-volver">← Volver al inicio</a>
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarUnirseSala" class="btn-jugar">Jugar partida</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-volver">← Volver al inicio</a>
                 </div>
 
             </section>

@@ -1,137 +1,146 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Memory Equidad</title>
-        <link rel="stylesheet" href="css/estilos.css">
-        <link rel="icon" href="img/icono.png" type="image/png">
-    </head>
-    <body id="arriba">
-        
-        <header>
-            <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
-                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
-                </a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Equidad</title>
+
+    <!-- CSS y favicon -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" href="img/icono.png" type="image/png">
+</head>
+
+<body id="arriba">
+
+    <!-- Cabecera y menú -->
+    <header>
+        <div id="Icono">
+            <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
+                <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+            </a>
+        </div>
+
+        <nav id="Botones">
+            <div class="btn">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
             </div>
-
-            <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
-                </div>
-            </nav>
-
-            <div class="acciones-auth">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-auth-login">Iniciar sesión</a>
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador" class="btn-auth-registro">Registrarse</a>
+            <div class="btn">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
             </div>
-        </header>
+            <div class="btn">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
+            </div>
+        </nav>
 
-        <hr id="Linea-Separadora">
+        <!-- Acceso de usuarios -->
+        <div class="acciones-auth">
+            <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-auth-login">Iniciar sesión</a>
+            <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador" class="btn-auth-registro">Registrarse</a>
+        </div>
+    </header>
 
-        <main class="contenedor">
-            <section class="seccion">
-                
-                <div class="info">
+    <hr id="Linea-Separadora">
 
-                    <h1 class="titulo">
-                        <span class="blanco">MEMORY</span>
-                        <span class="morado">EQUIDAD</span>
-                    </h1>
+    <main class="contenedor">
 
-                    <p class="descripcion">
-                        El juego de cartas para poner a prueba tu memoria, descubrir referentes históricos y aprender sobre igualdad de género.
-                    </p>
+        <!-- Presentación del juego -->
+        <section class="seccion">
+            <div class="info">
+                <!-- Data texto sirve para guardar informacio extra de una etiqueta sin que suponga problemas en su funcionamiento -->
+                <h1 class="titulo">
+                    <span class="blanco" data-texto="MEMORY">MEMORY</span>
+                    <span class="morado" data-texto="EQUIDAD">EQUIDAD</span>
+                </h1>
 
-                    <div class="botones">
-                        <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-jugar">
-                            <span class="triangulo-play">▶</span> ¡Jugar ahora!
-                        </a>
-                        <a href="#como-se-juega" class="btn-como-jugar">¿Cómo se juega?</a>
-                    </div>
-
-                    <div class="caracteristicas">
-                        <div class="item-caracteristica">
-                            <span>Partidas rápidas (5 min)</span>
-                        </div>
-                        <p>-</p>
-                        <div class="item-caracteristica">
-                            <span>1-4 Jugadores</span>
-                        </div>
-                        <p>-</p>
-                        <div class="item-caracteristica">
-                            <span>Logros y ranking</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="ilustracion">
-                    <img src="img/portada.png" alt="Cartas Memory Equidad">
-                </div>
-
-            </section>
-
-            <section id="como-se-juega" class="seccion-como-jugar">
-                <h2 class="titulo-como-jugar">
-                    <span class="blanco">¿CÓMO</span> <span class="morado">FUNCIONA?</span>
-                </h2>
-                <p class="subtitulo-como-jugar">
-                    Un reto de memoria sobre igualdad de género donde cada carta oculta una situación real y su opuesto en el tablero.
+                <p class="descripcion">
+                    Pon a prueba tu memoria mientras aprendes sobre igualdad de género y descubres situaciones de desigualdad.
                 </p>
 
-                <ul class="lista-como-jugar">
-                    <li class="item-como-jugar">
-                        <span class="icono-como-jugar">🔑</span>
-                        <div class="texto-como-jugar">
-                            <h3>1. Entra a la sala con tu código PIN</h3>
-                            <p>Introduce el código de partida que te dé el profesor, elige un nombre para tu grupo y espera en el lobby a que comience el reto.</p>
-                        </div>
-                    </li>
-
-                    <li class="item-como-jugar">
-                        <span class="icono-como-jugar">🃏</span>
-                        <div class="texto-como-jugar">
-                            <h3>2. Levanta tu primera carta: ¿reto o solución?</h3>
-                            <p>Al voltear una carta puede tocarte una <strong>situación de desigualdad</strong> (como la brecha salarial o el techo de cristal) o una <strong>acción positiva de equidad</strong>.</p>
-                        </div>
-                    </li>
-
-                    <li class="item-como-jugar">
-                        <span class="icono-como-jugar">⚖️</span>
-                        <div class="texto-como-jugar">
-                            <h3>3. Encuentra su carta opuesta</h3>
-                            <p>Según cuál agarres primero, tendrás que buscar su contrario: si levantaste un problema, localiza la solución justa; si levantaste una buena práctica, encuentra la desigualdad que combate.</p>
-                        </div>
-                    </li>
-
-                    <li class="item-como-jugar">
-                        <span class="icono-como-jugar">⚡</span>
-                        <div class="texto-como-jugar">
-                            <h3>4. Suma puntos y desbloquea el mensaje</h3>
-                            <p>Cada pareja opuesta que aciertes deja las cartas descubiertas, suma puntos para tu equipo y muestra una reflexión clave sobre igualdad de género.</p>
-                        </div>
-                    </li>
-
-                    <li class="item-como-jugar">
-                        <span class="icono-como-jugar">🏆</span>
-                        <div class="texto-como-jugar">
-                            <h3>5. Completa el tablero antes de que acabe el tiempo</h3>
-                            <p>Memoriza la posición de cada carta, evita fallos y resuelve todas las parejas opuestas antes que los demás grupos para liderar el ranking.</p>
-                        </div>
-                    </li>
-                </ul>
-
-                <div class="contenedor-subir">
-                    <a href="#arriba" class="btn-subir">↑ Volver arriba</a>
+                <!-- Botones principales -->
+                <div class="botones">
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-jugar">
+                        <span class="triangulo-play">▶</span> ¡Jugar ahora!
+                    </a>
+                    <a href="#como-se-juega" class="btn-como-jugar">¿Cómo se juega?</a>
                 </div>
-            </section>
-        </main>
-    </body>
+
+                <!-- Características del juego -->
+                <div class="caracteristicas">
+                    <div class="item-caracteristica">
+                        <span>Partidas rápidas</span>
+                    </div>
+                    <p>-</p>
+                    <div class="item-caracteristica">
+                        <span>1-4 Jugadores en Equipos</span>
+                    </div>
+                    <p>-</p>
+                    <div class="item-caracteristica">
+                        <span>Ranking</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ilustracion">
+                <img src="img/gif.gif" alt="Cartas Memory Equidad">
+            </div>
+        </section>
+
+        <!-- Cómo se juega -->
+        <section id="como-se-juega" class="seccion-como-jugar">
+
+            <h2 class="titulo-como-jugar">
+                <span class="blanco">¿CÓMO</span> <span class="morado">FUNCIONA?</span>
+            </h2>
+
+            <p class="subtitulo-como-jugar">
+                Encuentra las parejas de cartas y aprende sobre igualdad de género mientras juegas.
+            </p>
+
+            <ul class="lista-como-jugar">
+
+                <li class="item-como-jugar">
+                    <div class="texto-como-jugar">
+                        <h3>1. Entra con tu código PIN o juega en solitario</h3>
+                        <p>Únete a una partida o juega por tu cuenta.</p>
+                    </div>
+                </li>
+
+                <li class="item-como-jugar">
+                    <div class="texto-como-jugar">
+                        <h3>2. Levanta una carta</h3>
+                        <p>Descubre una situación de desigualdad o una acción a favor de la equidad.</p>
+                    </div>
+                </li>
+
+                <li class="item-como-jugar">
+                    <div class="texto-como-jugar">
+                        <h3>3. Encuentra su pareja</h3>
+                        <p>Relaciona cada problema con su posible solución.</p>
+                    </div>
+                </li>
+
+                <li class="item-como-jugar">
+                    <div class="texto-como-jugar">
+                        <h3>4. Consigue puntos</h3>
+                        <p>Acertar las parejas te dará puntos y mensajes sobre igualdad.</p>
+                    </div>
+                </li>
+
+                <li class="item-como-jugar">
+                    <div class="texto-como-jugar">
+                        <h3>5. Completa el tablero</h3>
+                        <p>Encuentra todas las parejas antes de que termine el tiempo.</p>
+                    </div>
+                </li>
+
+            </ul>
+
+            <!-- Volver al principio -->
+            <div class="contenedor-subir">
+                <a href="#arriba" class="btn-subir">Volver arriba</a>
+            </div>
+
+        </section>
+    </main>
+</body>
 </html>

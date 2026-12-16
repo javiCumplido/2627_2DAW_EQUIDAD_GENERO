@@ -17,28 +17,28 @@ class C_Cartas
         return $datos;
     }
 
-    //Este metodo sirve para llamar a una vista diferente
+        //Este metodo sirve para llamar a una vista diferente
     function v_guardarCategoria()
     {
 
         $this->vista = __DIR__ . "/../vista/v_guardarCategoria.html";
     }
 
-    //Este metodo sirve para llamar a una vista diferente
+        //Este metodo sirve para llamar a una vista diferente
     function v_listarCartas()
     {
 
         $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
     }
 
-    //Este metodo sirve para llamar a una vista diferente
+        //Este metodo sirve para llamar a una vista diferente
     function v_listarCartasOpuestas()
     {
 
         $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
     }
 
-    //Este metodo guardara en la base de datos las categorias
+        //Este metodo guardara en la base de datos las categorias
     function guardarCategoria()
     {
 
@@ -74,7 +74,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para listarCategorias dentro de un select, creamos el modelo y utilizamos el metodo, lo que nos devuelva lo retornamos para utilizarlo en la vista
+        //Metodo para listarCategorias dentro de un select, creamos el modelo y utilizamos el metodo, lo que nos devuelva lo retornamos para utilizarlo en la vista
     function listarCategorias()
     {
 
@@ -86,7 +86,7 @@ class C_Cartas
         return $datos;
     }
 
-    //Este metodo sirve para llamar a la vista de editar y traerse los datos de esa categoria
+        //Este metodo sirve para llamar a la vista de editar y traerse los datos de esa categoria
     function v_editarCategoria()
     {
 
@@ -108,7 +108,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para modificar Categorias
+        //Metodo para modificar Categorias
     function editarCategoria()
     {
 
@@ -141,7 +141,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para borrar Categorias
+        //Metodo para borrar Categorias
     function borrarCategoria()
     {
 
@@ -168,7 +168,7 @@ class C_Cartas
         }
     }
 
-    //Metodo que llama al modelo para guardar las cartas en la base de datos
+        //Metodo que llama al modelo para guardar las cartas en la base de datos
     function guardarCartas()
     {
 
@@ -208,7 +208,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para listarCartas dentro de un select, creamos el modelo y utilizamos el metodo, lo que nos devuelva lo retornamos para utilizarlo en la vista
+        //Metodo para listarCartas dentro de un select, creamos el modelo y utilizamos el metodo, lo que nos devuelva lo retornamos para utilizarlo en la vista
     function listarCartas()
     {
 
@@ -220,7 +220,7 @@ class C_Cartas
         return $datos;
     }
 
-    //Metodo para guardar las cartas Opuestas
+        //Metodo para guardar las cartas Opuestas
     function guardarCartasOpuestas()
     {
 
@@ -260,7 +260,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para mostrar las cartas de una categoria en concreto
+        //Metodo para mostrar las cartas de una categoria en concreto
     function verCartasCategoria()
     {
 
@@ -282,7 +282,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para cargar la vista de editar carta con los datos de esa carta
+        //Metodo para cargar la vista de editar carta con los datos de esa carta
     function v_editarCarta()
     {
 
@@ -304,7 +304,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para modificar Cartas
+        //Metodo para modificar Cartas
     function editarCarta()
     {
 
@@ -340,7 +340,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para borrar Cartas
+        //Metodo para borrar Cartas
     function borrarCarta()
     {
 
@@ -367,7 +367,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para mostrar las cartas opuestas de una carta en concreto
+        //Metodo para mostrar las cartas opuestas de una carta en concreto
     function verCartasOpuestas()
     {
 
@@ -389,7 +389,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para cargar la vista de editar carta opuesta con los datos de esa carta
+        //Metodo para cargar la vista de editar carta opuesta con los datos de esa carta
     function v_editarCartaOpuesta()
     {
 
@@ -411,7 +411,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para modificar Cartas Opuestas
+        //Metodo para modificar Cartas Opuestas
     function editarCartaOpuesta()
     {
 
@@ -447,7 +447,7 @@ class C_Cartas
         }
     }
 
-    //Metodo para borrar Cartas Opuestas
+        //Metodo para borrar Cartas Opuestas
     function borrarCartaOpuesta()
     {
 
@@ -474,7 +474,7 @@ class C_Cartas
         }
     }
 
-    // api para js
+        // api para js
     function apiCartasCategoria()
     {
 

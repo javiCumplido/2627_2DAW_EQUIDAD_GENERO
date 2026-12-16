@@ -18,9 +18,9 @@
 
             <!-- Botones -->
             <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
-                </div>
+                <!-- <div class="btn"> -->
+                <!--     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a> -->
+                <!-- </div> -->
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>

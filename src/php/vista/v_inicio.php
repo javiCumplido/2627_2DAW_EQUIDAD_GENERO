@@ -19,9 +19,9 @@
 
             <!-- Botones -->
             <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
-                </div>
+                <!-- <div class="btn"> -->
+                <!--     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a> -->
+                <!-- </div> -->
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
@@ -70,20 +70,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php 
-                            foreach ($datos as $fila){
-                                echo "<tr>";
-                                    echo "<td class='col-id'>".$fila['idCategoria']."</td>";
-                                    echo "<td>".$fila['nombre']."</td>";
-                                    echo "<td class='col-acciones'>";
-                                        echo "<div class='grupo-acciones'>";
-                                            echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=".$fila['idCategoria']."' class='accion-btn ver'>Ver Cartas</a>";
-                                            echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCategoria&id=".$fila['idCategoria']."' class='accion-btn editar'>Editar</a>";
-                                            echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCategoria&id=".$fila['idCategoria']."' class='accion-btn borrar'>Borrar</a>";
-                                        echo "</div>";
-                                    echo "</td>";
-                                echo "</tr>";
-                            } 
+                        <?php
+                        foreach ($datos as $fila) {
+                            echo "<tr>";
+                                echo "<td class='col-id'>" . $fila['idCategoria'] . "</td>";
+                                echo "<td>" . $fila['nombre'] . "</td>";
+                                echo "<td class='col-acciones'>";
+                                    echo "<div class='grupo-acciones'>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=" . $fila['idCategoria'] . "' class='accion-btn ver'>Ver Cartas</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCategoria&id=" . $fila['idCategoria'] . "' class='accion-btn editar'>Editar</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCategoria&id=" . $fila['idCategoria'] . "' class='accion-btn borrar'>Borrar</a>";
+                                    echo "</div>";
+                                echo "</td>";
+                            echo "</tr>";
+                        }
                         ?>
                     </tbody>
                 </table>

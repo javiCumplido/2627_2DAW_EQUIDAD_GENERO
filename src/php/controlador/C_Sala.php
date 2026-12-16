@@ -35,12 +35,6 @@
             return [];
         }
 
-        public function mostrarPerfil2() {
-            $this->vista = __DIR__ . "/../vista/v_homeUsuario.php";
-
-            return [];
-        }
-
         public function mostrarJuegoTemporal(){
 
             $this->vista = __DIR__ . "/../vista/juego.html";

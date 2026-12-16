@@ -21,9 +21,9 @@
 
             <!-- Botones -->
             <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
-                </div>
+                <!-- <div class="btn"> -->
+                <!--     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a> -->
+                <!-- </div> -->
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
@@ -55,6 +55,8 @@
                     <p class="migas">DASHBOARD / USUARIOS / GESTIÓN DE USUARIOS</p>
                     <h1>Usuarios</h1>
                 </div>
+
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirAdmin" class="btn-nuevo">+ Añadir Admin</a>
             </div>
 
             <!-- Tarjeta principal de la tabla -->
@@ -66,30 +68,29 @@
                             <th class="col-id">ID</th>
                             <th>Nickname</th>
                             <th>Admin</th>
-                            <th class="col-acciones" colspan="2">Acciones</th>
+                            <th class="col-acciones" colspan="1">Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <?php 
-                            foreach ($datos as $fila){
-                                echo "<tr>";
-                                    echo "<td class='col-id'>".$fila['idUsuario']."</td>";
-                                    echo "<td>".$fila['nickname']."</td>";
-                                    // echo "<td>".$fila['mensaje']."</td>";
-                                    if($fila['Admin']==1){
-                                        echo "<td>Sí</td>";
-                                    }else{
-                                        echo "<td>No</td>";
-                                    }
-                                    echo "<td class='col-acciones'>";
-                                        echo "<div class='grupo-acciones'>";
-                                            echo "<a href='index.php?controlador=C_Usuario&metodo=hacerAdmin&id=".$fila['idUsuario']."' class='accion-btn editar'>Hacer admin</a>";
-                                            echo "<a href='index.php?controlador=C_Usuario&metodo=borrarUsuario&id=".$fila['idUsuario']."' class='accion-btn borrar'>Borrar</a>";  
-                                        echo "</div>";
-                                    echo "</td>";
+                        <?php
+                        foreach ($datos as $fila) {
+                            echo "<tr>";
+                                echo "<td class='col-id'>" . $fila['idUsuario'] . "</td>";
+                                echo "<td>" . $fila['nickname'] . "</td>";
+                                // echo "<td>".$fila['mensaje']."</td>";
+                            if ($fila['Admin'] == 1) {
+                                echo "<td>Sí</td>";
+                            } else {
+                                echo "<td>No</td>";
+                            }
+                                echo "<td class='col-acciones'>";
+                                    echo "<div class='grupo-acciones'>";
+                                        echo "<a href='index.php?controlador=C_Usuario&metodo=borrarUsuario&id=" . $fila['idUsuario'] . "' class='accion-btn borrar'>Borrar</a>";
+                                    echo "</div>";
+                                echo "</td>";
                                 echo "</tr>";
-                            } 
+                        }
                         ?>
                     </tbody>
                 </table>

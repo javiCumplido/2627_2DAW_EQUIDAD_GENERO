@@ -18,9 +18,9 @@
 
             <!-- Botones -->
             <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a>
-                </div>
+                <!-- <div class="btn"> -->
+                <!--     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a> -->
+                <!-- </div> -->
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
@@ -52,7 +52,7 @@
                         <label for="idDificultad">Dificultad:</label>
                         <select id="idDificultad" name="idDificultad" required>
                             <option value="">Selecciona una Dificultad</option>
-                            <?php foreach($datos['dificultades'] as $dif){ ?>
+                            <?php foreach ($datos['dificultades'] as $dif) { ?>
                                 <option value="<?php echo $dif['idDificultad']; ?>">
                                     <?php echo $dif['nombre']; ?>
                                 </option>
@@ -64,7 +64,7 @@
                         <label for="idCategoria">Categoría:</label>
                         <select id="idCategoria" name="idCategoria" required>
                             <option value="">Selecciona una Categoria</option>
-                            <?php foreach($datos['categorias'] as $cat){ ?>
+                            <?php foreach ($datos['categorias'] as $cat) { ?>
                                 <option value="<?php echo $cat['idCategoria']; ?>">
                                     <?php echo $cat['nombre']; ?>
                                 </option>
