@@ -55,7 +55,7 @@
 
         <main class="sobre-simple">
             <section class="sobre-intro">
-                <span class="sobre-etiqueta">1º DAW · PROYECTO EDUCATIVO</span>
+                <span class="sobre-etiqueta">2º DAW · PROYECTO EDUCATIVO</span>
                 <h1>Aprender sobre <span class="sobre-morado">igualdad</span> jugando.</h1>
                 <p>
                     Somos cuatro compañeros de <strong>1º de Desarrollo de Aplicaciones Web</strong>. Creamos Memory Equidad como una alternativa rápida y visual a las presentaciones de clase: un juego en tiempo real con salas, rankings y referentes reales que hicieron historia.
