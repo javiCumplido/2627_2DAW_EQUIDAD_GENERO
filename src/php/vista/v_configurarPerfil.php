@@ -19,14 +19,14 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil2">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
@@ -38,9 +38,15 @@
 
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
+                    <!-- COPIA DESDE AQUI -->
                     <span class="avatar-mini">
-                        <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                        <?php if (!empty($_SESSION["fotoActual"])): ?>
+                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                        <?php else: ?>
+                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                        <?php endif; ?>
                     </span>
+                    <!-- HASTA AQUI PARA LA IMAGEN -->
                     <span><?php echo $nicknameActual; ?></span>
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
@@ -77,8 +83,8 @@
 
                         <div class="cfg-avatar-box">
                             <div class="perfil-avatar-cuadrado cfg-avatar">
-                                <?php if (!empty($fotoActual)): ?>
-                                    <img src="<?php echo htmlspecialchars($fotoActual); ?>" alt="Avatar">
+                                <?php if (!empty($_SESSION["fotoActual"])): ?>
+                                    <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
                                 <?php else: ?>
                                     <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
                                 <?php endif; ?>
@@ -143,31 +149,6 @@
                         <div class="cfg-cuadrante-footer">
                             <span></span>
                             <button type="submit" class="btn-guardar">Cambiar clave</button>
-                        </div>
-                    </form>
-
-                    <?php // CUADRANTE 4: Preferencias y cuenta ?>
-                    <form action="index.php?controlador=C_Usuario&metodo=actualizarPreferencias" method="POST" class="cfg-cuadrante">
-                        <div class="cfg-cuadrante-top">
-                            <h2>4. Preferencias</h2>
-                            <span>Juego y privacidad</span>
-                        </div>
-
-                        <div class="cfg-opciones">
-                            <label class="cfg-opcion">
-                                <span>Efectos de sonido en partida</span>
-                                <input type="checkbox" name="sonido" value="1" <?php echo !isset($datos['usuario']['sonido']) || !empty($datos['usuario']['sonido']) ? 'checked' : ''; ?>>
-                            </label>
-
-                            <label class="cfg-opcion">
-                                <span>Mostrar mi perfil en el ranking</span>
-                                <input type="checkbox" name="mostrarRanking" value="1" <?php echo !isset($datos['usuario']['mostrarRanking']) || !empty($datos['usuario']['mostrarRanking']) ? 'checked' : ''; ?>>
-                            </label>
-                        </div>
-
-                        <div class="cfg-cuadrante-footer">
-                            <a href="index.php?controlador=C_Usuario&metodo=confirmarEliminarCuenta" class="accion-btn borrar">Eliminar cuenta</a>
-                            <button type="submit" class="btn-guardar">Guardar ajustes</button>
                         </div>
                     </form>
 

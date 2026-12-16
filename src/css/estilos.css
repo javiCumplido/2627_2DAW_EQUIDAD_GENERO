@@ -1224,14 +1224,26 @@ header {
 .avatar-mini {
   width: 28px;
   height: 28px;
+  min-width: 28px; 
+  min-height: 28px;
   border-radius: 50%;
   background: linear-gradient(135deg, rgb(124, 82, 245), rgb(148, 108, 245));
   color: white;
   font-size: 13px;
   font-weight: 800;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-mini img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover;
+  display: block;
 }
  
 .btn-ajustes-header {
