@@ -62,6 +62,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Guardamos la ruta actual sin el #hash para no recargar al usar anclas internas
+    let rutaActual = window.location.pathname + window.location.search;
+
     //navega sin recargar pa q la musica no se corte (sirve para GET y POST)
     const navegarSinCorte = async (url, opciones = {}, guardarHistorial = true) => {
         try {
@@ -108,6 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (guardarHistorial) {
                 window.history.pushState({}, "", urlFinal);
             }
+            const urlObj = new URL(urlFinal, window.location.origin);
+            rutaActual = urlObj.pathname + urlObj.search;
+
             window.scrollTo(0, 0);
         } catch (error) {
             window.location.href = url;
@@ -146,8 +152,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    //pa q funcionen las flechas atras y adelante
+    //pa q funcionen las flechas atras y adelante SIN recargar al pulsar #anclas
     window.addEventListener("popstate", () => {
+        const nuevaRuta = window.location.pathname + window.location.search;
+        if (nuevaRuta === rutaActual) return;
+        rutaActual = nuevaRuta;
         navegarSinCorte(window.location.href, {}, false);
     });
 });

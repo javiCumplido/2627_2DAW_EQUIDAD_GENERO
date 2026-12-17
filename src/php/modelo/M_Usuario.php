@@ -238,7 +238,7 @@ class M_Usuario extends Conexion
     public function guardarRutaFoto($idUsuario, $foto)
     {
         //ALTER TABLE usuario ADD COLUMN foto VARCHAR(255) NULL DEFAULT NULL
-
+        
         try {
             $consulta = "UPDATE usuario SET foto = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);

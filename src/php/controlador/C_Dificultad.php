@@ -1,69 +1,75 @@
 <?php
     require_once __DIR__ . "/../modelo/M_Dificultad.php";
 
-    class C_Dificultad{
+    class C_Dificultad
+    {
         public $vista;
+        private $modelo;
+
+        function __construct()
+        {
+            $this->modelo = new M_Dificultad();
+        }
 
         //obtiene todas las dificultades de la base de datos y carga la vista del listado
-        function listarDificultades(){
+        function listarDificultades()
+        {
             $this->vista = __DIR__ . "/../vista/v_listarDificultades.php";
 
-            $modelo = new M_Dificultad();
-            $datos = $modelo->obtenerDificultades();
+            $datos = $this->modelo->obtenerDificultades();
 
             return $datos;
         }
 
         //busca una dificultad por su id y abre el formulario para editarla
-        function v_modificarDificultad(){
-            if(isset($_GET['id'])){
+        function v_modificarDificultad()
+        {
+            if (isset($_GET['id'])) {
                 $idDificultad = $_GET['id'];
-                if($idDificultad != ""){
+                if ($idDificultad != "") {
                     $this->vista = __DIR__ . "/../vista/v_modificarDificultad.php";
 
-                    $modelo = new M_Dificultad();
-                    $datos = $modelo->obtenerDificultad($idDificultad);
+                    $datos = $this->modelo->obtenerDificultad($idDificultad);
 
                     return $datos;
-                }else{
+                } else {
                     echo "No se ha introducido ningún dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
                 }
             }
         }    
         
         //recoge la cuadricula y el tiempo del formulario y actualiza la dificultad
-        function modificarDificultad(){
-            if(isset($_POST['idDificultad']) && isset($_POST['cuadricula']) && isset($_POST['tiempo'])){
+        function modificarDificultad()
+        {
+            if (isset($_POST['idDificultad']) && isset($_POST['cuadricula']) && isset($_POST['tiempo'])) {
                 $idDificultad = trim($_POST['idDificultad']);
                 $cuadricula = trim($_POST['cuadricula']);
                 $tiempo = trim($_POST['tiempo']);
 
-                if($idDificultad != "" && $cuadricula != "" && $tiempo !=""){
-                    $modelo = new M_Dificultad();
-                    $resultado = $modelo->modificarDificultad($idDificultad, $cuadricula, $tiempo);
+                if ($idDificultad != "" && $cuadricula != "" && $tiempo != "") {
+                    $resultado = $this->modelo->modificarDificultad($idDificultad, $cuadricula, $tiempo);
 
-                    if($resultado){
+                    if ($resultado) {
                         echo "Dificultad modificada correctamente";
-                        echo "<br/>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
-                    }else{
+                    } else {
                         echo "Ha habido un error al modificar la dificultad";
-                        echo "<br/>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
                     }
-                }else{
+                } else {
                     echo "Ha habido un error al modificar la dificultad";
-                    echo "<br/>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
                 }
-            }else{
+            } else {
                 echo "Ha habido un error al modificar la dificultad";
-                echo "<br/>";
+                echo "<br>";
                 echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
             }
         }
     }
-    
 ?>

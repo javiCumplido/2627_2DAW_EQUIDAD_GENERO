@@ -4,7 +4,13 @@
 
     class C_Juego
     {
-        public string $vista;
+        public $vista;
+        private $db;
+
+        function __construct()
+        {
+            $this->db = new Conexion();
+        }
 
         //carga la vista principal del tablero de juego
         function inicio()
@@ -32,10 +38,9 @@
                     exit;
                 }
 
-                //conecta y actualiza la puntuacion total sumando la nueva
-                $db = new Conexion();
+                //actualiza la puntuacion total sumando la nueva
                 $sql = "UPDATE usuarios SET puntuacionTotal = COALESCE(puntuacionTotal, 0) + ? WHERE idUsuario = ?";
-                $stmt = $db->conexion->prepare($sql);
+                $stmt = $this->db->conexion->prepare($sql);
                 $stmt->bind_param("ii", $puntos, $idUsuario);
                 $ok = $stmt->execute();
                 $stmt->close();
