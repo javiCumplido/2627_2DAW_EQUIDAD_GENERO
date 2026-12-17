@@ -3,170 +3,92 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite el acceso a administradores
     if(($_SESSION['admin'] ?? false) !== true){
+        $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '\v_error.php';
         exit;
     }
 ?>
 
-<?php
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    //recoge los datos del usuario desde la sesion o el array datos
-    $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
-    $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
-    $fotoActual     = $datos['usuario']['foto'] ?? '';
-    $esAdmin        = !empty($datos['usuario']['Admin']);
-?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Configuración del Perfil - Memory Equidad</title>
+        <title>Crear Sala</title>
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        <!-- cabecera con navegacion y acceso al perfil -->
+        <!-- cabecera del panel de administracion -->
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
-                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
-                </a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">Inicio</a>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
                 </div>
             </nav>
 
-            <div class="acciones-auth">
-                <a href="index.php?controlador=C_Sala&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
-                    <!-- muestra la foto subida o la inicial del nombre -->
-                    <span class="avatar-mini">
-                        <?php if (!empty($_SESSION["fotoActual"])): ?>
-                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
-                        <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
-                        <?php endif; ?>
-                    </span>
-                    <span><?php echo $nicknameActual; ?></span>
-                </a>
-                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
+            <div class="zona-usuario">
+                <div id="Perfil">
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                </div>
             </div>
         </header>
+        <main class="contenedor-formulario">
+            <section class="tarjeta-formulario">
+                <h1>SELECCIONA DIFICULTAD Y CATEGORÍA</h1>
+                <p class="subtitulo-formulario">
+                    Configura los parámetros de la sala antes de continuar
+                </p>
 
-        <hr id="Linea-Separadora">
-
-        <main class="contenedor">
-            <section class="cfg-wrapper">
-
-                <div class="cfg-header">
-                    <div>
-                        <p class="migas">CUENTA / AJUSTES</p>
-                        <h1>Configurar perfil</h1>
+                <!-- envia dificultad y categoria al paso siguiente de seleccion de cartas -->
+                <form action="index.php?controlador=C_Sala&metodo=seleccionarCartas" method="POST">
+                    
+                    <div class="campo-formulario">
+                        <label for="idDificultad">Dificultad:</label>
+                        <select id="idDificultad" name="idDificultad" required>
+                            <option value="">Selecciona una Dificultad</option>
+                            <?php foreach ($datos['dificultades'] as $dif) { ?>
+                                <option value="<?php echo $dif['idDificultad']; ?>">
+                                    <?php echo $dif['nombre']; ?>
+                                </option>
+                            <?php } ?>
+                        </select>
                     </div>
-                </div>
 
-                <!-- muestra aviso de exito o error si viene del controlador -->
-                <?php if (!empty($datos['mensaje'])): ?>
-                    <div class="cfg-alerta <?php echo ($datos['tipoMensaje'] ?? 'exito') === 'error' ? 'error' : 'exito'; ?>">
-                        <?php echo htmlspecialchars($datos['mensaje']); ?>
+                    <div class="campo-formulario">
+                        <label for="idCategoria">Categoría:</label>
+                        <select id="idCategoria" name="idCategoria" required>
+                            <option value="">Selecciona una Categoria</option>
+                            <?php foreach ($datos['categorias'] as $cat) { ?>
+                                <option value="<?php echo $cat['idCategoria']; ?>">
+                                    <?php echo $cat['nombre']; ?>
+                                </option>
+                            <?php } ?>
+                        </select>
                     </div>
-                <?php endif; ?>
 
-                <div class="cfg-cuadrantes">
+                    <div class="botones-formulario">
+                        <input type="submit" value="Siguiente" class="btn-guardar">
+                        <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="btn-volver">Volver</a>
+                    </div>
 
-                    <!-- cuadrante 1: formulario para subir o quitar la foto -->
-                    <form action="index.php?controlador=C_Usuario&metodo=actualizarFotoPerfil" method="POST" enctype="multipart/form-data" class="cfg-cuadrante">
-                        <div class="cfg-cuadrante-top">
-                            <h2>1. Foto de perfil</h2>
-                            <span>PNG, JPG o WEBP</span>
-                        </div>
-
-                        <div class="cfg-avatar-box">
-                            <div class="perfil-avatar-cuadrado cfg-avatar">
-                                <?php if (!empty($_SESSION["fotoActual"])): ?>
-                                    <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
-                                <?php else: ?>
-                                    <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
-                                <?php endif; ?>
-                            </div>
-
-                            <div class="cfg-avatar-acciones">
-                                <label for="fotoPerfil" class="cfg-btn-archivo">Elegir imagen</label>
-                                <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/png, image/jpeg, image/webp" hidden>
-                                <small>Máximo 2 MB. Si no subes foto se usa tu inicial.</small>
-                            </div>
-                        </div>
-
-                        <div class="cfg-cuadrante-footer">
-                            <?php if (!empty($fotoActual)): ?>
-                                <button type="submit" name="accionFoto" value="eliminar" class="btn-volver">Quitar foto</button>
-                            <?php else: ?>
-                                <span></span>
-                            <?php endif; ?>
-                            <button type="submit" name="accionFoto" value="guardar" class="btn-guardar">Guardar foto</button>
-                        </div>
-                    </form>
-
-                    <!-- cuadrante 2: formulario para cambiar el nombre de usuario -->
-                    <form action="index.php?controlador=C_Usuario&metodo=cambiarNombre" method="POST" class="cfg-cuadrante">
-                        <div class="cfg-cuadrante-top">
-                            <h2>2. Datos de cuenta</h2>
-                            <span><?php echo $esAdmin ? 'Docente' : 'Estudiante'; ?></span>
-                        </div>
-
-                        <div class="cfg-campos">
-                            <div class="campo-formulario">
-                                <label for="nickname">Nombre de usuario actual:</label>
-                                <input type="text" id="nickname" name="nickname" value="<?php echo $nicknameActual; ?>" maxlength="30" required>
-                            </div>
-                        </div>
-
-                        <div class="cfg-cuadrante-footer">
-                            <span></span>
-                            <button type="submit" class="btn-guardar">Guardar datos</button>
-                        </div>
-                    </form>
-
-                    <!-- cuadrante 3: formulario para cambiar la contraseña -->
-                    <form action="index.php?controlador=C_Usuario&metodo=cambiarContrasena" method="POST" class="cfg-cuadrante">
-                        <div class="cfg-cuadrante-top">
-                            <h2>3. Seguridad</h2>
-                            <span>Cambiar clave</span>
-                        </div>
-
-                        <div class="cfg-campos">
-                            <div class="campo-formulario">
-                                <label for="passwordActual">Contraseña actual</label>
-                                <input type="password" id="passwordActual" name="passwordActual" placeholder="••••••••" required>
-                            </div>
-
-                            <div class="campo-formulario">
-                                <label for="passwordNueva">Nueva contraseña</label>
-                                <input type="password" id="passwordNueva" name="passwordNueva" placeholder="••••••••" required>
-                            </div>
-                        </div>
-
-                        <div class="cfg-cuadrante-footer">
-                            <span></span>
-                            <button type="submit" class="btn-guardar">Cambiar clave</button>
-                        </div>
-                    </form>
-
-                </div>
-
+                </form>
             </section>
         </main>
     </body>
