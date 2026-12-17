@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const volumenGuardado = sessionStorage.getItem("musicaVolumen");
     audio.volume = volumenGuardado !== null ? parseFloat(volumenGuardado) : 0.5;
 
+    // Contenedor flotante
     const contenedor = document.createElement("div");
     contenedor.id = "control-musica-global";
 
@@ -30,9 +31,17 @@ document.addEventListener("DOMContentLoaded", () => {
     contenedor.appendChild(barraVolumen);
     document.body.appendChild(contenedor);
 
-    //play y pause al clicar
-    btnMusica.addEventListener("click", (e) => {
-        e.stopPropagation();
+    // Recuperar estado de reproducción
+    if (sessionStorage.getItem("musicaActiva") === "true") {
+        audio.play().then(() => {
+            btnMusica.value = audio.volume > 0 ? "🔊" : "🔇";
+        }).catch(() => {
+            btnMusica.value = "🔇";
+        });
+    }
+
+    // Play / Pause al hacer clic
+    btnMusica.addEventListener("click", () => {
         if (audio.paused) {
             audio.play();
             btnMusica.value = audio.volume > 0 ? "🔊" : "🔇";
@@ -42,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    //guarda el volumen al mover la barra
+    // Cambiar volumen al deslizar
     barraVolumen.addEventListener("input", () => {
         audio.volume = parseFloat(barraVolumen.value);
         sessionStorage.setItem("musicaVolumen", audio.volume);
