@@ -1,5 +1,5 @@
 /*estilos generales*/
-- {
+* {
   box-sizing: border-box;
 }
 
@@ -1343,68 +1343,58 @@ header {
 .btn-borrar:hover { background: rgba(225, 65, 65, 0.26); }
 
 /*estadisticas e historial*/
-.contenedor-stats-simple {
-  max-width: 960px;
-}
-
 .estadisticas-resumen {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
 }
 
 .tarjeta-resumen-stat {
   background-color: rgb(35, 28, 56);
   border: 1px solid rgb(52, 43, 80);
-  border-radius: 10px;
-  padding: 16px 20px;
+  border-radius: 12px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .etiqueta-stat {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
   color: rgb(142, 134, 173);
 }
 
-.numero-stat {
-  font-size: 24px;
+.numero-stat { font-size: 28px; font-weight: 800; color: white; }
+.stat-morado { color: rgb(148, 108, 245); }
+.stat-verde { color: rgb(25, 195, 125); }
+
+.tabla-estadisticas th { font-size: 12px; letter-spacing: 0.8px; padding: 15px 18px; }
+.tabla-estadisticas td { padding: 16px 18px; font-size: 14px; font-weight: 500; }
+.texto-secundario-tabla { color: rgb(168, 163, 194); }
+
+.badge-puntaje {
+  display: inline-block;
+  background-color: rgba(124, 82, 245, 0.18);
+  border: 1px solid rgba(134, 95, 240, 0.45);
+  color: rgb(200, 193, 220);
   font-weight: 700;
-  color: white;
-}
-
-.stat-morado {
-  color: rgb(148, 108, 245);
-}
-
-.tabla-estadisticas th {
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  padding: 12px 14px;
-}
-
-.tabla-estadisticas td {
-  padding: 12px 14px;
-  font-size: 14px;
-}
-
-.texto-secundario-tabla {
-  color: rgb(156, 149, 184);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 13px;
 }
 
 .badge-grupo-si {
   display: inline-block;
   background-color: rgba(25, 195, 125, 0.15);
-  border: 1px solid rgba(25, 195, 125, 0.35);
+  border: 1px solid rgba(25, 195, 125, 0.4);
   color: rgb(46, 213, 144);
-  font-weight: 600;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
 .badge-grupo-no {
@@ -1413,26 +1403,18 @@ header {
   border: 1px solid rgb(63, 52, 94);
   color: rgb(156, 149, 184);
   font-weight: 600;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
-.nombre-grupo-tabla {
-  font-weight: 600;
-  color: white;
-}
+.nombre-grupo-tabla { font-weight: 600; color: white; }
 
 .tabla-estadisticas th.col-tiempo,
 .tabla-estadisticas td.col-tiempo {
   text-align: right;
   color: rgb(200, 193, 220);
-}
-
-@media (max-width: 600px) {
-  .estadisticas-resumen {
-    grid-template-columns: 1fr;
-  }
+  font-weight: 600;
 }
 
 /*pagina sobre nosotros*/
