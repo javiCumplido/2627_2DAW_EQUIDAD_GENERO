@@ -22,7 +22,7 @@
     <body>
         <header>
             <div id="Icono">
-                <a href=""><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
             <nav id="Botones">
