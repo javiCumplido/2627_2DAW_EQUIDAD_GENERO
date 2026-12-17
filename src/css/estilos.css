@@ -1963,3 +1963,16 @@ header {
   opacity: 1;
   margin-left: 6px;
 }
+
+.cfg-avatar-grande {
+  width: 140px;
+  height: 140px;
+  font-size: 56px;
+}
+
+.cfg-avatar-nombre {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}

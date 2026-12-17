@@ -88,7 +88,7 @@
                         </div>
 
                         <div class="cfg-avatar-box">
-                            <div class="perfil-avatar-cuadrado cfg-avatar">
+                            <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">
                                 <?php if (!empty($_SESSION["fotoActual"])): ?>
                                     <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
                                 <?php else: ?>
@@ -97,6 +97,7 @@
                             </div>
 
                             <div class="cfg-avatar-acciones">
+                                <h3 class="cfg-avatar-nombre"><?php echo $nicknameActual; ?></h3>
                                 <label for="fotoPerfil" class="cfg-btn-archivo">Elegir imagen</label>
                                 <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/png, image/jpeg, image/webp" hidden>
                                 <small>Máximo 2 MB. Si no subes foto se usa tu inicial.</small>
@@ -113,10 +114,10 @@
                         </div>
                     </form>
 
-                    <!-- cuadrante 2: nombre de usuario -->
+                    <!-- cuadrante 2: nickname -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarNombre" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
-                            <h2>Datos de cuenta</h2>
+                            <h2>Cambiar nombre de Usuario</h2>
                             <span><?php echo $esAdmin ? 'Docente' : 'Estudiante'; ?></span>
                         </div>
 
@@ -129,7 +130,7 @@
 
                         <div class="cfg-cuadrante-footer">
                             <span></span>
-                            <button type="submit" class="btn-guardar">Guardar datos</button>
+                            <button type="submit" class="btn-guardar">Guardar nickname</button>
                         </div>
                     </form>
 
