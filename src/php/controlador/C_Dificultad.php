@@ -4,6 +4,7 @@
     class C_Dificultad{
         public $vista;
 
+        //obtiene todas las dificultades de la base de datos y carga la vista del listado
         function listarDificultades(){
             $this->vista = __DIR__ . "/../vista/v_listarDificultades.php";
 
@@ -13,6 +14,7 @@
             return $datos;
         }
 
+        //busca una dificultad por su id y abre el formulario para editarla
         function v_modificarDificultad(){
             if(isset($_GET['id'])){
                 $idDificultad = $_GET['id'];
@@ -31,6 +33,7 @@
             }
         }    
         
+        //recoge la cuadricula y el tiempo del formulario y actualiza la dificultad
         function modificarDificultad(){
             if(isset($_POST['idDificultad']) && isset($_POST['cuadricula']) && isset($_POST['tiempo'])){
                 $idDificultad = trim($_POST['idDificultad']);
