@@ -90,12 +90,12 @@
         }
 
         //carga la vista del perfil de usuario
-        public function mostrarPerfil()
-        {
-            $this->vista = __DIR__ . "/../vista/v_perfil.php";
+        // public function mostrarPerfil()
+        // {
+        //     $this->vista = __DIR__ . "/../vista/v_perfil.php";
 
-            return [];
-        }
+        //     return [];
+        // }
 
         //carga la vista temporal del juego en html
         public function mostrarJuegoTemporal()
