@@ -1,24 +1,11 @@
 <?php 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    if(($_SESSION['admin'] ?? false) === true){
-        $_SESSION["error"] = "No puedes acceder a esta página";
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_error.php';
-        exit;
-    }
-?>
-
-<?php
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
     $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
     $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
     $fotoActual     = $datos['usuario']['foto'] ?? '';
     $esAdmin        = !empty($datos['usuario']['Admin']);
+    $urlDestino = $_SESSION['urlDestino'] ?? 'index.php';
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
     <head>

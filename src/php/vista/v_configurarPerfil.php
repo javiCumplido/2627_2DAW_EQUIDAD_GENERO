@@ -1,22 +1,30 @@
 <?php 
-    //inicia la sesion si no esta abierta
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //impide entrar a un administrador en esta vista de jugador
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '/v_error.php';
+        require __DIR__ . '\v_error.php';
         exit;
     }
+?>
 
-    //recoge los datos del usuario desde la sesion o el array datos
+<?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
     $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
     $fotoActual     = $datos['usuario']['foto'] ?? '';
     $esAdmin        = !empty($datos['usuario']['Admin']);
+    if(($_SESSION['admin'] ?? false) === true){
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=inicio";
+        require __DIR__ . '\v_accesoDenegado.php';
+        exit;
+    }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -54,10 +62,10 @@
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
                             <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
                         <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                            <?php echo strtoupper(substr($nicknameActual ?? 'J', 0, 1)); ?>
                         <?php endif; ?>
                     </span>
-                    <span><?php echo $nicknameActual; ?></span>
+                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? 'Jugador'); ?></span>
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>

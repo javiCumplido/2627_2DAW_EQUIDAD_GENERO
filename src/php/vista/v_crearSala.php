@@ -3,11 +3,9 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //impide entrar a un administrador en esta vista de jugador
-    if(($_SESSION['admin'] ?? false) === true){
-        $_SESSION["error"] = "No puedes acceder a esta página";
+    if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_error.php';
+        require __DIR__ . '\v_accesoDenegado.php';
         exit;
     }
 ?>
