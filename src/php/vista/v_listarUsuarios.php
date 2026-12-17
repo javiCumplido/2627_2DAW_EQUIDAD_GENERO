@@ -1,13 +1,12 @@
 <!-- la sesion ya viene iniciada desde el controlador de usuario -->
 <?php 
     //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -20,7 +19,9 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a href="index.php?controlador=C_Cartas&metodo=inicio">
+                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
             </div>
 
             <nav id="Botones">
@@ -38,10 +39,11 @@
                 </div>
             </nav>
 
-            <div class="zona-usuario">
+            <div class="acciones-auth">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
         </header>
 
@@ -65,29 +67,29 @@
                             <th class="col-id">ID</th>
                             <th>Nickname</th>
                             <th>Admin</th>
-                            <th class="col-acciones" colspan="1">Acciones</th>
+                            <th class="col-acciones">Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <?php
-                        foreach ($datos as $fila) {
-                            echo "<tr>";
-                                echo "<td class='col-id'>" . $fila['idUsuario'] . "</td>";
-                                echo "<td>" . $fila['nickname'] . "</td>";
-                            if ($fila['Admin'] == 1) {
-                                echo "<td>Sí</td>";
-                            } else {
-                                echo "<td>No</td>";
-                            }
-                                echo "<td class='col-acciones'>";
-                                    echo "<div class='grupo-acciones'>";
-                                        echo "<a href='index.php?controlador=C_Usuario&metodo=borrarUsuario&id=" . $fila['idUsuario'] . "' class='accion-btn borrar'>Borrar</a>";
-                                    echo "</div>";
-                                echo "</td>";
-                                echo "</tr>";
-                        }
-                        ?>
+                        <?php if (!empty($datos)): ?>
+                            <?php foreach ($datos as $fila): ?>
+                                <tr>
+                                    <td class="col-id"><?php echo (int)$fila['idUsuario']; ?></td>
+                                    <td><?php echo htmlspecialchars($fila['nickname']); ?></td>
+                                    <td><?php echo $fila['Admin'] == 1 ? 'Sí' : 'No'; ?></td>
+                                    <td class="col-acciones">
+                                        <div class="grupo-acciones">
+                                            <a href="index.php?controlador=C_Usuario&metodo=borrarUsuario&id=<?php echo (int)$fila['idUsuario']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar este usuario?');">Borrar</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: rgb(156, 149, 184);">No hay usuarios registrados.</td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>

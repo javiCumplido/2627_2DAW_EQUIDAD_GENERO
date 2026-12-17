@@ -3,13 +3,12 @@
         session_start();
     }
     //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -22,7 +21,9 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a href="index.php?controlador=C_Cartas&metodo=inicio">
+                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
             </div>
 
             <nav id="Botones">
@@ -40,10 +41,11 @@
                 </div>
             </nav>
 
-            <div class="zona-usuario">
+            <div class="acciones-auth">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
         </header>
 
@@ -66,26 +68,30 @@
                             <th>Dificultad</th>
                             <th>Cuadrícula</th>
                             <th>Tiempo</th>
-                            <th class="col-acciones" colspan="1">Acciones</th>
+                            <th class="col-acciones">Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <?php
-                        foreach ($datos as $fila) {
-                            echo "<tr>";
-                                echo "<td class='col-id'>" . $fila['idDificultad'] . "</td>";
-                                echo "<td>" . $fila['nombre'] . "</td>";
-                                echo "<td>".$fila['cuadricula']."</td>";
-                                echo "<td>".$fila['tiempo']."</td>";
-                                echo "<td class='col-acciones'>";
-                                    echo "<div class='grupo-acciones'>";
-                                        echo "<a href='index.php?controlador=C_Dificultad&metodo=v_modificarDificultad&id=" . $fila['idDificultad'] . "' class='accion-btn editar'>Editar</a>";
-                                    echo "</div>";
-                                echo "</td>";
-                                echo "</tr>";
-                        }
-                        ?>
+                        <?php if (!empty($datos)): ?>
+                            <?php foreach ($datos as $fila): ?>
+                                <tr>
+                                    <td class="col-id"><?php echo (int)$fila['idDificultad']; ?></td>
+                                    <td><?php echo htmlspecialchars($fila['nombre']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['cuadricula']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['tiempo']); ?></td>
+                                    <td class="col-acciones">
+                                        <div class="grupo-acciones">
+                                            <a href="index.php?controlador=C_Dificultad&metodo=v_modificarDificultad&id=<?php echo (int)$fila['idDificultad']; ?>" class="accion-btn editar">Editar</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: rgb(156, 149, 184);">No hay dificultades configuradas.</td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>

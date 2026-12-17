@@ -3,13 +3,12 @@
         session_start();
     }
     //solo permite el acceso a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -22,7 +21,9 @@
     <body>
         <header>
             <div id="Icono">
-                <a href=""><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a href="index.php?controlador=C_Cartas&metodo=inicio">
+                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
             </div>
 
             <nav id="Botones">
@@ -40,13 +41,11 @@
                 </div>
             </nav>
 
-            <div class="zona-usuario">
+            <div class="acciones-auth">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
-                <div class="acciones-auth">
-                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
-                </div>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
         </header>
 
@@ -73,21 +72,25 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php
-                        foreach ($datos as $fila) {
-                            echo "<tr>";
-                                echo "<td class='col-id'>" . $fila['idCategoria'] . "</td>";
-                                echo "<td>" . $fila['nombre'] . "</td>";
-                                echo "<td class='col-acciones'>";
-                                    echo "<div class='grupo-acciones'>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=" . $fila['idCategoria'] . "' class='accion-btn ver'>Ver Cartas</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCategoria&id=" . $fila['idCategoria'] . "' class='accion-btn editar'>Editar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCategoria&id=" . $fila['idCategoria'] . "' class='accion-btn borrar'>Borrar</a>";
-                                    echo "</div>";
-                                echo "</td>";
-                            echo "</tr>";
-                        }
-                        ?>
+                        <?php if (!empty($datos)): ?>
+                            <?php foreach ($datos as $fila): ?>
+                                <tr>
+                                    <td class="col-id"><?php echo (int)$fila['idCategoria']; ?></td>
+                                    <td><?php echo htmlspecialchars($fila['nombre']); ?></td>
+                                    <td class="col-acciones">
+                                        <div class="grupo-acciones">
+                                            <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo (int)$fila['idCategoria']; ?>" class="accion-btn ver">Ver Cartas</a>
+                                            <a href="index.php?controlador=C_Cartas&metodo=v_editarCategoria&id=<?php echo (int)$fila['idCategoria']; ?>" class="accion-btn editar">Editar</a>
+                                            <a href="index.php?controlador=C_Cartas&metodo=borrarCategoria&id=<?php echo (int)$fila['idCategoria']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar esta categoría?');">Borrar</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: rgb(156, 149, 184);">No hay categorías creadas todavía.</td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>

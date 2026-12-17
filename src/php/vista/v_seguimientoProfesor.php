@@ -3,13 +3,12 @@
         session_start();
     }
     //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -20,6 +19,38 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
+        <header>
+            <div id="Icono">
+                <a href="index.php?controlador=C_Cartas&metodo=inicio">
+                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn">
+                    <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="activo">Salas</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades">Dificultades</a>
+                </div>
+            </nav>
+
+            <div class="acciones-auth">
+                <div id="Perfil">
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                </div>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
         <main class="contenedor-formulario">
             <section class="tarjeta-formulario tarjeta-lobby">
                 <h1>PARTIDA EN CURSO</h1>
@@ -66,6 +97,8 @@
                         <button type="submit" class="btn-finalizar">Finalizar Partida</button>
                     </div>
                 </form>
+
+                <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="btn-volver btn-bloque">← Volver a salas</a>
             </section>
         </main>
     </body>

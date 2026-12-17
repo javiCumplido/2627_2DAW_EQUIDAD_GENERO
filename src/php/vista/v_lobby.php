@@ -27,7 +27,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
+                    <a href="index.php?controlador=C_Sala&metodo=listarSalas">Salas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
@@ -87,7 +87,7 @@
                     <input type="hidden" name="idSala" value="<?php echo (int)$datos['sala']['idSala']; ?>">
                     <div class="botones-formulario">
                         <button type="submit" class="btn-guardar">Iniciar Partida</button>
-                        <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala" class="btn-volver">Cancelar</a>
+                        <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="btn-volver">Cancelar</a>
                     </div>
                 </form>
 
