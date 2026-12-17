@@ -26,6 +26,9 @@
     //carga la vista asignada por el controlador e inyecta el script de musica
     if (isset($controlador->vista)) {
         require_once $controlador->vista;
-        echo '<script src="js/musica.js"></script>';
+        // Solo carga el reproductor si NO es admin
+        if (($_SESSION['admin'] ?? false) !== true) {
+            echo '<script src="js/musica.js"></script>';
+        }
     }
 ?>
