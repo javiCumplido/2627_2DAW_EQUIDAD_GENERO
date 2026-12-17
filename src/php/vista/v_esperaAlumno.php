@@ -4,8 +4,8 @@
         session_start();
     }
     //impide entrar a un administrador en la vista de espera del alumno
-    if(($_SESSION['admin'] ?? false) === true){
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=inicio";
+    if(($_SESSION['admin'] ?? true) === true){
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
         require __DIR__ . '\v_accesoDenegado.php';
         exit;
     }

@@ -3,13 +3,15 @@
         session_start();
     }
     $logueado = !empty($_SESSION['nickname']);
-    //impide entrar a un administrador en esta vista publica de jugadores
-    if(($_SESSION['admin'] ?? false) === true){
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=inicio";
+
+    //bloquea el acceso a administradores
+    if (($_SESSION['admin'] ?? false) === true) {
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
         require __DIR__ . '\v_accesoDenegado.php';
         exit;
     }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
