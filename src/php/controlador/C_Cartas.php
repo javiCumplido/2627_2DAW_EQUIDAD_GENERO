@@ -17,7 +17,7 @@ class C_Cartas
 
     function v_guardarCategoria()
     {
-        $this->vista = __DIR__ . "/../vista/v_guardarCategoria.html";
+        $this->vista = __DIR__ . "/../vista/v_guardarCategoria.php";
     }
 
     function v_listarCartas()

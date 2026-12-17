@@ -318,7 +318,7 @@ class C_Usuario
                         $resultado = $modelo->guardarRutaFoto($idUsuario, $rutaFinal);
 
                         if($resultado){
-                            $_SESSION["fotoActual"] = $usuario["foto"];
+                            $_SESSION["fotoActual"] = $rutaFinal;
                             $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                             $_SESSION["mensaje"] = "Foto modificada correctamente";
                             $this->vista = __DIR__ . "/../vista/v_correcto.php";

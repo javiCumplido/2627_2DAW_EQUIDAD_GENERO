@@ -1,3 +1,15 @@
+<?php 
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if(($_SESSION['admin'] ?? false) === true){
+        $_SESSION["error"] = "No puedes acceder a esta página";
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+        require __DIR__ . '\v_error.php';
+        exit;
+    }
+?>
+
 <?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
@@ -37,7 +49,7 @@
             </nav>
 
             <div class="acciones-auth">
-                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
+                <a href="index.php?controlador=C_Sala&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <!-- COPIA DESDE AQUI -->
                     <span class="avatar-mini">
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
@@ -49,7 +61,7 @@
                     <!-- HASTA AQUI PARA LA IMAGEN -->
                     <span><?php echo $nicknameActual; ?></span>
                 </a>
-                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
         </header>
 
@@ -115,7 +127,7 @@
 
                         <div class="cfg-campos">
                             <div class="campo-formulario">
-                                <label for="nickname">Nombre de usuario</label>
+                                <label for="nickname">Nombre de usuario actual:</label>
                                 <input type="text" id="nickname" name="nickname" value="<?php echo $nicknameActual; ?>" maxlength="30" required>
                             </div>
                         </div>
