@@ -5,10 +5,10 @@
     $logueado = !empty($_SESSION['nickname']);
 
     //bloquea el acceso a administradores
-    if(($_SESSION['admin'] ?? false) === true){
+    if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-        require __DIR__ . '\v_error.php';
+        require __DIR__ . '/v_error.php';
         exit;
     }
 ?>
@@ -46,12 +46,12 @@
                 <div class="acciones-auth">
                     <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                         <span class="avatar-mini">
-                        <?php if (!empty($_SESSION["fotoActual"])): ?>
-                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
-                        <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
-                        <?php endif; ?>
-                    </span>
+                            <?php if (!empty($_SESSION["fotoActual"])): ?>
+                                <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                            <?php else: ?>
+                                <?php echo strtoupper(substr($_SESSION['nickname'], 0, 1)); ?>
+                            <?php endif; ?>
+                        </span>
                         <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
                     </a>
                     <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
@@ -66,16 +66,16 @@
 
         <hr id="Linea-Separadora">
 
-        <main class="contenedor">
+        <main class="contenedor contenedor-stats-simple">
             <div class="cabecera-seccion">
                 <div>
-                    <p class="migas">HISTORIAL Y RENDIMIENTO</p>
+                    <p class="migas">HISTORIAL</p>
                     <h1>Estadísticas de Partidas</h1>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>" class="btn-volver">← Volver al inicio</a>
             </div>
 
-            <!-- tarjetas resumen superiores con datos o valores por defecto -->
+            <!-- resumen simple de 2 datos -->
             <div class="estadisticas-resumen">
                 <div class="tarjeta-resumen-stat">
                     <span class="etiqueta-stat">PARTIDAS JUGADAS</span>
@@ -85,21 +85,14 @@
                     <span class="etiqueta-stat">MEJOR PUNTAJE</span>
                     <strong class="numero-stat stat-morado"><?php echo (int)($datos['mejorPuntaje'] ?? 4000); ?> pts</strong>
                 </div>
-                <div class="tarjeta-resumen-stat">
-                    <span class="etiqueta-stat">TIEMPO MEDIO</span>
-                    <strong class="numero-stat stat-verde"><?php echo htmlspecialchars($datos['tiempoMedio'] ?? '1m 00s'); ?></strong>
-                </div>
             </div>
-            <br>
-            <br>
 
-            <!-- tabla de historial de partidas -->
+            <!-- tabla simple con fecha y hora juntas -->
             <div class="tarjeta-tabla">
                 <table class="tabla-datos tabla-estadisticas">
                     <thead>
                         <tr>
-                            <th>FECHA</th>
-                            <th>HORA</th>
+                            <th>FECHA Y HORA</th>
                             <th>PUNTAJE</th>
                             <th>GRUPO</th>
                             <th>NOMBRE GRUPO</th>
@@ -110,9 +103,11 @@
                         <?php if (!empty($datos['partidas'])): ?>
                             <?php foreach ($datos['partidas'] as $partida): ?>
                                 <tr>
-                                    <td><?php echo htmlspecialchars($partida['fecha']); ?></td>
-                                    <td class="texto-secundario-tabla"><?php echo htmlspecialchars($partida['hora']); ?></td>
-                                    <td><span class="badge-puntaje"><?php echo (int)$partida['puntaje']; ?> pts</span></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($partida['fecha']); ?>
+                                        <span class="texto-secundario-tabla"> · <?php echo htmlspecialchars($partida['hora']); ?></span>
+                                    </td>
+                                    <td><?php echo (int)$partida['puntaje']; ?> pts</td>
                                     <td>
                                         <?php if (!empty($partida['esGrupo'])): ?>
                                             <span class="badge-grupo-si">SÍ</span>
@@ -125,35 +120,30 @@
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <!-- filas de ejemplo mientras no se conecta el modelo -->
                             <tr>
-                                <td>04/12/26</td>
-                                <td class="texto-secundario-tabla">14:00</td>
-                                <td><span class="badge-puntaje">1500 pts</span></td>
+                                <td>04/12/26 <span class="texto-secundario-tabla">· 14:00</span></td>
+                                <td>1500 pts</td>
                                 <td><span class="badge-grupo-no">NO</span></td>
                                 <td class="nombre-grupo-tabla">-</td>
                                 <td class="col-tiempo">1 m</td>
                             </tr>
                             <tr>
-                                <td>05/12/26</td>
-                                <td class="texto-secundario-tabla">15:00</td>
-                                <td><span class="badge-puntaje">2500 pts</span></td>
+                                <td>05/12/26 <span class="texto-secundario-tabla">· 15:00</span></td>
+                                <td>2500 pts</td>
                                 <td><span class="badge-grupo-si">SÍ</span></td>
                                 <td class="nombre-grupo-tabla">LOS FOREING</td>
                                 <td class="col-tiempo">1 m</td>
                             </tr>
                             <tr>
-                                <td>07/12/26</td>
-                                <td class="texto-secundario-tabla">16:00</td>
-                                <td><span class="badge-puntaje">3000 pts</span></td>
+                                <td>07/12/26 <span class="texto-secundario-tabla">· 16:00</span></td>
+                                <td>3000 pts</td>
                                 <td><span class="badge-grupo-no">NO</span></td>
                                 <td class="nombre-grupo-tabla">-</td>
                                 <td class="col-tiempo">1 m</td>
                             </tr>
                             <tr>
-                                <td>09/12/26</td>
-                                <td class="texto-secundario-tabla">17:00</td>
-                                <td><span class="badge-puntaje">4000 pts</span></td>
+                                <td>09/12/26 <span class="texto-secundario-tabla">· 17:00</span></td>
+                                <td>4000 pts</td>
                                 <td><span class="badge-grupo-no">NO</span></td>
                                 <td class="nombre-grupo-tabla">-</td>
                                 <td class="col-tiempo">1 m</td>
