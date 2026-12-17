@@ -4,6 +4,7 @@
     }
     $logueado = !empty($_SESSION['nickname']);
 
+    //bloquea el acceso a administradores
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
@@ -22,14 +23,12 @@
     </head>
     <body>
         <header>
-            <!-- Icono -->
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
 
-            <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">Inicio</a>
@@ -42,7 +41,7 @@
                 </div>
             </nav>
 
-            <!-- Perfil si hay sesión o botones de acceso si es invitado -->
+            <!-- muestra perfil si hay sesion o botones de login/registro si es invitado -->
             <?php if ($logueado): ?>
                 <div class="acciones-auth">
                     <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
@@ -76,7 +75,7 @@
                 <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>" class="btn-volver">← Volver al inicio</a>
             </div>
 
-            <?php // Tarjetas resumen superiores ?>
+            <!-- tarjetas resumen superiores con datos o valores por defecto -->
             <div class="estadisticas-resumen">
                 <div class="tarjeta-resumen-stat">
                     <span class="etiqueta-stat">PARTIDAS JUGADAS</span>
@@ -94,7 +93,7 @@
             <br>
             <br>
 
-            <?php // Tabla elegante usando tu estructura tarjeta-tabla y tabla-datos ?>
+            <!-- tabla de historial de partidas -->
             <div class="tarjeta-tabla">
                 <table class="tabla-datos tabla-estadisticas">
                     <thead>
@@ -126,7 +125,7 @@
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <?php // Filas de ejemplo mientras conectas el modelo ?>
+                            <!-- filas de ejemplo mientras no se conecta el modelo -->
                             <tr>
                                 <td>04/12/26</td>
                                 <td class="texto-secundario-tabla">14:00</td>

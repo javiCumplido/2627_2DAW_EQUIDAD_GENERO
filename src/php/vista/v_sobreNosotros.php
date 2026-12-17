@@ -3,6 +3,7 @@
         session_start();
     }
     $logueado = !empty($_SESSION['nickname']);
+    //impide entrar a un administrador en esta vista publica de jugadores
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
@@ -77,6 +78,7 @@
                 </div>
             </section>
 
+            <!-- presentacion de los miembros del equipo -->
             <section class="sobre-equipo">
                 <h2>El equipo</h2>
 

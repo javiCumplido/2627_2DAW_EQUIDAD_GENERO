@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //impide entrar a un administrador en la pantalla de inicio del jugador
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
@@ -85,6 +86,7 @@
             </section>
         </main>
 
+        <!-- ventana emergente para elegir dificultad y categoria antes de jugar en solitario -->
         <dialog id="dialogConfigurarPartida" class="popup-caja">
             <form id="formConfigurarPartida" method="dialog">
                 <h2>Configurar partida</h2>

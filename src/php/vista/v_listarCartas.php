@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -19,15 +20,11 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        <!-- Cabecera -->
         <header>
-
-            <!-- Icono -->
             <div id="Icono">
                 <a href=""><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
-            <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
@@ -43,7 +40,6 @@
                 </div>
             </nav>
 
-            <!-- Todo lo de usuario, tenemos que meter el avatar tambien que no lo he metido -->
             <div class="zona-usuario">
                 <div id="Perfil">
                     <?php echo $_SESSION["nickname"]; ?>
@@ -51,13 +47,9 @@
             </div>
         </header>
 
-        <!-- Linea del medio -->
         <hr id="Linea-Separadora">
 
-        <!-- Main -->
         <main class="contenedor">
-
-            <!-- Cabecera del contenido -->
             <div class="cabecera-seccion">
                 <div>
                     <p class="migas">DASHBOARD / CATEGORÍAS / GESTIÓN DE CARTAS</p>
@@ -65,9 +57,8 @@
                 </div>
             </div>
 
-            <!-- Tarjeta principal de la tabla -->
+            <!-- tabla con las cartas normales y sus acciones -->
             <div class="tarjeta-tabla">
-
                 <table class="tabla-datos">
                     <thead>
                         <tr>
@@ -99,15 +90,11 @@
                         ?>
                     </tbody>
                 </table>
-
             </div>
 
-            <!-- Volver a categorias -->
             <div class="botones-formulario">
                 <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver a Categorías</a>
             </div>
-
         </main>
-
     </body>
 </html>

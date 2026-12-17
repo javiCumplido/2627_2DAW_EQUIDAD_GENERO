@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -20,19 +21,12 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        <!-- Cabecera -->
         <header>
-
-            <!-- Icono -->
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
-            <!-- Botones -->
             <nav id="Botones">
-                <!-- <div class="btn"> -->
-                <!--     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a> -->
-                <!-- </div> -->
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
@@ -47,7 +41,6 @@
                 </div>
             </nav>
 
-            <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
@@ -61,7 +54,7 @@
                     Comparte este código PIN con tus alumnos para que se unan
                 </p>
 
-                <?php // Caja destacada con el código PIN de la sala ?>
+                <!-- caja destacada con el codigo pin de la sala -->
                 <div class="caja-pin">
                     <span class="etiqueta-pin">CÓDIGO DE SALA</span>
                     <div class="codigo-pin"><?php echo htmlspecialchars($datos['sala']['codigo']); ?></div>
@@ -69,7 +62,7 @@
 
                 <hr class="separador-lobby">
 
-                <?php // Contador y listado dinámico de grupos conectados ?>
+                <!-- contador y lista dinamica de grupos conectados -->
                 <div class="bloque-jugadores">
                     <h2 class="titulo-grupos">
                         Grupos conectados 
@@ -90,7 +83,7 @@
                     </ul>
                 </div>
 
-                <?php // Formulario para arrancar la partida cuando haya grupos listos ?>
+                <!-- formulario para arrancar la partida -->
                 <form action="index.php?controlador=C_Sala&metodo=iniciarPartida" method="POST">
                     <input type="hidden" name="idSala" value="<?php echo (int)$datos['sala']['idSala']; ?>">
                     <div class="botones-formulario">
@@ -102,6 +95,7 @@
                 <script>
                     const idSala = <?php echo (int)$datos['sala']['idSala']; ?>;
 
+                    //refresca la lista de jugadores conectados cada 3 segundos
                     setInterval(() => {
                         fetch(`index.php?controlador=C_Sala&metodo=obtenerEstadoLobby&idSala=${idSala}`)
                             .then(response => response.json())

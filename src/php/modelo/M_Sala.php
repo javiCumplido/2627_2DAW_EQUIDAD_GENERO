@@ -6,6 +6,7 @@ class M_Sala extends Conexion
 {
     public $error = "";
 
+    //guarda en la propiedad error un mensaje legible segun el codigo de mysql
     private function manejarError(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
@@ -42,25 +43,19 @@ class M_Sala extends Conexion
         }
     }
 
-
-
-
-    // PONDRE SOLO LOS COMENTARIOS UNA VEZ, SI SE REPITE MUCHAS VECES SOLO SE PONDRA EN EL PRIMER METODO
+    //obtiene todas las dificultades registradas en la base de datos
     function listarDificultades()
     {
         try {
-            // ENVIA LA CONSULTA
             $consulta = "SELECT * FROM dificultad";
             $resultado = $this->conexion->query($consulta);
 
             $datos = [];
 
-            // METE LOS RESULTADOS EN UN ARRAY
             while ($fila = $resultado->fetch_assoc()) {
                 $datos[] = $fila;
             }
 
-            // RETORNA EL ARRAY
             return $datos;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
@@ -68,6 +63,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //obtiene todas las categorias registradas en la base de datos
     function listarCategorias()
     {
         try {
@@ -86,14 +82,12 @@ class M_Sala extends Conexion
         }
     }
 
+    //devuelve todas las cartas que pertenecen a una categoria concreta
     function listarCartasPorCategoria($idCategoria)
     {
-        // HACEMOS LA ESTRUCTURA DE LA CONSULTA Y USAMOS LAS CONSULTAS PREPARADAS PARA RELLENAR LOS DATOS
         try {
             $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
-
-            // ASIGNAMOS EL TIPO DE VALOR Y LA VARIABLE QUE SE REMPLAZA EN LA ESTRUCTURA DE LA CONSULTA
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
 
@@ -112,6 +106,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //crea la sala y guarda sus cartas seleccionadas usando una transaccion
     function guardarSala($codigo, $idAdmin, $idDificultad, $idCategoria, $cartasSeleccionadas)
     {
         try {
@@ -121,19 +116,15 @@ class M_Sala extends Conexion
             $stmtSala = $this->conexion->prepare($consultaSala);
             $stmtSala->bind_param("siii", $codigo, $idAdmin, $idDificultad, $idCategoria);
 
-            // HACEMOS LA CONSULTA Y CON EL INSERT ID OBTENEMOS EL ID DE LA SALA Y LO GUARDAMOS
             if ($stmtSala->execute()) {
                 $idSala = $this->conexion->insert_id;
                 $stmtSala->close();
 
-                // HACEMOS LA SIGUIENTE CONSULTA
                 $consultaCarta = "INSERT INTO sala_carta (idSala, idCarta) VALUES (?, ?)";
                 $stmtCarta = $this->conexion->prepare($consultaCarta);
 
                 foreach ($cartasSeleccionadas as $idCarta) {
                     $idCartaInt = (int)$idCarta;
-
-                    // USAMOS LA VARIABLE QUE OBTUVIMOS ANTERIORMENTE LA NECESITAMOS YA QUE ESTA TABLA REQUIERE DE LOS 2 IDS PARA CREARLA
                     $stmtCarta->bind_param("ii", $idSala, $idCartaInt);
                     $stmtCarta->execute();
                 }
@@ -152,6 +143,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //busca una sala por su codigo siempre que siga en estado ESPERANDO
     function buscarSalaPorCodigo($codigo)
     {
         try {
@@ -170,6 +162,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //busca y devuelve los datos de una sala a partir de su id
     function obtenerSalaPorId($idSala)
     {
         try {
@@ -189,6 +182,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //registra la union de un jugador con su nombre de grupo en una sala
     function unirJugadorSala($idJugador, $idSala, $nombreGrupo)
     {
         try {
@@ -205,6 +199,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //obtiene los jugadores conectados en una sala junto con su grupo y nickname
     function listarJugadoresSala($idSala)
     {
         try {
@@ -231,6 +226,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //actualiza el estado de una sala (ESPERANDO, JUGANDO o FINALIZADA)
     function cambiarEstadoSala($idSala, $nuevoEstado)
     {
         try {
@@ -247,6 +243,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //cambia el codigo de acceso de una sala existente
     function modificarCodigoSala($idSala, $nuevoCodigo)
     {
         try {
@@ -263,6 +260,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //obtiene las cartas asignadas a una sala junto con sus cartas opuestas
     function listarCartasSala($idSala)
     {
         try {
@@ -289,6 +287,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //lista las salas creadas por un administrador con su categoria, dificultad y numero de jugadores
     function listarSalasPorAdmin($idAdmin)
     {
         try {
@@ -317,6 +316,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //actualiza la dificultad y la categoria de una sala perteneciente al administrador
     function actualizarSala($idSala, $idAdmin, $idDificultad, $idCategoria)
     {
         try {
@@ -333,6 +333,7 @@ class M_Sala extends Conexion
         }
     }
 
+    //elimina una sala concreta verificando que pertenezca al administrador
     function borrarSala($idSala, $idAdmin)
     {
         try {

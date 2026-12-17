@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -19,8 +20,6 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-
-        <!-- Cabecera -->
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
@@ -48,13 +47,9 @@
             </div>
         </header>
 
-        <!-- Linea del medio -->
         <hr id="Linea-Separadora">
 
-        <!-- Main -->
         <main class="contenedor">
-
-            <!-- Cabecera del contenido -->
             <div class="cabecera-seccion">
                 <div>
                     <p class="migas">DASHBOARD / CATEGORÍAS / CARTAS / GESTIÓN DE OPUESTAS</p>
@@ -62,9 +57,8 @@
                 </div>
             </div>
 
-            <!-- Tarjeta principal de la tabla -->
+            <!-- tabla con las cartas opuestas y enlaces para editar o borrar -->
             <div class="tarjeta-tabla">
-
                 <table class="tabla-datos">
                     <thead>
                         <tr>
@@ -96,14 +90,11 @@
                 </table>
             </div>
 
-            <!-- Volver a categorias -->
             <div class="botones-formulario">
                 <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">
                     Volver a Categorías
                 </a>
             </div>
-
         </main>
-
     </body>
 </html>

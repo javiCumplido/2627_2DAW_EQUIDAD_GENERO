@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -20,20 +21,15 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-
-        <!-- Main -->
         <main class="contenedor-formulario">
             <div class="tarjeta-formulario">
-
-                <!-- Titulo y subtitulo -->
                 <h1>EDITAR DIFICULTAD</h1>
                 <p class="subtitulo-formulario">Modifica los datos de esta dificultad</p>
                 
-                <!-- Formulario -->
+                <!-- formulario precargado con la cuadricula y el tiempo actual -->
                 <form action="index.php?controlador=C_Dificultad&metodo=modificarDificultad" method="POST">
 
                     <input type="hidden" name="idDificultad" value="<?php echo $datos['idDificultad']; ?>">
-
 
                     <div class="campo-formulario">
                         <label for="mensaje">Cuadrícula:</label>
@@ -47,9 +43,8 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
-                        <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades>" class="btn-volver">Volver</a>
+                        <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="btn-volver">Volver</a>
                     </div>
-                    
                 </form>
             </div>
         </main>

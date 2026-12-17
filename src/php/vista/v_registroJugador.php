@@ -10,7 +10,7 @@
     <body>
         <main class="pantalla-login-dividida">
             
-            <!-- Panel Izquierdo: Información del juego -->
+            <!-- panel izquierdo con informacion del juego -->
             <section class="login-panel-info">
                 <div class="login-info-contenido">
                     <div class="login-marca-cabecera">
@@ -52,7 +52,7 @@
                 </div>
             </section>
 
-            <!-- Panel Derecho: Formulario de Registro -->
+            <!-- panel derecho con el formulario de alta -->
             <section class="login-panel-formulario">
                 <div class="contenedor-formulario contenedor-login">
                     <section class="tarjeta-formulario">
@@ -85,7 +85,6 @@
                         </p>
                     </section>
 
-                    <!-- Botón Volver -->
                     <a href="index.php" class="btn-atras"><span>&larr;</span>Volver</a>
                 </div>
             </section>

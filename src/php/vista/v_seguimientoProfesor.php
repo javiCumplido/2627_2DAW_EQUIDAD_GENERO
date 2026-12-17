@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -27,6 +28,7 @@
                     Sala <strong class="codigo-sala-texto"><?php echo htmlspecialchars($datos['sala']['codigo']); ?></strong>
                 </p>
 
+                <!-- muestra el estado actual de la sala -->
                 <div class="caja-estado-partida">
                     <span class="etiqueta-pin">ESTADO ACTUAL</span>
                     <span class="badge-estado-jugando">
@@ -37,6 +39,7 @@
 
                 <hr class="separador-lobby">
 
+                <!-- listado de grupos conectados en esta partida -->
                 <div class="bloque-jugadores">
                     <h2 class="titulo-grupos">
                         Grupos participando
@@ -57,6 +60,7 @@
                     </ul>
                 </div>
 
+                <!-- boton para cerrar y finalizar la partida -->
                 <form action="index.php?controlador=C_Sala&metodo=finalizarPartida" method="POST">
                     <input type="hidden" name="idSala" value="<?php echo (int)$datos['sala']['idSala']; ?>">
                     <div class="botones-formulario">

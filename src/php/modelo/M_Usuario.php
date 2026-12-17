@@ -4,6 +4,7 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Usuario extends Conexion
 {
+    //muestra un mensaje legible segun el codigo de error de mysql
     private function errores(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
@@ -43,6 +44,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //da de alta un usuario con contraseña cifrada y lo registra como jugador usando una transaccion
     public function registrar($nickname, $password)
     {
         try {
@@ -70,6 +72,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //busca y devuelve los datos de un usuario a partir de su nickname
     public function buscarUsuario($nickname)
     {
         try {
@@ -87,6 +90,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //comprueba si un usuario existe en la tabla admin
     public function comprobarAdmin($idUsuario)
     {
         try {
@@ -104,6 +108,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //obtiene todos los usuarios registrados ordenados por id
     public function listarUsuarios()
     {
         try {
@@ -125,6 +130,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //elimina una sala de la base de datos usando su id
     public function borrarSala($idSala)
     {
         try {
@@ -141,6 +147,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //obtiene los datos de la tabla jugador asociados a un id de usuario
     public function obtenerJugador($idUsuario)
     {
         try {
@@ -161,6 +168,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //crea un usuario con rol de administrador y lo inserta en la tabla admin usando una transaccion
     public function crearAdmin($nickname, $password)
     {
         try {
@@ -188,6 +196,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //actualiza el nickname de un usuario existente
     public function cambiarNombre($idUsuario, $nickname)
     {
         try {
@@ -205,6 +214,7 @@ class M_Usuario extends Conexion
         }
     }
 
+    //cifra y actualiza la contraseña de un usuario
     public function cambiarContrasena($idUsuario, $password)
     {
         try {
@@ -224,6 +234,7 @@ class M_Usuario extends Conexion
         }
     }
     
+    //guarda la ruta de la foto de perfil del usuario en la base de datos
     public function guardarRutaFoto($idUsuario, $foto)
     {
         //ALTER TABLE usuario ADD COLUMN foto VARCHAR(255) NULL DEFAULT NULL
@@ -244,4 +255,3 @@ class M_Usuario extends Conexion
         }
     }
 }
-

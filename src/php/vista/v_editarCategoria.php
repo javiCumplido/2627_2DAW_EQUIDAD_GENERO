@@ -1,7 +1,9 @@
 <?php 
+    //inicia la sesion si no esta abierta
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite el acceso a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -20,17 +22,12 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-
-        <!-- Main -->
         <main class="contenedor-formulario">
-
             <div class="tarjeta-formulario">
-
-                <!-- TItulo y subtitulo -->
                 <h1>EDITAR CATEGORÍA</h1>
                 <p class="subtitulo-formulario">Modifica el nombre de la categoría</p>
 
-                <!-- Formulario -->
+                <!-- envia el id oculto y el nuevo nombre de la categoria -->
                 <form action="index.php?controlador=C_Cartas&metodo=editarCategoria" method="POST">
 
                     <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
@@ -42,7 +39,6 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
-
                         <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver</a>
                     </div>
                 </form>

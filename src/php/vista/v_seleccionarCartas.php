@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -69,6 +70,7 @@
 
                             btnCrear.disabled = true;
 
+                            //activa o desactiva checkboxes y el boton segun el numero de cartas marcadas
                             function actualizarEstado() {
                                 const seleccionadas = document.querySelectorAll('.check-carta:checked').length;
                                 contadorSpan.textContent = seleccionadas;
@@ -85,6 +87,7 @@
                                 checkbox.addEventListener('change', actualizarEstado);
                             });
 
+                            //impide enviar el formulario si no coincide con el maximo exacto
                             formCartas.addEventListener('submit', (e) => {
                                 const seleccionadas = document.querySelectorAll('.check-carta:checked').length;
                                 if (seleccionadas !== maxCartas) {

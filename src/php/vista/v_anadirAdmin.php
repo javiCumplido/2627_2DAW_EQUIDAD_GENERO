@@ -1,7 +1,9 @@
 <?php 
+    //inicia la sesion si no esta abierta
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //comprueba si el usuario es administrador y si no lo manda a la vista de error
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -21,31 +23,31 @@
     </head>
     <body>
 
-        <!-- Main -->
+        <!-- contenedor principal del formulario -->
         <main class="contenedor-formulario">
 
             <div class="tarjeta-formulario">
 
-                <!-- Titulo -->
+                <!-- titulo y descripcion -->
                 <h1>AÑADIR ADMIN</h1>
                 <p class="subtitulo-formulario">Introduce los datos del nuevo admin</p>
 
-                <!-- Formulario -->
+                <!-- formulario que envia los datos al metodo crearAdmin por post -->
                 <form action="index.php?controlador=C_Usuario&metodo=crearAdmin" method="POST">
 
-                    <!-- Nickname -->
+                    <!-- campo para el nombre de usuario -->
                     <div class="campo-formulario">
                         <label for="nickname">Nickname:</label>
                         <input type="text" name="nickname" id="nickname">
                     </div>
 
-                    <!-- Contraseña -->
+                    <!-- campo para la contraseña -->
                     <div class="campo-formulario">
                         <label for="password">Contraseña:</label>
                         <input type="password" name="password" id="password">
                     </div>
 
-                    <!-- Botones -->
+                    <!-- botones para enviar o volver al listado de usuarios -->
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
 

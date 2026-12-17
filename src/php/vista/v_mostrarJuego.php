@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //impide entrar a un administrador en la pantalla del tablero
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
@@ -73,6 +74,7 @@
                 <div class="mesa-top-hueco" aria-hidden="true"></div>
             </div>
 
+            <!-- barra superior con tiempo, movimientos, parejas y puntuacion -->
             <div class="hud">
                 <div class="hud-item">
                     <span class="material-symbols-outlined">schedule</span>
@@ -92,6 +94,7 @@
                 </div>
             </div>
 
+            <!-- zona del tablero flanqueada por las cartas especiales -->
             <div class="escenario">
                 <div class="poder poder-izq">
                     <button type="button" id="btnQuemar" class="carta-especial carta-fuego">

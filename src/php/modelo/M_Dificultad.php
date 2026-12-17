@@ -4,6 +4,7 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Dificultad extends Conexion {
 
+    //muestra un mensaje legible segun el codigo de error de mysql
     private function errores(mysqli_sql_exception $e) {
         switch ($e->getCode()) {
             case 1062:
@@ -42,6 +43,7 @@ class M_Dificultad extends Conexion {
         }
     }
 
+    //obtiene todas las dificultades registradas en la base de datos
     public function obtenerDificultades(){
         try{
             $consulta = "SELECT * FROM dificultad";
@@ -62,6 +64,7 @@ class M_Dificultad extends Conexion {
         }
     }
 
+    //busca y devuelve una dificultad concreta a partir de su id
     public function obtenerDificultad($idDificultad){
         try{
             $consulta = "SELECT * FROM dificultad WHERE idDificultad = ?";
@@ -81,6 +84,7 @@ class M_Dificultad extends Conexion {
         }
     }
 
+    //actualiza el tamaño de la cuadricula y el tiempo de una dificultad
     public function modificarDificultad($idDificultad, $cuadricula, $tiempo){
         try{
             $consulta = "UPDATE dificultad SET cuadricula = ?, tiempo = ? WHERE idDificultad = ?";

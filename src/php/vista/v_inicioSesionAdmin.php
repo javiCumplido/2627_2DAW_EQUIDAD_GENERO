@@ -15,13 +15,14 @@
                 Hola de nuevo. Sigue donde lo dejaste.
             </p>
 
-            <!-- Bloque opcional por si envías mensajes de error desde el controlador -->
+            <!-- muestra mensaje de error si el controlador lo envia -->
             <?php if (isset($mensajeError)): ?>
                 <div class="alerta-error">
                     <?= htmlspecialchars($mensajeError) ?>
                 </div>
             <?php endif; ?>
 
+            <!-- formulario de acceso exclusivo para administradores -->
             <form action="index.php?controlador=C_Usuario&metodo=iniciarSesionAdmin" method="POST">
                 <div class="campo-formulario">
                     <label for="nickname">Nickname</label>
@@ -44,15 +45,8 @@
 
                 <input type="submit" class="btn-guardar btn-bloque" value="Iniciar sesión"/>
             </form>
-
-            <?php 
-            /* * Nota: Los administradores no se registran directamente aquí. 
-             * Deben registrarse como usuarios normales y ser ascendidos desde el panel de gestión.
-             */
-            ?>
         </section>
 
-        <!-- Botón para regresar al inicio -->
         <a href="index.php" class="btn-atras">
             <span>&larr;</span> Volver
         </a>

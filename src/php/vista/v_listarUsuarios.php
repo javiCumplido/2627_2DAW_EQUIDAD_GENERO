@@ -1,5 +1,6 @@
-<!-- Aquí no hace falta session_start() porque ya está iniciada en el controlador de usuario -->
+<!-- la sesion ya viene iniciada desde el controlador de usuario -->
 <?php 
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -7,7 +8,6 @@
         exit;
     }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="es">
@@ -19,20 +19,12 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        
-        <!-- Cabecera -->
         <header>
-
-            <!-- Icono -->
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
-            <!-- Botones -->
             <nav id="Botones">
-                <!-- <div class="btn"> -->
-                <!--     <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">Inicio</a> -->
-                <!-- </div> -->
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
@@ -47,7 +39,6 @@
                 </div>
             </nav>
 
-            <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
@@ -55,13 +46,9 @@
             </div>
         </header>
 
-        <!-- Linea del medio -->
         <hr id="Linea-Separadora">
 
-        <!-- Main -->
         <main class="contenedor">
-
-            <!-- Cabecera del contenido -->
             <div class="cabecera-seccion">
                 <div>
                     <p class="migas">DASHBOARD / USUARIOS / GESTIÓN DE USUARIOS</p>
@@ -71,9 +58,8 @@
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirAdmin" class="btn-nuevo">+ Añadir Admin</a>
             </div>
 
-            <!-- Tarjeta principal de la tabla -->
+            <!-- tabla con todos los usuarios registrados y si son admin -->
             <div class="tarjeta-tabla">
-
                 <table class="tabla-datos">
                     <thead>
                         <tr>
@@ -90,7 +76,6 @@
                             echo "<tr>";
                                 echo "<td class='col-id'>" . $fila['idUsuario'] . "</td>";
                                 echo "<td>" . $fila['nickname'] . "</td>";
-                                // echo "<td>".$fila['mensaje']."</td>";
                             if ($fila['Admin'] == 1) {
                                 echo "<td>Sí</td>";
                             } else {
@@ -106,10 +91,7 @@
                         ?>
                     </tbody>
                 </table>
-
             </div>
-
         </main>
-
     </body>
 </html>

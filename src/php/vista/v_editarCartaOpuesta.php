@@ -1,7 +1,9 @@
 <?php 
+    //inicia la sesion si no esta abierta
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite el acceso a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -20,35 +22,28 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-
-        <!-- Main -->
         <main class="contenedor-formulario">
-
             <div class="tarjeta-formulario">
-
-                <!-- Titulo y subtitulo-->
                 <h1>EDITAR CARTA OPUESTA</h1>
                 <p class="subtitulo-formulario">Modifica los datos de esta carta opuesta</p>
 
+                <!-- formulario para actualizar la carta opuesta -->
                 <form action="index.php?controlador=C_Cartas&metodo=editarCartaOpuesta" method="POST">
 
-                    <!-- Ids que necesita para mostrar el listado -->
+                    <!-- ids ocultos necesarios para guardar y volver al listado -->
                     <input type="hidden" name="idCartaOpuesta" value="<?php echo $datos['idCartaOpuesta']; ?>">
                     <input type="hidden" name="idCarta" value="<?php echo $datos['idCarta']; ?>">
 
-                    <!-- Nombre -->
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
                         <input type="text" name="nombre" id="nombre" value="<?php echo $datos['nombre']; ?>">
                     </div>
 
-                    <!-- Mensaje -->
                     <div class="campo-formulario">
                         <label for="mensaje">Mensaje:</label>
                         <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['mensaje']; ?>">
                     </div>
 
-                    <!-- Foto -->
                     <div class="campo-formulario">
                         <label for="foto">Foto (URL):</label>
                         <input type="text" name="foto" id="foto" value="<?php echo $datos['foto']; ?>">
@@ -56,7 +51,6 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
-
                         <a href="index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=<?php echo $datos['idCarta']; ?>" class="btn-volver">Volver</a>
                     </div>
                 </form>

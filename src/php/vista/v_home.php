@@ -4,15 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory Equidad</title>
-
-    <!-- CSS y favicon -->
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="img/icono.png" type="image/png">
 </head>
 
 <body id="arriba">
 
-    <!-- Cabecera y menú -->
+    <!-- cabecera principal para usuarios no logueados -->
     <header>
         <div id="Icono">
             <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
@@ -32,7 +30,6 @@
             </div>
         </nav>
 
-        <!-- Acceso de usuarios -->
         <div class="acciones-auth">
             <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-auth-login">Iniciar sesión</a>
             <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador" class="btn-auth-registro">Registrarse</a>
@@ -43,10 +40,10 @@
 
     <main class="contenedor">
 
-        <!-- Presentación del juego -->
+        <!-- bloque de presentacion del juego -->
         <section class="seccion">
             <div class="info">
-                <!-- Data texto sirve para guardar informacio extra de una etiqueta sin que suponga problemas en su funcionamiento -->
+                <!-- data-texto guarda el texto extra para los estilos decorativos -->
                 <h1 class="titulo">
                     <span class="blanco" data-texto="MEMORY">MEMORY</span>
                     <span class="morado" data-texto="EQUIDAD">EQUIDAD</span>
@@ -56,7 +53,6 @@
                     Pon a prueba tu memoria mientras aprendes sobre igualdad de género y descubres situaciones de desigualdad.
                 </p>
 
-                <!-- Botones principales -->
                 <div class="botones">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-jugar">
                         <span class="triangulo-play">▶</span> ¡Jugar ahora!
@@ -64,7 +60,6 @@
                     <a href="#como-se-juega" class="btn-como-jugar">¿Cómo se juega?</a>
                 </div>
 
-                <!-- Características del juego -->
                 <div class="caracteristicas">
                     <div class="item-caracteristica">
                         <span>Partidas rápidas</span>
@@ -85,7 +80,7 @@
             </div>
         </section>
 
-        <!-- Cómo se juega -->
+        <!-- seccion explicativa de los pasos del juego -->
         <section id="como-se-juega" class="seccion-como-jugar">
 
             <h2 class="titulo-como-jugar">
@@ -135,7 +130,6 @@
 
             </ul>
 
-            <!-- Volver al principio -->
             <div class="contenedor-subir">
                 <a href="#arriba" class="btn-subir">Volver arriba</a>
             </div>

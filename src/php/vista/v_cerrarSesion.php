@@ -8,7 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Operación completada</title>
         <link rel="stylesheet" href="css/estilos.css"/>
-        <!-- He añadido un tiempo de espera, si el usuario no le da al boton de siguiente despues de 3 segundos se ira a esa url -->
+        <!-- redirige automaticamente tras 3 segundos si el usuario no pulsa el boton -->
         <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($urlDestino); ?>">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>

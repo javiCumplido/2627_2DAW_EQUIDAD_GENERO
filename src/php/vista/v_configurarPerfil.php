@@ -1,7 +1,9 @@
 <?php 
+    //inicia la sesion si no esta abierta
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //impide entrar a un administrador en esta vista de jugador
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -14,6 +16,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //recoge los datos del usuario desde la sesion o el array datos
     $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
     $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
     $fotoActual     = $datos['usuario']['foto'] ?? '';
@@ -29,6 +32,7 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
+        <!-- cabecera con navegacion y acceso al perfil -->
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
@@ -50,7 +54,7 @@
 
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Sala&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
-                    <!-- COPIA DESDE AQUI -->
+                    <!-- muestra la foto subida o la inicial del nombre -->
                     <span class="avatar-mini">
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
                             <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
@@ -58,7 +62,6 @@
                             <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
                         <?php endif; ?>
                     </span>
-                    <!-- HASTA AQUI PARA LA IMAGEN -->
                     <span><?php echo $nicknameActual; ?></span>
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
@@ -77,6 +80,7 @@
                     </div>
                 </div>
 
+                <!-- muestra aviso de exito o error si viene del controlador -->
                 <?php if (!empty($datos['mensaje'])): ?>
                     <div class="cfg-alerta <?php echo ($datos['tipoMensaje'] ?? 'exito') === 'error' ? 'error' : 'exito'; ?>">
                         <?php echo htmlspecialchars($datos['mensaje']); ?>
@@ -85,7 +89,7 @@
 
                 <div class="cfg-cuadrantes">
 
-                    <?php // CUADRANTE 1: Foto de perfil ?>
+                    <!-- cuadrante 1: formulario para subir o quitar la foto -->
                     <form action="index.php?controlador=C_Usuario&metodo=actualizarFotoPerfil" method="POST" enctype="multipart/form-data" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
                             <h2>1. Foto de perfil</h2>
@@ -118,7 +122,7 @@
                         </div>
                     </form>
 
-                    <?php // CUADRANTE 2: Datos básicos ?>
+                    <!-- cuadrante 2: formulario para cambiar el nombre de usuario -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarNombre" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
                             <h2>2. Datos de cuenta</h2>
@@ -138,7 +142,7 @@
                         </div>
                     </form>
 
-                    <?php // CUADRANTE 3: Contraseña ?>
+                    <!-- cuadrante 3: formulario para cambiar la contraseña -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarContrasena" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
                             <h2>3. Seguridad</h2>

@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //impide entrar a un administrador en la vista de union del alumno
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
@@ -26,6 +27,7 @@
                     Introduce el código PIN de la sala y el nombre de tu equipo
                 </p>
 
+                <!-- envia el codigo pin y el nombre del grupo al controlador -->
                 <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
                     <div class="campo-formulario">
                         <label for="codigo">Código de la Sala (PIN):</label>

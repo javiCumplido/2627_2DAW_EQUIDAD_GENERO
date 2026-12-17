@@ -2,6 +2,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    //solo permite entrar a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
@@ -20,16 +21,11 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        
-        <!-- Cabecera -->
         <header>
-
-            <!-- Icono -->
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
-            <!-- Botones -->
             <nav id="Botones">
                 <div class="btn">
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
@@ -38,14 +34,13 @@
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio"">Categorías</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
                 </div>
             </nav>
 
-            <!-- Todo lo de usuario -->
             <div class="zona-usuario">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
@@ -53,13 +48,9 @@
             </div>
         </header>
 
-        <!-- Linea del medio -->
         <hr id="Linea-Separadora">
 
-        <!-- Main -->
         <main class="contenedor">
-
-            <!-- Cabecera del contenido -->
             <div class="cabecera-seccion">
                 <div>
                     <p class="migas">DASHBOARD / DIFICULTADES / GESTIÓN DE DIFICULTADES</p>
@@ -67,9 +58,8 @@
                 </div>
             </div>
 
-            <!-- Tarjeta principal de la tabla -->
+            <!-- tabla con las dificultades configuradas -->
             <div class="tarjeta-tabla">
-
                 <table class="tabla-datos">
                     <thead>
                         <tr>
@@ -99,10 +89,7 @@
                         ?>
                     </tbody>
                 </table>
-
             </div>
-
         </main>
-
     </body>
 </html>

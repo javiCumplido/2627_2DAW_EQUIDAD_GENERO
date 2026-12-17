@@ -15,6 +15,7 @@
                 <h1>Algo ha salido mal</h1>
                 <p class="subtitulo-formulario">
                     <?php
+                        //muestra el error guardado en sesion y luego lo limpia
                         if(!empty($_SESSION["error"])){
                             echo $_SESSION["error"];
                             unset($_SESSION["error"]);
@@ -25,6 +26,7 @@
                 </p>
 
                 <?php
+                    //recoge la url de retorno desde la sesion y la limpia
                     $urlVolver = $_SESSION["urlVolver"] ?? "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
                     unset($_SESSION["urlVolver"]);
                 ?>
