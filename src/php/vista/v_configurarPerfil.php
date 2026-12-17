@@ -49,7 +49,7 @@
             </nav>
 
             <div class="acciones-auth">
-                <a href="index.php?controlador=C_Sala&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
+                <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <!-- COPIA DESDE AQUI -->
                     <span class="avatar-mini">
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
