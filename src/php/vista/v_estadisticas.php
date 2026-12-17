@@ -71,6 +71,7 @@
                     <p class="migas">HISTORIAL</p>
                     <h1>Estadísticas de Partidas</h1>
                 </div>
+            </div>
 
             <!-- resumen simple de 2 datos -->
             <div class="estadisticas-resumen">
