@@ -20,7 +20,7 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
             <nav id="Botones">
