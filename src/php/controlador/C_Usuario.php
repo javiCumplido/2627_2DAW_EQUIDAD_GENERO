@@ -19,6 +19,11 @@
             $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
         }
 
+        public function accesoDenegado()
+        {
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+        }
+
         // public function mostrarRegistrarAdmin()
         // {
         //     $this->vista = __DIR__ . "/../vista/v_registroAdmin.php";
