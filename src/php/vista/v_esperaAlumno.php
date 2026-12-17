@@ -1,5 +1,14 @@
 <?php
 $sala = $datos['sala'] ?? null;
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if(($_SESSION['admin'] ?? false) === true){
+        $_SESSION["error"] = "No puedes acceder a esta página";
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+        require __DIR__ . '\v_error.php';
+        exit;
+    }
 ?>
 <!DOCTYPE html>
 <html lang="es">

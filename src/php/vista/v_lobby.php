@@ -1,3 +1,15 @@
+<?php 
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if(($_SESSION['admin'] ?? false) !== true){
+        $_SESSION["error"] = "No puedes acceder a esta página";
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+        require __DIR__ . '\v_error.php';
+        exit;
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -25,10 +37,13 @@
                     <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
+                    <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades">Dificultades</a>
                 </div>
             </nav>
 

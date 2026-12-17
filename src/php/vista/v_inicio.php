@@ -1,3 +1,15 @@
+<?php 
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if(($_SESSION['admin'] ?? false) !== true){
+        $_SESSION["error"] = "No puedes acceder a esta página";
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+        require __DIR__ . '\v_error.php';
+        exit;
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -42,7 +54,7 @@
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
                 <div class="acciones-auth">
-                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
                 </div>
             </div>
             

@@ -3,6 +3,12 @@
         session_start();
     }
     $logueado = !empty($_SESSION['nickname']);
+    if(($_SESSION['admin'] ?? false) === true){
+        $_SESSION["error"] = "No puedes acceder a esta página";
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+        require __DIR__ . '\v_error.php';
+        exit;
+    }
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -45,7 +51,7 @@
                         </span>
                         <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
                     </a>
-                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
                 </div>
             <?php else: ?>
                 <div class="acciones-auth">
