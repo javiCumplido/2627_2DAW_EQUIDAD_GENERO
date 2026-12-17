@@ -71,8 +71,6 @@
                     <p class="migas">HISTORIAL</p>
                     <h1>Estadísticas de Partidas</h1>
                 </div>
-                <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>" class="btn-volver">← Volver al inicio</a>
-            </div>
 
             <!-- resumen simple de 2 datos -->
             <div class="estadisticas-resumen">
