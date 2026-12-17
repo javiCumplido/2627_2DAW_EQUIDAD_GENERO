@@ -1,8 +1,10 @@
 export default class C_Juego {
+    //variables de configuracion por defecto
     #categoria = 76;
     #totalParejas = 6;
     #tiempoRestante = 120;
 
+    //estado actual de la partda
     #primeraCarta = null;
     #segundaCarta = null;
     #bloqueado = false;
@@ -22,6 +24,7 @@ export default class C_Juego {
         this.iniciarPartida();
     }
 
+    //guarda las referencias del html para no estar buscandolas todo el rato
     #cachearDOM() {
         const indicadores = document.querySelectorAll(".juego .hud-valor");
         this.#dom = {
@@ -34,6 +37,7 @@ export default class C_Juego {
         };
     }
 
+    //saca categoria, parejas y tiempo de la url segun la dificultad
     #leerParametrosURL() {
         const params = new URLSearchParams(window.location.search);
         const dif = Number(params.get("dificultad"));
@@ -50,6 +54,7 @@ export default class C_Juego {
         }
     }
 
+    //oculta los poderes de momento pq no estan hechos
     #registrarEventos() {
         document.querySelectorAll(".juego .poder").forEach((el) => {
             el.style.visibility = "hidden";
@@ -57,6 +62,7 @@ export default class C_Juego {
         });
     }
 
+    //resetea todo, pide las cartas al servidor y arranca el juego
     async iniciarPartida() {
         clearInterval(this.#intervalo);
         document.querySelector(".popup-juego")?.remove();
@@ -74,6 +80,7 @@ export default class C_Juego {
             const datos = new FormData();
             datos.append("idCategoria", this.#categoria);
 
+            //peticion post para traer las cartas de esta categoria
             const res = await fetch("index.php?controlador=C_Cartas&metodo=apiCartasCategoria", {
                 method: "POST",
                 body: datos,
@@ -86,9 +93,11 @@ export default class C_Juego {
                 throw new Error(`No hay cartas con carta opuesta en la categoría ${this.#categoria}.`);
             }
 
+            //recorta por si vienen mas de las que toca
             const seleccionadas = filas.slice(0, this.#totalParejas);
             this.#totalParejas = seleccionadas.length;
 
+            //crea el mazo metiendo cada carta y su opuesta y luego lo baraja
             const mazo = [];
             seleccionadas.forEach((f) => {
                 mazo.push({
@@ -119,6 +128,7 @@ export default class C_Juego {
         }
     }
 
+    //genera el html de todas las cartas dentro del tablero
     #pintarTablero(mazo) {
         if (!this.#dom.tablero) return;
         this.#dom.tablero.innerHTML = "";
@@ -126,7 +136,7 @@ export default class C_Juego {
         const columnas = 4;
         const filas = Math.ceil(mazo.length / columnas);
 
-        // Mismo ancho en las 3 dificultades para llenar todo el tapete; menos alto en 4 filas para que no haga scroll
+        //mismo ancho en las 3 dificultades para llenar todo el tapete; menos alto en 4 filas pa q no haga scroll
         const anchoCarta = "155px";
         const altoCarta = filas >= 4 ? "128px" : "180px";
 
@@ -146,6 +156,7 @@ export default class C_Juego {
             btn.style.width = "100%";
             btn.style.height = "100%";
 
+            //comprueva si es una imagen o un emoji
             const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(carta.foto ?? "");
             const media = esImagen
                 ? `<img src="img/${carta.foto}" alt="${carta.nombre}" style="max-height: ${filas >= 4 ? "40px" : "56px"};">`
@@ -168,17 +179,20 @@ export default class C_Juego {
         });
     }
 
+    //controla el click al darle la vuelta a una carta
     #voltearCarta(btn, carta) {
         if (this.#bloqueado || this.#pausado || this.#terminado) return;
         if (btn.disabled || btn.classList.contains("volteada")) return;
 
         btn.classList.add("volteada");
 
+        //si es la primera que giramos en el turno la guardamos y listo
         if (!this.#primeraCarta) {
             this.#primeraCarta = { btn, carta };
             return;
         }
 
+        //si ya es la segunda bloqueamos clicks y comprobamos
         this.#segundaCarta = { btn, carta };
         this.#bloqueado = true;
         this.#movimientos++;
@@ -186,6 +200,7 @@ export default class C_Juego {
         this.#comprobarPareja();
     }
 
+    //mira si las dos cartas giradas son pareja (mismo id pero distinto tipo)
     #comprobarPareja() {
         const { btn: b1, carta: c1 } = this.#primeraCarta;
         const { btn: b2, carta: c2 } = this.#segundaCarta;
@@ -203,10 +218,12 @@ export default class C_Juego {
             this.#resetearTurno();
             this.#actualizarHUD();
 
+            //si ya estan todas terminamos con victoria
             if (this.#parejasEncontradas === this.#totalParejas) {
                 this.#finalizarPartida(true);
             }
         } else {
+            //si falla les damos la vuelta pasado 1 segundo
             setTimeout(() => {
                 b1.classList.remove("volteada");
                 b2.classList.remove("volteada");
@@ -215,12 +232,14 @@ export default class C_Juego {
         }
     }
 
+    //limpia las cartas seleccionadas para poder jugar el siguiente turno
     #resetearTurno() {
         this.#primeraCarta = null;
         this.#segundaCarta = null;
         this.#bloqueado = false;
     }
 
+    //va restando 1 segundo al contador hasta que llegue a 0
     #iniciarCronometro() {
         this.#intervalo = setInterval(() => {
             if (this.#pausado || this.#terminado) return;
@@ -234,6 +253,7 @@ export default class C_Juego {
         }, 1000);
     }
 
+    //actualiza los textos de arriba con los datos actuales
     #actualizarHUD() {
         if (this.#dom.tiempo) {
             const min = String(Math.floor(this.#tiempoRestante / 60)).padStart(2, "0");
@@ -251,6 +271,7 @@ export default class C_Juego {
         }
     }
 
+    //manda los puntos al backend para guardarlos en la bd
     async #guardarPuntuacionBD() {
         if (this.#puntuacion <= 0) return;
 
@@ -267,6 +288,7 @@ export default class C_Juego {
         }
     }
 
+    //para el reloj, guarda puntos y saca el popup de final
     async #finalizarPartida(victoria) {
         this.#terminado = true;
         clearInterval(this.#intervalo);
@@ -286,6 +308,7 @@ export default class C_Juego {
             </div>
         `;
 
+        //relee la url y vuelve a empezar si le da a reintentar
         popup.querySelector("#btnReintentar").addEventListener("click", () => {
             this.#leerParametrosURL();
             this.iniciarPartida();

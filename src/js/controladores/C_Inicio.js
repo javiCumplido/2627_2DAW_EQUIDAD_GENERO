@@ -8,6 +8,7 @@ class C_Inicio {
     #opcionesCargadas = false;
 
     constructor() {
+        //pilla los elementos del modal de inicio
         this.#btnSolitario = document.getElementById("btnAbrirDialogSolitario");
         this.#dialog = document.getElementById("dialogConfigurarPartida");
         this.#form = document.getElementById("formConfigurarPartida");
@@ -19,6 +20,7 @@ class C_Inicio {
     }
 
     #registrarEventos() {
+        //al darle a jugar solo carga los datos y abre el dialog
         this.#btnSolitario?.addEventListener("click", async (e) => {
             e.preventDefault();
             await this.#cargarOpcionesBD();
@@ -29,12 +31,14 @@ class C_Inicio {
             this.#dialog?.close();
         });
 
+        //cierra el modal si clicas fuera
         this.#dialog?.addEventListener("click", (e) => {
             if (e.target === this.#dialog) {
                 this.#dialog.close();
             }
         });
 
+        //arma la url con lo elegido y manda al juego
         this.#form?.addEventListener("submit", (e) => {
             e.preventDefault();
             const opcionDif = this.#selectDif.selectedOptions[0];
@@ -51,6 +55,7 @@ class C_Inicio {
         });
     }
 
+    //trae las dificultades y categorias de la bd solo una vez
     async #cargarOpcionesBD() {
         if (this.#opcionesCargadas) return;
 
@@ -77,7 +82,7 @@ class C_Inicio {
 
             this.#opcionesCargadas = true;
         } catch (_) {
-            // Mantiene las opciones por defecto del HTML si falla la petición
+            //si falla deja las que vienen en el html
         }
     }
 }
