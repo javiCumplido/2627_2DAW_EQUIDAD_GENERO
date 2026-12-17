@@ -25,7 +25,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
+                    <a href="index.php?controlador=C_Sala&metodo=listarSalas">Salas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
