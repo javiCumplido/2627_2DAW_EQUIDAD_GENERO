@@ -312,7 +312,7 @@
 
         //valida el tamaño y tipo de imagen, la mueve a la carpeta de perfiles y guarda su ruta
         public function actualizarFotoPerfil(){
-            if(isset($_FILES["fotoPerfil"])){
+            if(isset($_FILES["fotoPerfil"]) && $_FILES["fotoPerfil"]["error"] === UPLOAD_ERR_OK){
                 $foto = $_FILES['fotoPerfil'];
 
                 $tamañoMax = 2 * 1024 * 1024;
@@ -353,22 +353,22 @@
                                 $this->vista = __DIR__ . "/../vista/v_error.php";
                             }
                         }else{
-                            $_SESSION["error"] = "Error al modificar contraseña";
+                            $_SESSION["error"] = "Error al modificar foto";
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                             $this->vista = __DIR__ . "/../vista/v_error.php";
                         }
                     }else{
-                        $_SESSION["error"] = "Error al modificar contraseña";
+                        $_SESSION["error"] = "Error al modificar foto";
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                         $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 }else{
-                    $_SESSION["error"] = "Error al modificar contraseña";
+                    $_SESSION["error"] = "Error al modificar foto";
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                     $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }else{
-                $_SESSION["error"] = "Error al modificar contraseña";
+                $_SESSION["error"] = "Error al modificar foto";
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }
