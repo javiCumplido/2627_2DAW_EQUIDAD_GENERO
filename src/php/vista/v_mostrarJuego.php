@@ -26,31 +26,6 @@
                 </a>
             </div>
 
-            <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="activo">Inicio</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
-                </div>
-            </nav>
-
-            <div class="acciones-auth">
-                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" id="Perfil" class="enlace-perfil-header">
-                    <span class="avatar-mini">
-                        <?php if (!empty($_SESSION["fotoActual"])): ?>
-                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
-                        <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual ?? 'U', 0, 1)); ?>
-                        <?php endif; ?>
-                    </span>
-                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Usuario'); ?></span>
-                </a>
-                <a href="index.php?controlador=C_Sala&metodo=mostrarPerfil" class="btn-ajustes-header" title="Ajustes y perfil">⚙</a>
-            </div>
         </header>
 
         <hr id="Linea-Separadora" />
