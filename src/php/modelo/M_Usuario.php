@@ -236,7 +236,8 @@ class M_Usuario extends Conexion
             $stmt->close();
 
             return $resultado;
-        } catch (mysqli_sql_exception $e) {
+        } 
+        catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
             $this->errores($e);
             return false;
