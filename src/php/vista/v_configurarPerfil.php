@@ -7,15 +7,10 @@
     if(($_SESSION['admin'] ?? false) === true){
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_error.php';
+        require __DIR__ . '/v_error.php';
         exit;
     }
-?>
 
-<?php
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
     //recoge los datos del usuario desde la sesion o el array datos
     $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
     $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
@@ -53,8 +48,8 @@
             </nav>
 
             <div class="acciones-auth">
-                <a href="index.php?controlador=C_Sala&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
-                    <!-- muestra la foto subida o la inicial del nombre -->
+                <!-- muestra la foto subida o la inicial del nombre -->
+                <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
                             <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
@@ -166,9 +161,7 @@
                             <button type="submit" class="btn-guardar">Cambiar clave</button>
                         </div>
                     </form>
-
                 </div>
-
             </section>
         </main>
     </body>
