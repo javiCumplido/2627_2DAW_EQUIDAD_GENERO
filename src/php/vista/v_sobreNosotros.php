@@ -51,7 +51,7 @@
                         </span>
                         <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
                     </a>
-                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
                 </div>
             <?php else: ?>
                 <div class="acciones-auth">

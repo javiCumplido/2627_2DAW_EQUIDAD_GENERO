@@ -61,7 +61,7 @@
                     <!-- HASTA AQUI PARA LA IMAGEN -->
                     <span><?php echo $nicknameActual; ?></span>
                 </a>
-                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">Cerrar sesión</a>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
         </header>
 
@@ -127,7 +127,7 @@
 
                         <div class="cfg-campos">
                             <div class="campo-formulario">
-                                <label for="nickname">Nombre de usuario</label>
+                                <label for="nickname">Nombre de usuario actual:</label>
                                 <input type="text" id="nickname" name="nickname" value="<?php echo $nicknameActual; ?>" maxlength="30" required>
                             </div>
                         </div>
