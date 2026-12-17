@@ -6,9 +6,8 @@
 
     //bloquea el acceso a administradores
     if(($_SESSION['admin'] ?? false) === true){
-        $_SESSION["error"] = "No puedes acceder a esta página";
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-        require __DIR__ . '\v_error.php';
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=inicio";
+        require __DIR__ . '\v_accesoDenegado.php';
         exit;
     }
 ?>
@@ -49,10 +48,10 @@
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
                             <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
                         <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                            <?php echo strtoupper(substr($nicknameActual ?? 'J', 0, 1)); ?>
                         <?php endif; ?>
                     </span>
-                        <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
+                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? 'Jugador'); ?></span>
                     </a>
                     <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
                 </div>

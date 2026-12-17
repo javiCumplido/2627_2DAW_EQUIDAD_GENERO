@@ -13,14 +13,7 @@
 
                 <h1>Acceso restringido</h1>
                 <p class="subtitulo-formulario">
-                    <?php
-                        if(!empty($_SESSION["error"])){
-                            echo $_SESSION["error"];
-                            unset($_SESSION["error"]);
-                        }else{
-                            echo "No tienes permisos para acceder a esta página.";
-                        }
-                    ?>
+                    No tienes permisos para acceder a esta página.
                 </p>
 
                 <?php
