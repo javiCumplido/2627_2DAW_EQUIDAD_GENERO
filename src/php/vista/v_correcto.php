@@ -5,7 +5,6 @@
     $esAdmin        = !empty($datos['usuario']['Admin']);
     $urlDestino = $_SESSION['urlDestino'] ?? 'index.php';
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -13,8 +12,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Operación completada</title>
         <link rel="stylesheet" href="css/estilos.css"/>
-        <!-- He añadido un tiempo de espera, si el usuario no le da al boton de siguiente despues de 3 segundos se ira a esa url -->
-        <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($urlDestino); ?>">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
@@ -25,16 +22,16 @@
                 <h1>¡Todo listo!</h1>
                 <p class="subtitulo-formulario">
                     <?php
-                        if(!empty($_SESSION["mensaje"])){
+                        if (!empty($_SESSION["mensaje"])) {
                             echo $_SESSION["mensaje"];
                             unset($_SESSION["mensaje"]);
-                        }else{
+                        } else {
                             echo "Operación realizada correctamente. Redirigiendo...";
                         }
                     ?>
                 </p>
 
-                <a href="<?php echo htmlspecialchars($urlDestino); ?>" class="btn-guardar btn-bloque enlace-boton">
+                <a id="btn-continuar" href="<?php echo htmlspecialchars($urlDestino); ?>" class="btn-guardar btn-bloque enlace-boton">
                     Continuar ahora
                 </a>
             </section>

@@ -44,9 +44,11 @@ document.addEventListener("DOMContentLoaded", () => {
     btnMusica.addEventListener("click", () => {
         if (audio.paused) {
             audio.play();
+            sessionStorage.setItem("musicaActiva", "true");
             btnMusica.value = audio.volume > 0 ? "🔊" : "🔇";
         } else {
             audio.pause();
+            sessionStorage.setItem("musicaActiva", "false");
             btnMusica.value = "🔇";
         }
     });
@@ -60,10 +62,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    //navega sin recargar pa q la musica no se corte
-    const navegarSinCorte = async (url, guardarHistorial = true) => {
+    //navega sin recargar pa q la musica no se corte (sirve para GET y POST)
+    const navegarSinCorte = async (url, opciones = {}, guardarHistorial = true) => {
         try {
-            const respuesta = await fetch(url);
+            const respuesta = await fetch(url, opciones);
             if (!respuesta.ok) {
                 window.location.href = url;
                 return;
@@ -121,11 +123,31 @@ document.addEventListener("DOMContentLoaded", () => {
         if (enlace.getAttribute("href")?.startsWith("#")) return;
 
         e.preventDefault();
-        navegarSinCorte(enlace.href, true);
+        navegarSinCorte(enlace.href, {}, true);
+    });
+
+    //intercepta el envio de formularios (login, registro, perfil, etc.)
+    document.addEventListener("submit", (e) => {
+        const form = e.target;
+        if (!(form instanceof HTMLFormElement)) return;
+        if (form.target === "_blank") return;
+
+        e.preventDefault();
+        const url = form.action || window.location.href;
+        const metodo = (form.method || "GET").toUpperCase();
+        const datosForm = new FormData(form);
+
+        if (metodo === "POST") {
+            navegarSinCorte(url, { method: "POST", body: datosForm }, true);
+        } else {
+            const params = new URLSearchParams(datosForm).toString();
+            const urlConParams = url.includes("?") ? `${url}&${params}` : `${url}?${params}`;
+            navegarSinCorte(urlConParams, {}, true);
+        }
     });
 
     //pa q funcionen las flechas atras y adelante
     window.addEventListener("popstate", () => {
-        navegarSinCorte(window.location.href, false);
+        navegarSinCorte(window.location.href, {}, false);
     });
 });
