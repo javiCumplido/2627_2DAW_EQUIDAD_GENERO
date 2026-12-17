@@ -71,7 +71,7 @@
                     <p class="migas">2º DAW · PROYECTO EDUCATIVO</p>
                     <h1>Sobre nosotros</h1>
                 </div>
-                <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>" class="btn-volver">← Volver al inicio</a>
+                <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHomeUsuario'; ?>" class="btn-volver">← Volver al inicio</a>
             </div>
 
             <div class="sobre-caja-intro">

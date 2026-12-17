@@ -1,15 +1,3 @@
-<?php 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    if(($_SESSION['admin'] ?? true) === true){
-        $_SESSION["error"] = "No puedes acceder a esta página";
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_error.php';
-        exit;
-    }
-?>
-
 <?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
@@ -18,13 +6,14 @@
     $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
     $fotoActual     = $datos['usuario']['foto'] ?? '';
     $esAdmin        = !empty($datos['usuario']['Admin']);
-    if(($_SESSION['admin'] ?? false) === true){
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=inicio";
-        require __DIR__ . '\v_accesoDenegado.php';
+
+    if (($_SESSION['admin'] ?? true) === true) {
+        $_SESSION["error"] = "No puedes acceder a esta página";
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=mostrarHomeUsuario";
+        require __DIR__ . '/v_error.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -62,7 +51,7 @@
                         <?php if (!empty($_SESSION["fotoActual"])): ?>
                             <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
                         <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual ?? 'J', 0, 1)); ?>
+                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
                         <?php endif; ?>
                     </span>
                     <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? 'Jugador'); ?></span>
@@ -75,12 +64,12 @@
 
         <main class="contenedor">
             <section class="cfg-wrapper">
-
                 <div class="cfg-header">
                     <div>
                         <p class="migas">CUENTA / AJUSTES</p>
                         <h1>Configurar perfil</h1>
                     </div>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-volver">← Volver al inicio</a>
                 </div>
 
                 <!-- muestra aviso de exito o error si viene del controlador -->
@@ -91,11 +80,10 @@
                 <?php endif; ?>
 
                 <div class="cfg-cuadrantes">
-
-                    <!-- cuadrante 1: formulario para subir o quitar la foto -->
-                    <form action="index.php?controlador=C_Usuario&metodo=actualizarFotoPerfil" method="POST" enctype="multipart/form-data" class="cfg-cuadrante">
+                    <!-- cuadrante 1: foto de perfil a ancho completo -->
+                    <form action="index.php?controlador=C_Usuario&metodo=actualizarFotoPerfil" method="POST" enctype="multipart/form-data" class="cfg-cuadrante cfg-cuadrante-ancho">
                         <div class="cfg-cuadrante-top">
-                            <h2>1. Foto de perfil</h2>
+                            <h2>Foto de perfil</h2>
                             <span>PNG, JPG o WEBP</span>
                         </div>
 
@@ -125,16 +113,16 @@
                         </div>
                     </form>
 
-                    <!-- cuadrante 2: formulario para cambiar el nombre de usuario -->
+                    <!-- cuadrante 2: nombre de usuario -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarNombre" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
-                            <h2>2. Datos de cuenta</h2>
+                            <h2>Datos de cuenta</h2>
                             <span><?php echo $esAdmin ? 'Docente' : 'Estudiante'; ?></span>
                         </div>
 
                         <div class="cfg-campos">
                             <div class="campo-formulario">
-                                <label for="nickname">Nombre de usuario actual:</label>
+                                <label for="nickname">Nombre de usuario</label>
                                 <input type="text" id="nickname" name="nickname" value="<?php echo $nicknameActual; ?>" maxlength="30" required>
                             </div>
                         </div>
@@ -145,10 +133,10 @@
                         </div>
                     </form>
 
-                    <!-- cuadrante 3: formulario para cambiar la contraseña -->
+                    <!-- cuadrante 3: cambiar contraseña -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarContrasena" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
-                            <h2>3. Seguridad</h2>
+                            <h2>Seguridad</h2>
                             <span>Cambiar clave</span>
                         </div>
 
