@@ -39,10 +39,11 @@
                 </div>
             </nav>
 
-            <div class="zona-usuario">
+            <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo $_SESSION["nickname"]; ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
                 </div>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
         </header>
 
