@@ -57,7 +57,7 @@
         public function guardarCategoria($categoria)
         {
             try {
-                $consulta = "INSERT INTO categorias (nombre) VALUES (?)";
+                $consulta = "INSERT INTO categoria (Nombre) VALUES (?)";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("s", $categoria);
                 $resultado = $stmt->execute();
@@ -75,7 +75,7 @@
         public function listarCategorias()
         {
             try {
-                $consulta = "SELECT * FROM categorias ORDER BY idCategoria ASC";
+                $consulta = "SELECT * FROM categoria ORDER BY idCategoria ASC";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->execute();
                 $resultado = $stmt->get_result();
@@ -98,7 +98,7 @@
         public function obtenerCategoria($idCategoria)
         {
             try {
-                $consulta = "SELECT * FROM categorias WHERE idCategoria = ?";
+                $consulta = "SELECT * FROM categoria WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCategoria);
                 $stmt->execute();
@@ -120,7 +120,7 @@
         public function modificarCategoria($idCategoria, $categoria)
         {
             try {
-                $consulta = "UPDATE categorias SET nombre = ? WHERE idCategoria = ?";
+                $consulta = "UPDATE categoria SET Nombre = ? WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("si", $categoria, $idCategoria);
                 $resultado = $stmt->execute();
@@ -138,7 +138,7 @@
         public function borrarCategoria($idCategoria)
         {
             try {
-                $consulta = "DELETE FROM categorias WHERE idCategoria = ?";
+                $consulta = "DELETE FROM categoria WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCategoria);
                 $resultado = $stmt->execute();
@@ -156,7 +156,7 @@
         public function guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta)
         {
             try {
-                $consulta = "INSERT INTO cartas (idCategoria, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
+                $consulta = "INSERT INTO cartas (idCategoria, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("isss", $idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
                 $resultado = $stmt->execute();
@@ -197,7 +197,7 @@
         public function guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
         {
             try {
-                $consulta = "INSERT INTO cartasopuestas (idCarta, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
+                $consulta = "INSERT INTO cartas_opuestas (idCarta, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("isss", $idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
                 $resultado = $stmt->execute();
@@ -261,7 +261,7 @@
         public function modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
         {
             try {
-                $consulta = "UPDATE cartas SET nombre = ?, mensaje = ?, foto = ? WHERE idCarta = ?";
+                $consulta = "UPDATE cartas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCarta);
                 $resultado = $stmt->execute();
@@ -297,7 +297,7 @@
         public function listarCartasOpuestas($idCarta)
         {
             try {
-                $consulta = "SELECT * FROM cartasopuestas WHERE idCarta = ?";
+                $consulta = "SELECT * FROM cartas_opuestas WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCarta);
                 $stmt->execute();
@@ -321,7 +321,7 @@
         public function obtenerCartaOpuesta($idCartaOpuesta)
         {
             try {
-                $consulta = "SELECT * FROM cartasopuestas WHERE idCartaOpuesta = ?";
+                $consulta = "SELECT * FROM cartas_opuestas WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCartaOpuesta);
                 $stmt->execute();
@@ -343,7 +343,7 @@
         public function modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)
         {
             try {
-                $consulta = "UPDATE cartasopuestas SET nombre = ?, mensaje = ?, foto = ? WHERE idCartaOpuesta = ?";
+                $consulta = "UPDATE cartas_opuestas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCartaOpuesta);
                 $resultado = $stmt->execute();
@@ -361,7 +361,7 @@
         public function borrarCartaOpuesta($idCartaOpuesta)
         {
             try {
-                $consulta = "DELETE FROM cartasopuestas WHERE idCartaOpuesta = ?";
+                $consulta = "DELETE FROM cartas_opuestas WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCartaOpuesta);
                 $resultado = $stmt->execute();
@@ -379,7 +379,7 @@
         public function listarDificultades()
         {
             try {
-                $consulta = "SELECT idDificultad, nombre, cuadricula, tiempo FROM dificultad ORDER BY idDificultad ASC";
+                $consulta = "SELECT idDificultad, Nombre, Cuadricula, Tiempo FROM dificultad ORDER BY idDificultad ASC";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->execute();
                 $resultado = $stmt->get_result();
@@ -405,15 +405,15 @@
                 $consulta = "SELECT 
                                 c.idCarta,
                                 c.idCategoria,
-                                c.nombre,
-                                c.mensaje,
-                                c.foto,
+                                c.Nombre,
+                                c.Mensaje,
+                                c.Foto,
                                 co.idCartaOpuesta,
-                                co.nombre AS nombreCartaOpuesta,
-                                co.mensaje AS mensajeCartaOpuesta,
-                                co.foto AS fotoCartaOpuesta
+                                co.Nombre AS nombreCartaOpuesta,
+                                co.Mensaje AS mensajeCartaOpuesta,
+                                co.Foto AS fotoCartaOpuesta
                             FROM cartas AS c
-                            INNER JOIN cartasopuestas AS co ON c.idCarta = co.idCarta
+                            INNER JOIN cartas_opuestas AS co ON c.idCarta = co.idCarta
                             WHERE c.idCategoria = ?
                             ORDER BY RAND()";
 

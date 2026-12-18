@@ -43,9 +43,9 @@
                                     <label>
                                         <input type="checkbox" class="check-carta" name="cartas[]" value="<?php echo $carta['idCarta']; ?>">
                                         <div class="info-carta">
-                                            <strong><?php echo htmlspecialchars($carta['nombre']); ?></strong>
+                                            <strong><?php echo htmlspecialchars($carta['Nombre']); ?></strong>
                                             <?php if (!empty($carta['mensaje'])) { ?>
-                                                <span><?php echo htmlspecialchars($carta['mensaje']); ?></span>
+                                                <span><?php echo htmlspecialchars($carta['Mensaje']); ?></span>
                                             <?php } ?>
                                         </div>
                                     </label>

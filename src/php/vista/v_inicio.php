@@ -76,7 +76,7 @@
                             <?php foreach ($datos as $fila): ?>
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['idCategoria']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['nombre']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Nombre']); ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
                                             <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo (int)$fila['idCategoria']; ?>" class="accion-btn ver">Ver Cartas</a>

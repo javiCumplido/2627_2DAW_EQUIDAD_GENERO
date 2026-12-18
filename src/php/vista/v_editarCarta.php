@@ -34,17 +34,17 @@
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
-                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['nombre']; ?>">
+                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['Nombre']; ?>">
                     </div>
 
                     <div class="campo-formulario">
                         <label for="mensaje">Mensaje:</label>
-                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['mensaje']; ?>">
+                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['Mensaje']; ?>">
                     </div>
 
                     <div class="campo-formulario">
                         <label for="foto">Foto (URL):</label>
-                        <input type="text" name="foto" id="foto" value="<?php echo $datos['foto']; ?>">
+                        <input type="text" name="foto" id="foto" value="<?php echo $datos['Foto']; ?>">
                     </div>
 
                     <div class="botones-formulario">

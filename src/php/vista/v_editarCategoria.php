@@ -33,7 +33,7 @@
 
                     <div class="campo-formulario">
                         <label for="categoria">Nombre:</label>
-                        <input type="text" name="categoria" id="categoria" value="<?php echo $datos['nombre']; ?>">
+                        <input type="text" name="categoria" id="categoria" value="<?php echo $datos['Nombre']; ?>">
                     </div>
 
                     <div class="botones-formulario">
