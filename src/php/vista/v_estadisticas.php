@@ -4,12 +4,25 @@
     }
     $logueado = !empty($_SESSION['nickname']);
 
-    //bloquea el acceso a administradores
+    // bloquea el acceso a administradores
     if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
+
+    // usa los datos de la bd o los de ejemplo si esta vacio
+    $partidas = !empty($datos['partidas']) ?$datos['partidas'] : [
+        ['fecha' => '09/12/26', 'hora' => '17:00', 'puntaje' => 4000, 'esGrupo' => false, 'nombreGrupo' => '-', 'tiempo' => '1 m'],
+        ['fecha' => '07/12/26', 'hora' => '16:00', 'puntaje' => 3000, 'esGrupo' => false, 'nombreGrupo' => '-', 'tiempo' => '1 m'],
+        ['fecha' => '05/12/26', 'hora' => '15:00', 'puntaje' => 2500, 'esGrupo' => true,  'nombreGrupo' => 'LOS FOREING', 'tiempo' => '1 m'],
+        ['fecha' => '04/12/26', 'hora' => '14:00', 'puntaje' => 1500, 'esGrupo' => false, 'nombreGrupo' => '-', 'tiempo' => '1 m'],
+    ];
+
+    // ordena de mayor a menor puntaje
+    usort($partidas, fn($a,$b) => (int)$b['puntaje'] <=> (int)$a['puntaje']);
+    $top3 = array_slice($partidas, 0, 3);
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -21,6 +34,8 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
+        <canvas id="confetti-canvas"></canvas>
+
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">
@@ -65,31 +80,43 @@
 
         <hr id="Linea-Separadora">
 
-        <main class="contenedor contenedor-stats-simple">
+        <main class="contenedor contenedor-stats-simple ranking-contenido">
             <div class="cabecera-seccion">
                 <div>
-                    <p class="migas">HISTORIAL</p>
+                    <p class="migas">RANKING</p>
                     <h1>Estadísticas de Partidas</h1>
                 </div>
             </div>
 
-            <!-- resumen simple de 2 datos -->
-            <div class="estadisticas-resumen">
-                <div class="tarjeta-resumen-stat">
-                    <span class="etiqueta-stat">PARTIDAS JUGADAS</span>
-                    <strong class="numero-stat"><?php echo !empty($datos['partidas']) ? count($datos['partidas']) : 4; ?></strong>
-                </div>
-                <div class="tarjeta-resumen-stat">
-                    <span class="etiqueta-stat">MEJOR PUNTAJE</span>
-                    <strong class="numero-stat stat-morado"><?php echo (int)($datos['mejorPuntaje'] ?? 4000); ?> pts</strong>
-                </div>
-            </div>
+            <!-- podio 2º, 1º y 3º en orden visual -->
+            <section class="podio-simple">
+                <?php
+                    $ordenPodio = [1, 0, 2]; // 2º a la izquierda, 1º en el centro, 3º a la derecha
+                    foreach ($ordenPodio as $i):
+                        if (!isset($top3[$i])) continue;
+                        $p = $top3[$i];
+                        $pos = $i + 1;
+                        $nombre = !empty($p['esGrupo']) && !empty($p['nombreGrupo']) && $p['nombreGrupo'] !== '-'
+                            ? $p['nombreGrupo']
+                            : 'Individual';
+                ?>
+                    <div class="podio-item podio-<?php echo $pos; ?>">
+                        <?php if ($pos === 1): ?>
+                            <span class="corona-top1" title="Número 1">👑</span>
+                        <?php endif; ?>
+                        <span class="podio-puesto"><?php echo $pos; ?>º</span>
+                        <strong class="podio-puntos"><?php echo (int)$p['puntaje']; ?> pts</strong>
+                        <span class="podio-nombre"><?php echo htmlspecialchars($nombre); ?></span>
+                    </div>
+                <?php endforeach; ?>
+            </section>
 
-            <!-- tabla simple con fecha y hora juntas -->
-            <div class="tarjeta-tabla">
+            <!-- tabla original -->
+            <div class="tarjeta-tabla tarjeta-ranking-tabla">
                 <table class="tabla-datos tabla-estadisticas">
                     <thead>
                         <tr>
+                            <th>POS</th>
                             <th>FECHA Y HORA</th>
                             <th>PUNTAJE</th>
                             <th>GRUPO</th>
@@ -98,58 +125,68 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if (!empty($datos['partidas'])): ?>
-                            <?php foreach ($datos['partidas'] as $partida): ?>
-                                <tr>
-                                    <td>
-                                        <?php echo htmlspecialchars($partida['fecha']); ?>
-                                        <span class="texto-secundario-tabla"> · <?php echo htmlspecialchars($partida['hora']); ?></span>
-                                    </td>
-                                    <td><?php echo (int)$partida['puntaje']; ?> pts</td>
-                                    <td>
-                                        <?php if (!empty($partida['esGrupo'])): ?>
-                                            <span class="badge-grupo-si">SÍ</span>
-                                        <?php else: ?>
-                                            <span class="badge-grupo-no">NO</span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td class="nombre-grupo-tabla"><?php echo !empty($partida['nombreGrupo']) ? htmlspecialchars($partida['nombreGrupo']) : '-'; ?></td>
-                                    <td class="col-tiempo"><?php echo htmlspecialchars($partida['tiempo']); ?></td>
-                                </tr>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <tr>
-                                <td>04/12/26 <span class="texto-secundario-tabla">· 14:00</span></td>
-                                <td>1500 pts</td>
-                                <td><span class="badge-grupo-no">NO</span></td>
-                                <td class="nombre-grupo-tabla">-</td>
-                                <td class="col-tiempo">1 m</td>
+                        <?php foreach ($partidas as $i =>$partida):
+                            $pos =$i + 1;
+                        ?>
+                            <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?>">
+                                <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
+                                <td>
+                                    <?php echo htmlspecialchars($partida['fecha']); ?>
+                                    <span class="texto-secundario-tabla"> · <?php echo htmlspecialchars($partida['hora']); ?></span>
+                                </td>
+                                <td><?php echo (int)$partida['puntaje']; ?> pts</td>
+                                <td>
+                                    <?php if (!empty($partida['esGrupo'])): ?>
+                                        <span class="badge-grupo-si">SÍ</span>
+                                    <?php else: ?>
+                                        <span class="badge-grupo-no">NO</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="nombre-grupo-tabla"><?php echo !empty($partida['nombreGrupo']) ? htmlspecialchars($partida['nombreGrupo']) : '-'; ?></td>
+                                <td class="col-tiempo"><?php echo htmlspecialchars($partida['tiempo']); ?></td>
                             </tr>
-                            <tr>
-                                <td>05/12/26 <span class="texto-secundario-tabla">· 15:00</span></td>
-                                <td>2500 pts</td>
-                                <td><span class="badge-grupo-si">SÍ</span></td>
-                                <td class="nombre-grupo-tabla">LOS FOREING</td>
-                                <td class="col-tiempo">1 m</td>
-                            </tr>
-                            <tr>
-                                <td>07/12/26 <span class="texto-secundario-tabla">· 16:00</span></td>
-                                <td>3000 pts</td>
-                                <td><span class="badge-grupo-no">NO</span></td>
-                                <td class="nombre-grupo-tabla">-</td>
-                                <td class="col-tiempo">1 m</td>
-                            </tr>
-                            <tr>
-                                <td>09/12/26 <span class="texto-secundario-tabla">· 17:00</span></td>
-                                <td>4000 pts</td>
-                                <td><span class="badge-grupo-no">NO</span></td>
-                                <td class="nombre-grupo-tabla">-</td>
-                                <td class="col-tiempo">1 m</td>
-                            </tr>
-                        <?php endif; ?>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
         </main>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const canvas = document.getElementById("confetti-canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colores = ["#ffd700", "#865ff0", "#19c37d", "#ffffff"];
+                const trozos = Array.from({ length: 40 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height,
+                    r: Math.random() * 4 + 3,
+                    v: Math.random() * 2 + 1.5,
+                    c: colores[Math.floor(Math.random() * colores.length)]
+                }));
+
+                let frames = 0;
+                function animar() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.globalAlpha = Math.max(0, 1 - frames / 200);
+                    trozos.forEach((t) => {
+                        t.y += t.v;
+                        ctx.fillStyle = t.c;
+                        ctx.beginPath();
+                        ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    frames++;
+                    if (frames < 200) {
+                        requestAnimationFrame(animar);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+                animar();
+            });
+        </script>
     </body>
 </html>
