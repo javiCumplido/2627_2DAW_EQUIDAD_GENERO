@@ -151,7 +151,7 @@ class M_Usuario extends Conexion
     public function obtenerJugador($idUsuario)
     {
         try {
-            $consulta = "SELECT * FROM jugador WHERE idUsuario = ?";
+            $consulta = "SELECT * FROM jugador WHERE idJugador = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
