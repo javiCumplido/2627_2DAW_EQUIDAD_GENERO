@@ -66,7 +66,6 @@
                         <tr>
                             <th class="col-id">ID</th>
                             <th>Nickname</th>
-                            <th>Admin</th>
                             <th class="col-acciones">Acciones</th>
                         </tr>
                     </thead>

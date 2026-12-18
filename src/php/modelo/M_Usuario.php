@@ -52,13 +52,13 @@ class M_Usuario extends Conexion
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (nickname, pw, admin) VALUES (?, ?, b'0')");
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (Nickname, Password) VALUES (?, ?)");
             $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
             $stmtUsuario->execute();
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtJugador = $this->conexion->prepare("INSERT INTO jugador (idUsuario, puntuacionTotal) VALUES (?, 0)");
+            $stmtJugador = $this->conexion->prepare("INSERT INTO jugador (idJugador, puntuacionTotal) VALUES (?, 0)");
             $stmtJugador->bind_param("i", $idUsuario);
             $stmtJugador->execute();
             $stmtJugador->close();
@@ -76,7 +76,7 @@ class M_Usuario extends Conexion
     public function buscarUsuario($nickname)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE nickname = ?");
+            $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE Nickname = ?");
             $stmt->bind_param("s", $nickname);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -94,7 +94,7 @@ class M_Usuario extends Conexion
     public function comprobarAdmin($idUsuario)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idUsuario = ?");
+            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idAdmin = ?");
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -130,13 +130,13 @@ class M_Usuario extends Conexion
         }
     }
 
-    //elimina una sala de la base de datos usando su id
-    public function borrarSala($idSala)
+    //elimina un usuario de la base de datos usando su id
+    public function borrarUsuario($idUsuario)
     {
         try {
-            $consulta = "DELETE FROM sala WHERE idSala = ?";
+            $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
-            $stmt->bind_param("i", $idSala);
+            $stmt->bind_param("i", $idUsuario);
             $resultado = $stmt->execute();
             $stmt->close();
 
@@ -176,13 +176,13 @@ class M_Usuario extends Conexion
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (nickname, pw, admin) VALUES (?, ?, b'1')");
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (Nickname, Password) VALUES (?, ?)");
             $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
             $stmtUsuario->execute();
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtAdmin = $this->conexion->prepare("INSERT INTO admin (idUsuario, superAdmin) VALUES (?, 0)");
+            $stmtAdmin = $this->conexion->prepare("INSERT INTO admin (idAdmin, superAdmin) VALUES (?, 0)");
             $stmtAdmin->bind_param("i", $idUsuario);
             $stmtAdmin->execute();
             $stmtAdmin->close();
@@ -200,7 +200,7 @@ class M_Usuario extends Conexion
     public function cambiarNombre($idUsuario, $nickname)
     {
         try {
-            $consulta = "UPDATE usuario SET nickname = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE usuario SET Nickname = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $nickname, $idUsuario);
             $resultado = $stmt->execute();
@@ -220,7 +220,7 @@ class M_Usuario extends Conexion
         try {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $consulta = "UPDATE usuario SET pw = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE usuario SET Password = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $passwordHash, $idUsuario);
             $resultado = $stmt->execute();

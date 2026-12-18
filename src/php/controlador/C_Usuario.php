@@ -107,7 +107,7 @@
             $password = $_POST["password"];
             $usuario = $this->modelo->buscarUsuario($nickname);
 
-            if ($usuario && password_verify($password, $usuario["pw"])) {
+            if ($usuario && password_verify($password, $usuario["Password"])) {
                 $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
 
                 if (!$admin) {
@@ -115,7 +115,7 @@
 
                     if ($datosJugador) {
                         $_SESSION["id"] = $usuario["idUsuario"];
-                        $_SESSION["nickname"] = $usuario["nickname"];
+                        $_SESSION["nickname"] = $usuario["Nickname"];
                         $_SESSION["admin"] = false;
                         $_SESSION["fotoActual"] = $usuario["foto"];
                         $_SESSION["puntuacionTotal"] = $datosJugador["puntuacionTotal"];
@@ -146,12 +146,12 @@
             $password = $_POST["password"];
             $usuario = $this->modelo->buscarUsuario($nickname);
 
-            if ($usuario && password_verify($password, $usuario["pw"])) {
+            if ($usuario && password_verify($password, $usuario["Password"])) {
                 $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
 
                 if ($admin) {
                     $_SESSION["id"] = $usuario["idUsuario"];
-                    $_SESSION["nickname"] = $usuario["nickname"];
+                    $_SESSION["nickname"] = $usuario["Nickname"];
                     $_SESSION["admin"] = true;
                     $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
                     $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
@@ -282,8 +282,9 @@
 
             $usuario = $this->modelo->buscarUsuario($nickname);
 
-            if ($usuario && password_verify($passwordActual, $usuario['pw'])) {
-                $resultado = $this->modelo->cambiarContrasena($idUsuario, $passwordNueva);
+            if($usuario && password_verify($passwordActual, $usuario['Password'])){
+                $modelo = new M_Usuario();
+                $resultado = $modelo->cambiarContrasena($idUsuario, $passwordNueva);
 
                 if ($resultado) {
                     $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
@@ -302,9 +303,8 @@
         }
 
         //valida el tamaño y tipo de imagen, la mueve a la carpeta de perfiles y guarda su ruta
-        public function actualizarFotoPerfil()
-        {
-            if (isset($_FILES["fotoPerfil"]) && $_FILES["fotoPerfil"]["error"] === UPLOAD_ERR_OK) {
+        public function actualizarFotoPerfil(){
+            if(isset($_FILES["fotoPerfil"]) && $_FILES["fotoPerfil"]["error"] === UPLOAD_ERR_OK){
                 $foto = $_FILES['fotoPerfil'];
 
                 $tamañoMax = 2 * 1024 * 1024;
@@ -341,22 +341,22 @@
                                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                                 $this->vista = __DIR__ . "/../vista/v_error.php";
                             }
-                        } else {
+                        }else{
                             $_SESSION["error"] = "Error al modificar foto";
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                             $this->vista = __DIR__ . "/../vista/v_error.php";
                         }
-                    } else {
+                    }else{
                         $_SESSION["error"] = "Error al modificar foto";
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                         $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
-                } else {
+                }else{
                     $_SESSION["error"] = "Error al modificar foto";
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                     $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
-            } else {
+            }else{
                 $_SESSION["error"] = "Error al modificar foto";
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
