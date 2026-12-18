@@ -32,9 +32,11 @@ document.addEventListener("DOMContentLoaded", () => {
     btnMusica.addEventListener("click", () => {
         if (audio.paused) {
             audio.play();
+            sessionStorage.setItem("musicaActiva", "true");
             btnMusica.value = audio.volume > 0 ? "🔊" : "🔇";
         } else {
             audio.pause();
+            sessionStorage.setItem("musicaActiva", "false");
             btnMusica.value = "🔇";
         }
     });
@@ -47,16 +49,72 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Oculta y pausa la música si dentro del iframe ha iniciado sesión un admin
-    window.addEventListener("message", (event) => {
-        if (event.data?.tipo !== "ESTADO_ADMIN") return;
+    //navega sin recargar pa q la musica no se corte
+    const navegarSinCorte = async (url, guardarHistorial = true) => {
+        try {
+            const respuesta = await fetch(url);
+            if (!respuesta.ok) {
+                window.location.href = url;
+                return;
+            }
 
-        if (event.data.esAdmin) {
-            contenedor.style.display = "none";
-            audio.pause();
-            btnMusica.value = "🔇";
-        } else {
-            contenedor.style.display = "flex";
+            //si php redirige pillamos la url final
+            const urlFinal = respuesta.url || url;
+            const html = await respuesta.text();
+            const docNuevo = new DOMParser().parseFromString(html, "text/html");
+
+            //cambia titulo y css de la nueva vista
+            document.title = docNuevo.title;
+            document.head.querySelectorAll('link[rel="stylesheet"]').forEach(el => el.remove());
+            docNuevo.head.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+                document.head.appendChild(link.cloneNode(true));
+            });
+
+            //cambia el body dejando vivo el reproductor
+            Array.from(document.body.children).forEach(hijo => {
+                if (hijo.id !== "control-musica-global") hijo.remove();
+            });
+            Array.from(docNuevo.body.children).forEach(hijo => {
+                if (hijo.tagName !== "SCRIPT") {
+                    document.body.appendChild(hijo.cloneNode(true));
+                }
+            });
+
+            //lanza los scripts nuevos menos musica.js
+            docNuevo.querySelectorAll("script").forEach(scriptViejo => {
+                if (scriptViejo.src && scriptViejo.src.includes("musica.js")) return;
+                const scriptNuevo = document.createElement("script");
+                if (scriptViejo.src) {
+                    scriptNuevo.src = scriptViejo.src;
+                } else {
+                    scriptNuevo.textContent = scriptViejo.textContent;
+                }
+                document.body.appendChild(scriptNuevo);
+            });
+
+            if (guardarHistorial) {
+                window.history.pushState({}, "", urlFinal);
+            }
+            window.scrollTo(0, 0);
+        } catch (error) {
+            window.location.href = url;
         }
+    };
+
+    //intercepta los clics en enlaces internos
+    document.addEventListener("click", (e) => {
+        const enlace = e.target.closest("a");
+        if (!enlace) return;
+        if (enlace.target === "_blank" || enlace.hasAttribute("download")) return;
+        if (enlace.origin !== window.location.origin) return;
+        if (enlace.getAttribute("href")?.startsWith("#")) return;
+
+        e.preventDefault();
+        navegarSinCorte(enlace.href, true);
+    });
+
+    //pa q funcionen las flechas atras y adelante
+    window.addEventListener("popstate", () => {
+        navegarSinCorte(window.location.href, false);
     });
 });

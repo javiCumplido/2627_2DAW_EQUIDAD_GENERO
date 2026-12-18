@@ -5,6 +5,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -12,6 +13,7 @@ body {
   color: rgb(240, 236, 252);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
+  overflow-x: clip;
 }
 
 /*cabecera y navegacion*/
@@ -501,6 +503,7 @@ header {
   gap: 80px;
   padding: 40px 0;
   min-height: calc(100vh - 140px);
+  overflow: hidden;
 }
 
 .info {

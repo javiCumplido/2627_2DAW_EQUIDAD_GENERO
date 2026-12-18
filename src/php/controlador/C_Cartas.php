@@ -5,12 +5,18 @@
     class C_Cartas
     {
         public $vista;
+        private $modelo;
+
+        function __construct()
+        {
+            $this->modelo = new M_Cartas();
+        }
+
 
         //carga las categorias en la pantalla de inicio del administrador
         function inicio()
         {
-            $modelo = new M_Cartas();
-            $datos = $modelo->listarCategorias();
+            $datos = $this->modelo->listarCategorias();
 
             $this->vista = __DIR__ . "/../vista/v_inicio.php";
             return $datos;
@@ -41,20 +47,19 @@
                 $categoria = trim($_POST['categoria']);
 
                 if ($categoria != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->guardarCategoria($categoria);
+                    $resultado = $this->modelo->guardarCategoria($categoria);
 
                     if ($resultado) {
                         echo "Categoria añadida correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Siguiente</a>";
                     } else {
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -64,9 +69,7 @@
         function listarCategorias()
         {
             $this->vista = __DIR__ . "/../vista/v_guardarCartas.php";
-
-            $modelo = new M_Cartas();
-            $datos = $modelo->listarCategorias();
+            $datos = $this->modelo->listarCategorias();
 
             return $datos;
         }
@@ -79,14 +82,12 @@
 
                 if ($idCategoria != "") {
                     $this->vista = __DIR__ . "/../vista/v_editarCategoria.php";
-
-                    $modelo = new M_Cartas();
-                    $datos = $modelo->obtenerCategoria($idCategoria);
+                    $datos = $this->modelo->obtenerCategoria($idCategoria);
 
                     return $datos;
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -100,26 +101,25 @@
                 $categoria = trim($_POST['categoria']);
 
                 if ($idCategoria != "" && $categoria != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->modificarCategoria($idCategoria, $categoria);
+                    $resultado = $this->modelo->modificarCategoria($idCategoria, $categoria);
 
                     if ($resultado) {
                         echo "Categoria modificada correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     } else {
                         echo "Ha habido un error al modificar la categoria";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             } else {
                 echo "Hay algun campo vacio que provoca error";
-                echo "</br>";
+                echo "<br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
             }
         }
@@ -131,20 +131,19 @@
                 $idCategoria = $_GET['id'];
 
                 if ($idCategoria != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->borrarCategoria($idCategoria);
+                    $resultado = $this->modelo->borrarCategoria($idCategoria);
 
                     if ($resultado) {
                         echo "Categoria borrada correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     } else {
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -160,26 +159,25 @@
                 $fotoCarta = trim($_POST['foto']);
 
                 if ($idCategoria != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
+                    $resultado = $this->modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
                         echo "Carta añadida correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Siguiente</a>";
                     } else {
                         echo "Ha habido un error al insertar la carta";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
                 }
             } else {
                 echo "Hay algun campo vacio que provoca error";
-                echo "</br>";
+                echo "<br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
             }
         }
@@ -189,8 +187,7 @@
         {
             $this->vista = __DIR__ . "/../vista/v_guardarCartasOpuestas.php";
 
-            $modelo = new M_Cartas();
-            $datos = $modelo->listarCartas();
+            $datos = $this->modelo->listarCartas();
 
             return $datos;
         }
@@ -205,26 +202,25 @@
                 $fotoCarta = trim($_POST['foto']);
 
                 if ($idCarta != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
+                    $resultado = $this->modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
                         echo "Carta opuesta añadida correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Inicio</a>";
                     } else {
                         echo "Ha habido un error al insertar la carta opuesta";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
                 }
             } else {
                 echo "Hay algun campo vacio que provoca error";
-                echo "</br>";
+                echo "<br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
             }
         }
@@ -238,13 +234,12 @@
                 if ($idCategoria != "") {
                     $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
 
-                    $modelo = new M_Cartas();
-                    $datos = $modelo->listarCartasCategoria($idCategoria);
+                    $datos = $this->modelo->listarCartasCategoria($idCategoria);
 
                     return $datos;
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -259,13 +254,12 @@
                 if ($idCarta != "") {
                     $this->vista = __DIR__ . "/../vista/v_editarCarta.php";
 
-                    $modelo = new M_Cartas();
-                    $datos = $modelo->obtenerCarta($idCarta);
+                    $datos = $this->modelo->obtenerCarta($idCarta);
 
                     return $datos;
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -282,26 +276,25 @@
                 $fotoCarta = trim($_POST['foto']);
 
                 if ($idCarta != "" && $idCategoria != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
+                    $resultado = $this->modelo->modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
                         echo "Carta modificada correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=" . $idCategoria . "'>Volver</a>";
                     } else {
                         echo "Ha habido un error al modificar la carta";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             } else {
                 echo "Hay algun campo vacio que provoca error";
-                echo "</br>";
+                echo "<br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
             }
         }
@@ -313,20 +306,19 @@
                 $idCarta = $_GET['id'];
 
                 if ($idCarta != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->borrarCarta($idCarta);
+                    $resultado = $this->modelo->borrarCarta($idCarta);
 
                     if ($resultado) {
                         echo "Carta borrada correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     } else {
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -341,13 +333,12 @@
                 if ($idCarta != "") {
                     $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
 
-                    $modelo = new M_Cartas();
-                    $datos = $modelo->listarCartasOpuestas($idCarta);
+                    $datos = $this->modelo->listarCartasOpuestas($idCarta);
 
                     return $datos;
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -362,13 +353,12 @@
                 if ($idCartaOpuesta != "") {
                     $this->vista = __DIR__ . "/../vista/v_editarCartaOpuesta.php";
 
-                    $modelo = new M_Cartas();
-                    $datos = $modelo->obtenerCartaOpuesta($idCartaOpuesta);
+                    $datos = $this->modelo->obtenerCartaOpuesta($idCartaOpuesta);
 
                     return $datos;
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -385,26 +375,25 @@
                 $fotoCarta = trim($_POST['foto']);
 
                 if ($idCartaOpuesta != "" && $idCarta != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta);
+                    $resultado = $this->modelo->modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
                         echo "Carta opuesta modificada correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $idCarta . "'>Volver</a>";
                     } else {
                         echo "Ha habido un error al modificar la carta opuesta";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             } else {
                 echo "Hay algun campo vacio que provoca error";
-                echo "</br>";
+                echo "<br>";
                 echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
             }
         }
@@ -416,20 +405,19 @@
                 $idCartaOpuesta = $_GET['id'];
 
                 if ($idCartaOpuesta != "") {
-                    $modelo = new M_Cartas();
-                    $resultado = $modelo->borrarCartaOpuesta($idCartaOpuesta);
+                    $resultado = $this->modelo->borrarCartaOpuesta($idCartaOpuesta);
 
                     if ($resultado) {
                         echo "Carta opuesta borrada correctamente";
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     } else {
-                        echo "</br>";
+                        echo "<br>";
                         echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                     }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "</br>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
                 }
             }
@@ -440,9 +428,8 @@
         {
             header('Content-Type: application/json; charset=utf-8');
             try {
-                $modelo = new M_Cartas();
-                $categorias = $modelo->listarCategorias();
-                $dificultades = $modelo->listarDificultades();
+                $categorias = $this->modelo->listarCategorias();
+                $dificultades = $this->modelo->listarDificultades();
 
                 echo json_encode([
                     'categorias'   => $categorias,
@@ -466,8 +453,7 @@
                     throw new Exception("No se ha recibido una categoria valida");
                 }
 
-                $cartas = new M_Cartas();
-                $datos = $cartas->cartasCategoria($categoria);
+                $datos = $this->modelo->cartasCategoria($categoria);
                 echo json_encode($datos);
                 exit;
             } catch (Throwable $e) {

@@ -4,8 +4,8 @@
         session_start();
     }
 
-        require_once __DIR__ . "/../modelo/M_Sala.php";
-        require_once __DIR__ . "/../modelo/M_Cartas.php";
+    require_once __DIR__ . "/../modelo/M_Sala.php";
+    require_once __DIR__ . "/../modelo/M_Cartas.php";
 
     class C_Sala
     {
@@ -20,22 +20,28 @@
             $this->modeloCartas = new M_Cartas();
         }
 
+        //lee el id del usuario desde la sesion (sirve tanto para 'id' como para 'idUsuario')
+        private function obtenerIdUsuarioSesion()
+        {
+            if (isset($_SESSION['id'])) {
+                return (int)$_SESSION['id'];
+            } elseif (isset($_SESSION['idUsuario'])) {
+                return (int)$_SESSION['idUsuario'];
+            }
+            return 0;
+        }
+
         //obtiene las salas creadas por el administrador conectado y carga la vista
         public function listarSalas()
         {
-            $idAdmin = 0;
-            if (isset($_SESSION['id'])) {
-                $idAdmin = (int)$_SESSION['id'];
-            } elseif (isset($_SESSION['idUsuario'])) {
-                $idAdmin = (int)$_SESSION['idUsuario'];
-            }
+            $idAdmin = $this->obtenerIdUsuarioSesion();
 
             if ($idAdmin <= 0) {
                 echo "No se ha detectado sesión iniciada. Vuelve a iniciar sesión.";
                 return;
             }
 
-                $salas = $this->modeloSala->listarSalasPorAdmin($idAdmin);
+            $salas = $this->modeloSala->listarSalasPorAdmin($idAdmin);
 
             if ($salas === false) {
                 echo "Error al cargar las salas: " . $this->modeloSala->error;
@@ -52,25 +58,23 @@
         //elimina una sala a partir del id recibido por la url
         function borrarSala()
         {
-
             if (isset($_GET['id'])) {
-                $idSala = $_GET['id'];
+                $idSala = (int)$_GET['id'];
 
-                if ($idSala != "") {
-                    $modelo = new M_Sala();
-                    $resultado = $modelo->borrarSala($idSala);
+                if ($idSala > 0) {
+                    $resultado = $this->modeloSala->borrarSala($idSala);
 
-                    // if ($resultado) {
-                    //     echo "Sala borrada correctamente";
-                    //     echo "</br>";
-                    //     echo "<a href='index.php?controlador=C_Sala&metodo=listarSalas'>Volver</a>";
-                    // } else {
-                    //     echo "<br/>";
-                    //     echo "<a href='index.php?controlador=C_Sala&metodo=listarSalas'>Volver</a>";
-                    // }
+                    if ($resultado) {
+                        header("Location: index.php?controlador=C_Sala&metodo=listarSalas");
+                        exit();
+                    } else {
+                        echo "Error al borrar la sala: " . $this->modeloSala->error;
+                        echo "<br>";
+                        echo "<a href='index.php?controlador=C_Sala&metodo=listarSalas'>Volver</a>";
+                    }
                 } else {
                     echo "No se ha introducido ningun dato";
-                    echo "<br/>";
+                    echo "<br>";
                     echo "<a href='index.php?controlador=C_Sala&metodo=listarSalas'>Volver</a>";
                 }
             }
@@ -84,25 +88,15 @@
             $categorias = $this->modeloCartas->listarCategorias();
 
             return [
-            'dificultades' => $dificultades,
-            'categorias' => $categorias
+                'dificultades' => $dificultades,
+                'categorias' => $categorias
             ];
         }
-
-        //carga la vista del perfil de usuario
-        // public function mostrarPerfil()
-        // {
-        //     $this->vista = __DIR__ . "/../vista/v_perfil.php";
-
-        //     return [];
-        // }
 
         //carga la vista temporal del juego en html
         public function mostrarJuegoTemporal()
         {
-
             $this->vista = __DIR__ . "/../vista/juego.html";
-
             return [];
         }
 
@@ -134,10 +128,10 @@
             $this->vista = __DIR__ . "/../vista/v_seleccionarCartas.php";
 
             return [
-            'idDificultad' => $idDificultad,
-            'idCategoria' => $idCategoria,
-            'maxCartas' => $maxCartas,
-            'cartas' => $cartas
+                'idDificultad' => $idDificultad,
+                'idCategoria' => $idCategoria,
+                'maxCartas' => $maxCartas,
+                'cartas' => $cartas
             ];
         }
 
@@ -167,19 +161,10 @@
                 return;
             }
 
-            // lee el id tanto si el login lo guardo en 'id' como en 'idUsuario'
-            $idAdmin = 0;
-            if (isset($_SESSION['id'])) {
-                $idAdmin = (int)$_SESSION['id'];
-            } elseif (isset($_SESSION['idUsuario'])) {
-                $idAdmin = (int)$_SESSION['idUsuario'];
-            }
+            $idAdmin = $this->obtenerIdUsuarioSesion();
 
             if ($idAdmin <= 0) {
                 echo "No se ha detectado sesión de profesor iniciada. Vuelve a iniciar sesión.";
-                echo "<pre>";
-                print_r($_SESSION);
-                echo "</pre>";
                 return;
             }
 
@@ -216,8 +201,8 @@
             $this->vista = __DIR__ . "/../vista/v_lobby.php";
 
             return [
-            'sala' => $sala,
-            'jugadores' => $jugadores ? $jugadores : []
+                'sala' => $sala,
+                'jugadores' => $jugadores ? $jugadores : []
             ];
         }
 
@@ -247,12 +232,7 @@
                 return;
             }
 
-            $idJugador = 0;
-            if (isset($_SESSION['id'])) {
-                $idJugador = (int)$_SESSION['id'];
-            } elseif (isset($_SESSION['idUsuario'])) {
-                $idJugador = (int)$_SESSION['idUsuario'];
-            }
+            $idJugador = $this->obtenerIdUsuarioSesion();
 
             if ($idJugador <= 0) {
                 echo "No se ha detectado sesión de alumno iniciada. Vuelve a iniciar sesión.";
@@ -289,7 +269,7 @@
             $this->vista = __DIR__ . "/../vista/v_esperaAlumno.php";
 
             return [
-            'sala' => $sala
+                'sala' => $sala
             ];
         }
 
@@ -303,8 +283,8 @@
 
             header('Content-Type: application/json');
             echo json_encode([
-            'estado' => $sala ? $sala['estado'] : null,
-            'jugadores' => $jugadores ? $jugadores : []
+                'estado' => $sala ? $sala['estado'] : null,
+                'jugadores' => $jugadores ? $jugadores : []
             ]);
             exit();
         }
@@ -355,8 +335,8 @@
             $this->vista = __DIR__ . "/../vista/v_seguimientoProfesor.php";
 
             return [
-            'sala' => $sala,
-            'jugadores' => $jugadores ? $jugadores : []
+                'sala' => $sala,
+                'jugadores' => $jugadores ? $jugadores : []
             ];
         }
 
