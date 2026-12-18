@@ -11,17 +11,7 @@
         exit;
     }
 
-    // usa los datos de la bd o los de ejemplo si esta vacio
-    $partidas = !empty($datos['partidas']) ?$datos['partidas'] : [
-        ['fecha' => '09/12/26', 'hora' => '17:00', 'puntaje' => 4000, 'esGrupo' => false, 'nombreGrupo' => '-', 'tiempo' => '1 m'],
-        ['fecha' => '07/12/26', 'hora' => '16:00', 'puntaje' => 3000, 'esGrupo' => false, 'nombreGrupo' => '-', 'tiempo' => '1 m'],
-        ['fecha' => '05/12/26', 'hora' => '15:00', 'puntaje' => 2500, 'esGrupo' => true,  'nombreGrupo' => 'LOS FOREING', 'tiempo' => '1 m'],
-        ['fecha' => '04/12/26', 'hora' => '14:00', 'puntaje' => 1500, 'esGrupo' => false, 'nombreGrupo' => '-', 'tiempo' => '1 m'],
-    ];
-
-    // ordena de mayor a menor puntaje
-    usort($partidas, fn($a,$b) => (int)$b['puntaje'] <=> (int)$a['puntaje']);
-    $top3 = array_slice($partidas, 0, 3);
+    $top3 = array_slice($datos, 0, 3);
 
 ?>
 <!DOCTYPE html>
@@ -96,16 +86,21 @@
                         if (!isset($top3[$i])) continue;
                         $p = $top3[$i];
                         $pos = $i + 1;
-                        $nombre = !empty($p['esGrupo']) && !empty($p['nombreGrupo']) && $p['nombreGrupo'] !== '-'
-                            ? $p['nombreGrupo']
-                            : 'Individual';
+                        $nombre = $p['Nickname'];
                 ?>
                     <div class="podio-item podio-<?php echo $pos; ?>">
                         <?php if ($pos === 1): ?>
                             <span class="corona-top1" title="Número 1">👑</span>
                         <?php endif; ?>
+                        <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">
+                            <?php if (!empty($p["foto"])): ?>
+                                <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
+                            <?php else: ?>
+                                <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
+                            <?php endif; ?>
+                        </div>
                         <span class="podio-puesto"><?php echo $pos; ?>º</span>
-                        <strong class="podio-puntos"><?php echo (int)$p['puntaje']; ?> pts</strong>
+                        <strong class="podio-puntos"><?php echo (int)$p['puntuacionTotal']; ?> pts</strong>
                         <span class="podio-nombre"><?php echo htmlspecialchars($nombre); ?></span>
                     </div>
                 <?php endforeach; ?>
@@ -117,33 +112,28 @@
                     <thead>
                         <tr>
                             <th>POS</th>
-                            <th>FECHA Y HORA</th>
-                            <th>PUNTAJE</th>
-                            <th>GRUPO</th>
-                            <th>NOMBRE GRUPO</th>
-                            <th class="col-tiempo">TIEMPO</th>
+                            <th>AVATAR</th>
+                            <th>NOMBRE</th>
+                            <th>PUNTUACIÓN TOTAL</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($partidas as $i =>$partida):
+                        <?php foreach ($datos as $i =>$dato):
                             $pos =$i + 1;
                         ?>
                             <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?>">
                                 <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
                                 <td>
-                                    <?php echo htmlspecialchars($partida['fecha']); ?>
-                                    <span class="texto-secundario-tabla"> · <?php echo htmlspecialchars($partida['hora']); ?></span>
+                                    <span class="avatar-mini">
+                                        <?php if (!empty($dato["foto"])): ?>
+                                            <img src="<?php echo htmlspecialchars($dato["foto"]); ?>" alt="Avatar">
+                                        <?php else: ?>
+                                            <?php echo strtoupper(substr($dato['Nickname'], 0, 1)); ?>
+                                        <?php endif; ?>
+                                    </span>
                                 </td>
-                                <td><?php echo (int)$partida['puntaje']; ?> pts</td>
-                                <td>
-                                    <?php if (!empty($partida['esGrupo'])): ?>
-                                        <span class="badge-grupo-si">SÍ</span>
-                                    <?php else: ?>
-                                        <span class="badge-grupo-no">NO</span>
-                                    <?php endif; ?>
-                                </td>
-                                <td class="nombre-grupo-tabla"><?php echo !empty($partida['nombreGrupo']) ? htmlspecialchars($partida['nombreGrupo']) : '-'; ?></td>
-                                <td class="col-tiempo"><?php echo htmlspecialchars($partida['tiempo']); ?></td>
+                                <td><?php echo $dato['Nickname']; ?></td>
+                                <td><?php echo $dato['puntuacionTotal']; ?> pts</td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

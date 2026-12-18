@@ -239,4 +239,24 @@ class M_Usuario extends Conexion
             return false;
         }
     }
+
+    public function obtenerRanking(){
+        try{
+            $consulta = "SELECT jugador.idJugador, usuario.Nickname, usuario.foto, jugador.puntuacionTotal FROM usuario INNER JOIN jugador ON jugador.idJugador = usuario.idUsuario ORDER BY jugador.puntuacionTotal DESC";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+
+            $datos = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $datos[] = $fila;
+            }
+
+            $stmt->close();
+            return $datos;
+        }catch(mysqli_sql_exception $e){
+            $this->errores($e);
+            return false;
+        }
+    }
 }

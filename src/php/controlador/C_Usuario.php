@@ -52,6 +52,10 @@ class C_Usuario
     public function mostrarEstadisticas()
     {
         $this->vista = __DIR__ . "/../vista/v_estadisticas.php";
+
+        $datos = $this->modelo->obtenerRanking();
+
+        return $datos;
     }
 
     //carga la pagina de inicio principal
