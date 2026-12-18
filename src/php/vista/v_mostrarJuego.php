@@ -3,9 +3,9 @@
         session_start();
     }
     //impide entrar a un administrador en la pantalla del tablero
-    if(($_SESSION['admin'] ?? true) === true){
+    if (($_SESSION['admin'] ?? true) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
@@ -25,7 +25,6 @@
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
-
         </header>
 
         <hr id="Linea-Separadora" />

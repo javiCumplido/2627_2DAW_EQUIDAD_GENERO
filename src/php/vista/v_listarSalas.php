@@ -41,7 +41,7 @@
                     <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades">Dificultades</a>
                 </div>
             </nav>
-
+            
             <div class="acciones-auth">
                 <div id="Perfil">
                     <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
@@ -55,10 +55,6 @@
         <main class="contenedor-salas">
             <div class="cabecera-salas">
                 <div>
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-atras">
-                        <span class="material-symbols-outlined">arrow_back</span>
-                        <span>Volver</span>
-                    </a>
                     <h1>Mis Salas</h1>
                     <p class="subtitulo-salas">Gestiona las salas que has creado o crea una nueva partida para tus grupos.</p>
                 </div>
