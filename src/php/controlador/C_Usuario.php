@@ -194,17 +194,18 @@
                     $resultado = $this->modelo->borrarUsuario($idUsuario);
 
                     if ($resultado) {
-                        echo "Usuario borrado correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                        $_SESSION["mensaje"] = "Usuario eliminado correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                        $_SESSION["error"] = "Error al borrar usuario";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                    $_SESSION["error"] = "Error al borrar usuario";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -220,23 +221,23 @@
                     $resultado = $this->modelo->crearAdmin($nickname, $password);
 
                     if ($resultado) {
-                        echo "Administrador añadido correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                        $_SESSION["mensaje"] = "Admin creado correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Error al añadir admin";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                        $_SESSION["error"] = "Error al añadir admin";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }                     
                 } else {
-                    echo "Error al añadir admin";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                    $_SESSION["error"] = "Error al añadir admin";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }   
             } else {
-                echo "Error al añadir admin";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Usuario&metodo=listarUsuarios'>Volver</a>";
+                $_SESSION["error"] = "Error al añadir admin";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 

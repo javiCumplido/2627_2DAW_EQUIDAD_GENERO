@@ -33,9 +33,9 @@
 
                     return $datos;
                 } else {
-                    echo "No se ha introducido ningún dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }    
@@ -52,23 +52,23 @@
                     $resultado = $this->modelo->modificarDificultad($idDificultad, $cuadricula, $tiempo);
 
                     if ($resultado) {
-                        echo "Dificultad modificada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
+                        $_SESSION["mensaje"] = "Dificultad modificada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Ha habido un error al modificar la dificultad";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
+                        $_SESSION["error"] = "Error al modificar dificultad";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "Ha habido un error al modificar la dificultad";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
+                    $_SESSION["error"] = "Error al modificar dificultad";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                echo "Ha habido un error al modificar la dificultad";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Dificultad&metodo=listarDificultades'>Volver</a>";
+                $_SESSION["error"] = "Error al modificar dificultad";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
     }

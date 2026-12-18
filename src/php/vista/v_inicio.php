@@ -58,7 +58,7 @@
                     <h1>Categorías de Juego</h1>
                 </div>
 
-                <a href="index.php?controlador=C_Cartas&metodo=v_guardarCategoria" class="btn-nuevo">+ Añadir Categoría / Carta</a>
+                <a href="index.php?controlador=C_Cartas&metodo=v_guardarCategoria" class="btn-nuevo">+ Añadir Categoría</a>
             </div>
 
             <!-- tabla con el listado de categorias y sus botones de accion -->

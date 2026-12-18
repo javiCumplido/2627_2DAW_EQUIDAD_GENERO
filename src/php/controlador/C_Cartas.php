@@ -50,17 +50,18 @@
                     $resultado = $this->modelo->guardarCategoria($categoria);
 
                     if ($resultado) {
-                        echo "Categoria añadida correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Siguiente</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Categoría añadida correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al añadir la categoría";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -86,9 +87,9 @@
 
                     return $datos;
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -104,23 +105,23 @@
                     $resultado = $this->modelo->modificarCategoria($idCategoria, $categoria);
 
                     if ($resultado) {
-                        echo "Categoria modificada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Categoría modificada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Ha habido un error al modificar la categoria";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al modificar la categoría";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                echo "Hay algun campo vacio que provoca error";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -134,17 +135,18 @@
                     $resultado = $this->modelo->borrarCategoria($idCategoria);
 
                     if ($resultado) {
-                        echo "Categoria borrada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Categoría borrada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al borrar la categoría";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -162,23 +164,23 @@
                     $resultado = $this->modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
-                        echo "Carta añadida correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Siguiente</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Carta añadida correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Ha habido un error al insertar la carta";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al añadir la carta";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                echo "Hay algun campo vacio que provoca error";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Cartas&metodo=listarCategorias'>Volver</a>";
+                    $_SESSION["error"] = "Hay algún campo vacío que provoca error";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -205,23 +207,23 @@
                     $resultado = $this->modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
-                        echo "Carta opuesta añadida correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Inicio</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Carta opuesta añadida correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Ha habido un error al insertar la carta opuesta";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al crear la carta opuesta";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                echo "Hay algun campo vacio que provoca error";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Cartas&metodo=listarCartas'>Volver</a>";
+                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -238,9 +240,9 @@
 
                     return $datos;
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -258,9 +260,9 @@
 
                     return $datos;
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -279,23 +281,23 @@
                     $resultado = $this->modelo->modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
-                        echo "Carta modificada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=" . $idCategoria . "'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Carta modificada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Ha habido un error al modificar la carta";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al modificar la carta";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                echo "Hay algun campo vacio que provoca error";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "Hay algún campo vacío que provoca error";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -309,17 +311,18 @@
                     $resultado = $this->modelo->borrarCarta($idCarta);
 
                     if ($resultado) {
-                        echo "Carta borrada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Carta borrada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "Error al borrar carta";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -337,9 +340,9 @@
 
                     return $datos;
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -357,9 +360,9 @@
 
                     return $datos;
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
@@ -378,23 +381,23 @@
                     $resultado = $this->modelo->modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta);
 
                     if ($resultado) {
-                        echo "Carta opuesta modificada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $idCarta . "'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Carta opuesta modificada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "Ha habido un error al modificar la carta opuesta";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "Ha habido un error al modificar la carta opuesta";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                echo "Hay algun campo vacio que provoca error";
-                echo "<br>";
-                echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                $_SESSION["error"] = "Hay algún campo vacío que provoca un error";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -408,17 +411,18 @@
                     $resultado = $this->modelo->borrarCartaOpuesta($idCartaOpuesta);
 
                     if ($resultado) {
-                        echo "Carta opuesta borrada correctamente";
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $_SESSION["mensaje"] = "Carta opuesta borrada correctamente";
+                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
                     } else {
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                        $_SESSION["error"] = "No se ha introducido ningún dato";
+                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                        $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
                 } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Cartas&metodo=inicio'>Volver</a>";
+                    $_SESSION["error"] = "No se ha introducido ningún dato";
+                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             }
         }
