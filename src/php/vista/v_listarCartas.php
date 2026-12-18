@@ -54,6 +54,8 @@
                     <p class="migas">DASHBOARD / CATEGORÍAS / GESTIÓN DE CARTAS</p>
                     <h1>Cartas de la Categoría</h1>
                 </div>
+
+                <a href="index.php?controlador=C_Cartas&metodo=listarCategorias" class="btn-nuevo">+ Añadir Carta</a>
             </div>
 
             <!-- tabla con las cartas normales y sus acciones -->

@@ -54,6 +54,8 @@
                     <p class="migas">DASHBOARD / CATEGORÍAS / CARTAS / GESTIÓN DE OPUESTAS</p>
                     <h1>Cartas Opuestas</h1>
                 </div>
+
+                <a href="index.php?controlador=C_Cartas&metodo=listarCartas" class="btn-nuevo">+ Añadir Carta Opuesta</a>
             </div>
 
             <!-- tabla con las cartas opuestas y enlaces para editar o borrar -->

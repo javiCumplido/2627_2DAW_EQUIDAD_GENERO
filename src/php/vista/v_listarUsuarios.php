@@ -66,6 +66,7 @@
                         <tr>
                             <th class="col-id">ID</th>
                             <th>Nickname</th>
+                            <th>Admin</th>
                             <th class="col-acciones">Acciones</th>
                         </tr>
                     </thead>
@@ -76,6 +77,15 @@
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['idUsuario']; ?></td>
                                     <td><?php echo htmlspecialchars($fila['Nickname']); ?></td>
+                                    <td>
+                                        <?php
+                                            if($fila['esAdmin']){
+                                                echo 'Sí';
+                                            }else{
+                                                echo 'No';
+                                            }
+                                        ?>
+                                    </td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
                                             <a href="index.php?controlador=C_Usuario&metodo=borrarUsuario&id=<?php echo (int)$fila['idUsuario']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar este usuario?');">Borrar</a>

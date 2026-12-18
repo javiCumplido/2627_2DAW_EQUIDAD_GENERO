@@ -112,7 +112,7 @@ class M_Usuario extends Conexion
     public function listarUsuarios()
     {
         try {
-            $consulta = "SELECT * FROM usuario ORDER BY idUsuario";
+            $consulta = "SELECT usuario.*, (admin.idAdmin IS NOT NULL) AS esAdmin FROM usuario LEFT JOIN admin on usuario.idUsuario = admin.idAdmin";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
