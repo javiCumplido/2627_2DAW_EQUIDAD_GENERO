@@ -2,13 +2,13 @@
 
 require_once __DIR__ . "/../config/configdb.php";
 
-class M_Dificultad extends Conexion {
-
-    //muestra un mensaje legible segun el codigo de error de mysql
-    private function errores(mysqli_sql_exception $e) {
+class M_Dificultad extends Conexion
+{
+    private function errores(mysqli_sql_exception $e)
+    {
         switch ($e->getCode()) {
             case 1062:
-                echo "Ese nickname ya está en uso";
+                echo "Dato repetido en la base de datos";
                 break;
             case 1048:
                 echo "No puedes dejar un campo vacio";
@@ -17,7 +17,7 @@ class M_Dificultad extends Conexion {
                 echo "Falta introducir un campo obligatorio";
                 break;
             case 1406:
-                echo "El texto introducido es demasiado largo (máximo 15 caracteres para el nickname)";
+                echo "El texto introducido es demasiado largo";
                 break;
             case 1049:
                 echo "La base de datos no existe";
@@ -43,61 +43,60 @@ class M_Dificultad extends Conexion {
         }
     }
 
-    //obtiene todas las dificultades registradas en la base de datos
-    public function obtenerDificultades(){
-        try{
-            $consulta = "SELECT * FROM dificultad";
+    public function obtenerDificultades()
+    {
+        try {
+            $consulta = "SELECT * FROM Dificultad";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
 
             $datos = [];
-            while($fila = $resultado->fetch_assoc()){
+            while ($fila = $resultado->fetch_assoc()) {
                 $datos[] = $fila;
             }
 
             $stmt->close();
             return $datos;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
     }
 
-    //busca y devuelve una dificultad concreta a partir de su id
-    public function obtenerDificultad($idDificultad){
-        try{
-            $consulta = "SELECT * FROM dificultad WHERE idDificultad = ?";
+    public function obtenerDificultad($idDificultad)
+    {
+        try {
+            $consulta = "SELECT * FROM Dificultad WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idDificultad);
             $stmt->execute();
             $resultado = $stmt->get_result();
             $stmt->close();
 
-            if($resultado && $resultado->num_rows > 0){
+            if ($resultado && $resultado->num_rows > 0) {
                 return $resultado->fetch_assoc();
             }
             return false;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
     }
 
-    //actualiza el tamaño de la cuadricula y el tiempo de una dificultad
-    public function modificarDificultad($idDificultad, $cuadricula, $tiempo){
-        try{
-            $consulta = "UPDATE dificultad SET Cuadricula = ?, Tiempo = ? WHERE idDificultad = ?";
+    public function modificarDificultad($idDificultad, $cuadricula, $tiempo)
+    {
+        try {
+            $consulta = "UPDATE Dificultad SET Cuadricula = ?, Tiempo = ? WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("iii", $cuadricula, $tiempo, $idDificultad);
             $resultado = $stmt->execute();
             $stmt->close();
 
             return $resultado;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
     }
 }
-?>

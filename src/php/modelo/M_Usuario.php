@@ -4,7 +4,6 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Usuario extends Conexion
 {
-    //muestra un mensaje legible segun el codigo de error de mysql
     private function errores(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
@@ -44,7 +43,6 @@ class M_Usuario extends Conexion
         }
     }
 
-    //da de alta un usuario con contraseña cifrada y lo registra como jugador usando una transaccion
     public function registrar($nickname, $password)
     {
         try {
@@ -52,13 +50,13 @@ class M_Usuario extends Conexion
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (Nickname, Password) VALUES (?, ?)");
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO Usuario (Nickname, Password) VALUES (?, ?)");
             $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
             $stmtUsuario->execute();
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtJugador = $this->conexion->prepare("INSERT INTO jugador (idJugador, puntuacionTotal) VALUES (?, 0)");
+            $stmtJugador = $this->conexion->prepare("INSERT INTO Jugador (idJugador, puntuacionTotal) VALUES (?, 0)");
             $stmtJugador->bind_param("i", $idUsuario);
             $stmtJugador->execute();
             $stmtJugador->close();
@@ -72,11 +70,10 @@ class M_Usuario extends Conexion
         }
     }
 
-    //busca y devuelve los datos de un usuario a partir de su nickname
     public function buscarUsuario($nickname)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE Nickname = ?");
+            $stmt = $this->conexion->prepare("SELECT * FROM Usuario WHERE Nickname = ?");
             $stmt->bind_param("s", $nickname);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -90,11 +87,10 @@ class M_Usuario extends Conexion
         }
     }
 
-    //comprueba si un usuario existe en la tabla admin
     public function comprobarAdmin($idUsuario)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idAdmin = ?");
+            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM Admin WHERE idAdmin = ?");
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -108,11 +104,12 @@ class M_Usuario extends Conexion
         }
     }
 
-    //obtiene todos los usuarios registrados ordenados por id
     public function listarUsuarios()
     {
         try {
-            $consulta = "SELECT usuario.*, (admin.idAdmin IS NOT NULL) AS esAdmin FROM usuario LEFT JOIN admin on usuario.idUsuario = admin.idAdmin";
+            $consulta = "SELECT Usuario.*, (Admin.idAdmin IS NOT NULL) AS esAdmin
+                         FROM Usuario
+                         LEFT JOIN Admin ON Usuario.idUsuario = Admin.idAdmin";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -130,11 +127,10 @@ class M_Usuario extends Conexion
         }
     }
 
-    //elimina un usuario de la base de datos usando su id
     public function borrarUsuario($idUsuario)
     {
         try {
-            $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
+            $consulta = "DELETE FROM Usuario WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
             $resultado = $stmt->execute();
@@ -147,11 +143,10 @@ class M_Usuario extends Conexion
         }
     }
 
-    //obtiene los datos de la tabla jugador asociados a un id de usuario
     public function obtenerJugador($idUsuario)
     {
         try {
-            $consulta = "SELECT * FROM jugador WHERE idJugador = ?";
+            $consulta = "SELECT * FROM Jugador WHERE idJugador = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
@@ -168,7 +163,6 @@ class M_Usuario extends Conexion
         }
     }
 
-    //crea un usuario con rol de administrador y lo inserta en la tabla admin usando una transaccion
     public function crearAdmin($nickname, $password)
     {
         try {
@@ -176,13 +170,13 @@ class M_Usuario extends Conexion
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (Nickname, Password) VALUES (?, ?)");
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO Usuario (Nickname, Password) VALUES (?, ?)");
             $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
             $stmtUsuario->execute();
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtAdmin = $this->conexion->prepare("INSERT INTO admin (idAdmin, superAdmin) VALUES (?, 0)");
+            $stmtAdmin = $this->conexion->prepare("INSERT INTO Admin (idAdmin, SuperAdmin) VALUES (?, 0)");
             $stmtAdmin->bind_param("i", $idUsuario);
             $stmtAdmin->execute();
             $stmtAdmin->close();
@@ -196,11 +190,10 @@ class M_Usuario extends Conexion
         }
     }
 
-    //actualiza el nickname de un usuario existente
     public function cambiarNombre($idUsuario, $nickname)
     {
         try {
-            $consulta = "UPDATE usuario SET Nickname = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE Usuario SET Nickname = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $nickname, $idUsuario);
             $resultado = $stmt->execute();
@@ -208,19 +201,17 @@ class M_Usuario extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->conexion->rollback();
             $this->errores($e);
             return false;
         }
     }
 
-    //cifra y actualiza la contraseña de un usuario
     public function cambiarContrasena($idUsuario, $password)
     {
         try {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $consulta = "UPDATE usuario SET Password = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE Usuario SET Password = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $passwordHash, $idUsuario);
             $resultado = $stmt->execute();
@@ -228,27 +219,22 @@ class M_Usuario extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->conexion->rollback();
             $this->errores($e);
             return false;
         }
     }
-    
-    //guarda la ruta de la foto de perfil del usuario en la base de datos
+
     public function guardarRutaFoto($idUsuario, $foto)
     {
-        
         try {
-            $consulta = "UPDATE usuario SET foto = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE Usuario SET foto = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $foto, $idUsuario);
             $resultado = $stmt->execute();
             $stmt->close();
 
             return $resultado;
-        } 
-        catch (mysqli_sql_exception $e) {
-            $this->conexion->rollback();
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
