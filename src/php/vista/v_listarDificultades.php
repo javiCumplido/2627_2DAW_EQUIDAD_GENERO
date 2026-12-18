@@ -57,6 +57,9 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <p class="migas">DASHBOARD / DIFICULTADES / GESTIÓN DE DIFICULTADES</p>
                     <h1>Dificultades</h1>
                 </div>
+                <div>
+                    Total: <?php echo count($datos) ?>
+                </div>
             </div>
 
             <!-- tabla con las dificultades configuradas -->

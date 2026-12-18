@@ -55,7 +55,9 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <p class="migas">DASHBOARD / USUARIOS / GESTIÓN DE USUARIOS</p>
                     <h1>Usuarios</h1>
                 </div>
-
+                <div>
+                    Total: <?php echo count($datos) ?>
+                </div>
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirAdmin" class="btn-nuevo">+ Añadir Admin</a>
             </div>
 

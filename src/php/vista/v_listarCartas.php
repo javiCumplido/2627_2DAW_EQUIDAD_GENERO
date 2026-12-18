@@ -55,7 +55,9 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <p class="migas">DASHBOARD / CATEGORÍAS / GESTIÓN DE CARTAS</p>
                     <h1>Cartas de la Categoría</h1>
                 </div>
-
+                <div>
+                    Total: <?php echo count($datos) ?>
+                </div>
                 <a href="index.php?controlador=C_Cartas&metodo=listarCategorias" class="btn-nuevo">+ Añadir Carta</a>
             </div>
 

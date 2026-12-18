@@ -57,7 +57,9 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <p class="migas">DASHBOARD / INICIO / GESTIÓN DE CATEGORÍAS</p>
                     <h1>Categorías de Juego</h1>
                 </div>
-
+                <div>
+                    Total: <?php echo count($datos) ?>
+                </div>
                 <a href="index.php?controlador=C_Cartas&metodo=v_guardarCategoria" class="btn-nuevo">+ Añadir Categoría</a>
             </div>
 
