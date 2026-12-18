@@ -27,11 +27,12 @@
                 <p class="subtitulo-formulario">Modifica los datos de esta carta opuesta</p>
 
                 <!-- formulario para actualizar la carta opuesta -->
-                <form action="index.php?controlador=C_Cartas&metodo=editarCartaOpuesta" method="POST">
+                <form action="index.php?controlador=C_Cartas&metodo=editarCartaOpuesta" method="POST" enctype="multipart/form-data">
 
                     <!-- ids ocultos necesarios para guardar y volver al listado -->
                     <input type="hidden" name="idCartaOpuesta" value="<?php echo $datos['idCartaOpuesta']; ?>">
                     <input type="hidden" name="idCarta" value="<?php echo $datos['idCarta']; ?>">
+                    <input type="hidden" name="fotoActual" value="<?php echo $datos['Foto']; ?>">
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
@@ -44,6 +45,7 @@
                     </div>
 
                     <div class="campo-formulario">
+                        <img src="<?php echo $datos['Foto']; ?>" alt="Foto actual" width="120">
                         <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
                         <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
                         <small>Máximo 2 MB.</small>
