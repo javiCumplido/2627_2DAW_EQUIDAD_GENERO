@@ -1,13 +1,13 @@
-<?php 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
     //solo permite entrar a administradores
-    if (($_SESSION['admin'] ?? false) !== true) {
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '/v_accesoDenegado.php';
-        exit;
-    }
+if (($_SESSION['admin'] ?? false) !== true) {
+    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+    require __DIR__ . '/v_accesoDenegado.php';
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -29,7 +29,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="activo">Salas</a>
+                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>

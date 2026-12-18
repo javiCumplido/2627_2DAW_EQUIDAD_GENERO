@@ -1,13 +1,13 @@
-<?php 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
     //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
-        exit;
-    }
+if (($_SESSION['admin'] ?? false) !== true) {
+    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+    require __DIR__ . '\v_accesoDenegado.php';
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -26,7 +26,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala">Salas</a>
+                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
@@ -73,22 +73,22 @@
                     </thead>
 
                     <tbody>
-                        <?php 
-                            foreach ($datos as $fila){
-                                echo "<tr>";
-                                    echo "<td class='col-id'>".$fila['idCarta']."</td>";
-                                    echo "<td>".$fila['Nombre']."</td>";
-                                    echo "<td>".$fila['Mensaje']."</td>";
-                                    echo "<td>".$fila['Foto']."</td>";
-                                    echo "<td class='col-acciones'>";
-                                        echo "<div class='grupo-acciones'>";
-                                            echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCarta&id=".$fila['idCarta']."' class='accion-btn editar'>Editar</a>";
-                                            echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCarta&id=".$fila['idCarta']."' class='accion-btn borrar'>Borrar</a>";
-                                            echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=".$fila['idCarta']."' class='accion-btn ver'>Ver Opuestas</a>";
-                                        echo "</div>";
-                                    echo "</td>";
-                                echo "</tr>";
-                            } 
+                        <?php
+                        foreach ($datos as $fila) {
+                            echo "<tr>";
+                                echo "<td class='col-id'>" . $fila['idCarta'] . "</td>";
+                                echo "<td>" . $fila['Nombre'] . "</td>";
+                                echo "<td>" . $fila['Mensaje'] . "</td>";
+                                echo "<td>" . $fila['Foto'] . "</td>";
+                                echo "<td class='col-acciones'>";
+                                    echo "<div class='grupo-acciones'>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCarta&id=" . $fila['idCarta'] . "' class='accion-btn editar'>Editar</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCarta&id=" . $fila['idCarta'] . "' class='accion-btn borrar'>Borrar</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $fila['idCarta'] . "' class='accion-btn ver'>Ver Opuestas</a>";
+                                    echo "</div>";
+                                echo "</td>";
+                            echo "</tr>";
+                        }
                         ?>
                     </tbody>
                 </table>

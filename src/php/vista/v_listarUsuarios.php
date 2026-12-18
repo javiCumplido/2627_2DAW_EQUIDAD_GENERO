@@ -1,11 +1,11 @@
 <!-- la sesion ya viene iniciada desde el controlador de usuario -->
-<?php 
+<?php
     //solo permite entrar a administradores
-    if (($_SESSION['admin'] ?? false) !== true) {
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '/v_accesoDenegado.php';
-        exit;
-    }
+if (($_SESSION['admin'] ?? false) !== true) {
+    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+    require __DIR__ . '/v_accesoDenegado.php';
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -26,7 +26,7 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Sala&metodo=listarSalas">Salas</a>
+                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
@@ -72,8 +72,8 @@
                     </thead>
 
                     <tbody>
-                        <?php if (!empty($datos)): ?>
-                            <?php foreach ($datos as $fila): ?>
+                        <?php if (!empty($datos)) : ?>
+                            <?php foreach ($datos as $fila) : ?>
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['idUsuario']; ?></td>
                                     <td><?php echo htmlspecialchars($fila['Nickname']); ?></td>
@@ -93,7 +93,7 @@
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
-                        <?php else: ?>
+                        <?php else : ?>
                             <tr>
                                 <td colspan="4" style="text-align: center; color: rgb(156, 149, 184);">No hay usuarios registrados.</td>
                             </tr>
