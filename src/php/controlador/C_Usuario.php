@@ -45,7 +45,7 @@
         //carga la vista de informacion sobre nosotros
         public function mostrarSobreNosotros()
         {
-            $this->vista = __DIR__ . "/../vista/v_sobreNosotros.php";
+            $this->vista = __DIR__ ."/../vista/v_sobreNosotros.php";
         }
 
         //carga la vista de estadisticas e historial
