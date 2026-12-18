@@ -87,7 +87,14 @@ export default class C_Juego {
             });
 
             if (!res.ok) throw new Error("Error al conectar con el servidor.");
-            const filas = await res.json();
+            const texto = await res.text();
+            let filas;
+            try {
+                filas = JSON.parse(texto);
+            } catch {
+                console.error("Respuesta no válida del servidor:", texto);
+                throw new Error("El servidor no devolvió un JSON válido. Revisa apiCartasCategoria en C_Cartas.php.");
+            }
 
             if (!Array.isArray(filas) || filas.length === 0) {
                 throw new Error(`No hay cartas con carta opuesta en la categoría ${this.#categoria}.`);
@@ -123,7 +130,7 @@ export default class C_Juego {
         } catch (error) {
             console.error(error);
             if (this.#dom.tablero) {
-                this.#dom.tablero.innerHTML = `<li style="grid-column:1/-1;color:#fff;text-align:center;padding:20px;">${error.message}</li>`;
+                this.#dom.tablero.innerHTML = `<li style="width:100%;color:#fff;text-align:center;padding:20px;">${error.message}</li>`;
             }
         }
     }
@@ -142,7 +149,6 @@ export default class C_Juego {
 
         this.#dom.tablero.style.setProperty("--columnas", columnas);
         this.#dom.tablero.dataset.columnas = columnas;
-        this.#dom.tablero.style.gridTemplateColumns = `repeat(${columnas}, ${anchoCarta})`;
         this.#dom.tablero.style.gap = filas >= 4 ? "10px" : "14px";
 
         mazo.forEach((carta) => {

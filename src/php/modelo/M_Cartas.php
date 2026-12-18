@@ -57,11 +57,8 @@
         public function guardarCategoria($categoria)
         {
             try {
-                $consulta = "INSERT INTO categoria (Nombre) VALUES (?)";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("s", $categoria);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $consulta = "INSERT INTO categorias (nombre) VALUES (?)";
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("s", $categoria);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -75,14 +72,13 @@
         public function listarCategorias()
         {
             try {
-                $consulta = "SELECT * FROM categoria ORDER BY idCategoria ASC";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
+                $consulta = "SELECT * FROM categorias ORDER BY idCategoria ASC";
+                $stmt =$this->conexion->prepare($consulta);$stmt->execute();
+                $resultado =$stmt->get_result();
 
                 $datos = [];
-                while ($fila = $resultado->fetch_assoc()) {
-                    $datos[] = $fila;
+                while ($fila =$resultado->fetch_assoc()) {
+                    $datos[] =$fila;
                 }
                 $stmt->close();
 
@@ -98,14 +94,12 @@
         public function obtenerCategoria($idCategoria)
         {
             try {
-                $consulta = "SELECT * FROM categoria WHERE idCategoria = ?";
+                $consulta = "SELECT * FROM categorias WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCategoria);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
-                $stmt->close();
+                $stmt->execute();$resultado = $stmt->get_result();$stmt->close();
 
-                if ($resultado && $resultado->num_rows > 0) {
+                if ($resultado &&$resultado->num_rows > 0) {
                     return $resultado->fetch_assoc();
                 }
                 return false;
@@ -117,14 +111,12 @@
         }
 
         //actualiza el nombre de una categoria existente
-        public function modificarCategoria($idCategoria, $categoria)
+        public function modificarCategoria($idCategoria,$categoria)
         {
             try {
-                $consulta = "UPDATE categoria SET Nombre = ? WHERE idCategoria = ?";
+                $consulta = "UPDATE categorias SET nombre = ? WHERE idCategoria = ?";
                 $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("si", $categoria, $idCategoria);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $stmt->bind_param("si", $categoria, $idCategoria);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -138,11 +130,8 @@
         public function borrarCategoria($idCategoria)
         {
             try {
-                $consulta = "DELETE FROM categoria WHERE idCategoria = ?";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idCategoria);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $consulta = "DELETE FROM categorias WHERE idCategoria = ?";
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("i", $idCategoria);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -153,14 +142,12 @@
         }
 
         //inserta una carta normal nueva asociada a una categoria
-        public function guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta)
+        public function guardarCartas($idCategoria,$nombreCarta, $mensajeCarta,$fotoCarta)
         {
             try {
-                $consulta = "INSERT INTO cartas (idCategoria, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
+                $consulta = "INSERT INTO cartas (idCategoria, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("isss", $idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $stmt->bind_param("isss", $idCategoria, $nombreCarta,$mensajeCarta, $fotoCarta);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -175,13 +162,12 @@
         {
             try {
                 $consulta = "SELECT * FROM cartas";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
+                $stmt =$this->conexion->prepare($consulta);$stmt->execute();
+                $resultado =$stmt->get_result();
 
                 $datos = [];
-                while ($fila = $resultado->fetch_assoc()) {
-                    $datos[] = $fila;
+                while ($fila =$resultado->fetch_assoc()) {
+                    $datos[] =$fila;
                 }
                 $stmt->close();
 
@@ -194,14 +180,12 @@
         }
 
         //inserta una carta opuesta vinculada a una carta normal
-        public function guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
+        public function guardarCartasOpuestas($idCarta,$nombreCarta, $mensajeCarta,$fotoCarta)
         {
             try {
-                $consulta = "INSERT INTO cartas_opuestas (idCarta, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
+                $consulta = "INSERT INTO cartasopuestas (idCarta, nombre, mensaje, foto) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("isss", $idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $stmt->bind_param("isss", $idCarta, $nombreCarta,$mensajeCarta, $fotoCarta);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -216,14 +200,12 @@
         {
             try {
                 $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idCategoria);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("i", $idCategoria);$stmt->execute();
+                $resultado =$stmt->get_result();
 
                 $datos = [];
-                while ($fila = $resultado->fetch_assoc()) {
-                    $datos[] = $fila;
+                while ($fila =$resultado->fetch_assoc()) {
+                    $datos[] =$fila;
                 }
                 $stmt->close();
 
@@ -242,11 +224,9 @@
                 $consulta = "SELECT * FROM cartas WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCarta);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
-                $stmt->close();
+                $stmt->execute();$resultado = $stmt->get_result();$stmt->close();
 
-                if ($resultado && $resultado->num_rows > 0) {
+                if ($resultado &&$resultado->num_rows > 0) {
                     return $resultado->fetch_assoc();
                 }
                 return false;
@@ -258,14 +238,12 @@
         }
 
         //actualiza el nombre, mensaje y foto de una carta normal
-        public function modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
+        public function modificarCarta($idCarta,$nombreCarta, $mensajeCarta,$fotoCarta)
         {
             try {
-                $consulta = "UPDATE cartas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCarta = ?";
+                $consulta = "UPDATE cartas SET nombre = ?, mensaje = ?, foto = ? WHERE idCarta = ?";
                 $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCarta);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta,$fotoCarta, $idCarta);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -280,10 +258,7 @@
         {
             try {
                 $consulta = "DELETE FROM cartas WHERE idCarta = ?";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idCarta);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("i", $idCarta);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -297,15 +272,13 @@
         public function listarCartasOpuestas($idCarta)
         {
             try {
-                $consulta = "SELECT * FROM cartas_opuestas WHERE idCarta = ?";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idCarta);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
+                $consulta = "SELECT * FROM cartasopuestas WHERE idCarta = ?";
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("i", $idCarta);$stmt->execute();
+                $resultado =$stmt->get_result();
 
                 $datos = [];
-                while ($fila = $resultado->fetch_assoc()) {
-                    $datos[] = $fila;
+                while ($fila =$resultado->fetch_assoc()) {
+                    $datos[] =$fila;
                 }
                 $stmt->close();
 
@@ -321,14 +294,12 @@
         public function obtenerCartaOpuesta($idCartaOpuesta)
         {
             try {
-                $consulta = "SELECT * FROM cartas_opuestas WHERE idCartaOpuesta = ?";
+                $consulta = "SELECT * FROM cartasopuestas WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
                 $stmt->bind_param("i", $idCartaOpuesta);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
-                $stmt->close();
+                $stmt->execute();$resultado = $stmt->get_result();$stmt->close();
 
-                if ($resultado && $resultado->num_rows > 0) {
+                if ($resultado &&$resultado->num_rows > 0) {
                     return $resultado->fetch_assoc();
                 }
                 return false;
@@ -340,14 +311,12 @@
         }
 
         //actualiza el nombre, mensaje y foto de una carta opuesta
-        public function modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)
+        public function modificarCartaOpuesta($idCartaOpuesta,$nombreCarta, $mensajeCarta,$fotoCarta)
         {
             try {
-                $consulta = "UPDATE cartas_opuestas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCartaOpuesta = ?";
+                $consulta = "UPDATE cartasopuestas SET nombre = ?, mensaje = ?, foto = ? WHERE idCartaOpuesta = ?";
                 $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCartaOpuesta);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta,$fotoCarta, $idCartaOpuesta);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -361,11 +330,8 @@
         public function borrarCartaOpuesta($idCartaOpuesta)
         {
             try {
-                $consulta = "DELETE FROM cartas_opuestas WHERE idCartaOpuesta = ?";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idCartaOpuesta);
-                $resultado = $stmt->execute();
-                $stmt->close();
+                $consulta = "DELETE FROM cartasopuestas WHERE idCartaOpuesta = ?";
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("i", $idCartaOpuesta);$resultado = $stmt->execute();$stmt->close();
 
                 return (bool) $resultado;
             } catch (mysqli_sql_exception $e) {
@@ -379,14 +345,13 @@
         public function listarDificultades()
         {
             try {
-                $consulta = "SELECT idDificultad, Nombre, Cuadricula, Tiempo FROM dificultad ORDER BY idDificultad ASC";
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
+                $consulta = "SELECT idDificultad, nombre, cuadricula, tiempo FROM dificultad ORDER BY idDificultad ASC";
+                $stmt =$this->conexion->prepare($consulta);$stmt->execute();
+                $resultado =$stmt->get_result();
 
                 $datos = [];
-                while ($fila = $resultado->fetch_assoc()) {
-                    $datos[] = $fila;
+                while ($fila =$resultado->fetch_assoc()) {
+                    $datos[] =$fila;
                 }
                 $stmt->close();
 
@@ -399,36 +364,32 @@
         }
 
         //devuelve en orden aleatorio las cartas de una categoria junto con sus cartas opuestas
-        public function cartasCategoria(int $idCategoria)
+        public function cartasCategoria($idCategoria)
         {
             try {
-                $consulta = "SELECT 
+                $consulta = "SELECT
                                 c.idCarta,
-                                c.idCategoria,
-                                c.Nombre,
-                                c.Mensaje,
-                                c.Foto,
-                                co.idCartaOpuesta,
-                                co.Nombre AS nombreCartaOpuesta,
-                                co.Mensaje AS mensajeCartaOpuesta,
-                                co.Foto AS fotoCartaOpuesta
-                            FROM cartas AS c
-                            INNER JOIN cartas_opuestas AS co ON c.idCarta = co.idCarta
-                            WHERE c.idCategoria = ?
-                            ORDER BY RAND()";
+                                c.nombre,
+                                c.mensaje,
+                                c.foto,
+                                co.nombre AS nombreCartaOpuesta,
+                                co.mensaje AS mensajeCartaOpuesta,
+                                co.foto AS fotoCartaOpuesta
+                             FROM cartas c
+                             INNER JOIN cartasopuestas co ON co.idCarta = c.idCarta
+                             WHERE c.idCategoria = ?
+                             ORDER BY RAND()";
 
-                $stmt = $this->conexion->prepare($consulta);
-                $stmt->bind_param("i", $idCategoria);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
+                $stmt =$this->conexion->prepare($consulta);$stmt->bind_param("i", $idCategoria);$stmt->execute();
+                $resultado =$stmt->get_result();
 
-                $arreglo = [];
-                while ($fila = $resultado->fetch_assoc()) {
-                    $arreglo[] = $fila;
+                $datos = [];
+                while ($fila =$resultado->fetch_assoc()) {
+                    $datos[] =$fila;
                 }
                 $stmt->close();
 
-                return $arreglo;
+                return $datos;
             } catch (mysqli_sql_exception $e) {
                 $this->errores($e);
             }
