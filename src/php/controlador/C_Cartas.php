@@ -369,9 +369,9 @@
                     $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                    $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -504,6 +504,9 @@
         //api que devuelve categorias y dificultades en json para el cuadro de inicio
         function apiConfiguracion()
         {
+            if (ob_get_length()) {
+                ob_clean();
+            }
             header('Content-Type: application/json; charset=utf-8');
             try {
                 $categorias = $this->modelo->listarCategorias();
@@ -524,6 +527,9 @@
         //api que devuelve las cartas y sus opuestas segun la categoria
         function apiCartasCategoria()
         {
+            if (ob_get_length()) {
+                ob_clean();
+            }
             header('Content-Type: application/json; charset=utf-8');
             try {
                 $categoria = isset($_POST['idCategoria']) ? (int) $_POST['idCategoria'] : 0;

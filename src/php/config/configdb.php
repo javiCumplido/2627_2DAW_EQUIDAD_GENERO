@@ -8,7 +8,7 @@ if (!class_exists('Conexion')) {
         private $servidor = "localhost";
         private $usuario = "root";
         private $password = "";
-        private $bbdd = "Memory_Equidad";
+        private $bbdd = "Prueba_Cartas";
         public $conexion;
 
         public function __construct()

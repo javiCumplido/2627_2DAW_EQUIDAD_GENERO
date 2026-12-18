@@ -3,7 +3,7 @@
         session_start();
     }
     $logueado = !empty($_SESSION['nickname']);
-    //impide entrar a un administrador en esta vista publica de jugadores
+    // impide entrar a un administrador en esta vista publica de jugadores
     if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
@@ -11,7 +11,6 @@
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -79,29 +78,69 @@
                 </p>
             </div>
 
-            <div class="sobre-grid-equipo">
-                <div class="tarjeta-miembro">
-                    <h3>Angelo</h3>
-                    <span>Perseverante · Empático · Emprendedor</span>
-                    <p>Siempre trae una idea nueva y no suelta el teclado hasta verla funcionando.</p>
+            <div class="sobre-lista-equipo">
+                <div class="fila-equipo">
+                    <article class="tarjeta-miembro">
+                        <div class="miembro-cabecera">
+                            <div class="miembro-avatar avatar-angelo">A</div>
+                            <div class="miembro-titulos">
+                                <h3>Angelo</h3>
+                                <div class="miembro-tags">
+                                    <span>Perseverante</span>
+                                    <span>Empático</span>
+                                    <span>Emprendedor</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Siempre trae una idea nueva y no suelta el teclado hasta verla funcionando.</p>
+                    </article>
+
+                    <article class="tarjeta-miembro">
+                        <div class="miembro-cabecera">
+                            <div class="miembro-avatar avatar-ivan">I</div>
+                            <div class="miembro-titulos">
+                                <h3>Iván</h3>
+                                <div class="miembro-tags">
+                                    <span>Disciplinado</span>
+                                    <span>Solitario</span>
+                                    <span>Empático</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Primero lanza el código y luego pregunta qué ha pasado, pero siempre ayuda al instante.</p>
+                    </article>
                 </div>
 
-                <div class="tarjeta-miembro">
-                    <h3>Iván</h3>
-                    <span>Impulsivo · Egocéntrico · Empático</span>
-                    <p>Primero lanza el código y luego pregunta qué ha pasado, pero siempre ayuda al instante.</p>
-                </div>
+                <div class="fila-equipo">
+                    <article class="tarjeta-miembro">
+                        <div class="miembro-cabecera">
+                            <div class="miembro-avatar avatar-javier">J</div>
+                            <div class="miembro-titulos">
+                                <h3>Javier</h3>
+                                <div class="miembro-tags">
+                                    <span>Soñador</span>
+                                    <span>Perfeccionista</span>
+                                    <span>A su bola</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p>No da una pantalla por buena hasta que el último detalle esté cuadrado al milímetro.</p>
+                    </article>
 
-                <div class="tarjeta-miembro">
-                    <h3>Javier</h3>
-                    <span>Soñador · Perfeccionista · A su bola</span>
-                    <p>No da una pantalla por buena hasta que el último detalle esté cuadrado al milímetro.</p>
-                </div>
-
-                <div class="tarjeta-miembro">
-                    <h3>Manuel</h3>
-                    <span>Tranquilo · Constante · Resolutivo</span>
-                    <p>El cable a tierra del grupo: va paso a paso poniendo orden y revisando cada entrega.</p>
+                    <article class="tarjeta-miembro">
+                        <div class="miembro-cabecera">
+                            <div class="miembro-avatar avatar-manuel">M</div>
+                            <div class="miembro-titulos">
+                                <h3>Manuel</h3>
+                                <div class="miembro-tags">
+                                    <span>Tranquilo</span>
+                                    <span>Constante</span>
+                                    <span>Resolutivo</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p>El cable a tierra del grupo: va paso a paso poniendo orden y revisando cada entrega.</p>
+                    </article>
                 </div>
             </div>
         </main>
