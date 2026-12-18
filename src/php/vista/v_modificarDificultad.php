@@ -32,12 +32,12 @@
 
                     <div class="campo-formulario">
                         <label for="mensaje">Cuadrícula:</label>
-                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo $datos['cuadricula']; ?>">
+                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo $datos['Cuadricula']; ?>">
                     </div>
 
                     <div class="campo-formulario">
                         <label for="foto">Tiempo:</label>
-                        <input type="text" name="tiempo" id="tiempo" value="<?php echo $datos['tiempo']; ?>">
+                        <input type="text" name="tiempo" id="tiempo" value="<?php echo $datos['Tiempo']; ?>">
                     </div>
 
                     <div class="botones-formulario">

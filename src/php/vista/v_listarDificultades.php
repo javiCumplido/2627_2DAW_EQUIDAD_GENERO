@@ -77,9 +77,9 @@
                             <?php foreach ($datos as $fila): ?>
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['idDificultad']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['nombre']); ?></td>
-                                    <td><?php echo htmlspecialchars($fila['cuadricula']); ?></td>
-                                    <td><?php echo htmlspecialchars($fila['tiempo']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Nombre']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Cuadricula']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Tiempo']); ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
                                             <a href="index.php?controlador=C_Dificultad&metodo=v_modificarDificultad&id=<?php echo (int)$fila['idDificultad']; ?>" class="accion-btn editar">Editar</a>

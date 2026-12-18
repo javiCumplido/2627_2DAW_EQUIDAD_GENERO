@@ -87,7 +87,7 @@ class M_Dificultad extends Conexion {
     //actualiza el tamaño de la cuadricula y el tiempo de una dificultad
     public function modificarDificultad($idDificultad, $cuadricula, $tiempo){
         try{
-            $consulta = "UPDATE dificultad SET cuadricula = ?, tiempo = ? WHERE idDificultad = ?";
+            $consulta = "UPDATE dificultad SET Cuadricula = ?, Tiempo = ? WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("iii", $cuadricula, $tiempo, $idDificultad);
             $resultado = $stmt->execute();
