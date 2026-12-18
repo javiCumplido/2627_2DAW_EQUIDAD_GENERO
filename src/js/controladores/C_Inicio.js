@@ -1,63 +1,64 @@
 class C_Inicio {
-    #btnSolitario;
-    #dialog;
-    #form;
-    #btnCancelar;
-    #selectDif;
-    #selectCat;
     #opcionesCargadas = false;
 
     constructor() {
-        //pilla los elementos del modal de inicio
-        this.#btnSolitario = document.getElementById("btnAbrirDialogSolitario");
-        this.#dialog = document.getElementById("dialogConfigurarPartida");
-        this.#form = document.getElementById("formConfigurarPartida");
-        this.#btnCancelar = document.getElementById("btnCancelarDialog");
-        this.#selectDif = document.getElementById("selectDificultadInicio");
-        this.#selectCat = document.getElementById("selectCategoriaInicio");
-
         this.#registrarEventos();
     }
 
     #registrarEventos() {
-        //al darle a jugar solo carga los datos y abre el dialog
-        this.#btnSolitario?.addEventListener("click", async (e) => {
-            e.preventDefault();
-            await this.#cargarOpcionesBD();
-            this.#dialog?.showModal();
-        });
+        document.addEventListener("click", async (e) => {
+            const btnSolitario = e.target.closest("#btnAbrirDialogSolitario");
+            if (btnSolitario) {
+                e.preventDefault();
+                await this.#cargarOpcionesBD();
+                const dialog = document.getElementById("dialogConfigurarPartida");
+                if (dialog?.isConnected) {
+                    dialog.showModal();
+                }
+                return;
+            }
 
-        this.#btnCancelar?.addEventListener("click", () => {
-            this.#dialog?.close();
-        });
+            const btnCancelar = e.target.closest("#btnCancelarDialog");
+            if (btnCancelar) {
+                document.getElementById("dialogConfigurarPartida")?.close();
+                return;
+            }
 
-        //cierra el modal si clicas fuera
-        this.#dialog?.addEventListener("click", (e) => {
-            if (e.target === this.#dialog) {
-                this.#dialog.close();
+            const dialog = document.getElementById("dialogConfigurarPartida");
+            if (dialog && e.target === dialog) {
+                dialog.close();
             }
         });
 
-        //arma la url con lo elegido y manda al juego
-        this.#form?.addEventListener("submit", (e) => {
+        document.addEventListener("submit", (e) => {
+            const form = e.target.closest("#formConfigurarPartida");
+            if (!form) return;
+
             e.preventDefault();
-            const opcionDif = this.#selectDif.selectedOptions[0];
+            const selectDif = document.getElementById("selectDificultadInicio");
+            const selectCat = document.getElementById("selectCategoriaInicio");
+            const opcionDif = selectDif?.selectedOptions[0];
+
             const params = new URLSearchParams({
                 controlador: "C_Juego",
                 metodo: "inicio",
-                dificultad: this.#selectDif.value,
+                dificultad: selectDif?.value || 2,
                 parejas: opcionDif?.dataset.parejas || 6,
                 tiempo: opcionDif?.dataset.tiempo || 120,
-                categoria: this.#selectCat.value,
+                categoria: selectCat?.value || 76,
             });
 
             window.location.href = `index.php?${params.toString()}`;
         });
     }
 
-    //trae las dificultades y categorias de la bd solo una vez
+    // trae las dificultades y categorias de la bd solo una vez
     async #cargarOpcionesBD() {
-        if (this.#opcionesCargadas) return;
+        const selectDif = document.getElementById("selectDificultadInicio");
+        const selectCat = document.getElementById("selectCategoriaInicio");
+        if (!selectDif || !selectCat) return;
+
+        if (this.#opcionesCargadas && selectDif.dataset.cargado === "1") return;
 
         try {
             const res = await fetch("index.php?controlador=C_Cartas&metodo=apiConfiguracion");
@@ -65,7 +66,7 @@ class C_Inicio {
             const config = await res.json();
 
             if (Array.isArray(config?.dificultades) && config.dificultades.length > 0) {
-                this.#selectDif.innerHTML = config.dificultades
+                selectDif.innerHTML = config.dificultades
                     .map((d) => {
                         const parejas = Math.floor(Number(d.cuadricula) / 2);
                         const selected = Number(d.idDificultad) === 2 ? "selected" : "";
@@ -75,14 +76,15 @@ class C_Inicio {
             }
 
             if (Array.isArray(config?.categorias) && config.categorias.length > 0) {
-                this.#selectCat.innerHTML = config.categorias
+                selectCat.innerHTML = config.categorias
                     .map((c) => `<option value="${c.idCategoria}">${c.nombre}</option>`)
                     .join("");
             }
 
+            selectDif.dataset.cargado = "1";
             this.#opcionesCargadas = true;
         } catch (_) {
-            //si falla deja las que vienen en el html
+            // si falla deja las que vienen en el html
         }
     }
 }

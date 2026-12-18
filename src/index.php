@@ -23,12 +23,12 @@
     //ejecuta el metodo y guarda los datos que devuelve
     $datos = $controlador->$metodo();
 
-    //carga la vista asignada por el controlador e inyecta el script de musica
+    //carga la vista asignada por el controlador
     if (isset($controlador->vista)) {
         require_once $controlador->vista;
-        // Solo carga el reproductor si NO es admin
-        if (($_SESSION['admin'] ?? false) !== true) {
-            echo '<script src="js/musica.js"></script>';
-        }
+
+        // Avisa al iframe padre (app.php) si el usuario actual es admin o no
+        $esAdmin = (($_SESSION['admin'] ?? false) === true) ? 'true' : 'false';
+        echo "<script>if (window.parent && window.parent !== window) { window.parent.postMessage({ tipo: 'ESTADO_ADMIN', esAdmin: $esAdmin }, '*'); }</script>";
     }
 ?>

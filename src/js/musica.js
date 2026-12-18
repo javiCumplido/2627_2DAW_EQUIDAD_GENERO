@@ -1,14 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-    //evita duplicar el boton si se navega sin recargar
     if (document.getElementById("control-musica-global")) return;
 
     const audio = new Audio("audio/cancion.mp3");
     audio.loop = true;
 
-    const volumenGuardado = sessionStorage.getItem("musicaVolumen");
+    const volumenGuardado = localStorage.getItem("musicaVolumen");
     audio.volume = volumenGuardado !== null ? parseFloat(volumenGuardado) : 0.5;
 
-    // Contenedor flotante
     const contenedor = document.createElement("div");
     contenedor.id = "control-musica-global";
 
@@ -31,16 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
     contenedor.appendChild(barraVolumen);
     document.body.appendChild(contenedor);
 
-    // Recuperar estado de reproducción
-    if (sessionStorage.getItem("musicaActiva") === "true") {
-        audio.play().then(() => {
-            btnMusica.value = audio.volume > 0 ? "🔊" : "🔇";
-        }).catch(() => {
-            btnMusica.value = "🔇";
-        });
-    }
-
-    // Play / Pause al hacer clic
     btnMusica.addEventListener("click", () => {
         if (audio.paused) {
             audio.play();
@@ -53,22 +41,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Cambiar volumen al deslizar
     barraVolumen.addEventListener("input", () => {
         audio.volume = parseFloat(barraVolumen.value);
-        sessionStorage.setItem("musicaVolumen", audio.volume);
+        localStorage.setItem("musicaVolumen", audio.volume);
         if (!audio.paused) {
             btnMusica.value = audio.volume > 0 ? "🔊" : "🔇";
         }
     });
 
-    // Guardamos la ruta actual sin el #hash para no recargar al usar anclas internas
-    let rutaActual = window.location.pathname + window.location.search;
-
-    //navega sin recargar pa q la musica no se corte (sirve para GET y POST)
-    const navegarSinCorte = async (url, opciones = {}, guardarHistorial = true) => {
+    //navega sin recargar pa q la musica no se corte
+    const navegarSinCorte = async (url, guardarHistorial = true) => {
         try {
-            const respuesta = await fetch(url, opciones);
+            const respuesta = await fetch(url);
             if (!respuesta.ok) {
                 window.location.href = url;
                 return;
@@ -111,9 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (guardarHistorial) {
                 window.history.pushState({}, "", urlFinal);
             }
-            const urlObj = new URL(urlFinal, window.location.origin);
-            rutaActual = urlObj.pathname + urlObj.search;
-
             window.scrollTo(0, 0);
         } catch (error) {
             window.location.href = url;
@@ -129,34 +110,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (enlace.getAttribute("href")?.startsWith("#")) return;
 
         e.preventDefault();
-        navegarSinCorte(enlace.href, {}, true);
+        navegarSinCorte(enlace.href, true);
     });
 
-    //intercepta el envio de formularios (login, registro, perfil, etc.)
-    document.addEventListener("submit", (e) => {
-        const form = e.target;
-        if (!(form instanceof HTMLFormElement)) return;
-        if (form.target === "_blank") return;
-
-        e.preventDefault();
-        const url = form.action || window.location.href;
-        const metodo = (form.method || "GET").toUpperCase();
-        const datosForm = new FormData(form);
-
-        if (metodo === "POST") {
-            navegarSinCorte(url, { method: "POST", body: datosForm }, true);
-        } else {
-            const params = new URLSearchParams(datosForm).toString();
-            const urlConParams = url.includes("?") ? `${url}&${params}` : `${url}?${params}`;
-            navegarSinCorte(urlConParams, {}, true);
-        }
-    });
-
-    //pa q funcionen las flechas atras y adelante SIN recargar al pulsar #anclas
+    //pa q funcionen las flechas atras y adelante
     window.addEventListener("popstate", () => {
-        const nuevaRuta = window.location.pathname + window.location.search;
-        if (nuevaRuta === rutaActual) return;
-        rutaActual = nuevaRuta;
-        navegarSinCorte(window.location.href, {}, false);
+        navegarSinCorte(window.location.href, false);
     });
 });
