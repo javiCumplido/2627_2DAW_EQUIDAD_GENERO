@@ -154,21 +154,58 @@
         //recoge los datos del formulario y guarda una carta normal nueva
         function guardarCartas()
         {
-            if (isset($_POST['categoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['foto'])) {
+            if (isset($_POST['categoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
                 $idCategoria = trim($_POST['categoria']);
                 $nombreCarta = trim($_POST['nombre']);
                 $mensajeCarta = trim($_POST['mensaje']);
-                $fotoCarta = trim($_POST['foto']);
+                $foto = $_FILES['foto'];
 
-                if ($idCategoria != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    $resultado = $this->modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
+                $tamañoMax = 2 * 1024 * 1024;
 
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Carta añadida correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                if ($idCategoria != "" && $nombreCarta != "" && $mensajeCarta != "") {
+                    if ($foto['size'] < $tamañoMax) {
+                        $finfo = new finfo(FILEINFO_MIME_TYPE);
+                        $mimeType = $finfo->file($foto['tmp_name']);
+                        $permitidos = [
+                            'image/jpeg' => 'jpg',
+                            'image/png'  => 'png',
+                            'image/webp' => 'webp'
+                        ];
+
+                        if (array_key_exists($mimeType, $permitidos)) {
+                            $directorioDestino = 'img/uploads/cartas/';
+                            if (!is_dir($directorioDestino)) {
+                                mkdir($directorioDestino, 0755, true);
+                            }
+
+                            $extension = $permitidos[$mimeType];
+                            $nombreUnico = uniqid('carta_', true) . '.' . $extension;
+                            $rutaFinal = $directorioDestino . $nombreUnico;
+
+                            if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
+                                $resultado = $this->modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $rutaFinal);
+
+                                if ($resultado) {
+                                    $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                                    $_SESSION["mensaje"] = "Carta añadida correctamente";
+                                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                                } else {
+                                    $_SESSION["error"] = "Ha habido un error al añadir la carta";
+                                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                                }
+                            } else {
+                                $_SESSION["error"] = "Error al guardar la foto";
+                                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                                $this->vista = __DIR__ . "/../vista/v_error.php";
+                            }
+                        } else {
+                            $_SESSION["error"] = "Error al guardar la foto";
+                            $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                            $this->vista = __DIR__ . "/../vista/v_error.php";
+                        }
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al añadir la carta";
+                        $_SESSION["error"] = "Error al guardar la foto";
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v_error.php";
                     }
@@ -178,9 +215,9 @@
                     $this->vista = __DIR__ . "/../vista/v_error.php";
                 }
             } else {
-                    $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
@@ -197,21 +234,58 @@
         //guarda una carta opuesta asociada a una carta normal
         function guardarCartasOpuestas()
         {
-            if (isset($_POST['carta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['foto'])) {
+            if (isset($_POST['carta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
                 $idCarta = trim($_POST['carta']);
                 $nombreCarta = trim($_POST['nombre']);
                 $mensajeCarta = trim($_POST['mensaje']);
-                $fotoCarta = trim($_POST['foto']);
+                $foto = $_FILES['foto'];
 
-                if ($idCarta != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    $resultado = $this->modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
+                $tamañoMax = 2 * 1024 * 1024;
 
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Carta opuesta añadida correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                if ($idCarta != "" && $nombreCarta != "" && $mensajeCarta != "") {
+                    if ($foto['size'] < $tamañoMax) {
+                        $finfo = new finfo(FILEINFO_MIME_TYPE);
+                        $mimeType = $finfo->file($foto['tmp_name']);
+                        $permitidos = [
+                            'image/jpeg' => 'jpg',
+                            'image/png'  => 'png',
+                            'image/webp' => 'webp'
+                        ];
+
+                        if (array_key_exists($mimeType, $permitidos)) {
+                            $directorioDestino = 'img/uploads/cartasOpuestas/';
+                            if (!is_dir($directorioDestino)) {
+                                mkdir($directorioDestino, 0755, true);
+                            }
+
+                            $extension = $permitidos[$mimeType];
+                            $nombreUnico = uniqid('carta_', true) . '.' . $extension;
+                            $rutaFinal = $directorioDestino . $nombreUnico;
+
+                            if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
+                                $resultado = $this->modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $rutaFinal);
+
+                                if ($resultado) {
+                                    $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                                    $_SESSION["mensaje"] = "Carta añadida correctamente";
+                                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
+                                } else {
+                                    $_SESSION["error"] = "Ha habido un error al añadir la carta";
+                                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                                }
+                            } else {
+                                $_SESSION["error"] = "Error al guardar la foto";
+                                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                                $this->vista = __DIR__ . "/../vista/v_error.php";
+                            }
+                        } else {
+                            $_SESSION["error"] = "Error al guardar la foto";
+                            $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                            $this->vista = __DIR__ . "/../vista/v_error.php";
+                        }
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al crear la carta opuesta";
+                        $_SESSION["error"] = "Error al guardar la foto";
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v_error.php";
                     }

@@ -43,8 +43,9 @@
                     </div>
 
                     <div class="campo-formulario">
-                        <label for="foto">Foto (URL):</label>
-                        <input type="text" name="foto" id="foto" value="<?php echo $datos['Foto']; ?>">
+                        <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
+                        <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
+                        <small>Máximo 2 MB.</small>
                     </div>
 
                     <div class="botones-formulario">

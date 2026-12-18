@@ -26,7 +26,7 @@
                 <p class="subtitulo-formulario">Introduce los datos de la carta opuesta</p>
 
                 <!-- formulario para añadir la carta opuesta vinculada a una normal -->
-                <form action="index.php?controlador=C_Cartas&metodo=guardarCartasOpuestas" method="POST">
+                <form action="index.php?controlador=C_Cartas&metodo=guardarCartasOpuestas" method="POST" enctype="multipart/form-data">
 
                     <div class="campo-formulario">
                         <label for="carta">Carta:</label>
@@ -51,8 +51,9 @@
                     </div>
 
                     <div class="campo-formulario">
-                        <label for="foto">Foto (URL):</label>
-                        <input type="text" name="foto" id="foto">
+                        <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
+                        <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
+                        <small>Máximo 2 MB.</small>
                     </div>
 
                     <div class="botones-formulario">
