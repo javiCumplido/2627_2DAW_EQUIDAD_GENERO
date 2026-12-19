@@ -168,9 +168,10 @@ export default class C_Juego {
                 : `img/${carta.foto}`;
 
             const media = esImagen
-                ? `<img src="${rutaFoto}" alt="${carta.nombre}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;">`
+                ? `<img src="${rutaFoto}" alt="${carta.nombre}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">`
                 : `<span class="emoji-carta" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: ${filas >= 4 ? "3.5rem" : "4.5rem"};">${carta.foto}</span>`;
-            btn.innerHTML = `
+            
+                btn.innerHTML = `
                 <span class="interior">
                     <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
                     <span class="cara frente" style="padding: 0; overflow: hidden;">

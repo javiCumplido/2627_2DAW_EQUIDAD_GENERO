@@ -8,6 +8,7 @@ class C_PartidasPersonalizadas extends Conexion
 
     public function __construct()
     {
+        
     }
 
     public function mostrarListarPartidasPersonalizadas()
