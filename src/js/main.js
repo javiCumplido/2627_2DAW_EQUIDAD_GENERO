@@ -1,5 +1,5 @@
-import C_Juego from "./controladores/C_Juego.js";
-import "./controladores/C_Inicio.js";
+import C_Juego from "./controladores/C_Juego.js?v=2";
+import "./controladores/C_Inicio.js?v=2";
 
 function iniciarAplicacion() {
     // Si estamos en la vista del tablero de juego, arrancamos C_Juego

@@ -110,16 +110,16 @@ export default class C_Juego {
                 mazo.push({
                     idPareja: f.idCarta,
                     tipo: "normal",
-                    nombre: f.nombre,
-                    mensaje: f.mensaje,
-                    foto: f.foto,
+                    nombre: f.Nombre ?? f.nombre ?? "",
+                    mensaje: f.Mensaje ?? f.mensaje ?? "",
+                    foto: f.Foto ?? f.foto ?? "",
                 });
                 mazo.push({
                     idPareja: f.idCarta,
                     tipo: "opuesta",
-                    nombre: f.nombreCartaOpuesta,
-                    mensaje: f.mensajeCartaOpuesta,
-                    foto: f.fotoCartaOpuesta,
+                    nombre: f.nombreCartaOpuesta ?? f.NombreCartaOpuesta ?? "",
+                    mensaje: f.mensajeCartaOpuesta ?? f.MensajeCartaOpuesta ?? "",
+                    foto: f.fotoCartaOpuesta ?? f.FotoCartaOpuesta ?? "",
                 });
             });
             mazo.sort(() => Math.random() - 0.5);
@@ -162,19 +162,20 @@ export default class C_Juego {
             btn.style.width = "100%";
             btn.style.height = "100%";
 
-            //comprueva si es una imagen o un emoji
             const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(carta.foto ?? "");
-            const media = esImagen
-                ? `<img src="img/${carta.foto}" alt="${carta.nombre}" style="max-height: ${filas >= 4 ? "40px" : "56px"};">`
-                : `<span class="emoji-carta" style="font-size: ${filas >= 4 ? "1.6rem" : "2rem"};">${carta.foto}</span>`;
+            const rutaFoto = (carta.foto ?? "").startsWith("img/")
+                ? carta.foto
+                : `img/${carta.foto}`;
 
+            const media = esImagen
+                ? `<img src="${rutaFoto}" alt="${carta.nombre}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;">`
+                : `<span class="emoji-carta" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: ${filas >= 4 ? "3.5rem" : "4.5rem"};">${carta.foto}</span>`;
             btn.innerHTML = `
                 <span class="interior">
                     <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
-                    <span class="cara frente" style="padding: 6px 8px; gap: 3px;">
+                    <span class="cara frente" style="padding: 0; overflow: hidden;">
                         ${media}
-                        <h3 style="font-size: ${filas >= 4 ? "0.8rem" : "0.9rem"}; margin: 0;">${carta.nombre}</h3>
-                        <p style="font-size: ${filas >= 4 ? "0.68rem" : "0.78rem"}; margin: 0; line-height: 1.15;">${carta.mensaje}</p>
+                        <p style="position: absolute; bottom: 0; left: 0; right: 0; margin: 0; padding: 8px 6px; font-size: ${filas >= 4 ? "0.75rem" : "0.85rem"}; line-height: 1.2; color: #fff; background: rgba(0, 0, 0, 0.65); text-align: center; z-index: 1;">${carta.mensaje}</p>
                     </span>
                 </span>
             `;

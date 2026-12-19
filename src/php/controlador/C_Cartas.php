@@ -602,10 +602,17 @@
                 $categorias = $this->modelo->listarCategorias();
                 $dificultades = $this->modelo->listarDificultades();
 
+                if ($categorias === false) {
+                    $categorias = [];
+                }
+                if ($dificultades === false) {
+                    $dificultades = [];
+                }
+
                 echo json_encode([
                     'categorias'   => $categorias,
                     'dificultades' => $dificultades
-                ]);
+                ], JSON_UNESCAPED_UNICODE);
                 exit;
             } catch (Throwable $e) {
                 http_response_code(500);
