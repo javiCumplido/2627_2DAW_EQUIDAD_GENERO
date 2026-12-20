@@ -1,3 +1,17 @@
+// convierte texto que viene del servidor en texto seguro para meterlo en HTML
+function escapar(texto) {
+    const d = document.createElement("div");
+    d.textContent = String(texto ?? "");
+    return d.innerHTML;
+}
+
+const SEGUNDOS_MEMORIA = 3;
+const MS_POR_SEGUNDO = 1000;
+const PUNTOS_POR_PAREJA = 100;
+const PUNTOS_POR_SEGUNDO_RESTANTE = 5;
+const RETARDO_POPUP_MS = 400;
+const SEGUNDOS_CONGELADO = 10;
+
 export default class C_Juego {
     #dom = {};
     #mazo = [];
@@ -48,8 +62,8 @@ export default class C_Juego {
         this.#enlazarBotonesEspeciales();
 
         const params = new URLSearchParams(window.location.search);
-        this.#idCategoria = params.get("categoria") || params.get("idCategoria") || 1;
-        this.#idDificultad = params.get("dificultad") || params.get("idDificultad") || 2;
+        this.#idCategoria = params.get("categoria") || params.get("idCategoria") || "";
+        this.#idDificultad = params.get("dificultad") || params.get("idDificultad") || "";
         const parejas = params.get("parejas") || "";
         const tiempo = params.get("tiempo") || "";
         const idSala = params.get("idSala") || "";
@@ -63,7 +77,11 @@ export default class C_Juego {
                 throw new Error(data?.error || "No se pudieron cargar las cartas.");
             }
 
-            this.#tiempoRestante = Number(data.tiempo) || 120;
+            const tiempo = Number(data.tiempo);
+            if (!Number.isFinite(tiempo) || tiempo <= 0) {
+                throw new Error("La dificultad de la partida no tiene un tiempo valido.");
+            }
+            this.#tiempoRestante = tiempo;
             this.#totalParejas = Math.floor(data.cartas.length / 2);
             if (this.#dom.infoDificultad && data.dificultadNombre) {
                 this.#dom.infoDificultad.textContent = data.dificultadNombre;
@@ -73,7 +91,7 @@ export default class C_Juego {
             this.#pintarTablero(this.#mazo);
             this.#actualizarHUD();
 
-            // Mostrar todas las cartas boca arriba durante 2 segundos antes de empezar
+            // mostrar todas las cartas boca arriba un momento antes de empezar
             this.#bloqueado = true;
             const todas = this.#dom.tablero.querySelectorAll(".carta");
             todas.forEach((btn) => btn.classList.add("volteada"));
@@ -83,11 +101,11 @@ export default class C_Juego {
                 todas.forEach((btn) => btn.classList.remove("volteada"));
                 this.#bloqueado = false;
                 this.#iniciarCronometro();
-            }, 3000);
+            }, SEGUNDOS_MEMORIA * MS_POR_SEGUNDO);
         } catch (err) {
             console.error(err);
             if (this.#dom.tablero) {
-                this.#dom.tablero.innerHTML = `<li style="color:#fff; text-align:center; padding:2rem; width:100%;">Error al cargar la partida: ${err.message}</li>`;
+                this.#dom.tablero.innerHTML = `<li style="color:#fff; text-align:center; padding:2rem; width:100%;">${escapar("Error al cargar la partida: " + err.message)}</li>`;
             }
         }
     }
@@ -142,7 +160,7 @@ export default class C_Juego {
             const tipoClase = carta.tipo === "opuesta" ? "opuesta" : "normal";
             btn.className = `carta ${tipoClase}`;
             btn.dataset.index = String(index);
-            btn.dataset.pareja = String(carta.id_carta);
+            btn.dataset.pareja = String(Number(carta.id_carta));
 
             const rutaFoto = this.#normalizarRutaImagen(carta.foto ?? "");
             const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(rutaFoto);
@@ -150,8 +168,8 @@ export default class C_Juego {
             const mensaje = carta.mensaje ?? nombre;
 
             const media = esImagen
-                ? `<img src="${rutaFoto}" alt="${nombre}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit;">`
-                : `<span class="emoji-carta">${rutaFoto}</span>`;
+                ? `<img src="${escapar(rutaFoto)}" alt="${escapar(nombre)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit;">`
+                : `<span class="emoji-carta">${escapar(rutaFoto)}</span>`;
 
             btn.innerHTML = `
                 <span class="interior">
@@ -160,7 +178,7 @@ export default class C_Juego {
                     </span>
                     <span class="cara frente">
                         ${media}
-                        <span class="carta-mensaje">${mensaje}</span>
+                        <span class="carta-mensaje">${escapar(mensaje)}</span>
                     </span>
                 </span>
             `;
@@ -207,7 +225,7 @@ export default class C_Juego {
             c2.classList.add("emparejada", "acertada");
             this.#cartasVolteadas = [];
             this.#parejasEncontradas++;
-            this.#puntuacion += 100;
+            this.#puntuacion += PUNTOS_POR_PAREJA;
 
             if (this.#parejasEncontradas === this.#totalParejas) {
                 this.#finalizarPartida(true);
@@ -249,7 +267,7 @@ export default class C_Juego {
                 const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
                 if (estado) estado.textContent = "Usada";
             }
-        }, 10000);
+        }, SEGUNDOS_CONGELADO * MS_POR_SEGUNDO);
     }
 
     #activarModoQuemar() {
@@ -313,7 +331,7 @@ export default class C_Juego {
                 this.#actualizarHUD();
                 this.#finalizarPartida(false);
             }
-        }, 1000);
+        }, MS_POR_SEGUNDO);
     }
 
     #actualizarHUD() {
@@ -340,7 +358,7 @@ export default class C_Juego {
         clearTimeout(this.#timerCongelar);
 
         if (victoria) {
-            this.#puntuacion += this.#tiempoRestante * 5;
+            this.#puntuacion += this.#tiempoRestante * PUNTOS_POR_SEGUNDO_RESTANTE;
             this.#actualizarHUD();
         }
 
@@ -350,6 +368,9 @@ export default class C_Juego {
                 formData.append("puntos", String(this.#puntuacion));
                 formData.append("tiempoRestante", String(Math.max(0, Math.round(this.#tiempoRestante))));
                 formData.append("fallos", String(this.#fallos));
+                formData.append("parejas", String(this.#parejasEncontradas));
+                formData.append("victoria", victoria ? "1" : "0");
+                formData.append("dificultad", String(this.#idDificultad));
 
                 await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
                     method: "POST",
@@ -362,7 +383,7 @@ export default class C_Juego {
 
         setTimeout(() => {
             this.#mostrarPopup(victoria);
-        }, 400);
+        }, RETARDO_POPUP_MS);
     }
 
     #mostrarPopup(victoria) {
