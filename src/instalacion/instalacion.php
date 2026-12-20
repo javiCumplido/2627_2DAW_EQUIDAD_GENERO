@@ -87,7 +87,7 @@ try {
         CREATE TABLE IF NOT EXISTS PartidaPersonalizada (
           `id` mediumint(9) NOT NULL AUTO_INCREMENT,
           `nombre` varchar(150) NOT NULL,
-          `descripcion` varchar(255) NOT NULL DEFAULT 'sin descripcion',
+          `descripcion` varchar(255) NULL DEFAULT NULL,
           `fecha_creacion` datetime NOT NULL,
           `id_admin` smallint(5) unsigned NOT NULL,
           `id_categoria` smallint(5) unsigned NOT NULL,
@@ -116,7 +116,7 @@ try {
           `id` int(11) NOT NULL AUTO_INCREMENT,
           `codigo` varchar(100) NOT NULL,
           `nombre` varchar(120) NOT NULL,
-          `descripcion` varchar(255) NOT NULL DEFAULT 'sin descripcion',
+          `descripcion` varchar(255) NULL DEFAULT NULL,
           `fecha_creacion` datetime NOT NULL,
           `id_partida_personalizada` mediumint(9) NOT NULL,
           PRIMARY KEY (`id`),

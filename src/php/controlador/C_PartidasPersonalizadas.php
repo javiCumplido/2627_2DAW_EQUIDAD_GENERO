@@ -155,7 +155,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             'idPartida' => $idPartida,
             'idAdminNuevo' => $idAdminNuevo,
             'nombre' => $nombre,
-            'descripcion' => $descripcion !== '' ? $descripcion : 'sin descripcion',
+            'descripcion' => $descripcion,
             'idCategoria' => $idCategoria,
             'idDificultad' => $idDificultad,
             'parejas' => $parejas,
@@ -212,7 +212,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             return;
         }
 
-        $descripcion = $descripcion !== '' ? $descripcion : 'sin descripcion';
+        $descripcion = $descripcion !== '' ? $descripcion : null;
         $listado = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
 
         if ($idPartida > 0) {

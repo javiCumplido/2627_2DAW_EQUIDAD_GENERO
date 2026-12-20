@@ -44,7 +44,7 @@ require __DIR__ . '/cabecera-admin.php';
                                 <td class="col-id"><?php echo (int) $partida['id_partida_personalizada']; ?></td>
                                 <td>
                                     <?php echo htmlspecialchars($partida['nombre']); ?>
-                                    <div class="descripcion-tabla"><?php echo htmlspecialchars($partida['descripcion']); ?></div>
+                                    <div class="descripcion-tabla"><?php echo htmlspecialchars($partida['descripcion'] ?? ''); ?></div>
                                 </td>
                                 <?php if ($datos['esSuperAdmin']) : ?><td><?php echo htmlspecialchars($partida['nombreAdmin'] ?? '-'); ?></td><?php endif; ?>
                                 <td><?php echo htmlspecialchars($partida['categoria'] ?? '-'); ?></td>

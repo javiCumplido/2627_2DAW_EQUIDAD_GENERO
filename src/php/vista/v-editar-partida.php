@@ -42,7 +42,7 @@ $idPartida = (int) $partida['id_partida_personalizada'];
                 <div class="campo-formulario">
                     <label for="descripcion">Descripción (opcional):</label>
                     <input type="text" name="descripcion" id="descripcion" maxlength="255"
-                           value="<?php echo htmlspecialchars($partida['descripcion'] === 'sin descripcion' ? '' : $partida['descripcion']); ?>">
+                           value="<?php echo htmlspecialchars($partida['descripcion'] ?? ''); ?>">
                 </div>
 
                 <div class="campo-formulario">
