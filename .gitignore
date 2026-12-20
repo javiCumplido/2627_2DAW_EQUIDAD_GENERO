@@ -1,6 +1,0 @@
-# Archivos ocultos que no queremos
-
-.env
-.env*
-.DS_Store
-*.zip
