@@ -11,7 +11,9 @@
         exit;
     }
 
-    $top3 = array_slice($datos, 0, 3);
+    $ranking = $datos['ranking'];
+    $resumen = $datos['resumen'];
+    $top3 = array_slice($ranking, 0, 3);
 
 ?>
 <!DOCTYPE html>
@@ -81,6 +83,28 @@
                 </div>
             </div>
 
+            <?php if ($resumen) : ?>
+            <!-- resumen del jugador conectado -->
+            <section class="estadisticas-resumen">
+                <div class="tarjeta-resumen">
+                    <span class="resumen-numero"><?php echo $resumen['puesto'] > 0 ? $resumen['puesto'] . 'º' : '-'; ?></span>
+                    <span class="resumen-texto">Tu puesto (de <?php echo (int) $resumen['totalJugadores']; ?>)</span>
+                </div>
+                <div class="tarjeta-resumen">
+                    <span class="resumen-numero"><?php echo (int) $resumen['puntos']; ?> pts</span>
+                    <span class="resumen-texto">Tus puntos</span>
+                </div>
+                <div class="tarjeta-resumen">
+                    <span class="resumen-numero"><?php echo (int) $resumen['salas']; ?></span>
+                    <span class="resumen-texto">Salas jugadas</span>
+                </div>
+                <div class="tarjeta-resumen">
+                    <span class="resumen-numero"><?php echo (int) $resumen['victorias']; ?></span>
+                    <span class="resumen-texto">Victorias</span>
+                </div>
+            </section>
+            <?php endif; ?>
+
             <!-- podio 2º, 1º y 3º en orden visual -->
             <section class="podio-simple">
                 <?php
@@ -123,10 +147,11 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($datos as $i =>$dato):
+                        <?php foreach ($ranking as $i =>$dato):
                             $pos =$i + 1;
                         ?>
-                            <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?>">
+                            <?php $soyYo = $resumen && (int) $dato['id_jugador'] === (int) $_SESSION['id']; ?>
+                            <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?><?php echo $soyYo ? ' fila-propia' : ''; ?>">
                                 <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
                                 <td>
                                     <span class="avatar-mini">

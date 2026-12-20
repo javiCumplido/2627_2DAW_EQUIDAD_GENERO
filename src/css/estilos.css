@@ -2552,3 +2552,13 @@ section.cabecera-seccion {
 .texto-mayusculas {
   text-transform: uppercase;
 }
+
+/* Separacion entre la tabla del ranking de una sala y el bloque siguiente */
+.tarjeta-ranking-tabla {
+  margin-bottom: 48px;
+}
+
+.tarjetas-resumen + .cabecera-seccion,
+.estadisticas-resumen + .cabecera-seccion {
+  margin-top: 24px;
+}

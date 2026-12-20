@@ -32,8 +32,10 @@
         public function mostrarEstadisticasGrupos()
         {
                 $idJugador = $this->idJugadorSesion();
-            //el ranking por sala y el mejor de cada sala son de todos: se listan todas las salas
-            $salas = $this->modelo->listarSalasPorAdmin(0, 0, true) ?: [];
+            //con sesion se muestran las salas del jugador; los invitados ven todas
+            $salas = $idJugador > 0
+                ? ($this->modelo->listarSalasDeJugador($idJugador) ?: [])
+                : ($this->modelo->listarSalasPorAdmin(0, 0, true) ?: []);
             $resultados = $this->modelo->listarResultadosPorSala($idJugador) ?: [];
 
             //la sala a ranking: la pedida por get si esta entre las del jugador, o la mas reciente

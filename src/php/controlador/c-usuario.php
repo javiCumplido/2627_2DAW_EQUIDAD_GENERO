@@ -1,6 +1,7 @@
 <?php
 
     require_once __DIR__ . "/../modelo/m-usuario.php";
+    require_once __DIR__ . "/../modelo/m-sala.php";
 
 class C_Usuario
 {
@@ -97,9 +98,47 @@ class C_Usuario
     {
         $this->vista = __DIR__ . "/../vista/v-estadisticas.php";
 
-        $datos = $this->modelo->obtenerRanking();
+        return [
+            'ranking' => $this->modelo->obtenerRanking() ?: [],
+            //sin sesion de jugador no hay resumen: se muestra el ranking general
+            'resumen' => $this->obtenerResumenJugador(),
+        ];
+    }
 
-        return $datos;
+    /**
+     * Devuelve el resumen del jugador conectado (puesto, puntos, salas jugadas y victorias) o null si es invitado.
+     * @return array|null
+     */
+    private function obtenerResumenJugador()
+    {
+        $esJugador = ($_SESSION['admin'] ?? false) !== true && !empty($_SESSION['id']);
+        if (!$esJugador) {
+            return null;
+        }
+
+        $idJugador = (int) $_SESSION['id'];
+        $ranking = $this->modelo->obtenerRanking() ?: [];
+        $puesto = 0;
+        $puntos = 0;
+        foreach ($ranking as $posicion => $fila) {
+            if ((int) $fila['id_jugador'] === $idJugador) {
+                $puesto = $posicion + 1;
+                $puntos = (int) $fila['puntuacion_total'];
+                break;
+            }
+        }
+
+        $modeloSala = new M_Sala();
+        $resultados = $modeloSala->listarResultadosPorSala($idJugador) ?: [];
+        $victorias = count(array_filter($resultados, fn ($r) => $r['estado'] === 'TERMINADA' && (int) $r['puesto'] === 1));
+
+        return [
+            'puesto' => $puesto,
+            'totalJugadores' => count($ranking),
+            'puntos' => $puntos,
+            'salas' => count($resultados),
+            'victorias' => $victorias,
+        ];
     }
     /**
      * carga la pagina de inicio principal.
