@@ -42,7 +42,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
 
-    //devuelve en un array el resultado de una consulta preparada con enteros como parametros
     private function consultar($consulta, $tipos, $parametros)
     {
         $stmt = $this->conexion->prepare($consulta);
@@ -59,32 +58,30 @@ class M_PartidasPersonalizadas extends Conexion
         return $datos;
     }
 
-    // Devuelve todas las dificultades ordenadas por id.
     public function listarDificultades()
     {
         try {
-            return $this->consultar("SELECT Dificultad.*, Dificultad.id AS id_dificultad FROM Dificultad ORDER BY id ASC", "", []);
+            return $this->consultar("SELECT idDificultad AS id_dificultad, Nombre AS nombre, Cuadricula AS cuadricula, Tiempo AS tiempo FROM dificultad ORDER BY idDificultad ASC", "", []);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
 
-    // Devuelve todas las categorias ordenadas por id.
     public function listarCategorias()
     {
         try {
-            return $this->consultar("SELECT Categoria.*, Categoria.id AS id_categoria FROM Categoria ORDER BY id ASC", "", []);
+            return $this->consultar("SELECT idCategoria AS id_categoria, Nombre AS nombre FROM categoria ORDER BY idCategoria ASC", "", []);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // devuelve Cuadricula y Tiempo de una dificultad.
+
     public function obtenerDificultad($idDificultad)
     {
         try {
-            $filas = $this->consultar("SELECT Dificultad.*, Dificultad.id AS id_dificultad FROM Dificultad WHERE id = ?", "i", [$idDificultad]);
+            $filas = $this->consultar("SELECT idDificultad AS id_dificultad, Nombre AS nombre, Cuadricula AS cuadricula, Tiempo AS tiempo FROM dificultad WHERE idDificultad = ?", "i", [$idDificultad]);
             return $filas[0] ?? false;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
@@ -92,24 +89,20 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
 
-    // Devuelve las cartas de una categoria ordenadas por id.
     public function listarCartasPorCategoria($idCategoria)
     {
         try {
-            return $this->consultar("SELECT Carta.*, Carta.id AS id_carta FROM Carta WHERE id_categoria = ? ORDER BY id ASC", "i", [$idCategoria]);
+            return $this->consultar("SELECT idCarta AS id_carta, Nombre AS nombre, Mensaje AS mensaje, Foto AS foto, idCategoria FROM cartas WHERE idCategoria = ? ORDER BY idCarta ASC", "i", [$idCategoria]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
 
-    //partidas creadas por un admin con el nombre de su categoria y dificultad y cuantas cartas y salas tienen
-    // partidas de un admin con sus contadores; el superadmin ve las de todos los admin con el nickname de su dueño.
-    // ids de las cartas que lleva hoy una partida, para dejarlas marcadas al editarla.
     public function listarIdCartasDePartida($idPartida)
     {
         try {
-            return $this->consultar("SELECT id_carta FROM CartaPartida WHERE id_partida_personalizada = ?", "i", [$idPartida]);
+            return $this->consultar("SELECT idCarta AS id_carta FROM cartas_partida WHERE idPartidaPersonalizada = ?", "i", [$idPartida]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
@@ -119,33 +112,35 @@ class M_PartidasPersonalizadas extends Conexion
     public function listarPartidasPorAdmin($idAdmin, $esSuperAdmin = false)
     {
         try {
-            $consulta = "SELECT pp.*, pp.id AS id_partida_personalizada, c.nombre AS categoria, d.nombre AS dificultad, d.cuadricula,
-                                u.nickname AS nombreAdmin,
-                                (SELECT COUNT(*) FROM CartaPartida cp WHERE cp.id_partida_personalizada = pp.id) AS totalCartas,
-                                (SELECT COUNT(*) FROM Sala s WHERE s.id_partida_personalizada = pp.id) AS totalSalas
-                         FROM PartidaPersonalizada pp
-                         LEFT JOIN Categoria c ON pp.id_categoria = c.id
-                         LEFT JOIN Dificultad d ON pp.id_dificultad = d.id
-                         LEFT JOIN Usuario u ON u.id = pp.id_admin"
-                         . ($esSuperAdmin ? "" : " WHERE pp.id_admin = ?") . "
-                         ORDER BY pp.id_admin, pp.fecha_creacion DESC, pp.id DESC";
+            $consulta = "SELECT pp.*, pp.idPartidaPersonalizada AS id_partida_personalizada, pp.fechaCreacion AS fecha_creacion,
+                                c.Nombre AS categoria, d.Nombre AS dificultad, d.Cuadricula AS cuadricula,
+                                u.Nickname AS nombreAdmin,
+                                (SELECT COUNT(*) FROM cartas_partida cp WHERE cp.idPartidaPersonalizada = pp.idPartidaPersonalizada) AS totalCartas,
+                                (SELECT COUNT(*) FROM salas s WHERE s.idPartidaPersonalizada = pp.idPartidaPersonalizada) AS totalSalas
+                         FROM partida_personalizada pp
+                         LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
+                         LEFT JOIN usuario u ON u.idUsuario = pp.idAdmin"
+                         . ($esSuperAdmin ? "" : " WHERE pp.idAdmin = ?") . "
+                         ORDER BY pp.idAdmin, pp.fechaCreacion DESC, pp.idPartidaPersonalizada DESC";
             return $this->consultar($consulta, "i", $esSuperAdmin ? [] : [$idAdmin]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // devuelve una partida con su categoria y dificultad; solo si pertenece al admin indicado (el superadmin puede ver cualquiera).
+
     public function obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
-            $consulta = "SELECT pp.*, pp.id AS id_partida_personalizada, c.nombre AS categoria, d.nombre AS dificultad, d.cuadricula, d.tiempo,
-                                u.nickname AS nombreAdmin
-                         FROM PartidaPersonalizada pp
-                         LEFT JOIN Categoria c ON pp.id_categoria = c.id
-                         LEFT JOIN Dificultad d ON pp.id_dificultad = d.id
-                         LEFT JOIN Usuario u ON u.id = pp.id_admin
-                         WHERE pp.id = ?" . ($esSuperAdmin ? "" : " AND pp.id_admin = ?");
+            $consulta = "SELECT pp.*, pp.idPartidaPersonalizada AS id_partida_personalizada, pp.idAdmin AS id_admin,
+                                c.Nombre AS categoria, d.Nombre AS dificultad, d.Cuadricula AS cuadricula, d.Tiempo AS tiempo,
+                                u.Nickname AS nombreAdmin
+                         FROM partida_personalizada pp
+                         LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
+                         LEFT JOIN usuario u ON u.idUsuario = pp.idAdmin
+                         WHERE pp.idPartidaPersonalizada = ?" . ($esSuperAdmin ? "" : " AND pp.idAdmin = ?");
             $tipos = $esSuperAdmin ? "i" : "ii";
             $parametros = $esSuperAdmin ? [$idPartida] : [$idPartida, $idAdmin];
             $filas = $this->consultar($consulta, $tipos, $parametros);
@@ -155,14 +150,16 @@ class M_PartidasPersonalizadas extends Conexion
             return false;
         }
     }
-    // crea una partida personalizada con sus cartas en una transaccion y devuelve su id.
+
     public function guardarPartida($idAdmin, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas)
     {
         try {
             $this->conexion->begin_transaction();
 
+            $descripcion = $descripcion ?? 'sin descripcion';
+
             $stmt = $this->conexion->prepare(
-                "INSERT INTO PartidaPersonalizada (nombre, descripcion, fecha_creacion, id_admin, id_categoria, id_dificultad)
+                "INSERT INTO partida_personalizada (nombre, descripcion, fechaCreacion, idAdmin, idCategoria, idDificultad)
                  VALUES (?, ?, NOW(), ?, ?, ?)"
             );
             $stmt->bind_param("ssiii", $nombre, $descripcion, $idAdmin, $idCategoria, $idDificultad);
@@ -170,7 +167,7 @@ class M_PartidasPersonalizadas extends Conexion
             $idPartida = $this->conexion->insert_id;
             $stmt->close();
 
-            $stmt = $this->conexion->prepare("INSERT INTO CartaPartida (id_partida_personalizada, id_carta) VALUES (?, ?)");
+            $stmt = $this->conexion->prepare("INSERT INTO cartas_partida (idPartidaPersonalizada, idCarta) VALUES (?, ?)");
             foreach ($cartas as $idCarta) {
                 $idCarta = (int) $idCarta;
                 $stmt->bind_param("ii", $idPartida, $idCarta);
@@ -186,14 +183,16 @@ class M_PartidasPersonalizadas extends Conexion
             return false;
         }
     }
-    // cambia los datos y las cartas de una partida, y opcionalmente su admin dueño, en una transaccion.
+
     public function modificarPartida($idPartida, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas, $idAdminNuevo = 0)
     {
         try {
             $this->conexion->begin_transaction();
 
-            $sql = "UPDATE PartidaPersonalizada SET nombre = ?, descripcion = ?, id_categoria = ?, id_dificultad = ?"
-                 . ($idAdminNuevo > 0 ? ", id_admin = ?" : "") . " WHERE id = ?";
+            $descripcion = $descripcion ?? 'sin descripcion';
+
+            $sql = "UPDATE partida_personalizada SET nombre = ?, descripcion = ?, idCategoria = ?, idDificultad = ?"
+                 . ($idAdminNuevo > 0 ? ", idAdmin = ?" : "") . " WHERE idPartidaPersonalizada = ?";
             $stmt = $this->conexion->prepare($sql);
             if ($idAdminNuevo > 0) {
                 $stmt->bind_param("ssiiii", $nombre, $descripcion, $idCategoria, $idDificultad, $idAdminNuevo, $idPartida);
@@ -203,12 +202,12 @@ class M_PartidasPersonalizadas extends Conexion
             $stmt->execute();
             $stmt->close();
 
-            $stmt = $this->conexion->prepare("DELETE FROM CartaPartida WHERE id_partida_personalizada = ?");
+            $stmt = $this->conexion->prepare("DELETE FROM cartas_partida WHERE idPartidaPersonalizada = ?");
             $stmt->bind_param("i", $idPartida);
             $stmt->execute();
             $stmt->close();
 
-            $stmt = $this->conexion->prepare("INSERT INTO CartaPartida (id_partida_personalizada, id_carta) VALUES (?, ?)");
+            $stmt = $this->conexion->prepare("INSERT INTO cartas_partida (idPartidaPersonalizada, idCarta) VALUES (?, ?)");
             foreach ($cartas as $idCarta) {
                 $idCarta = (int) $idCarta;
                 $stmt->bind_param("ii", $idPartida, $idCarta);
@@ -224,26 +223,26 @@ class M_PartidasPersonalizadas extends Conexion
             return false;
         }
     }
-    // admins normales (no superadmin) con su nickname, para elegir el dueño de una partida.
+
     public function listarAdminsNormales()
     {
         try {
-            $consulta = "SELECT a.id AS id_admin, u.nickname
-                         FROM Admin a
-                         INNER JOIN Usuario u ON u.id = a.id
-                         WHERE a.es_super_admin = 0
-                         ORDER BY u.nickname";
+            $consulta = "SELECT a.idAdmin AS id_admin, u.Nickname AS nickname
+                         FROM admin a
+                         INNER JOIN usuario u ON u.idUsuario = a.idAdmin
+                         WHERE (a.SuperAdmin + 0) = 0
+                         ORDER BY u.Nickname";
             return $this->consultar($consulta, "", []);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // borra una partida solo si pertenece al admin (el superadmin puede borrar cualquiera); sus salas se borran en cascada.
+
     public function borrarPartida($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
-            $sql = "DELETE FROM PartidaPersonalizada WHERE id = ?" . ($esSuperAdmin ? "" : " AND id_admin = ?");
+            $sql = "DELETE FROM partida_personalizada WHERE idPartidaPersonalizada = ?" . ($esSuperAdmin ? "" : " AND idAdmin = ?");
             $stmt = $this->conexion->prepare($sql);
             if ($esSuperAdmin) {
                 $stmt->bind_param("i", $idPartida);

@@ -6,7 +6,6 @@ class M_Dificultad extends Conexion
 {
     public $error = "";
 
-    // guarda el mensaje de un error de la base de datos para que lo muestre el controlador
     private function manejarError(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
@@ -52,12 +51,11 @@ class M_Dificultad extends Conexion
         }
     }
 
-    // Devuelve todas las dificultades.
     public function obtenerDificultades()
     {
         $this->error = "";
         try {
-            $consulta = "SELECT Dificultad.*, Dificultad.id AS id_dificultad FROM Dificultad";
+            $consulta = "SELECT dificultad.*, dificultad.idDificultad AS id_dificultad, dificultad.Nombre AS nombre, dificultad.Cuadricula AS cuadricula, dificultad.Tiempo AS tiempo FROM dificultad";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -75,12 +73,11 @@ class M_Dificultad extends Conexion
         }
     }
 
-    // Devuelve una dificultad por su id.
     public function obtenerDificultad($idDificultad)
     {
         $this->error = "";
         try {
-            $consulta = "SELECT Dificultad.*, Dificultad.id AS id_dificultad FROM Dificultad WHERE id = ?";
+            $consulta = "SELECT dificultad.*, dificultad.idDificultad AS id_dificultad, dificultad.Nombre AS nombre, dificultad.Cuadricula AS cuadricula, dificultad.Tiempo AS tiempo FROM dificultad WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idDificultad);
             $stmt->execute();
@@ -97,12 +94,11 @@ class M_Dificultad extends Conexion
         }
     }
 
-    // Cambia la cuadricula y el tiempo de una dificultad.
     public function modificarDificultad($idDificultad, $cuadricula, $tiempo)
     {
         $this->error = "";
         try {
-            $consulta = "UPDATE Dificultad SET cuadricula = ?, tiempo = ? WHERE id = ?";
+            $consulta = "UPDATE dificultad SET Cuadricula = ?, Tiempo = ? WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("iii", $cuadricula, $tiempo, $idDificultad);
             $resultado = $stmt->execute();

@@ -18,14 +18,12 @@ class C_Juego
         $this->modeloPartidas = new M_PartidasPersonalizadas();
     }
 
-    // carga la vista principal del tablero de juego; si llega idSala, la vista muestra la dificultad de esa sala
     function inicio()
     {
         $this->vista = __DIR__ . "/../vista/v-mostrar-juego.php";
         $idSala = isset($_GET['idSala']) ? (int) $_GET['idSala'] : 0;
         $sala = $idSala > 0 ? $this->modeloSala->obtenerSalaPorId($idSala) : false;
 
-        //fuera de una sala no hay historial pendiente: un juego suelto no debe tocar el de una sala anterior
         if ($idSala <= 0) {
             unset($_SESSION['idPartidaHistorial']);
         }
@@ -36,7 +34,6 @@ class C_Juego
         ];
     }
 
-    // devuelve en JSON las cartas mezcladas (normales + opuestas) para el tablero
     function cargarPartida()
     {
         if (ob_get_length()) {
@@ -51,8 +48,6 @@ class C_Juego
             $parejasPedidas = isset($_GET['parejas']) ? (int) $_GET['parejas'] : 0;
             $tiempoPedido   = isset($_GET['tiempo']) ? (int) $_GET['tiempo'] : 0;
 
-            // Si se proporciona idSala, cargar las cartas de la sala en lugar de aleatorias;
-            // solo para un jugador con sesion que tenga esa sala pendiente de terminar
             if ($idSala > 0) {
                 $idJugador = (int) ($_SESSION['id'] ?? 0);
                 $esJugador = (($_SESSION['admin'] ?? true) !== true) && $idJugador > 0;
@@ -65,8 +60,6 @@ class C_Juego
                 if ($sala) {
                     $cartasSala = $this->modeloSala->listarCartasSala($idSala);
                     if ($cartasSala) {
-                        $totalCartas = count($cartasSala);
-                        $numParejas  = max(1, (int) floor($totalCartas / 2));
                         $dificultadNombre = $sala['dificultad'] ?? 'Normal';
                         $tiempo      = (int) ($sala['tiempo'] ?? 120);
 
@@ -100,9 +93,8 @@ class C_Juego
                 }
             }
 
-            // Modo normal: cargar cartas aleatorias por categoría (compatibilidad)
             // Consultar dificultad en BD
-            $sqlDif = "SELECT nombre, cuadricula, tiempo FROM Dificultad WHERE id = ?";
+            $sqlDif = "SELECT Nombre AS nombre, Cuadricula AS cuadricula, Tiempo AS tiempo FROM dificultad WHERE idDificultad = ?";
             $stmtDif = $this->db->conexion->prepare($sqlDif);
             $stmtDif->bind_param("i", $idDificultad);
             $stmtDif->execute();
@@ -115,17 +107,17 @@ class C_Juego
             $tiempo      = $tiempoPedido > 0 ? $tiempoPedido : (int) ($resDif['tiempo'] ?? 120);
 
             // Consultar cartas normales y sus opuestas de la categoría seleccionada
-            $sql = "SELECT 
-                        c.id AS id_carta,
-                        c.nombre AS nombreNormal,
-                        c.mensaje AS mensajeNormal,
-                        c.foto AS fotoNormal,
-                        o.nombre AS nombreOpuesta,
-                        o.mensaje AS mensajeOpuesta,
-                        o.foto AS fotoOpuesta
-                    FROM Carta c
-                    INNER JOIN CartaOpuesta o ON o.id_carta = c.id
-                    WHERE c.id_categoria = ?
+            $sql = "SELECT
+                        c.idCarta AS id_carta,
+                        c.Nombre AS nombreNormal,
+                        c.Mensaje AS mensajeNormal,
+                        c.Foto AS fotoNormal,
+                        o.Nombre AS nombreOpuesta,
+                        o.Mensaje AS mensajeOpuesta,
+                        o.Foto AS fotoOpuesta
+                    FROM cartas c
+                    INNER JOIN cartas_opuestas o ON o.idCarta = c.idCarta
+                    WHERE c.idCategoria = ?
                     ORDER BY RAND()
                     LIMIT ?";
 
@@ -172,7 +164,6 @@ class C_Juego
         }
     }
 
-    // recibe los puntos por post y se los suma al jugador actual en la base de datos
     function guardarPuntuacion()
     {
         if (ob_get_length()) {
@@ -185,7 +176,6 @@ class C_Juego
         }
 
         try {
-            // lo que dice haber conseguido el juego; los puntos se calculan aqui y no se creen los que envie
             $parejas        = isset($_POST['parejas']) ? (int) $_POST['parejas'] : 0;
             $victoria       = isset($_POST['victoria']) ? (int) $_POST['victoria'] : 0;
             $tiempoRestante = isset($_POST['tiempoRestante']) ? (int) $_POST['tiempoRestante'] : -1;
@@ -201,7 +191,6 @@ class C_Juego
                 exit;
             }
 
-            // la dificultad de la partida marca hasta donde se podia llegar
             $dificultad = $this->dificultadDeLaPartida();
             if (!$dificultad) {
                 http_response_code(400);
@@ -224,7 +213,6 @@ class C_Juego
 
             $puntos = $parejas * 100 + ($victoria === 1 ? $tiempoRestante * 5 : 0);
 
-            // Actualizar también el historial de la partida si hay idPartidaHistorial en sesión
             if (isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial'])) {
                 $idPartidaHistorial = (int) $_SESSION['idPartidaHistorial'];
                 $this->modeloSala->terminarPartida(
@@ -237,14 +225,14 @@ class C_Juego
             }
 
             if ($idUsuario) {
-                $sql = "UPDATE Jugador SET puntuacion_total = COALESCE(puntuacion_total, 0) + ? WHERE id = ?";
+                $sql = "UPDATE jugador SET puntuacionTotal = COALESCE(puntuacionTotal, 0) + ? WHERE idJugador = ?";
                 $stmt = $this->db->conexion->prepare($sql);
                 $stmt->bind_param("ii", $puntos, $idUsuario);
             } else {
-                $sql = "UPDATE Jugador j
-                        INNER JOIN Usuario u ON j.id = u.id
-                        SET j.puntuacion_total = COALESCE(j.puntuacion_total, 0) + ?
-                        WHERE u.nickname = ?";
+                $sql = "UPDATE jugador j
+                        INNER JOIN usuario u ON j.idJugador = u.idUsuario
+                        SET j.puntuacionTotal = COALESCE(j.puntuacionTotal, 0) + ?
+                        WHERE u.Nickname = ?";
                 $stmt = $this->db->conexion->prepare($sql);
                 $stmt->bind_param("is", $puntos, $nickname);
             }
@@ -261,7 +249,6 @@ class C_Juego
         }
     }
 
-    // dificultad de la partida que se termina: la de su sala si juego en una, y si no la que indica el juego
     private function dificultadDeLaPartida()
     {
         if (isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial'])) {

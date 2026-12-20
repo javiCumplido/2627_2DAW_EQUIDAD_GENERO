@@ -44,7 +44,6 @@ class M_Sala extends Conexion
         }
     }
 
-    //devuelve en un array el resultado de una consulta preparada con enteros como parametros
     private function consultar($consulta, $tipos, $parametros)
     {
         $stmt = $this->conexion->prepare($consulta);
@@ -61,10 +60,8 @@ class M_Sala extends Conexion
         return $datos;
     }
 
-    // crea una sala nueva para una partida del admin con un codigo unico de 6 caracteres y devuelve su id.
     public function crearSala($idPartida, $idAdmin, $esSuperAdmin = false)
     {
-        // la partida pertenece al modelo de partidas personalizadas
         $this->partidas ??= new M_PartidasPersonalizadas();
         $partida = $this->partidas->obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin);
         if (!$partida) {
@@ -72,14 +69,16 @@ class M_Sala extends Conexion
             return false;
         }
 
+        $descripcion = $partida['descripcion'] ?: 'sin descripcion';
+
         for ($intento = 0; $intento < 5; $intento++) {
             $codigo = strtoupper(substr(md5(uniqid((string) rand(), true)), 0, 6));
             try {
                 $stmt = $this->conexion->prepare(
-                    "INSERT INTO Sala (codigo, nombre, descripcion, fecha_creacion, id_partida_personalizada)
+                    "INSERT INTO salas (codigo, nombre, descripcion, fechaCreacion, idPartidaPersonalizada)
                      VALUES (?, ?, ?, NOW(), ?)"
                 );
-                $stmt->bind_param("sssi", $codigo, $partida['nombre'], $partida['descripcion'], $idPartida);
+                $stmt->bind_param("sssi", $codigo, $partida['nombre'], $descripcion, $idPartida);
                 $stmt->execute();
                 $idSala = $this->conexion->insert_id;
                 $stmt->close();
@@ -96,13 +95,13 @@ class M_Sala extends Conexion
         return false;
     }
 
-    // Devuelve la sala que tiene un codigo, con los datos de su partida.
     public function buscarSalaPorCodigo($codigo)
     {
         try {
-            $consulta = "SELECT s.*, s.id AS id_sala, pp.id_admin, pp.nombre AS nombrePartida, pp.id_categoria, pp.id_dificultad
-                         FROM Sala s
-                         INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
+            $consulta = "SELECT s.*, s.idSala AS id_sala, s.idPartidaPersonalizada AS id_partida_personalizada,
+                                pp.idAdmin AS id_admin, pp.nombre AS nombrePartida, pp.idCategoria AS id_categoria, pp.idDificultad AS id_dificultad
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          WHERE s.codigo = ?";
             $filas = $this->consultar($consulta, "s", [$codigo]);
             return $filas[0] ?? false;
@@ -112,17 +111,17 @@ class M_Sala extends Conexion
         }
     }
 
-    // Devuelve una sala por su id con los datos de su partida, categoria y dificultad.
     public function obtenerSalaPorId($idSala)
     {
         try {
-            $consulta = "SELECT s.*, s.id AS id_sala, pp.id_admin, pp.nombre AS nombrePartida, pp.id_categoria, pp.id_dificultad,
-                                c.nombre AS categoria, d.nombre AS dificultad, d.tiempo
-                         FROM Sala s
-                         INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
-                         LEFT JOIN Categoria c ON pp.id_categoria = c.id
-                         LEFT JOIN Dificultad d ON pp.id_dificultad = d.id
-                         WHERE s.id = ?";
+            $consulta = "SELECT s.*, s.idSala AS id_sala, s.idPartidaPersonalizada AS id_partida_personalizada,
+                                pp.idAdmin AS id_admin, pp.nombre AS nombrePartida, pp.idCategoria AS id_categoria, pp.idDificultad AS id_dificultad,
+                                c.Nombre AS categoria, d.Nombre AS dificultad, d.Tiempo AS tiempo
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
+                         WHERE s.idSala = ?";
             $filas = $this->consultar($consulta, "i", [$idSala]);
             return $filas[0] ?? false;
         } catch (mysqli_sql_exception $e) {
@@ -130,38 +129,38 @@ class M_Sala extends Conexion
             return false;
         }
     }
-    // las cartas de la partida a la que pertenece la sala, con su carta opuesta.
+
     public function listarCartasSala($idSala)
     {
         try {
-            $consulta = "SELECT c.id AS id_carta, c.nombre, c.mensaje, c.foto,
-                                co.nombre AS nombreOpuesta, co.mensaje AS mensajeOpuesta, co.foto AS fotoOpuesta
-                         FROM Sala s
-                         INNER JOIN CartaPartida cp ON s.id_partida_personalizada = cp.id_partida_personalizada
-                         INNER JOIN Carta c ON cp.id_carta = c.id
-                         INNER JOIN CartaOpuesta co ON c.id = co.id_carta
-                         WHERE s.id = ?";
+            $consulta = "SELECT c.idCarta AS id_carta, c.Nombre AS nombre, c.Mensaje AS mensaje, c.Foto AS foto,
+                                co.Nombre AS nombreOpuesta, co.Mensaje AS mensajeOpuesta, co.Foto AS fotoOpuesta
+                         FROM salas s
+                         INNER JOIN cartas_partida cp ON s.idPartidaPersonalizada = cp.idPartidaPersonalizada
+                         INNER JOIN cartas c ON cp.idCarta = c.idCarta
+                         INNER JOIN cartas_opuestas co ON c.idCarta = co.idCarta
+                         WHERE s.idSala = ?";
             return $this->consultar($consulta, "i", [$idSala]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // salas de las partidas de un admin con su partida y cuantos jugadores las han jugado; con idPartida > 0 solo las de esa partida.
+
     public function listarSalasPorAdmin($idAdmin, $idPartida = 0, $esSuperAdmin = false)
     {
         try {
-            $consulta = "SELECT s.*, s.id AS id_sala, pp.nombre AS nombrePartida, pp.id_admin, u.nickname AS nombreAdmin,
-                                c.nombre AS categoria, d.nombre AS dificultad,
-                                (SELECT COUNT(*) FROM HistorialPartida hp WHERE hp.id_sala = s.id) AS totalJugadores,
-                                (SELECT COUNT(*) FROM HistorialPartida hp WHERE hp.id_sala = s.id AND hp.estado = 'TERMINADA') AS totalTerminadas
-                         FROM Sala s
-                         INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
-                         LEFT JOIN Categoria c ON pp.id_categoria = c.id
-                         LEFT JOIN Dificultad d ON pp.id_dificultad = d.id
-                         LEFT JOIN Usuario u ON u.id = pp.id_admin
-                         WHERE " . ($esSuperAdmin ? "1 = 1" : "pp.id_admin = ?") . ($idPartida > 0 ? " AND pp.id = ?" : "") . "
-                         ORDER BY s.id DESC";
+            $consulta = "SELECT s.*, s.idSala AS id_sala, pp.nombre AS nombrePartida, pp.idAdmin AS id_admin, u.Nickname AS nombreAdmin,
+                                c.Nombre AS categoria, d.Nombre AS dificultad,
+                                (SELECT COUNT(*) FROM historial_partida hp WHERE hp.idSala = s.idSala) AS totalJugadores,
+                                (SELECT COUNT(*) FROM historial_partida hp WHERE hp.idSala = s.idSala AND hp.Estado = 'TERMINADA') AS totalTerminadas
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
+                         LEFT JOIN usuario u ON u.idUsuario = pp.idAdmin
+                         WHERE " . ($esSuperAdmin ? "1 = 1" : "pp.idAdmin = ?") . ($idPartida > 0 ? " AND pp.idPartidaPersonalizada = ?" : "") . "
+                         ORDER BY s.idSala DESC";
             $condiciones = $esSuperAdmin ? [] : [$idAdmin];
             if ($idPartida > 0) {
                 $condiciones[] = $idPartida;
@@ -173,13 +172,13 @@ class M_Sala extends Conexion
             return false;
         }
     }
-    // borra una sala solo si su partida pertenece al admin (el superadmin puede borrar cualquiera).
+
     public function borrarSala($idSala, $idAdmin, $esSuperAdmin = false)
     {
         try {
-            $sql = "DELETE s FROM Sala s
-                 INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
-                 WHERE s.id = ?" . ($esSuperAdmin ? "" : " AND pp.id_admin = ?");
+            $sql = "DELETE s FROM salas s
+                 INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                 WHERE s.idSala = ?" . ($esSuperAdmin ? "" : " AND pp.idAdmin = ?");
             $stmt = $this->conexion->prepare($sql);
             if ($esSuperAdmin) {
                 $stmt->bind_param("i", $idSala);
@@ -196,13 +195,11 @@ class M_Sala extends Conexion
         }
     }
 
-    //registra al jugador en la sala creando su partida en el historial (PAUSADA) con la categoria y dificultad de la partida personalizada
-    // devuelve ['idPartida' => id de la fila de historial, 'estado' => estado]; si ya la termino, no se vuelve a crear.
     public function registrarJugadorEnSala($idJugador, $idSala)
     {
         try {
             $filas = $this->consultar(
-                "SELECT id AS id_partida, estado FROM HistorialPartida WHERE id_jugador = ? AND id_sala = ?",
+                "SELECT idPartida AS id_partida, Estado AS estado FROM historial_partida WHERE idJugador = ? AND idSala = ?",
                 "ii",
                 [$idJugador, $idSala]
             );
@@ -217,11 +214,14 @@ class M_Sala extends Conexion
             }
 
             $tiempoTotal = (int) $sala['tiempo'];
+            $idCategoria = (int) $sala['id_categoria'];
+            $idDificultad = (int) $sala['id_dificultad'];
+
             $stmt = $this->conexion->prepare(
-                "INSERT INTO HistorialPartida (fecha_hora, puntuacion, vidas, tiempo_total, tiempo_restante, fallos, estado, id_jugador, id_categoria, id_dificultad, id_sala)
+                "INSERT INTO historial_partida (FechaHora, Puntuacion, Vidas, TiempoTotal, TiempoRestante, Fallos, Estado, idJugador, idCategoria, idDificultad, idSala)
                  VALUES (NOW(), 0, 0, ?, ?, 0, 'PAUSADA', ?, ?, ?, ?)"
             );
-            $stmt->bind_param("iiiiii", $tiempoTotal, $tiempoTotal, $idJugador, $sala['id_categoria'], $sala['id_dificultad'], $idSala);
+            $stmt->bind_param("iiiiii", $tiempoTotal, $tiempoTotal, $idJugador, $idCategoria, $idDificultad, $idSala);
             $stmt->execute();
             $idPartida = $this->conexion->insert_id;
             $stmt->close();
@@ -232,24 +232,26 @@ class M_Sala extends Conexion
             return false;
         }
     }
-    // dice si un jugador tiene una partida de la sala pendiente de terminar (PAUSADA), para dejarle cargar su tablero.
+
     public function tieneHistorialPendiente($idJugador, $idSala)
     {
         try {
-            $consulta = "SELECT id FROM HistorialPartida WHERE id_jugador = ? AND id_sala = ? AND estado = 'PAUSADA'";
+            $consulta = "SELECT idPartida FROM historial_partida WHERE idJugador = ? AND idSala = ? AND Estado = 'PAUSADA'";
             return count($this->consultar($consulta, "ii", [$idJugador, $idSala])) > 0;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // dificultad de una partida del historial, si es del jugador indicado
+
     public function obtenerDificultadDeHistorial($idPartida, $idJugador)
     {
         try {
             $filas = $this->consultar(
-                "SELECT d.cuadricula, d.tiempo FROM HistorialPartida h JOIN Dificultad d ON d.id = h.id_dificultad
-                 WHERE h.id = ? AND h.id_jugador = ?",
+                "SELECT d.Cuadricula AS cuadricula, d.Tiempo AS tiempo
+                 FROM historial_partida h
+                 JOIN dificultad d ON d.idDificultad = h.idDificultad
+                 WHERE h.idPartida = ? AND h.idJugador = ?",
                 "ii",
                 [$idPartida, $idJugador]
             );
@@ -260,14 +262,13 @@ class M_Sala extends Conexion
         }
     }
 
-    // marca como TERMINADA la partida del historial de un jugador en una sala con sus puntos, tiempo restante y fallos.
     public function terminarPartida($idPartida, $idJugador, $puntos, $tiempoRestante, $fallos)
     {
         try {
             $stmt = $this->conexion->prepare(
-                "UPDATE HistorialPartida
-                 SET puntuacion = ?, tiempo_restante = ?, fallos = ?, estado = 'TERMINADA', fecha_hora = NOW()
-                 WHERE id = ? AND id_jugador = ? AND estado = 'PAUSADA'"
+                "UPDATE historial_partida
+                 SET Puntuacion = ?, TiempoRestante = ?, Fallos = ?, Estado = 'TERMINADA', FechaHora = NOW()
+                 WHERE idPartida = ? AND idJugador = ? AND Estado = 'PAUSADA'"
             );
             $stmt->bind_param("iiiii", $puntos, $tiempoRestante, $fallos, $idPartida, $idJugador);
             $stmt->execute();
@@ -279,15 +280,17 @@ class M_Sala extends Conexion
             return false;
         }
     }
-    // el historial de una sala: cada jugador con su nickname, estado y resultados.
+
     public function listarHistorialSala($idSala)
     {
         try {
-            $consulta = "SELECT hp.*, hp.id AS id_partida, u.nickname
-                         FROM HistorialPartida hp
-                         INNER JOIN Usuario u ON hp.id_jugador = u.id
-                         WHERE hp.id_sala = ?
-                         ORDER BY hp.estado ASC, hp.puntuacion DESC, hp.id ASC";
+            $consulta = "SELECT hp.*, hp.idPartida AS id_partida, hp.Estado AS estado, hp.Puntuacion AS puntuacion,
+                                hp.TiempoRestante AS tiempo_restante, hp.Fallos AS fallos, hp.FechaHora AS fecha_hora,
+                                u.Nickname AS nickname
+                         FROM historial_partida hp
+                         INNER JOIN usuario u ON hp.idJugador = u.idUsuario
+                         WHERE hp.idSala = ?
+                         ORDER BY hp.Estado ASC, hp.Puntuacion DESC, hp.idPartida ASC";
             return $this->consultar($consulta, "i", [$idSala]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
@@ -295,59 +298,60 @@ class M_Sala extends Conexion
         }
     }
 
-    // ranking de una sala: solo partidas terminadas, ordenadas por puntos, menos fallos y mas tiempo restante.
     public function listarRankingSala($idSala)
     {
         try {
-            $consulta = "SELECT hp.id_jugador, hp.puntuacion, hp.tiempo_restante, hp.fallos, hp.fecha_hora, u.nickname, u.foto
-                         FROM HistorialPartida hp
-                         INNER JOIN Usuario u ON hp.id_jugador = u.id
-                         WHERE hp.id_sala = ? AND hp.estado = 'TERMINADA'
-                         ORDER BY hp.puntuacion DESC, hp.fallos ASC, hp.tiempo_restante DESC, hp.fecha_hora ASC";
+            $consulta = "SELECT hp.idJugador AS id_jugador, hp.Puntuacion AS puntuacion, hp.TiempoRestante AS tiempo_restante,
+                                hp.Fallos AS fallos, hp.FechaHora AS fecha_hora, u.Nickname AS nickname, u.foto
+                         FROM historial_partida hp
+                         INNER JOIN usuario u ON hp.idJugador = u.idUsuario
+                         WHERE hp.idSala = ? AND hp.Estado = 'TERMINADA'
+                         ORDER BY hp.Puntuacion DESC, hp.Fallos ASC, hp.TiempoRestante DESC, hp.FechaHora ASC";
             return $this->consultar($consulta, "i", [$idSala]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // las salas en las que un jugador tiene partida en el historial, con su partida y cuantos jugadores la terminaron.
+
     public function listarSalasDeJugador($idJugador)
     {
         try {
-            $consulta = "SELECT s.*, s.id AS id_sala, pp.nombre AS nombrePartida,
-                                c.nombre AS categoria, d.nombre AS dificultad,
-                                (SELECT COUNT(*) FROM HistorialPartida h WHERE h.id_sala = s.id AND h.estado = 'TERMINADA') AS totalTerminadas
-                         FROM HistorialPartida hp
-                         INNER JOIN Sala s ON s.id = hp.id_sala
-                         INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
-                         LEFT JOIN Categoria c ON pp.id_categoria = c.id
-                         LEFT JOIN Dificultad d ON pp.id_dificultad = d.id
-                         WHERE hp.id_jugador = ?
-                         GROUP BY s.id
-                         ORDER BY MAX(hp.id) DESC";
+            $consulta = "SELECT s.*, s.idSala AS id_sala, pp.nombre AS nombrePartida,
+                                c.Nombre AS categoria, d.Nombre AS dificultad,
+                                (SELECT COUNT(*) FROM historial_partida h WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA') AS totalTerminadas
+                         FROM historial_partida hp
+                         INNER JOIN salas s ON s.idSala = hp.idSala
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
+                         WHERE hp.idJugador = ?
+                         GROUP BY s.idSala
+                         ORDER BY MAX(hp.idPartida) DESC";
             return $this->consultar($consulta, "i", [$idJugador]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-    // el mejor resultado de cada sala en la que ha jugado el jugador (una fila por sala), con su partida y cuantos la terminaron.
+
     public function listarMejoresPorSala($idJugador)
     {
         try {
-            $consulta = "SELECT pp.nombre AS nombrePartida, pp.id_admin, s.id AS id_sala, s.codigo,
-                                u.nickname AS mejorJugador, u.foto AS fotoMejor, hp.puntuacion, hp.tiempo_restante, hp.fallos, hp.fecha_hora,
-                                (SELECT COUNT(*) FROM HistorialPartida h WHERE h.id_sala = s.id AND h.estado = 'TERMINADA') AS totalTerminadas
-                         FROM HistorialPartida hp
-                         INNER JOIN Sala s ON s.id = hp.id_sala
-                         INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
-                         INNER JOIN Usuario u ON u.id = hp.id_jugador
-                         WHERE hp.estado = 'TERMINADA'
-                           AND hp.id = (SELECT h.id FROM HistorialPartida h
-                                               WHERE h.id_sala = s.id AND h.estado = 'TERMINADA'
-                                               ORDER BY h.puntuacion DESC, h.fallos ASC, h.tiempo_restante DESC, h.id ASC
+            $consulta = "SELECT pp.nombre AS nombrePartida, pp.idAdmin AS id_admin, s.idSala AS id_sala, s.codigo,
+                                u.Nickname AS mejorJugador, u.foto AS fotoMejor, hp.Puntuacion AS puntuacion,
+                                hp.TiempoRestante AS tiempo_restante, hp.Fallos AS fallos, hp.FechaHora AS fecha_hora,
+                                (SELECT COUNT(*) FROM historial_partida h WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA') AS totalTerminadas
+                         FROM historial_partida hp
+                         INNER JOIN salas s ON s.idSala = hp.idSala
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         INNER JOIN usuario u ON u.idUsuario = hp.idJugador
+                         WHERE hp.Estado = 'TERMINADA'
+                           AND hp.idPartida = (SELECT h.idPartida FROM historial_partida h
+                                               WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA'
+                                               ORDER BY h.Puntuacion DESC, h.Fallos ASC, h.TiempoRestante DESC, h.idPartida ASC
                                                LIMIT 1)
-                           " . ($idJugador > 0 ? "AND s.id IN (SELECT j.id_sala FROM HistorialPartida j WHERE j.id_jugador = ?)" : "") . "
+                           " . ($idJugador > 0 ? "AND s.idSala IN (SELECT j.idSala FROM historial_partida j WHERE j.idJugador = ?)" : "") . "
                          ORDER BY pp.nombre ASC, s.codigo ASC";
             return $this->consultar($consulta, $idJugador > 0 ? "i" : "", $idJugador > 0 ? [$idJugador] : []);
         } catch (mysqli_sql_exception $e) {
@@ -355,26 +359,26 @@ class M_Sala extends Conexion
             return false;
         }
     }
-    // resultados del jugador en cada sala en la que ha jugado, con su puesto entre los que la terminaron.
+
     public function listarResultadosPorSala($idJugador)
     {
         try {
-            $consulta = "SELECT pp.nombre AS nombrePartida, s.id AS id_sala, s.codigo,
-                                hp.puntuacion, hp.tiempo_restante, hp.fallos, hp.estado, hp.fecha_hora,
-                                (SELECT COUNT(*) FROM HistorialPartida h WHERE h.id_sala = s.id AND h.estado = 'TERMINADA') AS totalTerminadas,
-                                (SELECT COUNT(*) FROM HistorialPartida h
-                                 WHERE h.id_sala = s.id AND h.estado = 'TERMINADA'
-                                   AND (h.puntuacion > hp.puntuacion OR (h.puntuacion = hp.puntuacion AND h.id < hp.id))) + 1 AS puesto
-                         FROM HistorialPartida hp
-                         INNER JOIN Sala s ON s.id = hp.id_sala
-                         INNER JOIN PartidaPersonalizada pp ON s.id_partida_personalizada = pp.id
-                         WHERE hp.id_jugador = ?
-                         ORDER BY hp.id DESC";
+            $consulta = "SELECT pp.nombre AS nombrePartida, s.idSala AS id_sala, s.codigo,
+                                hp.Puntuacion AS puntuacion, hp.TiempoRestante AS tiempo_restante, hp.Fallos AS fallos,
+                                hp.Estado AS estado, hp.FechaHora AS fecha_hora,
+                                (SELECT COUNT(*) FROM historial_partida h WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA') AS totalTerminadas,
+                                (SELECT COUNT(*) FROM historial_partida h
+                                 WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA'
+                                   AND (h.Puntuacion > hp.Puntuacion OR (h.Puntuacion = hp.Puntuacion AND h.idPartida < hp.idPartida))) + 1 AS puesto
+                         FROM historial_partida hp
+                         INNER JOIN salas s ON s.idSala = hp.idSala
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         WHERE hp.idJugador = ?
+                         ORDER BY hp.idPartida DESC";
             return $this->consultar($consulta, "i", [$idJugador]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
-
 }
