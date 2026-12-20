@@ -28,25 +28,35 @@ class C_Usuario
         }
         return true;
     }
-
-    //instancia el modelo de usuario al crear el controlador
+    /**
+     * instancia el modelo de usuario al crear el controlador.
+     * @return void
+     */
     public function __construct()
     {
         $this->modelo = new M_Usuario();
     }
-
-    //carga la vista de inicio de sesion del administrador
+    /**
+     * carga la vista de inicio de sesion del administrador.
+     * @return void
+     */
     public function mostrarInicioSesionAdmin()
     {
         $this->vista = __DIR__ . "/../vista/v-inicio-sesion-admin.php";
     }
 
+    /**
+     * AccesoDenegado.
+     * @return void
+     */
     public function accesoDenegado()
     {
         $this->vista = __DIR__ . "/../vista/v-acceso-denegado.php";
     }
-
-    //carga el formulario para añadir un administrador nuevo (solo superadmin)
+    /**
+     * carga el formulario para añadir un administrador nuevo (solo superadmin).
+     * @return void
+     */
     public function mostrarAnadirAdmin()
     {
         if (!$this->requiereSuperAdmin()) {
@@ -55,26 +65,34 @@ class C_Usuario
 
         $this->vista = __DIR__ . "/../vista/v-anadir-admin.php";
     }
-
-    //carga la vista de inicio de sesion del jugador
+    /**
+     * carga la vista de inicio de sesion del jugador.
+     * @return void
+     */
     public function mostrarInicioSesionJugador()
     {
         $this->vista = __DIR__ . "/../vista/v-inicio-sesion-jugador.php";
     }
-
-    //carga la vista del formulario de registro para jugadores
+    /**
+     * carga la vista del formulario de registro para jugadores.
+     * @return void
+     */
     public function mostrarRegistrarJugador()
     {
         $this->vista = __DIR__ . "/../vista/v-registro-jugador.php";
     }
-
-    //carga la vista de informacion sobre nosotros
+    /**
+     * carga la vista de informacion sobre nosotros.
+     * @return void
+     */
     public function mostrarSobreNosotros()
     {
         $this->vista = __DIR__ . "/../vista/v-sobre-nosotros.php";
     }
-
-    //carga la vista de estadisticas e historial
+    /**
+     * carga la vista de estadisticas e historial.
+     * @return void
+     */
     public function mostrarEstadisticas()
     {
         $this->vista = __DIR__ . "/../vista/v-estadisticas.php";
@@ -83,26 +101,34 @@ class C_Usuario
 
         return $datos;
     }
-
-    //carga la pagina de inicio principal
+    /**
+     * carga la pagina de inicio principal.
+     * @return void
+     */
     public function mostrarHome()
     {
         $this->vista = __DIR__ . "/../vista/v-home.php";
     }
-
-    //carga la vista de configuracion del perfil
+    /**
+     * carga la vista de configuracion del perfil.
+     * @return void
+     */
     public function configurarPerfil()
     {
         $this->vista = __DIR__ . "/../vista/v-configurar-perfil.php";
     }
-
-    //carga la pagina de inicio del usuario logueado
+    /**
+     * carga la pagina de inicio del usuario logueado.
+     * @return void
+     */
     public function mostrarHomeUsuario()
     {
         $this->vista = __DIR__ . "/../vista/v-home-usuario.php";
     }
-
-    //comprueba las contraseñas, registra un jugador nuevo y guarda sus datos en sesion
+    /**
+     * comprueba las contraseñas, registra un jugador nuevo y guarda sus datos en sesion.
+     * @return void
+     */
     public function registrar()
     {
         $nickname = $_POST["nickname"];
@@ -129,8 +155,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
     }
-
-    //verifica el usuario y la contraseña, comprueba que no sea admin e inicia sesion como jugador
+    /**
+     * verifica el usuario y la contraseña, comprueba que no sea admin e inicia sesion como jugador.
+     * @return void
+     */
     public function iniciarSesion()
     {
         $nickname = $_POST["nickname"];
@@ -168,8 +196,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
     }
-
-    //verifica credenciales y comprueba el permiso de administrador para iniciar sesion en el panel
+    /**
+     * verifica credenciales y comprueba el permiso de administrador para iniciar sesion en el panel.
+     * @return void
+     */
     public function iniciarSesionAdmin()
     {
         $nickname = $_POST["nickname"];
@@ -198,8 +228,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
     }
-
-    //destruye la sesion activa; un admin vuelve al inicio de sesion de admin y un jugador a la vista de despedida
+    /**
+     * destruye la sesion activa; un admin vuelve al inicio de sesion de admin y un jugador a la vista de despedida.
+     * @return void
+     */
     public function cerrarSesion()
     {
         $eraAdmin = ($_SESSION['admin'] ?? false) === true;
@@ -213,8 +245,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-cerrar-sesion.php";
         }
     }
-
-    //carga la vista del listado: los jugadores si es admin normal, los admins normales si es superadmin
+    /**
+     * carga la vista del listado: los jugadores si es admin normal, los admins normales si es superadmin.
+     * @return void
+     */
     public function listarUsuarios()
     {
         if (!$this->requiereAdmin()) {
@@ -228,8 +262,10 @@ class C_Usuario
         }
         return $this->modelo->listarJugadores();
     }
-
-    //borra un usuario segun quien lo pide: el admin normal solo jugadores, el superadmin solo admins normales
+    /**
+     * borra un usuario segun quien lo pide: el admin normal solo jugadores, el superadmin solo admins normales.
+     * @return void
+     */
     public function borrarUsuario()
     {
         if (!$this->requiereAdmin()) {
@@ -265,8 +301,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-acceso-denegado.php";
         }
     }
-
-    //recoge nickname y contraseña del formulario y da de alta un nuevo administrador normal (solo superadmin)
+    /**
+     * recoge nickname y contraseña del formulario y da de alta un nuevo administrador normal (solo superadmin).
+     * @return void
+     */
     public function crearAdmin()
     {
         if (!$this->requiereSuperAdmin()) {
@@ -300,8 +338,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
     }
-
-    //actualiza el nickname del usuario en la base de datos y en la sesion
+    /**
+     * actualiza el nickname del usuario en la base de datos y en la sesion.
+     * @return void
+     */
     public function cambiarNombre()
     {
         if (isset($_POST["nickname"]) && isset($_SESSION['id'])) {
@@ -332,8 +372,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
     }
-
-    //verifica la contraseña actual y guarda la nueva en la base de datos
+    /**
+     * verifica la contraseña actual y guarda la nueva en la base de datos.
+     * @return void
+     */
     public function cambiarContrasena()
     {
         $nickname = $_SESSION["nickname"];
@@ -362,8 +404,10 @@ class C_Usuario
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
     }
-
-    //valida el tamaño y tipo de imagen, la mueve a la carpeta de perfiles y guarda su ruta
+    /**
+     * valida el tamaño y tipo de imagen, la mueve a la carpeta de perfiles y guarda su ruta.
+     * @return void
+     */
     public function actualizarFotoPerfil()
     {
         if (isset($_FILES["fotoPerfil"]) && $_FILES["fotoPerfil"]["error"] === UPLOAD_ERR_OK) {

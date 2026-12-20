@@ -40,7 +40,9 @@
         <script>
             setTimeout(() => {
                 const btn = document.getElementById("btn-continuar");
-                if (btn) btn.click();
+                if (btn) {
+                    btn.click();
+                }
             }, 3000);
         </script>
     </body>

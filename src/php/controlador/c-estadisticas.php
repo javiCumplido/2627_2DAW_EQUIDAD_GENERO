@@ -8,6 +8,10 @@
         private $modelo;
         public $vista;
 
+        /**
+         * __construct.
+         * @return void
+         */
         public function __construct()
         {
             $this->modelo = new M_Sala();
@@ -21,8 +25,10 @@
             }
             return (int) ($_SESSION['id'] ?? 0);
         }
-
-        //muestra las dos estadisticas: ranking de la sala elegida (idSala por get, por defecto la ultima jugada) y el mejor resultado de cada sala
+        /**
+         * muestra las dos estadisticas: ranking de la sala elegida (idSala por get, por defecto la ultima jugada) y el mejor resultado de cada sala.
+         * @return array
+         */
         public function mostrarEstadisticasGrupos()
         {
             if ($this->idJugadorSesion() <= 0) {

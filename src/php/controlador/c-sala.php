@@ -7,6 +7,10 @@
         private $modelo;
         public $vista;
 
+        /**
+         * __construct.
+         * @return void
+         */
         public function __construct()
         {
             $this->modelo = new M_Sala();
@@ -52,8 +56,10 @@
         {
             return "index.php?controlador=C_Sala&metodo=listarSalas&idPartida=" . (int) $idPartida;
         }
-
-        //lista las salas de una partida del admin (idPartida por get) y la partida para poder añadirle una sala nueva
+        /**
+         * lista las salas de una partida del admin (idPartida por get) y la partida para poder añadirle una sala nueva.
+         * @return array
+         */
         public function listarSalas()
         {
             if (!$this->requiereAdmin()) {
@@ -77,8 +83,10 @@
                 'salas' => $this->modelo->listarSalasPorAdmin($this->idAdminSesion(), $idPartida, $this->esSuperAdminSesion()) ?: [],
             ];
         }
-
-        //crea una sala con codigo unico para una partida del admin
+        /**
+         * crea una sala con codigo unico para una partida del admin.
+         * @return void
+         */
         public function crearSala()
         {
             if (!$this->requiereAdmin()) {
@@ -99,8 +107,10 @@
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         }
-
-        //borra una sala del admin a partir del id recibido por post
+        /**
+         * borra una sala del admin a partir del id recibido por post.
+         * @return void
+         */
         public function borrarSala()
         {
             if (!$this->requiereAdmin()) {
@@ -122,8 +132,10 @@
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         }
-
-        //muestra el formulario para que el alumno meta el codigo de la sala
+        /**
+         * muestra el formulario para que el alumno meta el codigo de la sala.
+         * @return void
+         */
         public function mostrarUnirseSala()
         {
             if ($this->idJugadorSesion() <= 0) {
@@ -134,8 +146,10 @@
 
             $this->vista = __DIR__ . "/../vista/v-unirse-sala.php";
         }
-
-        //busca la sala por codigo, registra al jugador en su historial y le manda directo al tablero
+        /**
+         * busca la sala por codigo, registra al jugador en su historial y le manda directo al tablero.
+         * @return void
+         */
         public function unirseSala()
         {
             if ($this->idJugadorSesion() <= 0) {
@@ -180,8 +194,10 @@
             header("Location: index.php?controlador=C_Juego&metodo=inicio&idSala=" . (int) $sala['id_sala'] . "&idCategoria=" . (int) $sala['id_categoria'] . "&idDificultad=" . (int) $sala['id_dificultad']);
             exit();
         }
-
-        //muestra el seguimiento de una sala del admin: cada jugador con su estado y resultados
+        /**
+         * muestra el seguimiento de una sala del admin: cada jugador con su estado y resultados.
+         * @return array
+         */
         public function mostrarSeguimiento()
         {
             if (!$this->requiereAdmin()) {

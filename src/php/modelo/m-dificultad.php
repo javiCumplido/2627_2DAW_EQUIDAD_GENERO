@@ -43,6 +43,10 @@ class M_Dificultad extends Conexion
         }
     }
 
+    /**
+     * Devuelve todas las dificultades.
+     * @return array|false
+     */
     public function obtenerDificultades()
     {
         try {
@@ -64,6 +68,11 @@ class M_Dificultad extends Conexion
         }
     }
 
+    /**
+     * Devuelve una dificultad por su id.
+     * @param int $idDificultad
+     * @return array|false
+     */
     public function obtenerDificultad($idDificultad)
     {
         try {
@@ -84,6 +93,13 @@ class M_Dificultad extends Conexion
         }
     }
 
+    /**
+     * Cambia la cuadricula y el tiempo de una dificultad.
+     * @param int $idDificultad
+     * @param int $cuadricula
+     * @param int $tiempo
+     * @return bool
+     */
     public function modificarDificultad($idDificultad, $cuadricula, $tiempo)
     {
         try {

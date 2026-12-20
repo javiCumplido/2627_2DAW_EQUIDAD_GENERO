@@ -61,6 +61,10 @@ class M_Sala extends Conexion
 
     // ---------------- Categorias y dificultades ----------------
 
+    /**
+     * Devuelve todas las dificultades ordenadas por id.
+     * @return array|false
+     */
     public function listarDificultades()
     {
         try {
@@ -71,6 +75,10 @@ class M_Sala extends Conexion
         }
     }
 
+    /**
+     * Devuelve todas las categorias ordenadas por id.
+     * @return array|false
+     */
     public function listarCategorias()
     {
         try {
@@ -80,8 +88,11 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //devuelve Cuadricula y Tiempo de una dificultad
+    /**
+     * devuelve Cuadricula y Tiempo de una dificultad.
+     * @param int $idDificultad
+     * @return array|false
+     */
     public function obtenerDificultad($idDificultad)
     {
         try {
@@ -93,6 +104,11 @@ class M_Sala extends Conexion
         }
     }
 
+    /**
+     * Devuelve las cartas de una categoria ordenadas por id.
+     * @param int $idCategoria
+     * @return array|false
+     */
     public function listarCartasPorCategoria($idCategoria)
     {
         try {
@@ -106,7 +122,12 @@ class M_Sala extends Conexion
     // ---------------- Partidas personalizadas ----------------
 
     //partidas creadas por un admin con el nombre de su categoria y dificultad y cuantas cartas y salas tienen
-    //partidas de un admin con sus contadores; el superadmin ve las de todos los admin con el nickname de su dueño
+    /**
+     * partidas de un admin con sus contadores; el superadmin ve las de todos los admin con el nickname de su dueño.
+     * @param int $idAdmin
+     * @param bool $esSuperAdmin 
+     * @return array|false
+     */
     public function listarPartidasPorAdmin($idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -126,8 +147,13 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //devuelve una partida con su categoria y dificultad; solo si pertenece al admin indicado (el superadmin puede ver cualquiera)
+    /**
+     * devuelve una partida con su categoria y dificultad; solo si pertenece al admin indicado (el superadmin puede ver cualquiera).
+     * @param int $idPartida
+     * @param int $idAdmin
+     * @param bool $esSuperAdmin 
+     * @return array|false
+     */
     public function obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -147,8 +173,16 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //crea una partida personalizada con sus cartas en una transaccion y devuelve su id
+    /**
+     * crea una partida personalizada con sus cartas en una transaccion y devuelve su id.
+     * @param int $idAdmin
+     * @param string $nombre
+     * @param string $descripcion
+     * @param int $idCategoria
+     * @param int $idDificultad
+     * @param array $cartas
+     * @return int|false
+     */
     public function guardarPartida($idAdmin, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas)
     {
         try {
@@ -179,8 +213,17 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //cambia los datos y las cartas de una partida, y opcionalmente su admin dueño, en una transaccion
+    /**
+     * cambia los datos y las cartas de una partida, y opcionalmente su admin dueño, en una transaccion.
+     * @param int $idPartida
+     * @param string $nombre
+     * @param string $descripcion
+     * @param int $idCategoria
+     * @param int $idDificultad
+     * @param array $cartas
+     * @param int $idAdminNuevo 
+     * @return bool
+     */
     public function modificarPartida($idPartida, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas, $idAdminNuevo = 0)
     {
         try {
@@ -218,8 +261,10 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //admins normales (no superadmin) con su nickname, para elegir el dueño de una partida
+    /**
+     * admins normales (no superadmin) con su nickname, para elegir el dueño de una partida.
+     * @return array|false
+     */
     public function listarAdminsNormales()
     {
         try {
@@ -234,8 +279,13 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //borra una partida solo si pertenece al admin (el superadmin puede borrar cualquiera); sus salas se borran en cascada
+    /**
+     * borra una partida solo si pertenece al admin (el superadmin puede borrar cualquiera); sus salas se borran en cascada.
+     * @param int $idPartida
+     * @param int $idAdmin
+     * @param bool $esSuperAdmin 
+     * @return bool
+     */
     public function borrarPartida($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -257,8 +307,13 @@ class M_Sala extends Conexion
     }
 
     // ---------------- Salas ----------------
-
-    //crea una sala nueva para una partida del admin con un codigo unico de 6 caracteres y devuelve su id
+    /**
+     * crea una sala nueva para una partida del admin con un codigo unico de 6 caracteres y devuelve su id.
+     * @param int $idPartida
+     * @param int $idAdmin
+     * @param bool $esSuperAdmin 
+     * @return int|false
+     */
     public function crearSala($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         $partida = $this->obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin);
@@ -291,6 +346,11 @@ class M_Sala extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve la sala que tiene un codigo, con los datos de su partida.
+     * @param string $codigo
+     * @return array|false
+     */
     public function buscarSalaPorCodigo($codigo)
     {
         try {
@@ -306,6 +366,11 @@ class M_Sala extends Conexion
         }
     }
 
+    /**
+     * Devuelve una sala por su id con los datos de su partida, categoria y dificultad.
+     * @param int $idSala
+     * @return array|false
+     */
     public function obtenerSalaPorId($idSala)
     {
         try {
@@ -323,8 +388,11 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //las cartas de la partida a la que pertenece la sala, con su carta opuesta
+    /**
+     * las cartas de la partida a la que pertenece la sala, con su carta opuesta.
+     * @param int $idSala
+     * @return array|false
+     */
     public function listarCartasSala($idSala)
     {
         try {
@@ -341,8 +409,13 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //salas de las partidas de un admin con su partida y cuantos jugadores las han jugado; con idPartida > 0 solo las de esa partida
+    /**
+     * salas de las partidas de un admin con su partida y cuantos jugadores las han jugado; con idPartida > 0 solo las de esa partida.
+     * @param int $idAdmin
+     * @param int $idPartida 
+     * @param bool $esSuperAdmin 
+     * @return array|false
+     */
     public function listarSalasPorAdmin($idAdmin, $idPartida = 0, $esSuperAdmin = false)
     {
         try {
@@ -368,8 +441,13 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //borra una sala solo si su partida pertenece al admin (el superadmin puede borrar cualquiera)
+    /**
+     * borra una sala solo si su partida pertenece al admin (el superadmin puede borrar cualquiera).
+     * @param int $idSala
+     * @param int $idAdmin
+     * @param bool $esSuperAdmin 
+     * @return bool
+     */
     public function borrarSala($idSala, $idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -395,7 +473,12 @@ class M_Sala extends Conexion
     // ---------------- Historial ----------------
 
     //registra al jugador en la sala creando su partida en el historial (PAUSADA) con la categoria y dificultad de la partida personalizada
-    //devuelve ['idPartida' => id de la fila de historial, 'estado' => estado]; si ya la termino, no se vuelve a crear
+    /**
+     * devuelve ['idPartida' => id de la fila de historial, 'estado' => estado]; si ya la termino, no se vuelve a crear.
+     * @param int $idJugador
+     * @param int $idSala
+     * @return array|false
+     */
     public function registrarJugadorEnSala($idJugador, $idSala)
     {
         try {
@@ -430,8 +513,12 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //dice si un jugador tiene una partida de la sala pendiente de terminar (PAUSADA), para dejarle cargar su tablero
+    /**
+     * dice si un jugador tiene una partida de la sala pendiente de terminar (PAUSADA), para dejarle cargar su tablero.
+     * @param int $idJugador
+     * @param int $idSala
+     * @return bool
+     */
     public function tieneHistorialPendiente($idJugador, $idSala)
     {
         try {
@@ -442,8 +529,15 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //marca como TERMINADA la partida del historial de un jugador en una sala con sus puntos, tiempo restante y fallos
+    /**
+     * marca como TERMINADA la partida del historial de un jugador en una sala con sus puntos, tiempo restante y fallos.
+     * @param int $idPartida
+     * @param int $idJugador
+     * @param int $puntos
+     * @param int $tiempoRestante
+     * @param int $fallos
+     * @return bool
+     */
     public function terminarPartida($idPartida, $idJugador, $puntos, $tiempoRestante, $fallos)
     {
         try {
@@ -462,8 +556,11 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //el historial de una sala: cada jugador con su nickname, estado y resultados
+    /**
+     * el historial de una sala: cada jugador con su nickname, estado y resultados.
+     * @param int $idSala
+     * @return array|false
+     */
     public function listarHistorialSala($idSala)
     {
         try {
@@ -480,8 +577,11 @@ class M_Sala extends Conexion
     }
 
     // ---------------- Estadisticas de grupos ----------------
-
-    //ranking de una sala: solo partidas terminadas, ordenadas por puntos, menos fallos y mas tiempo restante
+    /**
+     * ranking de una sala: solo partidas terminadas, ordenadas por puntos, menos fallos y mas tiempo restante.
+     * @param int $idSala
+     * @return array|false
+     */
     public function listarRankingSala($idSala)
     {
         try {
@@ -496,8 +596,11 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //las salas en las que un jugador tiene partida en el historial, con su partida y cuantos jugadores la terminaron
+    /**
+     * las salas en las que un jugador tiene partida en el historial, con su partida y cuantos jugadores la terminaron.
+     * @param int $idJugador
+     * @return array|false
+     */
     public function listarSalasDeJugador($idJugador)
     {
         try {
@@ -518,8 +621,11 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //el mejor resultado de cada sala en la que ha jugado el jugador (una fila por sala), con su partida y cuantos la terminaron
+    /**
+     * el mejor resultado de cada sala en la que ha jugado el jugador (una fila por sala), con su partida y cuantos la terminaron.
+     * @param int $idJugador
+     * @return array|false
+     */
     public function listarMejoresPorSala($idJugador)
     {
         try {
@@ -543,8 +649,11 @@ class M_Sala extends Conexion
             return false;
         }
     }
-
-    //resultados del jugador en cada sala en la que ha jugado, con su puesto entre los que la terminaron
+    /**
+     * resultados del jugador en cada sala en la que ha jugado, con su puesto entre los que la terminaron.
+     * @param int $idJugador
+     * @return array|false
+     */
     public function listarResultadosPorSala($idJugador)
     {
         try {

@@ -52,6 +52,11 @@ class M_Cartas extends Conexion
         }
     }
 
+    /**
+     * Crea una categoria nueva.
+     * @param string $categoria
+     * @return bool
+     */
     public function guardarCategoria($categoria)
     {
         try {
@@ -69,6 +74,10 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve todas las categorias ordenadas por id.
+     * @return array|false
+     */
     public function listarCategorias()
     {
         try {
@@ -91,6 +100,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve una categoria por su id.
+     * @param int $idCategoria
+     * @return array|false
+     */
     public function obtenerCategoria($idCategoria)
     {
         try {
@@ -112,6 +126,12 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Cambia el nombre de una categoria.
+     * @param int $idCategoria
+     * @param string $categoria
+     * @return bool
+     */
     public function modificarCategoria($idCategoria, $categoria)
     {
         try {
@@ -129,6 +149,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Borra una categoria por su id.
+     * @param int $idCategoria
+     * @return bool
+     */
     public function borrarCategoria($idCategoria)
     {
         try {
@@ -146,6 +171,14 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Crea una carta dentro de una categoria.
+     * @param int $idCategoria
+     * @param string $nombreCarta
+     * @param string $mensajeCarta
+     * @param string $fotoCarta
+     * @return bool
+     */
     public function guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -163,6 +196,10 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve todas las cartas.
+     * @return array|false
+     */
     public function listarCartas()
     {
         try {
@@ -185,6 +222,14 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Crea la carta opuesta de una carta.
+     * @param int $idCarta
+     * @param string $nombreCarta
+     * @param string $mensajeCarta
+     * @param string $fotoCarta
+     * @return bool
+     */
     public function guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -202,6 +247,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve las cartas de una categoria con su carta opuesta.
+     * @param int $idCategoria
+     * @return array|false
+     */
     public function listarCartasCategoria($idCategoria)
     {
         try {
@@ -225,6 +275,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve una carta por su id.
+     * @param int $idCarta
+     * @return array|false
+     */
     public function obtenerCarta($idCarta)
     {
         try {
@@ -246,6 +301,14 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Cambia los datos de una carta.
+     * @param int $idCarta
+     * @param string $nombreCarta
+     * @param string $mensajeCarta
+     * @param string $fotoCarta
+     * @return bool
+     */
     public function modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -263,6 +326,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Borra una carta por su id.
+     * @param int $idCarta
+     * @return bool
+     */
     public function borrarCarta($idCarta)
     {
         try {
@@ -280,6 +348,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve las cartas opuestas de una carta.
+     * @param int $idCarta
+     * @return array|false
+     */
     public function listarCartasOpuestas($idCarta)
     {
         try {
@@ -303,6 +376,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve una carta opuesta por su id.
+     * @param int $idCartaOpuesta
+     * @return array|false
+     */
     public function obtenerCartaOpuesta($idCartaOpuesta)
     {
         try {
@@ -324,6 +402,14 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Cambia los datos de una carta opuesta.
+     * @param int $idCartaOpuesta
+     * @param string $nombreCarta
+     * @param string $mensajeCarta
+     * @param string $fotoCarta
+     * @return bool
+     */
     public function modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -341,6 +427,11 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Borra una carta opuesta por su id.
+     * @param int $idCartaOpuesta
+     * @return bool
+     */
     public function borrarCartaOpuesta($idCartaOpuesta)
     {
         try {
@@ -358,6 +449,10 @@ class M_Cartas extends Conexion
         return false;
     }
 
+    /**
+     * Devuelve todas las dificultades ordenadas por id.
+     * @return array
+     */
     public function listarDificultades()
     {
         try {
@@ -380,6 +475,11 @@ class M_Cartas extends Conexion
         return [];
     }
 
+    /**
+     * Devuelve las cartas de una categoria con su carta opuesta, en orden aleatorio.
+     * @param int $idCategoria
+     * @return array
+     */
     public function cartasCategoria($idCategoria)
     {
         try {

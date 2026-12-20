@@ -86,7 +86,9 @@
                 <?php
                     $ordenPodio = [1, 0, 2]; // 2º a la izquierda, 1º en el centro, 3º a la derecha
                     foreach ($ordenPodio as $i):
-                        if (!isset($top3[$i])) continue;
+                        if (!isset($top3[$i])) {
+                            continue;
+                        }
                         $p = $top3[$i];
                         $pos = $i + 1;
                         $nombre = $p['nickname'];
