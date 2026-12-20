@@ -2,17 +2,20 @@
 
 require_once __DIR__ . "/../config/configdb.php";
 require_once __DIR__ . "/../modelo/M_Sala.php";
+require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
 
 class C_Juego
 {
     public $vista;
     private $db;
     private $modeloSala;
+    private $modeloPartidas;
 
     function __construct()
     {
         $this->db = new Conexion();
         $this->modeloSala = new M_Sala();
+        $this->modeloPartidas = new M_PartidasPersonalizadas();
     }
 
     // carga la vista principal del tablero de juego; si llega idSala, la vista muestra la dificultad de esa sala
@@ -182,19 +185,44 @@ class C_Juego
         }
 
         try {
-            $puntos         = isset($_POST['puntos']) ? (int) $_POST['puntos'] : 0;
-            $tiempoRestante = isset($_POST['tiempoRestante']) ? max(0, (int) $_POST['tiempoRestante']) : 0;
-            $fallos         = isset($_POST['fallos']) ? max(0, (int) $_POST['fallos']) : 0;
+            // lo que dice haber conseguido el juego; los puntos se calculan aqui y no se creen los que envie
+            $parejas        = isset($_POST['parejas']) ? (int) $_POST['parejas'] : 0;
+            $victoria       = isset($_POST['victoria']) ? (int) $_POST['victoria'] : 0;
+            $tiempoRestante = isset($_POST['tiempoRestante']) ? (int) $_POST['tiempoRestante'] : -1;
+            $fallos         = isset($_POST['fallos']) ? (int) $_POST['fallos'] : -1;
             $idUsuario = $_SESSION['idUsuario'] ?? $_SESSION['idJugador'] ?? $_SESSION['id'] ?? null;
             $nickname  = $_SESSION['nickname'] ?? null;
 
-            if ($puntos <= 0 || (!$idUsuario && !$nickname)) {
+            if (!$idUsuario && !$nickname) {
                 echo json_encode([
                     'ok'      => false,
-                    'mensaje' => 'Sin puntos o usuario no identificado'
+                    'mensaje' => 'Usuario no identificado'
                 ]);
                 exit;
             }
+
+            // la dificultad de la partida marca hasta donde se podia llegar
+            $dificultad = $this->dificultadDeLaPartida();
+            if (!$dificultad) {
+                http_response_code(400);
+                echo json_encode(['ok' => false, 'error' => 'No se conoce la dificultad de la partida']);
+                exit;
+            }
+
+            $maxParejas = (int) floor(((int) $dificultad['cuadricula']) / 2);
+            $fueraDeRango = $parejas < 1 || $parejas > $maxParejas
+                || $tiempoRestante < 0 || $tiempoRestante > (int) $dificultad['tiempo']
+                || $fallos < 0
+                || !in_array($victoria, [0, 1], true)
+                || ($victoria === 1 && $parejas !== $maxParejas);
+
+            if ($fueraDeRango) {
+                http_response_code(400);
+                echo json_encode(['ok' => false, 'error' => 'Los datos de la partida no son validos']);
+                exit;
+            }
+
+            $puntos = $parejas * 100 + ($victoria === 1 ? $tiempoRestante * 5 : 0);
 
             // Actualizar también el historial de la partida si hay idPartidaHistorial en sesión
             if (isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial'])) {
@@ -231,5 +259,20 @@ class C_Juego
             echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
             exit;
         }
+    }
+
+    // dificultad de la partida que se termina: la de su sala si juego en una, y si no la que indica el juego
+    private function dificultadDeLaPartida()
+    {
+        if (isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial'])) {
+            $dificultad = $this->modeloSala->obtenerDificultadDeHistorial((int) $_SESSION['idPartidaHistorial'], (int) ($_SESSION['id'] ?? 0));
+            if ($dificultad) {
+                return $dificultad;
+            }
+        }
+
+        $idDificultad = (int) ($_POST['dificultad'] ?? 0);
+
+        return $idDificultad > 0 ? $this->modeloPartidas->obtenerDificultad($idDificultad) : false;
     }
 }

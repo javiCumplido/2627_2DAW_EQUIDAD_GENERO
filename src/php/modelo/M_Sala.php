@@ -243,6 +243,23 @@ class M_Sala extends Conexion
             return false;
         }
     }
+    // dificultad de una partida del historial, si es del jugador indicado
+    public function obtenerDificultadDeHistorial($idPartida, $idJugador)
+    {
+        try {
+            $filas = $this->consultar(
+                "SELECT d.cuadricula, d.tiempo FROM HistorialPartida h JOIN Dificultad d ON d.id = h.id_dificultad
+                 WHERE h.id = ? AND h.id_jugador = ?",
+                "ii",
+                [$idPartida, $idJugador]
+            );
+            return $filas ? $filas[0] : false;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
     // marca como TERMINADA la partida del historial de un jugador en una sala con sus puntos, tiempo restante y fallos.
     public function terminarPartida($idPartida, $idJugador, $puntos, $tiempoRestante, $fallos)
     {
