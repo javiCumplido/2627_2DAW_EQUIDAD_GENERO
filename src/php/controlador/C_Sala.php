@@ -9,8 +9,6 @@
         private $modelo;
         private $modeloPartidas;
 
-        // __construct.
-        // No devuelve nada
         public function __construct()
         {
             $this->modelo = new M_Sala();
@@ -32,7 +30,6 @@
             return "index.php?controlador=C_Sala&metodo=listarSalas&idPartida=" . (int) $idPartida;
         }
         // lista las salas de una partida del admin (idPartida por get) y la partida para poder añadirle una sala nueva.
-        // Devuelve array
         public function listarSalas()
         {
             if (!$this->requiereAdmin()) {
@@ -57,7 +54,6 @@
             ];
         }
         // crea una sala con codigo unico para una partida del admin.
-        // No devuelve nada
         public function crearSala()
         {
             if (!$this->requiereAdmin()) {
@@ -79,7 +75,6 @@
             }
         }
         // borra una sala del admin a partir del id recibido por post.
-        // No devuelve nada
         public function borrarSala()
         {
             if (!$this->requiereAdmin()) {
@@ -102,7 +97,6 @@
             }
         }
         // muestra el formulario para que el alumno meta el codigo de la sala.
-        // No devuelve nada
         public function mostrarUnirseSala()
         {
             if ($this->idJugadorSesion() <= 0) {
@@ -114,7 +108,6 @@
             $this->vista = __DIR__ . "/../vista/v-unirse-sala.php";
         }
         // busca la sala por codigo, registra al jugador en su historial y le manda directo al tablero.
-        // No devuelve nada
         public function unirseSala()
         {
             if ($this->idJugadorSesion() <= 0) {
@@ -160,7 +153,6 @@
             exit();
         }
         // muestra el seguimiento de una sala del admin: cada jugador con su estado y resultados.
-        // Devuelve array
         public function mostrarSeguimiento()
         {
             if (!$this->requiereAdmin()) {

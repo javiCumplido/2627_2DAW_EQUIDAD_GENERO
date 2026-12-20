@@ -7,8 +7,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
 {
     private $modelo;
 
-    // __construct.
-    // No devuelve nada
     public function __construct()
     {
         $this->modelo = new M_PartidasPersonalizadas();
@@ -22,7 +20,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
         $this->vista = __DIR__ . "/../vista/v-error.php";
     }
     // lista las partidas del admin conectado; el superadmin ve las de todos los administradores.
-    // Devuelve array
     public function mostrarListarPartidasPersonalizadas()
     {
         if (!$this->requiereAdmin()) {
@@ -37,7 +34,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
         ];
     }
     // formulario para crear una partida; solo los administradores normales pueden crear.
-    // Devuelve array
     public function mostrarCrearPartida()
     {
         if (!$this->requiereAdmin()) {
@@ -57,7 +53,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
         ];
     }
     // formulario para editar una partida propia (o cualquiera si es superadmin, que ademas puede cambiar su dueño).
-    // Devuelve array
     public function mostrarEditarPartida()
     {
         if (!$this->requiereAdmin()) {
@@ -84,7 +79,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
         ];
     }
     // muestra las cartas de la categoria elegida para elegir las que llevara la partida (nueva o editada).
-    // Devuelve array
     public function seleccionarCartas()
     {
         if (!$this->requiereAdmin()) {
@@ -155,7 +149,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
 
     //guarda la partida con las cartas elegidas, comprobando que son de la categoria y en el numero exacto;
     // con idPartida modifica una existente (propia, o cualquiera para el superadmin).
-    // No devuelve nada
     public function guardarPartida()
     {
         if (!$this->requiereAdmin()) {
@@ -235,7 +228,6 @@ class C_PartidasPersonalizadas extends C_AdminBase
         }
     }
     // borra una partida propia, o cualquiera si es superadmin.
-    // No devuelve nada
     public function borrarPartida()
     {
         if (!$this->requiereAdmin()) {

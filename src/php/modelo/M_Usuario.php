@@ -44,9 +44,6 @@ class M_Usuario extends Conexion
     }
 
     // Crea un usuario y su ficha de jugador con el nickname y la contrasena.
-    // $nickname (string)
-    // $password (string)
-    // Devuelve int|false
     public function registrar($nickname, $password)
     {
         try {
@@ -75,8 +72,6 @@ class M_Usuario extends Conexion
     }
 
     // Devuelve un usuario por su nickname.
-    // $nickname (string)
-    // Devuelve array|false
     public function buscarUsuario($nickname)
     {
         try {
@@ -95,8 +90,6 @@ class M_Usuario extends Conexion
     }
 
     // Comprueba si un usuario es administrador.
-    // $idUsuario (int)
-    // Devuelve bool
     public function comprobarAdmin($idUsuario)
     {
         try {
@@ -114,8 +107,6 @@ class M_Usuario extends Conexion
         }
     }
     // devuelve el rol de un usuario: 'superadmin', 'admin', 'jugador' o null si no existe.
-    // $idUsuario (int)
-    // Devuelve string|null
     public function obtenerRol($idUsuario)
     {
         try {
@@ -146,7 +137,6 @@ class M_Usuario extends Conexion
         }
     }
     // lista de jugadores (usuarios sin fila en admin), para el panel de admins normales.
-    // Devuelve array|false
     public function listarJugadores()
     {
         try {
@@ -171,7 +161,6 @@ class M_Usuario extends Conexion
         }
     }
     // lista de admins normales (excluye al superadmin), para el panel del superadmin.
-    // Devuelve array|false
     public function listarAdmins()
     {
         try {
@@ -197,8 +186,6 @@ class M_Usuario extends Conexion
     }
 
     // Borra un usuario y, en cascada, su ficha de jugador o de admin.
-    // $idUsuario (int)
-    // Devuelve bool
     public function borrarUsuario($idUsuario)
     {
         try {
@@ -216,8 +203,6 @@ class M_Usuario extends Conexion
     }
 
     // Devuelve la ficha de jugador de un usuario.
-    // $idUsuario (int)
-    // Devuelve array|false
     public function obtenerJugador($idUsuario)
     {
         try {
@@ -239,9 +224,6 @@ class M_Usuario extends Conexion
     }
 
     // Crea un usuario y su ficha de administrador normal.
-    // $nickname (string)
-    // $password (string)
-    // Devuelve int|false
     public function crearAdmin($nickname, $password)
     {
         try {
@@ -270,9 +252,6 @@ class M_Usuario extends Conexion
     }
 
     // Cambia el nickname de un usuario.
-    // $idUsuario (int)
-    // $nickname (string)
-    // Devuelve bool
     public function cambiarNombre($idUsuario, $nickname)
     {
         try {
@@ -290,9 +269,6 @@ class M_Usuario extends Conexion
     }
 
     // Cambia la contrasena cifrada de un usuario.
-    // $idUsuario (int)
-    // $password (string)
-    // Devuelve bool
     public function cambiarContrasena($idUsuario, $password)
     {
         try {
@@ -312,9 +288,6 @@ class M_Usuario extends Conexion
     }
 
     // Guarda la ruta de la foto de perfil de un usuario.
-    // $idUsuario (int)
-    // $foto (string)
-    // Devuelve bool
     public function guardarRutaFoto($idUsuario, $foto)
     {
         try {
@@ -332,9 +305,9 @@ class M_Usuario extends Conexion
     }
 
     // Devuelve los jugadores ordenados por puntuacion total.
-    // Devuelve array|false
-    public function obtenerRanking(){
-        try{
+    public function obtenerRanking()
+    {
+        try {
             $consulta = "SELECT j.id AS id_jugador, u.nickname, u.foto, j.puntuacion_total FROM Usuario u INNER JOIN Jugador j ON j.id = u.id ORDER BY j.puntuacion_total DESC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
@@ -347,7 +320,7 @@ class M_Usuario extends Conexion
 
             $stmt->close();
             return $datos;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }

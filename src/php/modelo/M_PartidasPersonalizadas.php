@@ -59,10 +59,7 @@ class M_PartidasPersonalizadas extends Conexion
         return $datos;
     }
 
-    // ---------------- Categorias y dificultades ----------------
-
     // Devuelve todas las dificultades ordenadas por id.
-    // Devuelve array|false
     public function listarDificultades()
     {
         try {
@@ -74,7 +71,6 @@ class M_PartidasPersonalizadas extends Conexion
     }
 
     // Devuelve todas las categorias ordenadas por id.
-    // Devuelve array|false
     public function listarCategorias()
     {
         try {
@@ -85,8 +81,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
     // devuelve Cuadricula y Tiempo de una dificultad.
-    // $idDificultad (int)
-    // Devuelve array|false
     public function obtenerDificultad($idDificultad)
     {
         try {
@@ -99,8 +93,6 @@ class M_PartidasPersonalizadas extends Conexion
     }
 
     // Devuelve las cartas de una categoria ordenadas por id.
-    // $idCategoria (int)
-    // Devuelve array|false
     public function listarCartasPorCategoria($idCategoria)
     {
         try {
@@ -111,14 +103,9 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
 
-    // ---------------- Partidas personalizadas ----------------
-
     //partidas creadas por un admin con el nombre de su categoria y dificultad y cuantas cartas y salas tienen
     // partidas de un admin con sus contadores; el superadmin ve las de todos los admin con el nickname de su dueño.
-    // $idAdmin (int)
     // ids de las cartas que lleva hoy una partida, para dejarlas marcadas al editarla.
-    // $idPartida (int)
-    // Devuelve array
     public function listarIdCartasDePartida($idPartida)
     {
         try {
@@ -129,8 +116,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
 
-    // $esSuperAdmin (bool)
-    // Devuelve array|false
     public function listarPartidasPorAdmin($idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -151,10 +136,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
     // devuelve una partida con su categoria y dificultad; solo si pertenece al admin indicado (el superadmin puede ver cualquiera).
-    // $idPartida (int)
-    // $idAdmin (int)
-    // $esSuperAdmin (bool)
-    // Devuelve array|false
     public function obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -175,13 +156,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
     // crea una partida personalizada con sus cartas en una transaccion y devuelve su id.
-    // $idAdmin (int)
-    // $nombre (string)
-    // $descripcion (string)
-    // $idCategoria (int)
-    // $idDificultad (int)
-    // $cartas (array)
-    // Devuelve int|false
     public function guardarPartida($idAdmin, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas)
     {
         try {
@@ -213,14 +187,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
     // cambia los datos y las cartas de una partida, y opcionalmente su admin dueño, en una transaccion.
-    // $idPartida (int)
-    // $nombre (string)
-    // $descripcion (string)
-    // $idCategoria (int)
-    // $idDificultad (int)
-    // $cartas (array)
-    // $idAdminNuevo (int)
-    // Devuelve bool
     public function modificarPartida($idPartida, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas, $idAdminNuevo = 0)
     {
         try {
@@ -259,7 +225,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
     // admins normales (no superadmin) con su nickname, para elegir el dueño de una partida.
-    // Devuelve array|false
     public function listarAdminsNormales()
     {
         try {
@@ -275,10 +240,6 @@ class M_PartidasPersonalizadas extends Conexion
         }
     }
     // borra una partida solo si pertenece al admin (el superadmin puede borrar cualquiera); sus salas se borran en cascada.
-    // $idPartida (int)
-    // $idAdmin (int)
-    // $esSuperAdmin (bool)
-    // Devuelve bool
     public function borrarPartida($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -298,6 +259,4 @@ class M_PartidasPersonalizadas extends Conexion
             return false;
         }
     }
-
-
 }

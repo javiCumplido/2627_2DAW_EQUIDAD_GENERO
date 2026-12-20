@@ -30,26 +30,21 @@ class C_Usuario
         return true;
     }
     // instancia el modelo de usuario al crear el controlador.
-    // No devuelve nada
     public function __construct()
     {
         $this->modelo = new M_Usuario();
     }
     // carga la vista de inicio de sesion del administrador.
-    // No devuelve nada
     public function mostrarInicioSesionAdmin()
     {
         $this->vista = __DIR__ . "/../vista/v-inicio-sesion-admin.php";
     }
 
-    // AccesoDenegado.
-    // No devuelve nada
     public function accesoDenegado()
     {
         $this->vista = __DIR__ . "/../vista/v-acceso-denegado.php";
     }
     // carga el formulario para añadir un administrador nuevo (solo superadmin).
-    // No devuelve nada
     public function mostrarAnadirAdmin()
     {
         if (!$this->requiereSuperAdmin()) {
@@ -59,25 +54,21 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v-anadir-admin.php";
     }
     // carga la vista de inicio de sesion del jugador.
-    // No devuelve nada
     public function mostrarInicioSesionJugador()
     {
         $this->vista = __DIR__ . "/../vista/v-inicio-sesion-jugador.php";
     }
     // carga la vista del formulario de registro para jugadores.
-    // No devuelve nada
     public function mostrarRegistrarJugador()
     {
         $this->vista = __DIR__ . "/../vista/v-registro-jugador.php";
     }
     // carga la vista de informacion sobre nosotros.
-    // No devuelve nada
     public function mostrarSobreNosotros()
     {
         $this->vista = __DIR__ . "/../vista/v-sobre-nosotros.php";
     }
     // carga la vista de estadisticas e historial.
-    // No devuelve nada
     public function mostrarEstadisticas()
     {
         $this->vista = __DIR__ . "/../vista/v-estadisticas.php";
@@ -90,7 +81,6 @@ class C_Usuario
     }
 
     // Devuelve el resumen del jugador conectado (puesto, puntos, salas jugadas y victorias) o null si es invitado.
-    // Devuelve array|null
     private function obtenerResumenJugador()
     {
         $esJugador = ($_SESSION['admin'] ?? false) !== true && !empty($_SESSION['id']);
@@ -123,25 +113,21 @@ class C_Usuario
         ];
     }
     // carga la pagina de inicio principal.
-    // No devuelve nada
     public function mostrarHome()
     {
         $this->vista = __DIR__ . "/../vista/v-home.php";
     }
     // carga la vista de configuracion del perfil.
-    // No devuelve nada
     public function configurarPerfil()
     {
         $this->vista = __DIR__ . "/../vista/v-configurar-perfil.php";
     }
     // carga la pagina de inicio del usuario logueado.
-    // No devuelve nada
     public function mostrarHomeUsuario()
     {
         $this->vista = __DIR__ . "/../vista/v-home-usuario.php";
     }
     // comprueba las contraseñas, registra un jugador nuevo y guarda sus datos en sesion.
-    // No devuelve nada
     public function registrar()
     {
         $nickname = $_POST["nickname"];
@@ -169,7 +155,6 @@ class C_Usuario
         }
     }
     // verifica el usuario y la contraseña, comprueba que no sea admin e inicia sesion como jugador.
-    // No devuelve nada
     public function iniciarSesion()
     {
         $nickname = $_POST["nickname"];
@@ -208,7 +193,6 @@ class C_Usuario
         }
     }
     // verifica credenciales y comprueba el permiso de administrador para iniciar sesion en el panel.
-    // No devuelve nada
     public function iniciarSesionAdmin()
     {
         $nickname = $_POST["nickname"];
@@ -238,7 +222,6 @@ class C_Usuario
         }
     }
     // destruye la sesion activa; un admin vuelve al inicio de sesion de admin y un jugador a la vista de despedida.
-    // No devuelve nada
     public function cerrarSesion()
     {
         $eraAdmin = ($_SESSION['admin'] ?? false) === true;
@@ -253,7 +236,6 @@ class C_Usuario
         }
     }
     // carga la vista del listado: los jugadores si es admin normal, los admins normales si es superadmin.
-    // No devuelve nada
     public function listarUsuarios()
     {
         if (!$this->requiereAdmin()) {
@@ -268,7 +250,6 @@ class C_Usuario
         return $this->modelo->listarJugadores();
     }
     // borra un usuario segun quien lo pide: el admin normal solo jugadores, el superadmin solo admins normales.
-    // No devuelve nada
     public function borrarUsuario()
     {
         if (!$this->requiereAdmin()) {
@@ -305,7 +286,6 @@ class C_Usuario
         }
     }
     // recoge nickname y contraseña del formulario y da de alta un nuevo administrador normal (solo superadmin).
-    // No devuelve nada
     public function crearAdmin()
     {
         if (!$this->requiereSuperAdmin()) {
@@ -340,7 +320,6 @@ class C_Usuario
         }
     }
     // actualiza el nickname del usuario en la base de datos y en la sesion.
-    // No devuelve nada
     public function cambiarNombre()
     {
         if (isset($_POST["nickname"]) && isset($_SESSION['id'])) {
@@ -372,7 +351,6 @@ class C_Usuario
         }
     }
     // verifica la contraseña actual y guarda la nueva en la base de datos.
-    // No devuelve nada
     public function cambiarContrasena()
     {
         $nickname = $_SESSION["nickname"];
@@ -402,7 +380,6 @@ class C_Usuario
         }
     }
     // valida el tamaño y tipo de imagen, la mueve a la carpeta de perfiles y guarda su ruta.
-    // No devuelve nada
     public function actualizarFotoPerfil()
     {
         if (isset($_FILES["fotoPerfil"]) && $_FILES["fotoPerfil"]["error"] === UPLOAD_ERR_OK) {

@@ -224,7 +224,6 @@ export default class C_Juego {
         }
     }
 
-    // --- CARTA DE HIELO: Congela el tiempo 10 segundos ---
     #activarCongelar() {
         if (!this.#usoCongelar || this.#terminado || this.#bloqueado) return;
 
@@ -253,7 +252,6 @@ export default class C_Juego {
         }, 10000);
     }
 
-    // --- CARTA DE FUEGO: Quema una carta y su opuesta ---
     #activarModoQuemar() {
         if (!this.#usoQuemar || this.#terminado || this.#bloqueado) return;
 

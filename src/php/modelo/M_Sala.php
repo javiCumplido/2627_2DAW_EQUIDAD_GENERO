@@ -61,12 +61,7 @@ class M_Sala extends Conexion
         return $datos;
     }
 
-    // ---------------- Salas ----------------
     // crea una sala nueva para una partida del admin con un codigo unico de 6 caracteres y devuelve su id.
-    // $idPartida (int)
-    // $idAdmin (int)
-    // $esSuperAdmin (bool)
-    // Devuelve int|false
     public function crearSala($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         // la partida pertenece al modelo de partidas personalizadas
@@ -102,8 +97,6 @@ class M_Sala extends Conexion
     }
 
     // Devuelve la sala que tiene un codigo, con los datos de su partida.
-    // $codigo (string)
-    // Devuelve array|false
     public function buscarSalaPorCodigo($codigo)
     {
         try {
@@ -120,8 +113,6 @@ class M_Sala extends Conexion
     }
 
     // Devuelve una sala por su id con los datos de su partida, categoria y dificultad.
-    // $idSala (int)
-    // Devuelve array|false
     public function obtenerSalaPorId($idSala)
     {
         try {
@@ -140,8 +131,6 @@ class M_Sala extends Conexion
         }
     }
     // las cartas de la partida a la que pertenece la sala, con su carta opuesta.
-    // $idSala (int)
-    // Devuelve array|false
     public function listarCartasSala($idSala)
     {
         try {
@@ -159,10 +148,6 @@ class M_Sala extends Conexion
         }
     }
     // salas de las partidas de un admin con su partida y cuantos jugadores las han jugado; con idPartida > 0 solo las de esa partida.
-    // $idAdmin (int)
-    // $idPartida (int)
-    // $esSuperAdmin (bool)
-    // Devuelve array|false
     public function listarSalasPorAdmin($idAdmin, $idPartida = 0, $esSuperAdmin = false)
     {
         try {
@@ -189,10 +174,6 @@ class M_Sala extends Conexion
         }
     }
     // borra una sala solo si su partida pertenece al admin (el superadmin puede borrar cualquiera).
-    // $idSala (int)
-    // $idAdmin (int)
-    // $esSuperAdmin (bool)
-    // Devuelve bool
     public function borrarSala($idSala, $idAdmin, $esSuperAdmin = false)
     {
         try {
@@ -215,13 +196,8 @@ class M_Sala extends Conexion
         }
     }
 
-    // ---------------- Historial ----------------
-
     //registra al jugador en la sala creando su partida en el historial (PAUSADA) con la categoria y dificultad de la partida personalizada
     // devuelve ['idPartida' => id de la fila de historial, 'estado' => estado]; si ya la termino, no se vuelve a crear.
-    // $idJugador (int)
-    // $idSala (int)
-    // Devuelve array|false
     public function registrarJugadorEnSala($idJugador, $idSala)
     {
         try {
@@ -257,9 +233,6 @@ class M_Sala extends Conexion
         }
     }
     // dice si un jugador tiene una partida de la sala pendiente de terminar (PAUSADA), para dejarle cargar su tablero.
-    // $idJugador (int)
-    // $idSala (int)
-    // Devuelve bool
     public function tieneHistorialPendiente($idJugador, $idSala)
     {
         try {
@@ -271,12 +244,6 @@ class M_Sala extends Conexion
         }
     }
     // marca como TERMINADA la partida del historial de un jugador en una sala con sus puntos, tiempo restante y fallos.
-    // $idPartida (int)
-    // $idJugador (int)
-    // $puntos (int)
-    // $tiempoRestante (int)
-    // $fallos (int)
-    // Devuelve bool
     public function terminarPartida($idPartida, $idJugador, $puntos, $tiempoRestante, $fallos)
     {
         try {
@@ -296,8 +263,6 @@ class M_Sala extends Conexion
         }
     }
     // el historial de una sala: cada jugador con su nickname, estado y resultados.
-    // $idSala (int)
-    // Devuelve array|false
     public function listarHistorialSala($idSala)
     {
         try {
@@ -313,10 +278,7 @@ class M_Sala extends Conexion
         }
     }
 
-    // ---------------- Estadisticas de grupos ----------------
     // ranking de una sala: solo partidas terminadas, ordenadas por puntos, menos fallos y mas tiempo restante.
-    // $idSala (int)
-    // Devuelve array|false
     public function listarRankingSala($idSala)
     {
         try {
@@ -332,8 +294,6 @@ class M_Sala extends Conexion
         }
     }
     // las salas en las que un jugador tiene partida en el historial, con su partida y cuantos jugadores la terminaron.
-    // $idJugador (int)
-    // Devuelve array|false
     public function listarSalasDeJugador($idJugador)
     {
         try {
@@ -355,8 +315,6 @@ class M_Sala extends Conexion
         }
     }
     // el mejor resultado de cada sala en la que ha jugado el jugador (una fila por sala), con su partida y cuantos la terminaron.
-    // $idJugador (int)
-    // Devuelve array|false
     public function listarMejoresPorSala($idJugador)
     {
         try {
@@ -381,8 +339,6 @@ class M_Sala extends Conexion
         }
     }
     // resultados del jugador en cada sala en la que ha jugado, con su puesto entre los que la terminaron.
-    // $idJugador (int)
-    // Devuelve array|false
     public function listarResultadosPorSala($idJugador)
     {
         try {

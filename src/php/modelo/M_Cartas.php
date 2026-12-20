@@ -53,8 +53,6 @@ class M_Cartas extends Conexion
     }
 
     // Crea una categoria nueva.
-    // $categoria (string)
-    // Devuelve bool
     public function guardarCategoria($categoria)
     {
         try {
@@ -73,7 +71,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve todas las categorias ordenadas por id.
-    // Devuelve array|false
     public function listarCategorias()
     {
         try {
@@ -97,8 +94,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve una categoria por su id.
-    // $idCategoria (int)
-    // Devuelve array|false
     public function obtenerCategoria($idCategoria)
     {
         try {
@@ -121,9 +116,6 @@ class M_Cartas extends Conexion
     }
 
     // Cambia el nombre de una categoria.
-    // $idCategoria (int)
-    // $categoria (string)
-    // Devuelve bool
     public function modificarCategoria($idCategoria, $categoria)
     {
         try {
@@ -142,8 +134,6 @@ class M_Cartas extends Conexion
     }
 
     // Borra una categoria por su id.
-    // $idCategoria (int)
-    // Devuelve bool
     public function borrarCategoria($idCategoria)
     {
         try {
@@ -163,11 +153,6 @@ class M_Cartas extends Conexion
     }
 
     // Crea una carta dentro de una categoria.
-    // $idCategoria (int)
-    // $nombreCarta (string)
-    // $mensajeCarta (string)
-    // $fotoCarta (string)
-    // Devuelve bool
     public function guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -186,7 +171,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve todas las cartas.
-    // Devuelve array|false
     public function listarCartas()
     {
         try {
@@ -210,11 +194,6 @@ class M_Cartas extends Conexion
     }
 
     // Crea la carta opuesta de una carta.
-    // $idCarta (int)
-    // $nombreCarta (string)
-    // $mensajeCarta (string)
-    // $fotoCarta (string)
-    // Devuelve bool
     public function guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -233,8 +212,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve las cartas de una categoria con su carta opuesta.
-    // $idCategoria (int)
-    // Devuelve array|false
     public function listarCartasCategoria($idCategoria)
     {
         try {
@@ -259,8 +236,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve una carta por su id.
-    // $idCarta (int)
-    // Devuelve array|false
     public function obtenerCarta($idCarta)
     {
         try {
@@ -283,11 +258,6 @@ class M_Cartas extends Conexion
     }
 
     // Cambia los datos de una carta.
-    // $idCarta (int)
-    // $nombreCarta (string)
-    // $mensajeCarta (string)
-    // $fotoCarta (string)
-    // Devuelve bool
     public function modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -306,8 +276,6 @@ class M_Cartas extends Conexion
     }
 
     // Borra una carta por su id.
-    // $idCarta (int)
-    // Devuelve bool
     public function borrarCarta($idCarta)
     {
         try {
@@ -327,8 +295,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve las cartas opuestas de una carta.
-    // $idCarta (int)
-    // Devuelve array|false
     public function listarCartasOpuestas($idCarta)
     {
         try {
@@ -353,8 +319,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve una carta opuesta por su id.
-    // $idCartaOpuesta (int)
-    // Devuelve array|false
     public function obtenerCartaOpuesta($idCartaOpuesta)
     {
         try {
@@ -377,11 +341,6 @@ class M_Cartas extends Conexion
     }
 
     // Cambia los datos de una carta opuesta.
-    // $idCartaOpuesta (int)
-    // $nombreCarta (string)
-    // $mensajeCarta (string)
-    // $fotoCarta (string)
-    // Devuelve bool
     public function modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
@@ -400,8 +359,6 @@ class M_Cartas extends Conexion
     }
 
     // Borra una carta opuesta por su id.
-    // $idCartaOpuesta (int)
-    // Devuelve bool
     public function borrarCartaOpuesta($idCartaOpuesta)
     {
         try {
@@ -421,7 +378,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve todas las dificultades ordenadas por id.
-    // Devuelve array
     public function listarDificultades()
     {
         try {
@@ -445,8 +401,6 @@ class M_Cartas extends Conexion
     }
 
     // Devuelve las cartas de una categoria con su carta opuesta, en orden aleatorio.
-    // $idCategoria (int)
-    // Devuelve array
     public function cartasCategoria($idCategoria)
     {
         try {

@@ -13,7 +13,6 @@
             $this->modelo = new M_Cartas();
         }
 
-
         //carga las categorias en la pantalla de inicio del administrador
         function inicio()
         {
