@@ -4,41 +4,50 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Dificultad extends Conexion
 {
-    private function errores(mysqli_sql_exception $e)
+    public $error = "";
+
+    // guarda el mensaje de un error de la base de datos para que lo muestre el controlador
+    private function manejarError(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
             case 1062:
-                echo "Dato repetido en la base de datos";
+                $this->error = "Dato repetido en la base de datos";
                 break;
             case 1048:
-                echo "No puedes dejar un campo vacio";
+                $this->error = "No puedes dejar un campo vacio";
                 break;
             case 1364:
-                echo "Falta introducir un campo obligatorio";
+                $this->error = "Falta introducir un campo obligatorio";
                 break;
             case 1406:
-                echo "El texto introducido es demasiado largo";
+                $this->error = "El texto introducido es demasiado largo";
                 break;
             case 1049:
-                echo "La base de datos no existe";
+                $this->error = "La base de datos no existe";
                 break;
             case 1146:
-                echo "La tabla no existe";
+                $this->error = "La tabla no existe";
                 break;
             case 1054:
-                echo "La columna no existe";
+                $this->error = "La columna no existe";
                 break;
             case 1064:
-                echo "Error en la sintaxis SQL";
+                $this->error = "Error en la sintaxis SQL";
                 break;
             case 2002:
-                echo "No se ha podido conectar con el servidor";
+                $this->error = "No se ha podido conectar con el servidor";
                 break;
             case 2006:
-                echo "Se ha perdido la conexion con MySQL";
+                $this->error = "Se ha perdido la conexion con MySQL";
+                break;
+            case 1452:
+                $this->error = "La clave foranea no existe";
+                break;
+            case 1366:
+                $this->error = "El valor introducido no es correcto";
                 break;
             default:
-                echo "Error: " . $e->getMessage();
+                $this->error = "Error: " . $e->getMessage();
                 break;
         }
     }
@@ -46,6 +55,7 @@ class M_Dificultad extends Conexion
     // Devuelve todas las dificultades.
     public function obtenerDificultades()
     {
+        $this->error = "";
         try {
             $consulta = "SELECT Dificultad.*, Dificultad.id AS id_dificultad FROM Dificultad";
             $stmt = $this->conexion->prepare($consulta);
@@ -60,7 +70,7 @@ class M_Dificultad extends Conexion
             $stmt->close();
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -68,6 +78,7 @@ class M_Dificultad extends Conexion
     // Devuelve una dificultad por su id.
     public function obtenerDificultad($idDificultad)
     {
+        $this->error = "";
         try {
             $consulta = "SELECT Dificultad.*, Dificultad.id AS id_dificultad FROM Dificultad WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -81,7 +92,7 @@ class M_Dificultad extends Conexion
             }
             return false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -89,6 +100,7 @@ class M_Dificultad extends Conexion
     // Cambia la cuadricula y el tiempo de una dificultad.
     public function modificarDificultad($idDificultad, $cuadricula, $tiempo)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE Dificultad SET cuadricula = ?, tiempo = ? WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -98,7 +110,7 @@ class M_Dificultad extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }

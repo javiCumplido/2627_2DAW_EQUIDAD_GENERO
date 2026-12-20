@@ -144,7 +144,7 @@ class C_Usuario
                 $_SESSION["mensaje"] = "Usuario registrado con éxito";
                 $this->vista = __DIR__ . "/../vista/v-correcto.php";
             } else {
-                $_SESSION["error"] = "Error al registrar usuario";
+                $_SESSION["error"] = "Error al registrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
@@ -177,17 +177,17 @@ class C_Usuario
                     $_SESSION["mensaje"] = "Sesión iniciada correctamente";
                     $this->vista = __DIR__ . "/../vista/v-correcto.php";
                 } else {
-                    $_SESSION["error"] = "Error al iniciar sesión";
+                    $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
             } else {
-                $_SESSION["error"] = "Error al iniciar sesión";
+                $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
-            $_SESSION["error"] = "Error al iniciar sesión";
+            $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
@@ -211,12 +211,12 @@ class C_Usuario
                 $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
                 $this->vista = __DIR__ . "/../vista/v-correcto.php";
             } else {
-                $_SESSION["error"] = "Error al iniciar sesión";
+                $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
-            $_SESSION["error"] = "Error al iniciar sesión";
+            $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
@@ -259,7 +259,7 @@ class C_Usuario
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
 
         if (!isset($_GET['id'])) {
-            $_SESSION["error"] = "Error al borrar usuario";
+            $_SESSION["error"] = "Error al borrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $this->vista = __DIR__ . "/../vista/v-error.php";
             return;
         }
@@ -277,7 +277,7 @@ class C_Usuario
                 $_SESSION["mensaje"] = "Usuario eliminado correctamente";
                 $this->vista = __DIR__ . "/../vista/v-correcto.php";
             } else {
-                $_SESSION["error"] = "Error al borrar usuario";
+                $_SESSION["error"] = "Error al borrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
@@ -304,17 +304,17 @@ class C_Usuario
                     $_SESSION["mensaje"] = "Admin creado correctamente";
                     $this->vista = __DIR__ . "/../vista/v-correcto.php";
                 } else {
-                    $_SESSION["error"] = "Error al añadir admin";
+                    $_SESSION["error"] = "Error al añadir admin" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
             } else {
-                $_SESSION["error"] = "Error al añadir admin";
+                $_SESSION["error"] = "Error al añadir admin" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
-            $_SESSION["error"] = "Error al añadir admin";
+            $_SESSION["error"] = "Error al añadir admin" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
@@ -335,17 +335,17 @@ class C_Usuario
                     $_SESSION["mensaje"] = "Nombre modificado correctamente";
                     $this->vista = __DIR__ . "/../vista/v-correcto.php";
                 } else {
-                    $_SESSION["error"] = "Error al modificar nombre";
+                    $_SESSION["error"] = "Error al modificar nombre" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
             } else {
-                $_SESSION["error"] = "Error al modificar nombre";
+                $_SESSION["error"] = "Error al modificar nombre" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
-            $_SESSION["error"] = "Error al modificar nombre";
+            $_SESSION["error"] = "Error al modificar nombre" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
@@ -369,12 +369,12 @@ class C_Usuario
                 $_SESSION["mensaje"] = "Contraseña modificada correctamente";
                 $this->vista = __DIR__ . "/../vista/v-correcto.php";
             } else {
-                $_SESSION["error"] = "Error al modificar contraseña";
+                $_SESSION["error"] = "Error al modificar contraseña" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
-            $_SESSION["error"] = "Error al modificar contraseña";
+            $_SESSION["error"] = "Error al modificar contraseña" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }
@@ -415,27 +415,27 @@ class C_Usuario
                             $_SESSION["mensaje"] = "Foto modificada correctamente";
                             $this->vista = __DIR__ . "/../vista/v-correcto.php";
                         } else {
-                            $_SESSION["error"] = "Error al modificar foto";
+                            $_SESSION["error"] = "Error al modificar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                             $this->vista = __DIR__ . "/../vista/v-error.php";
                         }
                     } else {
-                        $_SESSION["error"] = "Error al modificar foto";
+                        $_SESSION["error"] = "Error al modificar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
                 } else {
-                    $_SESSION["error"] = "Error al modificar foto";
+                    $_SESSION["error"] = "Error al modificar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
             } else {
-                $_SESSION["error"] = "Error al modificar foto";
+                $_SESSION["error"] = "Error al modificar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         } else {
-            $_SESSION["error"] = "Error al modificar foto";
+            $_SESSION["error"] = "Error al modificar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v-error.php";
         }

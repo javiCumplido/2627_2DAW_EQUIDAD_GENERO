@@ -56,17 +56,17 @@
                         $_SESSION["mensaje"] = "Dificultad modificada correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Error al modificar dificultad";
+                        $_SESSION["error"] = "Error al modificar dificultad" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
                 } else {
-                    $_SESSION["error"] = "Error al modificar dificultad";
+                    $_SESSION["error"] = "Error al modificar dificultad" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
             } else {
-                $_SESSION["error"] = "Error al modificar dificultad";
+                $_SESSION["error"] = "Error al modificar dificultad" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Dificultad&metodo=listarDificultades";
                 $this->vista = __DIR__ . "/../vista/v-error.php";
             }

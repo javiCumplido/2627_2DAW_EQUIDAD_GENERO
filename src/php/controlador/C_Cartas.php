@@ -59,7 +59,7 @@
                         $_SESSION["mensaje"] = "Categoría añadida correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al añadir la categoría";
+                        $_SESSION["error"] = "Ha habido un error al añadir la categoría" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -119,7 +119,7 @@
                         $_SESSION["mensaje"] = "Categoría modificada correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al modificar la categoría";
+                        $_SESSION["error"] = "Ha habido un error al modificar la categoría" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -154,7 +154,7 @@
                         $_SESSION["mensaje"] = "Categoría borrada correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al borrar la categoría";
+                        $_SESSION["error"] = "Ha habido un error al borrar la categoría" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -210,22 +210,22 @@
                                     $_SESSION["mensaje"] = "Carta añadida correctamente";
                                     $this->vista = __DIR__ . "/../vista/v-correcto.php";
                                 } else {
-                                    $_SESSION["error"] = "Ha habido un error al añadir la carta";
+                                    $_SESSION["error"] = "Ha habido un error al añadir la carta" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                     $this->vista = __DIR__ . "/../vista/v-error.php";
                                 }
                             } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
+                                $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                 $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                 $this->vista = __DIR__ . "/../vista/v-error.php";
                             }
                         } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
+                            $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                             $this->vista = __DIR__ . "/../vista/v-error.php";
                         }
                     } else {
-                        $_SESSION["error"] = "Error al guardar la foto";
+                        $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -295,22 +295,22 @@
                                     $_SESSION["mensaje"] = "Carta añadida correctamente";
                                     $this->vista = __DIR__ . "/../vista/v-correcto.php";
                                 } else {
-                                    $_SESSION["error"] = "Ha habido un error al añadir la carta";
+                                    $_SESSION["error"] = "Ha habido un error al añadir la carta" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                     $this->vista = __DIR__ . "/../vista/v-error.php";
                                 }
                             } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
+                                $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                 $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                 $this->vista = __DIR__ . "/../vista/v-error.php";
                             }
                         } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
+                            $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                             $this->vista = __DIR__ . "/../vista/v-error.php";
                         }
                     } else {
-                        $_SESSION["error"] = "Error al guardar la foto";
+                        $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -408,19 +408,19 @@
                                 if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
                                     $fotoCarta = $rutaFinal;
                                 } else {
-                                    $_SESSION["error"] = "Error al guardar la foto";
+                                    $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                     $this->vista = __DIR__ . "/../vista/v-error.php";
                                     return;
                                 }
                             } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
+                                $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                 $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                 $this->vista = __DIR__ . "/../vista/v-error.php";
                                 return;
                             }
                         } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
+                            $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                             $this->vista = __DIR__ . "/../vista/v-error.php";
                             return;
@@ -434,7 +434,7 @@
                         $_SESSION["mensaje"] = "Carta modificada correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al modificar la carta";
+                        $_SESSION["error"] = "Ha habido un error al modificar la carta" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -469,7 +469,7 @@
                         $_SESSION["mensaje"] = "Carta borrada correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Error al borrar carta";
+                        $_SESSION["error"] = "Error al borrar carta" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }
@@ -563,19 +563,19 @@
                                 if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
                                     $fotoCarta = $rutaFinal;
                                 } else {
-                                    $_SESSION["error"] = "Error al guardar la foto";
+                                    $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                     $this->vista = __DIR__ . "/../vista/v-error.php";
                                     return;
                                 }
                             } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
+                                $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                                 $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                                 $this->vista = __DIR__ . "/../vista/v-error.php";
                                 return;
                             }
                         } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
+                            $_SESSION["error"] = "Error al guardar la foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                             $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                             $this->vista = __DIR__ . "/../vista/v-error.php";
                             return;
@@ -589,7 +589,7 @@
                         $_SESSION["mensaje"] = "Carta modificada correctamente";
                         $this->vista = __DIR__ . "/../vista/v-correcto.php";
                     } else {
-                        $_SESSION["error"] = "Ha habido un error al modificar la carta";
+                        $_SESSION["error"] = "Ha habido un error al modificar la carta" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                         $this->vista = __DIR__ . "/../vista/v-error.php";
                     }

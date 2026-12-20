@@ -4,41 +4,50 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Usuario extends Conexion
 {
-    private function errores(mysqli_sql_exception $e)
+    public $error = "";
+
+    // guarda el mensaje de un error de la base de datos para que lo muestre el controlador
+    private function manejarError(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
             case 1062:
-                echo "Ese nickname ya está en uso";
+                $this->error = "Ese nickname ya está en uso";
                 break;
             case 1048:
-                echo "No puedes dejar un campo vacio";
+                $this->error = "No puedes dejar un campo vacio";
                 break;
             case 1364:
-                echo "Falta introducir un campo obligatorio";
+                $this->error = "Falta introducir un campo obligatorio";
                 break;
             case 1406:
-                echo "El texto introducido es demasiado largo (máximo 15 caracteres para el nickname)";
+                $this->error = "El texto introducido es demasiado largo (máximo 15 caracteres para el nickname)";
                 break;
             case 1049:
-                echo "La base de datos no existe";
+                $this->error = "La base de datos no existe";
                 break;
             case 1146:
-                echo "La tabla no existe";
+                $this->error = "La tabla no existe";
                 break;
             case 1054:
-                echo "La columna no existe";
+                $this->error = "La columna no existe";
                 break;
             case 1064:
-                echo "Error en la sintaxis SQL";
+                $this->error = "Error en la sintaxis SQL";
                 break;
             case 2002:
-                echo "No se ha podido conectar con el servidor";
+                $this->error = "No se ha podido conectar con el servidor";
                 break;
             case 2006:
-                echo "Se ha perdido la conexion con MySQL";
+                $this->error = "Se ha perdido la conexion con MySQL";
+                break;
+            case 1452:
+                $this->error = "La clave foranea no existe";
+                break;
+            case 1366:
+                $this->error = "El valor introducido no es correcto";
                 break;
             default:
-                echo "Error: " . $e->getMessage();
+                $this->error = "Error: " . $e->getMessage();
                 break;
         }
     }
@@ -46,6 +55,7 @@ class M_Usuario extends Conexion
     // Crea un usuario y su ficha de jugador con el nickname y la contrasena.
     public function registrar($nickname, $password)
     {
+        $this->error = "";
         try {
             $this->conexion->begin_transaction();
 
@@ -66,7 +76,7 @@ class M_Usuario extends Conexion
             return $idUsuario;
         } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -74,6 +84,7 @@ class M_Usuario extends Conexion
     // Devuelve un usuario por su nickname.
     public function buscarUsuario($nickname)
     {
+        $this->error = "";
         try {
             $stmt = $this->conexion->prepare("SELECT * FROM Usuario WHERE nickname = ?");
             $stmt->bind_param("s", $nickname);
@@ -84,7 +95,7 @@ class M_Usuario extends Conexion
 
             return $usuario ?: false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -92,6 +103,7 @@ class M_Usuario extends Conexion
     // Comprueba si un usuario es administrador.
     public function comprobarAdmin($idUsuario)
     {
+        $this->error = "";
         try {
             $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM Admin WHERE id = ?");
             $stmt->bind_param("i", $idUsuario);
@@ -102,13 +114,14 @@ class M_Usuario extends Conexion
 
             return (bool)$fila["existe_admin"];
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
     // devuelve el rol de un usuario: 'superadmin', 'admin', 'jugador' o null si no existe.
     public function obtenerRol($idUsuario)
     {
+        $this->error = "";
         try {
             $consulta = "SELECT (a.id IS NOT NULL) AS esAdmin, COALESCE(a.es_super_admin + 0, 0) AS esSuperAdmin
                          FROM Usuario u
@@ -132,13 +145,14 @@ class M_Usuario extends Conexion
             }
             return 'jugador';
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return null;
         }
     }
     // lista de jugadores (usuarios sin fila en admin), para el panel de admins normales.
     public function listarJugadores()
     {
+        $this->error = "";
         try {
             $consulta = "SELECT u.* FROM Usuario u
                          LEFT JOIN Admin a ON a.id = u.id
@@ -156,13 +170,14 @@ class M_Usuario extends Conexion
             $stmt->close();
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
     // lista de admins normales (excluye al superadmin), para el panel del superadmin.
     public function listarAdmins()
     {
+        $this->error = "";
         try {
             $consulta = "SELECT u.* FROM Usuario u
                          INNER JOIN Admin a ON a.id = u.id
@@ -180,7 +195,7 @@ class M_Usuario extends Conexion
             $stmt->close();
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -188,6 +203,7 @@ class M_Usuario extends Conexion
     // Borra un usuario y, en cascada, su ficha de jugador o de admin.
     public function borrarUsuario($idUsuario)
     {
+        $this->error = "";
         try {
             $consulta = "DELETE FROM Usuario WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -197,7 +213,7 @@ class M_Usuario extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -205,6 +221,7 @@ class M_Usuario extends Conexion
     // Devuelve la ficha de jugador de un usuario.
     public function obtenerJugador($idUsuario)
     {
+        $this->error = "";
         try {
             $consulta = "SELECT Jugador.*, Jugador.id AS id_jugador FROM Jugador WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -218,7 +235,7 @@ class M_Usuario extends Conexion
             }
             return false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -226,6 +243,7 @@ class M_Usuario extends Conexion
     // Crea un usuario y su ficha de administrador normal.
     public function crearAdmin($nickname, $password)
     {
+        $this->error = "";
         try {
             $this->conexion->begin_transaction();
 
@@ -246,7 +264,7 @@ class M_Usuario extends Conexion
             return $idUsuario;
         } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -254,6 +272,7 @@ class M_Usuario extends Conexion
     // Cambia el nickname de un usuario.
     public function cambiarNombre($idUsuario, $nickname)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE Usuario SET nickname = ? WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -263,7 +282,7 @@ class M_Usuario extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -271,6 +290,7 @@ class M_Usuario extends Conexion
     // Cambia la contrasena cifrada de un usuario.
     public function cambiarContrasena($idUsuario, $password)
     {
+        $this->error = "";
         try {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -282,7 +302,7 @@ class M_Usuario extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -290,6 +310,7 @@ class M_Usuario extends Conexion
     // Guarda la ruta de la foto de perfil de un usuario.
     public function guardarRutaFoto($idUsuario, $foto)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE Usuario SET foto = ? WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -299,7 +320,7 @@ class M_Usuario extends Conexion
 
             return $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -307,6 +328,7 @@ class M_Usuario extends Conexion
     // Devuelve los jugadores ordenados por puntuacion total.
     public function obtenerRanking()
     {
+        $this->error = "";
         try {
             $consulta = "SELECT j.id AS id_jugador, u.nickname, u.foto, j.puntuacion_total FROM Usuario u INNER JOIN Jugador j ON j.id = u.id ORDER BY j.puntuacion_total DESC";
             $stmt = $this->conexion->prepare($consulta);
@@ -321,7 +343,7 @@ class M_Usuario extends Conexion
             $stmt->close();
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
