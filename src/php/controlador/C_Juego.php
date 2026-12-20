@@ -102,7 +102,7 @@ class C_Juego
 
             // Modo normal: cargar cartas aleatorias por categoría (compatibilidad)
             // Consultar dificultad en BD
-            $sqlDif = "SELECT nombre, cuadricula, tiempo FROM Dificultad WHERE id_dificultad = ?";
+            $sqlDif = "SELECT nombre, cuadricula, tiempo FROM Dificultad WHERE id = ?";
             $stmtDif = $this->db->conexion->prepare($sqlDif);
             $stmtDif->bind_param("i", $idDificultad);
             $stmtDif->execute();
@@ -116,7 +116,7 @@ class C_Juego
 
             // Consultar cartas normales y sus opuestas de la categoría seleccionada
             $sql = "SELECT 
-                        c.id_carta,
+                        c.id AS id_carta,
                         c.nombre AS nombreNormal,
                         c.mensaje AS mensajeNormal,
                         c.foto AS fotoNormal,

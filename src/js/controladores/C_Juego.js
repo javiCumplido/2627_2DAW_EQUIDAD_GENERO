@@ -1,8 +1,8 @@
 // convierte texto que viene del servidor en texto seguro para meterlo en HTML
 function escapar(texto) {
-    const d = document.createElement("div");
-    d.textContent = String(texto ?? "");
-    return d.innerHTML;
+  const d = document.createElement("div");
+  d.textContent = String(texto ?? "");
+  return d.innerHTML;
 }
 
 const SEGUNDOS_MEMORIA = 3;
@@ -13,165 +13,176 @@ const RETARDO_POPUP_MS = 400;
 const SEGUNDOS_CONGELADO = 10;
 
 export default class C_Juego {
-    #dom = {};
-    #mazo = [];
-    #cartasVolteadas = [];
-    #bloqueado = false;
-    #terminado = false;
+  #dom = {};
+  #mazo = [];
+  #cartasVolteadas = [];
+  #bloqueado = false;
+  #terminado = false;
 
-    #tiempoRestante = 120;
-    #timerCronometro = null;
-    #movimientos = 0;
-    #fallos = 0;
-    #parejasEncontradas = 0;
-    #totalParejas = 0;
-    #puntuacion = 0;
+  #tiempoRestante = 120;
+  #timerCronometro = null;
+  #movimientos = 0;
+  #fallos = 0;
+  #parejasEncontradas = 0;
+  #totalParejas = 0;
+  #puntuacion = 0;
 
-    // Cartas especiales (1 uso cada una)
-    #usoCongelar = true;
-    #usoQuemar = true;
-    #modoQuemar = false;
-    #tiempoCongelado = false;
-    #timerCongelar = null;
+  // Cartas especiales (1 uso cada una)
+  #usoCongelar = true;
+  #usoQuemar = true;
+  #modoQuemar = false;
+  #tiempoCongelado = false;
+  #timerCongelar = null;
 
-    #idCategoria = 1;
-    #idDificultad = 2;
+  #idCategoria = 1;
+  #idDificultad = 2;
 
-    constructor(contenedor) {
-        // Si main.js llama a new C_Juego() sin argumentos, buscamos .mesa-juego
-        const raiz = contenedor || document.querySelector(".mesa-juego") || document;
+  constructor(contenedor) {
+    // Si main.js llama a new C_Juego() sin argumentos, buscamos .mesa-juego
+    const raiz =
+      contenedor || document.querySelector(".mesa-juego") || document;
 
-        this.#dom.contenedor = raiz;
-        this.#dom.tablero = raiz.querySelector(".tablero-cartas");
-        this.#dom.infoDificultad = raiz.querySelector(".info-dificultad strong");
+    this.#dom.contenedor = raiz;
+    this.#dom.tablero = raiz.querySelector(".tablero-cartas");
+    this.#dom.infoDificultad = raiz.querySelector(".info-dificultad strong");
 
-        const valoresHud = raiz.querySelectorAll(".hud-valor");
-        this.#dom.tiempo = valoresHud[0] || null;
-        this.#dom.movimientos = valoresHud[1] || null;
-        this.#dom.parejas = valoresHud[2] || null;
-        this.#dom.puntos = raiz.querySelector(".hud-puntos");
+    const valoresHud = raiz.querySelectorAll(".hud-valor");
+    this.#dom.tiempo = valoresHud[0] || null;
+    this.#dom.movimientos = valoresHud[1] || null;
+    this.#dom.parejas = valoresHud[2] || null;
+    this.#dom.puntos = raiz.querySelector(".hud-puntos");
 
-        this.#dom.btnQuemar = raiz.querySelector("#btnQuemar");
-        this.#dom.btnCongelar = raiz.querySelector("#btnCongelar");
+    this.#dom.btnQuemar = raiz.querySelector("#btnQuemar");
+    this.#dom.btnCongelar = raiz.querySelector("#btnCongelar");
 
-        this.#iniciar();
-    }
+    this.#iniciar();
+  }
 
-    async #iniciar() {
-        this.#resetEstado();
-        this.#enlazarBotonesEspeciales();
+  async #iniciar() {
+    this.#resetEstado();
+    this.#enlazarBotonesEspeciales();
 
-        const params = new URLSearchParams(window.location.search);
-        this.#idCategoria = params.get("categoria") || params.get("idCategoria") || "";
-        this.#idDificultad = params.get("dificultad") || params.get("idDificultad") || "";
-        const parejas = params.get("parejas") || "";
-        const tiempo = params.get("tiempo") || "";
-        const idSala = params.get("idSala") || "";
+    const params = new URLSearchParams(window.location.search);
+    this.#idCategoria =
+      params.get("categoria") || params.get("idCategoria") || "";
+    this.#idDificultad =
+      params.get("dificultad") || params.get("idDificultad") || "";
+    const parejas = params.get("parejas") || "";
+    const tiempo = params.get("tiempo") || "";
+    const idSala = params.get("idSala") || "";
 
-        try {
-            const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}&idSala=${encodeURIComponent(idSala)}`;
-            const resp = await fetch(url);
-            const data = await resp.json();
+    try {
+      const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}&idSala=${encodeURIComponent(idSala)}`;
+      const resp = await fetch(url);
+      const data = await resp.json();
 
-            if (!data || !data.ok || !Array.isArray(data.cartas) || data.cartas.length === 0) {
-                throw new Error(data?.error || "No se pudieron cargar las cartas.");
-            }
+      if (
+        !data ||
+        !data.ok ||
+        !Array.isArray(data.cartas) ||
+        data.cartas.length === 0
+      ) {
+        throw new Error(data?.error || "No se pudieron cargar las cartas.");
+      }
 
-            const tiempo = Number(data.tiempo);
-            if (!Number.isFinite(tiempo) || tiempo <= 0) {
-                throw new Error("La dificultad de la partida no tiene un tiempo valido.");
-            }
-            this.#tiempoRestante = tiempo;
-            this.#totalParejas = Math.floor(data.cartas.length / 2);
-            if (this.#dom.infoDificultad && data.dificultadNombre) {
-                this.#dom.infoDificultad.textContent = data.dificultadNombre;
-            }
+      const tiempoServidor = Number(data.tiempo);
+      if (!Number.isFinite(tiempoServidor) || tiempoServidor <= 0) {
+        throw new Error(
+          "La dificultad de la partida no tiene un tiempo valido.",
+        );
+      }
+      this.#tiempoRestante = tiempoServidor;
+      this.#totalParejas = Math.floor(data.cartas.length / 2);
+      if (this.#dom.infoDificultad && data.dificultadNombre) {
+        this.#dom.infoDificultad.textContent = data.dificultadNombre;
+      }
 
-            this.#mazo = data.cartas;
-            this.#pintarTablero(this.#mazo);
-            this.#actualizarHUD();
+      this.#mazo = data.cartas;
+      this.#pintarTablero(this.#mazo);
+      this.#actualizarHUD();
 
-            // mostrar todas las cartas boca arriba un momento antes de empezar
-            this.#bloqueado = true;
-            const todas = this.#dom.tablero.querySelectorAll(".carta");
-            todas.forEach((btn) => btn.classList.add("volteada"));
+      // mostrar todas las cartas boca arriba un momento antes de empezar
+      this.#bloqueado = true;
+      const todas = this.#dom.tablero.querySelectorAll(".carta");
+      todas.forEach((btn) => btn.classList.add("volteada"));
 
-            setTimeout(() => {
-                if (this.#terminado) return;
-                todas.forEach((btn) => btn.classList.remove("volteada"));
-                this.#bloqueado = false;
-                this.#iniciarCronometro();
-            }, SEGUNDOS_MEMORIA * MS_POR_SEGUNDO);
-        } catch (err) {
-            console.error(err);
-            if (this.#dom.tablero) {
-                this.#dom.tablero.innerHTML = `<li style="color:#fff; text-align:center; padding:2rem; width:100%;">${escapar("Error al cargar la partida: " + err.message)}</li>`;
-            }
-        }
-    }
-
-    #resetEstado() {
-        clearInterval(this.#timerCronometro);
-        clearTimeout(this.#timerCongelar);
-
-        this.#cartasVolteadas = [];
+      setTimeout(() => {
+        if (this.#terminado) return;
+        todas.forEach((btn) => btn.classList.remove("volteada"));
         this.#bloqueado = false;
-        this.#terminado = false;
-        this.#movimientos = 0;
-        this.#fallos = 0;
-        this.#parejasEncontradas = 0;
-        this.#puntuacion = 0;
+        this.#iniciarCronometro();
+      }, SEGUNDOS_MEMORIA * MS_POR_SEGUNDO);
+    } catch (err) {
+      console.error(err);
+      if (this.#dom.tablero) {
+        this.#dom.tablero.innerHTML = `<li style="color:#fff; text-align:center; padding:2rem; width:100%;">${escapar("Error al cargar la partida: " + err.message)}</li>`;
+      }
+    }
+  }
 
-        this.#usoCongelar = true;
-        this.#usoQuemar = true;
-        this.#modoQuemar = false;
-        this.#tiempoCongelado = false;
+  #resetEstado() {
+    clearInterval(this.#timerCronometro);
+    clearTimeout(this.#timerCongelar);
 
-        if (this.#dom.tiempo) this.#dom.tiempo.classList.remove("tiempo-congelado");
-        if (this.#dom.tablero) this.#dom.tablero.classList.remove("tablero-modo-quemar");
+    this.#cartasVolteadas = [];
+    this.#bloqueado = false;
+    this.#terminado = false;
+    this.#movimientos = 0;
+    this.#fallos = 0;
+    this.#parejasEncontradas = 0;
+    this.#puntuacion = 0;
+
+    this.#usoCongelar = true;
+    this.#usoQuemar = true;
+    this.#modoQuemar = false;
+    this.#tiempoCongelado = false;
+
+    if (this.#dom.tiempo) this.#dom.tiempo.classList.remove("tiempo-congelado");
+    if (this.#dom.tablero)
+      this.#dom.tablero.classList.remove("tablero-modo-quemar");
+  }
+
+  #enlazarBotonesEspeciales() {
+    if (this.#dom.btnCongelar) {
+      this.#dom.btnCongelar.disabled = false;
+      this.#dom.btnCongelar.classList.remove("usada", "activo");
+      const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
+      if (estado) estado.textContent = "1 uso · 10 s";
+      this.#dom.btnCongelar.onclick = () => this.#activarCongelar();
     }
 
-    #enlazarBotonesEspeciales() {
-        if (this.#dom.btnCongelar) {
-            this.#dom.btnCongelar.disabled = false;
-            this.#dom.btnCongelar.classList.remove("usada", "activo");
-            const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
-            if (estado) estado.textContent = "1 uso · 10 s";
-            this.#dom.btnCongelar.onclick = () => this.#activarCongelar();
-        }
-
-        if (this.#dom.btnQuemar) {
-            this.#dom.btnQuemar.disabled = false;
-            this.#dom.btnQuemar.classList.remove("usada", "activo");
-            const estado = this.#dom.btnQuemar.querySelector(".especial-estado");
-            if (estado) estado.textContent = "1 uso";
-            this.#dom.btnQuemar.onclick = () => this.#activarModoQuemar();
-        }
+    if (this.#dom.btnQuemar) {
+      this.#dom.btnQuemar.disabled = false;
+      this.#dom.btnQuemar.classList.remove("usada", "activo");
+      const estado = this.#dom.btnQuemar.querySelector(".especial-estado");
+      if (estado) estado.textContent = "1 uso";
+      this.#dom.btnQuemar.onclick = () => this.#activarModoQuemar();
     }
+  }
 
-    #pintarTablero(mazo) {
-        if (!this.#dom.tablero) return;
-        this.#dom.tablero.innerHTML = "";
+  #pintarTablero(mazo) {
+    if (!this.#dom.tablero) return;
+    this.#dom.tablero.innerHTML = "";
 
-        mazo.forEach((carta, index) => {
-            const li = document.createElement("li");
-            const btn = document.createElement("button");
-            btn.type = "button";
-            const tipoClase = carta.tipo === "opuesta" ? "opuesta" : "normal";
-            btn.className = `carta ${tipoClase}`;
-            btn.dataset.index = String(index);
-            btn.dataset.pareja = String(Number(carta.id_carta));
+    mazo.forEach((carta, index) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const tipoClase = carta.tipo === "opuesta" ? "opuesta" : "normal";
+      btn.className = `carta ${tipoClase}`;
+      btn.dataset.index = String(index);
+      btn.dataset.pareja = String(Number(carta.idCarta));
 
-            const rutaFoto = this.#normalizarRutaImagen(carta.foto ?? "");
-            const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(rutaFoto);
-            const nombre = carta.nombre ?? "";
-            const mensaje = carta.mensaje ?? nombre;
+      const rutaFoto = this.#normalizarRutaImagen(carta.foto ?? "");
+      const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(rutaFoto);
+      const nombre = carta.nombre ?? "";
+      const mensaje = carta.mensaje ?? nombre;
 
-            const media = esImagen
-                ? `<img src="${escapar(rutaFoto)}" alt="${escapar(nombre)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit;">`
-                : `<span class="emoji-carta">${escapar(rutaFoto)}</span>`;
+      const media = esImagen
+        ? `<img src="${escapar(rutaFoto)}" alt="${escapar(nombre)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit;">`
+        : `<span class="emoji-carta">${escapar(rutaFoto)}</span>`;
 
-            btn.innerHTML = `
+      btn.innerHTML = `
                 <span class="interior">
                     <span class="cara dorso">
                         <span>?</span>
@@ -183,221 +194,236 @@ export default class C_Juego {
                 </span>
             `;
 
-            btn.addEventListener("click", () => this.#alPulsarCarta(btn));
-            li.appendChild(btn);
-            this.#dom.tablero.appendChild(li);
-        });
+      btn.addEventListener("click", () => this.#alPulsarCarta(btn));
+      li.appendChild(btn);
+      this.#dom.tablero.appendChild(li);
+    });
+  }
+
+  #normalizarRutaImagen(ruta) {
+    if (!ruta) return "";
+    return String(ruta).replace(/^\/+/, "");
+  }
+
+  #alPulsarCarta(btn) {
+    if (this.#terminado || this.#bloqueado) return;
+    if (btn.classList.contains("emparejada")) return;
+
+    // Si la carta de fuego está activa, quema esta carta y su opuesta
+    if (this.#modoQuemar) {
+      this.#quemarPareja(btn);
+      return;
     }
 
-    #normalizarRutaImagen(ruta) {
-        if (!ruta) return "";
-        return String(ruta).replace(/^\/+/, "");
+    if (btn.classList.contains("volteada")) return;
+
+    btn.classList.add("volteada");
+    this.#cartasVolteadas.push(btn);
+
+    if (this.#cartasVolteadas.length === 2) {
+      this.#movimientos++;
+      this.#comprobarPareja();
+      this.#actualizarHUD();
+    }
+  }
+
+  #comprobarPareja() {
+    const [c1, c2] = this.#cartasVolteadas;
+    const esPareja =
+      c1.dataset.pareja === c2.dataset.pareja &&
+      c1.classList.contains("opuesta") !== c2.classList.contains("opuesta");
+
+    if (esPareja) {
+      c1.classList.add("emparejada", "acertada");
+      c2.classList.add("emparejada", "acertada");
+      this.#cartasVolteadas = [];
+      this.#parejasEncontradas++;
+      this.#puntuacion += PUNTOS_POR_PAREJA;
+
+      if (this.#parejasEncontradas === this.#totalParejas) {
+        this.#finalizarPartida(true);
+      }
+    } else {
+      this.#fallos++;
+      this.#bloqueado = true;
+      setTimeout(() => {
+        c1.classList.remove("volteada");
+        c2.classList.remove("volteada");
+        this.#cartasVolteadas = [];
+        this.#bloqueado = false;
+      }, 850);
+    }
+  }
+
+  #activarCongelar() {
+    if (!this.#usoCongelar || this.#terminado || this.#bloqueado) return;
+
+    this.#usoCongelar = false;
+    this.#tiempoCongelado = true;
+
+    if (this.#dom.btnCongelar) {
+      this.#dom.btnCongelar.disabled = true;
+      this.#dom.btnCongelar.classList.add("activo");
+      const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
+      if (estado) estado.textContent = "Congelado (10 s)";
     }
 
-    #alPulsarCarta(btn) {
-        if (this.#terminado || this.#bloqueado) return;
-        if (btn.classList.contains("emparejada")) return;
+    if (this.#dom.tiempo) this.#dom.tiempo.classList.add("tiempo-congelado");
 
-        // Si la carta de fuego está activa, quema esta carta y su opuesta
-        if (this.#modoQuemar) {
-            this.#quemarPareja(btn);
-            return;
-        }
+    this.#timerCongelar = setTimeout(() => {
+      this.#tiempoCongelado = false;
+      if (this.#dom.tiempo)
+        this.#dom.tiempo.classList.remove("tiempo-congelado");
 
-        if (btn.classList.contains("volteada")) return;
+      if (this.#dom.btnCongelar) {
+        this.#dom.btnCongelar.classList.remove("activo");
+        this.#dom.btnCongelar.classList.add("usada");
+        const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
+        if (estado) estado.textContent = "Usada";
+      }
+    }, SEGUNDOS_CONGELADO * MS_POR_SEGUNDO);
+  }
 
-        btn.classList.add("volteada");
-        this.#cartasVolteadas.push(btn);
+  #activarModoQuemar() {
+    if (!this.#usoQuemar || this.#terminado || this.#bloqueado) return;
 
-        if (this.#cartasVolteadas.length === 2) {
-            this.#movimientos++;
-            this.#comprobarPareja();
-            this.#actualizarHUD();
-        }
+    this.#modoQuemar = !this.#modoQuemar;
+
+    if (this.#dom.btnQuemar) {
+      this.#dom.btnQuemar.classList.toggle("activo", this.#modoQuemar);
+    }
+    if (this.#dom.tablero) {
+      this.#dom.tablero.classList.toggle(
+        "tablero-modo-quemar",
+        this.#modoQuemar,
+      );
+    }
+  }
+
+  #quemarPareja(btnCarta) {
+    const idPareja = btnCarta.dataset.pareja;
+    const pareja = this.#dom.tablero.querySelectorAll(
+      `.carta[data-pareja="${idPareja}"]`,
+    );
+
+    pareja.forEach((el) => {
+      el.classList.add("volteada", "emparejada", "quemada");
+      el.disabled = true;
+    });
+
+    this.#usoQuemar = false;
+    this.#modoQuemar = false;
+
+    if (this.#dom.btnQuemar) {
+      this.#dom.btnQuemar.classList.remove("activo");
+      this.#dom.btnQuemar.classList.add("usada");
+      this.#dom.btnQuemar.disabled = true;
+      const estado = this.#dom.btnQuemar.querySelector(".especial-estado");
+      if (estado) estado.textContent = "Usada";
+    }
+    if (this.#dom.tablero) {
+      this.#dom.tablero.classList.remove("tablero-modo-quemar");
     }
 
-    #comprobarPareja() {
-        const [c1, c2] = this.#cartasVolteadas;
-        const esPareja = c1.dataset.pareja === c2.dataset.pareja;
+    this.#cartasVolteadas = this.#cartasVolteadas.filter(
+      (el) => !el.classList.contains("quemada"),
+    );
 
-        if (esPareja) {
-            c1.classList.add("emparejada", "acertada");
-            c2.classList.add("emparejada", "acertada");
-            this.#cartasVolteadas = [];
-            this.#parejasEncontradas++;
-            this.#puntuacion += PUNTOS_POR_PAREJA;
+    this.#parejasEncontradas++;
+    this.#actualizarHUD();
 
-            if (this.#parejasEncontradas === this.#totalParejas) {
-                this.#finalizarPartida(true);
-            }
-        } else {
-            this.#fallos++;
-            this.#bloqueado = true;
-            setTimeout(() => {
-                c1.classList.remove("volteada");
-                c2.classList.remove("volteada");
-                this.#cartasVolteadas = [];
-                this.#bloqueado = false;
-            }, 850);
-        }
+    if (this.#parejasEncontradas === this.#totalParejas) {
+      this.#finalizarPartida(true);
     }
+  }
 
-    #activarCongelar() {
-        if (!this.#usoCongelar || this.#terminado || this.#bloqueado) return;
+  #iniciarCronometro() {
+    clearInterval(this.#timerCronometro);
+    this.#timerCronometro = setInterval(() => {
+      if (this.#terminado || this.#tiempoCongelado) return;
 
-        this.#usoCongelar = false;
-        this.#tiempoCongelado = true;
+      this.#tiempoRestante--;
+      this.#actualizarHUD();
 
-        if (this.#dom.btnCongelar) {
-            this.#dom.btnCongelar.disabled = true;
-            this.#dom.btnCongelar.classList.add("activo");
-            const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
-            if (estado) estado.textContent = "Congelado (10 s)";
-        }
-
-        if (this.#dom.tiempo) this.#dom.tiempo.classList.add("tiempo-congelado");
-
-        this.#timerCongelar = setTimeout(() => {
-            this.#tiempoCongelado = false;
-            if (this.#dom.tiempo) this.#dom.tiempo.classList.remove("tiempo-congelado");
-
-            if (this.#dom.btnCongelar) {
-                this.#dom.btnCongelar.classList.remove("activo");
-                this.#dom.btnCongelar.classList.add("usada");
-                const estado = this.#dom.btnCongelar.querySelector(".especial-estado");
-                if (estado) estado.textContent = "Usada";
-            }
-        }, SEGUNDOS_CONGELADO * MS_POR_SEGUNDO);
-    }
-
-    #activarModoQuemar() {
-        if (!this.#usoQuemar || this.#terminado || this.#bloqueado) return;
-
-        this.#modoQuemar = !this.#modoQuemar;
-
-        if (this.#dom.btnQuemar) {
-            this.#dom.btnQuemar.classList.toggle("activo", this.#modoQuemar);
-        }
-        if (this.#dom.tablero) {
-            this.#dom.tablero.classList.toggle("tablero-modo-quemar", this.#modoQuemar);
-        }
-    }
-
-    #quemarPareja(btnCarta) {
-        const idPareja = btnCarta.dataset.pareja;
-        const pareja = this.#dom.tablero.querySelectorAll(`.carta[data-pareja="${idPareja}"]`);
-
-        pareja.forEach((el) => {
-            el.classList.add("volteada", "emparejada", "quemada");
-            el.disabled = true;
-        });
-
-        this.#usoQuemar = false;
-        this.#modoQuemar = false;
-
-        if (this.#dom.btnQuemar) {
-            this.#dom.btnQuemar.classList.remove("activo");
-            this.#dom.btnQuemar.classList.add("usada");
-            this.#dom.btnQuemar.disabled = true;
-            const estado = this.#dom.btnQuemar.querySelector(".especial-estado");
-            if (estado) estado.textContent = "Usada";
-        }
-        if (this.#dom.tablero) {
-            this.#dom.tablero.classList.remove("tablero-modo-quemar");
-        }
-
-        this.#cartasVolteadas = this.#cartasVolteadas.filter(
-            (el) => !el.classList.contains("quemada")
-        );
-
-        this.#parejasEncontradas++;
+      if (this.#tiempoRestante <= 0) {
+        this.#tiempoRestante = 0;
         this.#actualizarHUD();
+        this.#finalizarPartida(false);
+      }
+    }, MS_POR_SEGUNDO);
+  }
 
-        if (this.#parejasEncontradas === this.#totalParejas) {
-            this.#finalizarPartida(true);
-        }
+  #actualizarHUD() {
+    if (this.#dom.tiempo) {
+      const min = String(Math.floor(this.#tiempoRestante / 60)).padStart(
+        2,
+        "0",
+      );
+      const seg = String(this.#tiempoRestante % 60).padStart(2, "0");
+      this.#dom.tiempo.textContent = `${min}:${seg}`;
+    }
+    if (this.#dom.movimientos) {
+      this.#dom.movimientos.textContent = `${this.#movimientos}`;
+    }
+    if (this.#dom.parejas) {
+      this.#dom.parejas.textContent = `${this.#parejasEncontradas} / ${this.#totalParejas}`;
+    }
+    if (this.#dom.puntos) {
+      this.#dom.puntos.textContent = `${this.#puntuacion} pts`;
+    }
+  }
+
+  async #finalizarPartida(victoria) {
+    this.#terminado = true;
+    this.#bloqueado = true;
+    clearInterval(this.#timerCronometro);
+    clearTimeout(this.#timerCongelar);
+
+    if (victoria) {
+      this.#puntuacion += this.#tiempoRestante * PUNTOS_POR_SEGUNDO_RESTANTE;
+      this.#actualizarHUD();
     }
 
-    #iniciarCronometro() {
-        clearInterval(this.#timerCronometro);
-        this.#timerCronometro = setInterval(() => {
-            if (this.#terminado || this.#tiempoCongelado) return;
+    if (this.#puntuacion > 0) {
+      try {
+        const formData = new FormData();
+        formData.append("puntos", String(this.#puntuacion));
+        formData.append(
+          "tiempoRestante",
+          String(Math.max(0, Math.round(this.#tiempoRestante))),
+        );
+        formData.append("fallos", String(this.#fallos));
+        formData.append("parejas", String(this.#parejasEncontradas));
+        formData.append("victoria", victoria ? "1" : "0");
+        formData.append("dificultad", String(this.#idDificultad));
 
-            this.#tiempoRestante--;
-            this.#actualizarHUD();
-
-            if (this.#tiempoRestante <= 0) {
-                this.#tiempoRestante = 0;
-                this.#actualizarHUD();
-                this.#finalizarPartida(false);
-            }
-        }, MS_POR_SEGUNDO);
+        await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
+          method: "POST",
+          body: formData,
+        });
+      } catch (e) {
+        console.warn("No se pudo guardar la puntuación:", e);
+      }
     }
 
-    #actualizarHUD() {
-        if (this.#dom.tiempo) {
-            const min = String(Math.floor(this.#tiempoRestante / 60)).padStart(2, "0");
-            const seg = String(this.#tiempoRestante % 60).padStart(2, "0");
-            this.#dom.tiempo.textContent = `${min}:${seg}`;
-        }
-        if (this.#dom.movimientos) {
-            this.#dom.movimientos.textContent = `${this.#movimientos}`;
-        }
-        if (this.#dom.parejas) {
-            this.#dom.parejas.textContent = `${this.#parejasEncontradas} / ${this.#totalParejas}`;
-        }
-        if (this.#dom.puntos) {
-            this.#dom.puntos.textContent = `${this.#puntuacion} pts`;
-        }
-    }
+    setTimeout(() => {
+      this.#mostrarPopup(victoria);
+    }, RETARDO_POPUP_MS);
+  }
 
-    async #finalizarPartida(victoria) {
-        this.#terminado = true;
-        this.#bloqueado = true;
-        clearInterval(this.#timerCronometro);
-        clearTimeout(this.#timerCongelar);
+  #mostrarPopup(victoria) {
+    // Si ya existiera un popup previo, lo quitamos
+    const previo = document.querySelector(".popup-juego");
+    if (previo) previo.remove();
 
-        if (victoria) {
-            this.#puntuacion += this.#tiempoRestante * PUNTOS_POR_SEGUNDO_RESTANTE;
-            this.#actualizarHUD();
-        }
-
-        if (this.#puntuacion > 0) {
-            try {
-                const formData = new FormData();
-                formData.append("puntos", String(this.#puntuacion));
-                formData.append("tiempoRestante", String(Math.max(0, Math.round(this.#tiempoRestante))));
-                formData.append("fallos", String(this.#fallos));
-                formData.append("parejas", String(this.#parejasEncontradas));
-                formData.append("victoria", victoria ? "1" : "0");
-                formData.append("dificultad", String(this.#idDificultad));
-
-                await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
-                    method: "POST",
-                    body: formData,
-                });
-            } catch (e) {
-                console.warn("No se pudo guardar la puntuación:", e);
-            }
-        }
-
-        setTimeout(() => {
-            this.#mostrarPopup(victoria);
-        }, RETARDO_POPUP_MS);
-    }
-
-    #mostrarPopup(victoria) {
-        // Si ya existiera un popup previo, lo quitamos
-        const previo = document.querySelector(".popup-juego");
-        if (previo) previo.remove();
-
-        const popup = document.createElement("div");
-        popup.className = "popup-juego";
-        popup.innerHTML = `
+    const popup = document.createElement("div");
+    popup.className = "popup-juego";
+    popup.innerHTML = `
             <div class="popup-caja">
                 <h2>${victoria ? "¡Victoria! 🎉" : "Derrota ⏰"}</h2>
                 <p class="popup-mensaje">
-                    ${victoria
+                    ${
+                      victoria
                         ? `Has completado todas las parejas con <strong>${this.#puntuacion} puntos</strong> en ${this.#movimientos} movimientos.`
                         : `Se ha acabado el tiempo. Has encontrado <strong>${this.#parejasEncontradas} de ${this.#totalParejas}</strong> parejas (${this.#puntuacion} puntos).`
                     }
@@ -413,14 +439,14 @@ export default class C_Juego {
             </div>
         `;
 
-        document.body.appendChild(popup);
+    document.body.appendChild(popup);
 
-        const btnReintentar = popup.querySelector("#btnReintentarPopup");
-        if (btnReintentar) {
-            btnReintentar.addEventListener("click", () => {
-                popup.remove();
-                this.#iniciar();
-            });
-        }
+    const btnReintentar = popup.querySelector("#btnReintentarPopup");
+    if (btnReintentar) {
+      btnReintentar.addEventListener("click", () => {
+        popup.remove();
+        this.#iniciar();
+      });
     }
+  }
 }
