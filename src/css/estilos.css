@@ -2447,3 +2447,9 @@ section.cabecera-seccion {
 .tabla-datos tr:has(.carta-elegida:checked) td {
   background-color: rgba(124, 82, 245, 0.16);
 }
+
+/* Estadisticas de grupos: fila del propio jugador (posicion y nombre) */
+.tabla-datos tbody tr.fila-propia td:nth-child(3) {
+  color: rgb(200, 193, 220);
+  box-shadow: inset 3px 0 0 rgb(134, 95, 240);
+}

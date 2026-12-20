@@ -59,129 +59,172 @@
 
         <hr id="Linea-Separadora">
 
-        <main class="contenedor">
+        <main class="contenedor contenedor-stats-simple ranking-contenido">
             <div class="cabecera-seccion">
                 <div>
-                    <p class="migas">ESTADÍSTICAS / GRUPOS</p>
+                    <p class="migas">RANKING POR SALAS</p>
                     <h1>Estadísticas de grupos</h1>
-                    <p class="descripcion-tabla">Cada vez que un profesor lanza un juego se crea una sala. Aquí tienes los resultados de los grupos en los que has jugado.</p>
                 </div>
             </div>
 
             <?php if (empty($datos['salas'])) : ?>
                 <div class="tarjeta-tabla">
-                    <p style="text-align: center; color: rgb(156, 149, 184);">Todavía no has jugado en ninguna sala. Únete con un código desde el panel.</p>
+                    <p class="descripcion-tabla" style="text-align: center;">Todavía no has jugado en ninguna sala. Únete con un código desde el panel.</p>
                 </div>
             <?php else : ?>
-                <!-- 1: ranking por sala -->
-                <section class="cabecera-seccion">
+                <!-- filtro de sala -->
+                <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion filtro-seccion">
+                    <input type="hidden" name="controlador" value="C_Estadisticas">
+                    <input type="hidden" name="metodo" value="mostrarEstadisticasGrupos">
                     <div>
-                        <h2>Ranking por sala</h2>
-                        <p class="descripcion-tabla">Resultados de todos los jugadores de la sala, ordenados por puntuación.</p>
+                        <label for="idSala"><strong>Sala:</strong></label>
+                        <select name="idSala" id="idSala" onchange="this.form.submit()">
+                            <?php $partidaActual = null; ?>
+                            <?php foreach ($datos['salas'] as $sala) : ?>
+                                <?php if ($sala['nombrePartida'] !== $partidaActual) : ?>
+                                    <?php if ($partidaActual !== null) : ?></optgroup><?php endif; ?>
+                                    <optgroup label="<?php echo htmlspecialchars($sala['nombrePartida']); ?>">
+                                    <?php $partidaActual = $sala['nombrePartida']; ?>
+                                <?php endif; ?>
+                                <option value="<?php echo (int) $sala['idSala']; ?>"<?php echo (int) $sala['idSala'] === (int) $datos['salaElegida']['idSala'] ? ' selected' : ''; ?>>
+                                    Sala #<?php echo htmlspecialchars($sala['codigo']); ?> · <?php echo (int) $sala['totalTerminadas']; ?> terminadas
+                                </option>
+                            <?php endforeach; ?>
+                            <?php if ($partidaActual !== null) : ?></optgroup><?php endif; ?>
+                        </select>
                     </div>
-                </section>
+                </form>
 
-                <div class="tarjeta-tabla">
-                    <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion filtro-seccion">
-                        <input type="hidden" name="controlador" value="C_Estadisticas">
-                        <input type="hidden" name="metodo" value="mostrarEstadisticasGrupos">
-                        <div>
-                            <label for="idSala"><strong>Sala:</strong></label>
-                            <select name="idSala" id="idSala" onchange="this.form.submit()">
-                                <?php $partidaActual = null; ?>
-                                <?php foreach ($datos['salas'] as $sala) : ?>
-                                    <?php if ($sala['nombrePartida'] !== $partidaActual) : ?>
-                                        <?php if ($partidaActual !== null) : ?></optgroup><?php endif; ?>
-                                        <optgroup label="<?php echo htmlspecialchars($sala['nombrePartida']); ?>">
-                                        <?php $partidaActual = $sala['nombrePartida']; ?>
+                <?php
+                    $sala = $datos['salaElegida'];
+                    $ranking = $datos['ranking'];
+                    $top3 = array_slice($ranking, 0, 3);
+                ?>
+
+                <!-- podio 2º, 1º y 3º en orden visual -->
+                <?php if ($top3) : ?>
+                    <section class="podio-simple">
+                        <?php foreach ([1, 0, 2] as $i) : ?>
+                            <?php if (!isset($top3[$i])) continue; ?>
+                            <?php
+                                $p = $top3[$i];
+                                $pos = $i + 1;
+                                $soyYo = (int) $p['idJugador'] === (int) $_SESSION['id'];
+                            ?>
+                            <div class="podio-item podio-<?php echo $pos; ?>">
+                                <?php if ($pos === 1) : ?>
+                                    <span class="corona-top1" title="Número 1">👑</span>
+                                <?php endif; ?>
+                                <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">
+                                    <?php if (!empty($p["foto"])) : ?>
+                                        <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
+                                    <?php else : ?>
+                                        <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
                                     <?php endif; ?>
-                                    <option value="<?php echo (int) $sala['idSala']; ?>"<?php echo (int) $sala['idSala'] === (int) $datos['salaElegida']['idSala'] ? ' selected' : ''; ?>>
-                                        Sala #<?php echo htmlspecialchars($sala['codigo']); ?> · <?php echo (int) $sala['totalTerminadas']; ?> terminadas
-                                    </option>
-                                <?php endforeach; ?>
-                                <?php if ($partidaActual !== null) : ?></optgroup><?php endif; ?>
-                            </select>
-                        </div>
-                    </form>
-                </div>
+                                </div>
+                                <span class="podio-puesto"><?php echo $pos; ?>º</span>
+                                <strong class="podio-puntos"><?php echo (int) $p['Puntuacion']; ?> pts</strong>
+                                <span class="podio-nombre"><?php echo htmlspecialchars($p['Nickname']); ?><?php echo $soyYo ? ' (tú)' : ''; ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    </section>
+                <?php endif; ?>
 
-                <div class="tarjeta-tabla">
-                    <?php $sala = $datos['salaElegida']; ?>
+                <div class="tarjeta-tabla tarjeta-ranking-tabla">
                     <p class="descripcion-tabla">
                         Partida: <strong><?php echo htmlspecialchars($sala['nombrePartida']); ?></strong>
                         &nbsp;|&nbsp; Sala: <strong>#<?php echo htmlspecialchars($sala['codigo']); ?></strong>
                         &nbsp;|&nbsp; <?php echo htmlspecialchars($sala['categoria'] ?? '-'); ?> · <?php echo htmlspecialchars($sala['dificultad'] ?? '-'); ?>
-                        &nbsp;|&nbsp; Jugadores que la terminaron: <strong><?php echo count($datos['ranking']); ?></strong>
                     </p>
-                    <table class="tabla-datos">
+                    <table class="tabla-datos tabla-estadisticas">
                         <thead>
                             <tr>
-                                <th class="col-id">Puesto</th>
-                                <th>Jugador</th>
-                                <th>Puntos</th>
-                                <th>Tiempo restante</th>
-                                <th>Fallos</th>
-                                <th>Fecha</th>
+                                <th>POS</th>
+                                <th>AVATAR</th>
+                                <th>NOMBRE</th>
+                                <th>PUNTUACIÓN</th>
+                                <th>TIEMPO RESTANTE</th>
+                                <th>FALLOS</th>
+                                <th>FECHA</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (!empty($datos['ranking'])) : ?>
-                                <?php foreach ($datos['ranking'] as $posicion => $fila) : ?>
-                                    <?php $soyYo = (int) $fila['idJugador'] === (int) $_SESSION['id']; ?>
-                                    <tr class="<?php echo $posicion === 0 ? 'ganador-ranking' : ''; ?><?php echo $soyYo ? ' fila-propia' : ''; ?>">
-                                        <td class="col-id"><?php echo $posicion === 0 ? '🏆 1' : (string) ($posicion + 1); ?></td>
-                                        <td><?php echo htmlspecialchars($fila['Nickname']); ?><?php echo $soyYo ? ' <span class="descripcion-tabla">(tú)</span>' : ''; ?></td>
-                                        <td><?php echo (int) $fila['Puntuacion']; ?></td>
-                                        <td><?php echo (int) $fila['TiempoRestante']; ?> s</td>
-                                        <td><?php echo (int) $fila['Fallos']; ?></td>
-                                        <td><?php echo htmlspecialchars(substr($fila['FechaHora'], 0, 16)); ?></td>
+                            <?php if ($ranking) : ?>
+                                <?php foreach ($ranking as $i => $p) : ?>
+                                    <?php
+                                        $pos = $i + 1;
+                                        $soyYo = (int) $p['idJugador'] === (int) $_SESSION['id'];
+                                    ?>
+                                    <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?><?php echo $soyYo ? ' fila-propia' : ''; ?>">
+                                        <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
+                                        <td>
+                                            <span class="avatar-mini">
+                                                <?php if (!empty($p["foto"])) : ?>
+                                                    <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
+                                                <?php else : ?>
+                                                    <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
+                                                <?php endif; ?>
+                                            </span>
+                                        </td>
+                                        <td><?php echo htmlspecialchars($p['Nickname']); ?><?php echo $soyYo ? ' <span class="descripcion-tabla">(tú)</span>' : ''; ?></td>
+                                        <td><?php echo (int) $p['Puntuacion']; ?> pts</td>
+                                        <td><?php echo (int) $p['TiempoRestante']; ?> s</td>
+                                        <td><?php echo (int) $p['Fallos']; ?></td>
+                                        <td><?php echo htmlspecialchars(substr($p['FechaHora'], 0, 16)); ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else : ?>
                                 <tr>
-                                    <td colspan="6" style="text-align: center; color: rgb(156, 149, 184);">Ningún jugador ha terminado todavía esta sala.</td>
+                                    <td colspan="7" style="text-align: center; color: rgb(156, 149, 184);">Ningún jugador ha terminado todavía esta sala.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- 2: mejor resultado de cada grupo -->
-                <section class="cabecera-seccion">
+                <!-- mejor resultado de cada grupo -->
+                <div class="cabecera-seccion">
                     <div>
-                        <h2>Mejor resultado de cada grupo</h2>
-                        <p class="descripcion-tabla">De cada sala en la que has jugado, el mejor resultado obtenido. Las salas de la misma partida se muestran juntas para comparar los grupos.</p>
+                        <p class="migas">MEJOR RESULTADO DE CADA GRUPO</p>
+                        <h2>Mejor de cada sala</h2>
+                        <p class="descripcion-tabla">Las salas que juegan la misma partida se muestran juntas para comparar los grupos.</p>
                     </div>
-                </section>
+                </div>
 
-                <div class="tarjeta-tabla">
-                    <table class="tabla-datos">
+                <div class="tarjeta-tabla tarjeta-ranking-tabla">
+                    <table class="tabla-datos tabla-estadisticas">
                         <thead>
                             <tr>
-                                <th>Partida personalizada</th>
-                                <th>Sala</th>
-                                <th>Mejor jugador</th>
-                                <th>Puntos</th>
-                                <th>Tiempo restante</th>
-                                <th>Fallos</th>
-                                <th>Terminadas</th>
+                                <th>PARTIDA</th>
+                                <th>SALA</th>
+                                <th>AVATAR</th>
+                                <th>MEJOR JUGADOR</th>
+                                <th>PUNTUACIÓN</th>
+                                <th>TIEMPO RESTANTE</th>
+                                <th>FALLOS</th>
+                                <th>TERMINADAS</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (!empty($datos['mejores'])) : ?>
+                            <?php if ($datos['mejores']) : ?>
                                 <?php $partidaActual = null; ?>
                                 <?php foreach ($datos['mejores'] as $fila) : ?>
-                                    <?php
-                                    $esPrimeraDePartida = $fila['nombrePartida'] !== $partidaActual;
-                                    if ($esPrimeraDePartida) {
-                                        $partidaActual = $fila['nombrePartida'];
-                                    }
-                                    ?>
+                                    <?php $esPrimeraDePartida = $fila['nombrePartida'] !== $partidaActual; ?>
+                                    <?php if ($esPrimeraDePartida) : $partidaActual = $fila['nombrePartida']; endif; ?>
                                     <tr class="<?php echo $esPrimeraDePartida ? 'inicio-grupo' : ''; ?>">
                                         <td><?php echo $esPrimeraDePartida ? htmlspecialchars($fila['nombrePartida']) : ''; ?></td>
                                         <td>Sala #<?php echo htmlspecialchars($fila['codigo']); ?></td>
+                                        <td>
+                                            <span class="avatar-mini">
+                                                <?php if (!empty($fila["fotoMejor"])) : ?>
+                                                    <img src="<?php echo htmlspecialchars($fila["fotoMejor"]); ?>" alt="Avatar">
+                                                <?php else : ?>
+                                                    <?php echo strtoupper(substr($fila['mejorJugador'], 0, 1)); ?>
+                                                <?php endif; ?>
+                                            </span>
+                                        </td>
                                         <td><?php echo htmlspecialchars($fila['mejorJugador']); ?></td>
-                                        <td><?php echo (int) $fila['Puntuacion']; ?></td>
+                                        <td><?php echo (int) $fila['Puntuacion']; ?> pts</td>
                                         <td><?php echo (int) $fila['TiempoRestante']; ?> s</td>
                                         <td><?php echo (int) $fila['Fallos']; ?></td>
                                         <td><?php echo (int) $fila['totalTerminadas']; ?></td>
@@ -189,7 +232,7 @@
                                 <?php endforeach; ?>
                             <?php else : ?>
                                 <tr>
-                                    <td colspan="7" style="text-align: center; color: rgb(156, 149, 184);">Ningún jugador ha terminado todavía una partida de estas salas.</td>
+                                    <td colspan="8" style="text-align: center; color: rgb(156, 149, 184);">Ningún jugador ha terminado todavía una partida de estas salas.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

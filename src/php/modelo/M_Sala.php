@@ -485,7 +485,7 @@ class M_Sala extends Conexion
     public function listarRankingSala($idSala)
     {
         try {
-            $consulta = "SELECT hp.idJugador, hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.FechaHora, u.Nickname
+            $consulta = "SELECT hp.idJugador, hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.FechaHora, u.Nickname, u.foto
                          FROM historial_partida hp
                          INNER JOIN usuario u ON hp.idJugador = u.idUsuario
                          WHERE hp.idSala = ? AND hp.Estado = 'TERMINADA'
@@ -524,7 +524,7 @@ class M_Sala extends Conexion
     {
         try {
             $consulta = "SELECT pp.nombre AS nombrePartida, pp.idAdmin, s.idSala, s.codigo,
-                                u.Nickname AS mejorJugador, hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.FechaHora,
+                                u.Nickname AS mejorJugador, u.foto AS fotoMejor, hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.FechaHora,
                                 (SELECT COUNT(*) FROM historial_partida h WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA') AS totalTerminadas
                          FROM historial_partida hp
                          INNER JOIN salas s ON s.idSala = hp.idSala
