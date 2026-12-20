@@ -24,14 +24,14 @@
     <body>
         <header>
             <div id="Icono">
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
+                <a href="index.php?controlador=C_Usuario&metodo=<?php echo $estaLogueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">
                     <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
                 </a>
             </div>
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=<?php echo $estaLogueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
