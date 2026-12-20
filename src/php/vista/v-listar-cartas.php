@@ -49,7 +49,7 @@ require __DIR__ . '/cabecera-admin.php';
                                 <td class="col-acciones">
                                     <div class="grupo-acciones">
                                         <a href="index.php?controlador=C_Cartas&metodo=v_editarCarta&id=<?php echo (int) $fila['id_carta']; ?>" class="accion-btn editar">Editar</a>
-                                        <form action="index.php?controlador=C_Cartas&metodo=borrarCarta" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar esta carta?');">
+                                        <form action="index.php?controlador=C_Cartas&metodo=borrarCarta" method="POST" data-confirmar="¿Seguro que quieres borrar esta carta?">
                                             <input type="hidden" name="id" value="<?php echo (int) $fila['id_carta']; ?>">
                                             <button type="submit" class="accion-btn borrar">Borrar</button>
                                         </form>
@@ -69,5 +69,6 @@ require __DIR__ . '/cabecera-admin.php';
                 <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver a Categorías</a>
             </div>
         </main>
-    </body>
+        <script src="js/confirmar-borrado.js"></script>
+</body>
 </html>

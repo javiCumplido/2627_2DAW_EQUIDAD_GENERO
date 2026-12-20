@@ -49,7 +49,7 @@ require __DIR__ . '/cabecera-admin.php';
                                     <td><?php echo $rolMostrado; ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
-                                            <form action="index.php?controlador=C_Usuario&metodo=borrarUsuario" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar este usuario?');">
+                                            <form action="index.php?controlador=C_Usuario&metodo=borrarUsuario" method="POST" data-confirmar="¿Seguro que quieres borrar este usuario?">
                                             <input type="hidden" name="id" value="<?php echo (int) $fila['id']; ?>">
                                             <button type="submit" class="accion-btn borrar">Borrar</button>
                                         </form>
@@ -66,5 +66,6 @@ require __DIR__ . '/cabecera-admin.php';
                 </table>
             </div>
         </main>
-    </body>
+        <script src="js/confirmar-borrado.js"></script>
+</body>
 </html>

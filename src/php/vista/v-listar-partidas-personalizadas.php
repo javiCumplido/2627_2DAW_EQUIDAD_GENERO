@@ -56,7 +56,7 @@ require __DIR__ . '/cabecera-admin.php';
                                         <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=<?php echo (int) $partida['id_partida_personalizada']; ?>" class="accion-btn editar">Editar</a>
                                         <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $partida['id_partida_personalizada']; ?>" class="accion-btn ver">Salas</a>
                                         <form action="index.php?controlador=C_PartidasPersonalizadas&metodo=borrarPartida" method="POST"
-                                              onsubmit="return confirm('¿Seguro que quieres borrar esta partida? Se borrarán también sus salas.');">
+                                              data-confirmar="¿Seguro que quieres borrar esta partida? Se borrarán también sus salas.">
                                             <input type="hidden" name="idPartida" value="<?php echo (int) $partida['id_partida_personalizada']; ?>">
                                             <button type="submit" class="accion-btn borrar">Borrar</button>
                                         </form>
@@ -73,5 +73,6 @@ require __DIR__ . '/cabecera-admin.php';
             </table>
         </div>
     </main>
+    <script src="js/confirmar-borrado.js"></script>
 </body>
 </html>

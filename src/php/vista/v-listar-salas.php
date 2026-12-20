@@ -57,7 +57,7 @@ require __DIR__ . '/cabecera-admin.php';
                                     <div class="grupo-acciones">
                                         <a href="index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=<?php echo (int) $sala['id_sala']; ?>" class="accion-btn ver">Seguimiento</a>
                                         <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST"
-                                              onsubmit="return confirm('¿Seguro que quieres borrar la sala #<?php echo htmlspecialchars($sala['codigo']); ?>?');">
+                                              data-confirmar="¿Seguro que quieres borrar la sala #<?php echo htmlspecialchars($sala['codigo']); ?>?">
                                             <input type="hidden" name="idSala" value="<?php echo (int) $sala['id_sala']; ?>">
                                             <button type="submit" class="accion-btn borrar">Borrar</button>
                                         </form>
@@ -74,5 +74,6 @@ require __DIR__ . '/cabecera-admin.php';
             </table>
         </div>
     </main>
+    <script src="js/confirmar-borrado.js"></script>
 </body>
 </html>
