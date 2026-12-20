@@ -56,7 +56,6 @@
                 'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['idSala']) ?: []) : [],
                 'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
                 'resultados' => $resultados,
-                'partidasPorSalas' => $this->modelo->listarPartidasPorSalas($idJugador) ?: [],
                 //resumen: salas en las que ha jugado, partidas distintas y salas en las que ha quedado primero
                 'resumen' => [
                     'salas' => count($resultados),

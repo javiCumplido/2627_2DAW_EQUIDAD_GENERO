@@ -566,26 +566,4 @@ class M_Sala extends Conexion
         }
     }
 
-    //por cada partida en la que el jugador ha jugado: cuantas salas se han lanzado y como han ido
-    public function listarPartidasPorSalas($idJugador)
-    {
-        try {
-            $consulta = "SELECT pp.nombre AS nombrePartida,
-                                COUNT(DISTINCT s.idSala) AS salas,
-                                COUNT(hp.idPartida) AS jugadores,
-                                SUM(hp.Estado = 'TERMINADA') AS terminadas,
-                                ROUND(AVG(CASE WHEN hp.Estado = 'TERMINADA' THEN hp.Puntuacion END)) AS mediaPuntos,
-                                MAX(CASE WHEN hp.Estado = 'TERMINADA' THEN hp.Puntuacion END) AS mejorPuntos
-                         FROM salas s
-                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
-                         INNER JOIN historial_partida hp ON hp.idSala = s.idSala
-                         WHERE s.idSala IN (SELECT j.idSala FROM historial_partida j WHERE j.idJugador = ?)
-                         GROUP BY pp.idPartidaPersonalizada, pp.nombre
-                         ORDER BY pp.nombre ASC";
-            return $this->consultar($consulta, "i", [$idJugador]);
-        } catch (mysqli_sql_exception $e) {
-            $this->manejarError($e);
-            return false;
-        }
-    }
 }
