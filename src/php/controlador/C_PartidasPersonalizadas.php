@@ -148,6 +148,8 @@ class C_PartidasPersonalizadas extends C_AdminBase
             'idDificultad' => $idDificultad,
             'parejas' => $parejas,
             'cartas' => $cartas,
+            // cartas que ya tiene la partida, para que aparezcan marcadas si no se quiere cambiar ninguna
+            'cartasElegidas' => $idPartida > 0 ? array_map(fn ($fila) => (int) $fila['id_carta'], $this->modelo->listarIdCartasDePartida($idPartida) ?: []) : [],
         ];
     }
 

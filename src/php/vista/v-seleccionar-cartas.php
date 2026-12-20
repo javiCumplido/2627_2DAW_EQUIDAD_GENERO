@@ -17,7 +17,7 @@ require __DIR__ . '/cabecera-admin.php';
             </div>
             <div>
                 Partida: <strong><?php echo htmlspecialchars($datos['nombre']); ?></strong>
-                &nbsp;|&nbsp; Seleccionadas: <span id="contadorCartas">0</span> / <?php echo (int) $datos['parejas']; ?>
+                &nbsp;|&nbsp; Seleccionadas: <span id="contadorCartas"><?php echo count($datos['cartasElegidas'] ?? []); ?></span> / <?php echo (int) $datos['parejas']; ?>
             </div>
         </div>
 
@@ -46,7 +46,7 @@ require __DIR__ . '/cabecera-admin.php';
                             <td><?php echo htmlspecialchars($carta['nombre']); ?></td>
                             <td><?php echo htmlspecialchars($carta['mensaje']); ?></td>
                             <td class="col-acciones">
-                                <input type="checkbox" name="cartas[]" value="<?php echo (int) $carta['id_carta']; ?>" class="carta-elegida">
+                                <input type="checkbox" name="cartas[]" value="<?php echo (int) $carta['id_carta']; ?>" class="carta-elegida"<?php echo in_array((int) $carta['id_carta'], $datos['cartasElegidas'] ?? [], true) ? ' checked' : ''; ?>>
                             </td>
                         </tr>
                         <?php endforeach; ?>

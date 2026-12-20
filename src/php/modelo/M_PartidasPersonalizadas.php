@@ -116,6 +116,19 @@ class M_PartidasPersonalizadas extends Conexion
     //partidas creadas por un admin con el nombre de su categoria y dificultad y cuantas cartas y salas tienen
     // partidas de un admin con sus contadores; el superadmin ve las de todos los admin con el nickname de su dueño.
     // $idAdmin (int)
+    // ids de las cartas que lleva hoy una partida, para dejarlas marcadas al editarla.
+    // $idPartida (int)
+    // Devuelve array
+    public function listarIdCartasDePartida($idPartida)
+    {
+        try {
+            return $this->consultar("SELECT id_carta FROM CartaPartida WHERE id_partida_personalizada = ?", "i", [$idPartida]);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
     // $esSuperAdmin (bool)
     // Devuelve array|false
     public function listarPartidasPorAdmin($idAdmin, $esSuperAdmin = false)
