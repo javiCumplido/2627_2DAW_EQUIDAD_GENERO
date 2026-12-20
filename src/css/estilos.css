@@ -2562,3 +2562,18 @@ section.cabecera-seccion {
 .estadisticas-resumen + .cabecera-seccion {
   margin-top: 24px;
 }
+
+/* Columna de estado en el seguimiento de una sala: insignia pequenia y centrada */
+.tabla-datos .col-estado {
+  text-align: center;
+}
+
+.badge-estado-jugando {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

@@ -33,7 +33,7 @@ require __DIR__ . '/cabecera-admin.php';
                     <tr>
                         <th class="col-id">ID</th>
                         <th>Jugador</th>
-                        <th>Estado</th>
+                        <th class="col-estado">Estado</th>
                         <th>Puntos</th>
                         <th>Tiempo restante</th>
                         <th>Fallos</th>
@@ -46,7 +46,7 @@ require __DIR__ . '/cabecera-admin.php';
                             <tr>
                                 <td class="col-id"><?php echo (int) $fila['id_partida']; ?></td>
                                 <td><?php echo htmlspecialchars($fila['nickname']); ?></td>
-                                <td>
+                                <td class="col-estado">
                                     <span class="badge-estado<?php echo $fila['estado'] === 'TERMINADA' ? '-jugando' : ''; ?>">
                                         <?php echo $fila['estado'] === 'TERMINADA' ? 'Terminada' : 'Jugando'; ?>
                                     </span>
