@@ -1,334 +1,176 @@
 <?php
 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-
     require_once __DIR__ . "/../modelo/M_Sala.php";
-    require_once __DIR__ . "/../modelo/M_Cartas.php";
 
     class C_Sala
     {
-        private $modeloSala;
-        private $modeloCartas;
+        private $modelo;
         public $vista;
 
-        //instancia los modelos de sala y cartas al cargar el controlador
-        function __construct()
+        public function __construct()
         {
-            $this->modeloSala = new M_Sala();
-            $this->modeloCartas = new M_Cartas();
+            $this->modelo = new M_Sala();
         }
 
-        //lee el id del usuario desde la sesion (sirve tanto para 'id' como para 'idUsuario')
-        private function obtenerIdUsuarioSesion()
+        //id del admin conectado, o 0 si no hay sesion de admin
+        private function idAdminSesion()
         {
-            if (isset($_SESSION['id'])) {
-                return (int)$_SESSION['id'];
-            } elseif (isset($_SESSION['idUsuario'])) {
-                return (int)$_SESSION['idUsuario'];
+            if (($_SESSION['admin'] ?? false) !== true) {
+                return 0;
             }
-            return 0;
+            return (int) ($_SESSION['id'] ?? 0);
         }
 
-        //obtiene las salas creadas por el administrador conectado y carga la vista
+        //id del jugador conectado, o 0 si no hay sesion de jugador
+        private function idJugadorSesion()
+        {
+            if (($_SESSION['admin'] ?? false) === true) {
+                return 0;
+            }
+            return (int) ($_SESSION['id'] ?? 0);
+        }
+
+        //comprueba que la sesion sea de un administrador; si no, carga acceso denegado
+        private function requiereAdmin()
+        {
+            if ($this->idAdminSesion() <= 0) {
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+                $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+                return false;
+            }
+            return true;
+        }
+
+        //lista las salas de todas las partidas del admin, con sus partidas para poder añadir una sala nueva
         public function listarSalas()
         {
-            $idAdmin = $this->obtenerIdUsuarioSesion();
-
-            if ($idAdmin <= 0) {
-                echo "No se ha detectado sesión iniciada. Vuelve a iniciar sesión.";
-                return;
-            }
-
-            $salas = $this->modeloSala->listarSalasPorAdmin($idAdmin);
-
-            if ($salas === false) {
-                echo "Error al cargar las salas: " . $this->modeloSala->error;
+            if (!$this->requiereAdmin()) {
                 return;
             }
 
             $this->vista = __DIR__ . "/../vista/v_listarSalas.php";
+            $idAdmin = $this->idAdminSesion();
 
             return [
-                'salas' => $salas ? $salas : []
+                'salas' => $this->modelo->listarSalasPorAdmin($idAdmin) ?: [],
+                'partidas' => $this->modelo->listarPartidasPorAdmin($idAdmin) ?: [],
             ];
         }
 
-        //elimina una sala a partir del id recibido por la url
-        function borrarSala()
+        //crea una sala con codigo unico para una partida del admin
+        public function crearSala()
         {
-            if (isset($_GET['id'])) {
-                $idSala = (int)$_GET['id'];
-
-                if ($idSala > 0) {
-                    $resultado = $this->modeloSala->borrarSala($idSala);
-
-                    if ($resultado) {
-                        header("Location: index.php?controlador=C_Sala&metodo=listarSalas");
-                        exit();
-                    } else {
-                        echo "Error al borrar la sala: " . $this->modeloSala->error;
-                        echo "<br>";
-                        echo "<a href='index.php?controlador=C_Sala&metodo=listarSalas'>Volver</a>";
-                    }
-                } else {
-                    echo "No se ha introducido ningun dato";
-                    echo "<br>";
-                    echo "<a href='index.php?controlador=C_Sala&metodo=listarSalas'>Volver</a>";
-                }
-            }
-        }
-
-        //carga dificultades y categorias para abrir el formulario de crear sala
-        public function mostrarCrearSala()
-        {
-            $this->vista = __DIR__ . "/../vista/v_crearSala.php";
-            $dificultades = $this->modeloSala->listarDificultades();
-            $categorias = $this->modeloCartas->listarCategorias();
-
-            return [
-                'dificultades' => $dificultades,
-                'categorias' => $categorias
-            ];
-        }
-
-        //carga la vista temporal del juego en html
-        public function mostrarJuegoTemporal()
-        {
-            $this->vista = __DIR__ . "/../vista/juego.html";
-            return [];
-        }
-
-        //muestra las cartas de la categoria elegida y fija el maximo segun la dificultad
-        public function seleccionarCartas()
-        {
-            if (!isset($_POST['idDificultad']) || !isset($_POST['idCategoria']) || empty($_POST['idDificultad']) || empty($_POST['idCategoria'])) {
-                echo "Debes seleccionar una dificultad y una categoría.";
+            if (!$this->requiereAdmin()) {
                 return;
             }
 
-            $idDificultad = (int)$_POST['idDificultad'];
-            $idCategoria = (int)$_POST['idCategoria'];
-
-            $maxCartas = 4;
-            if ($idDificultad === 2) {
-                $maxCartas = 6;
-            } elseif ($idDificultad === 3) {
-                $maxCartas = 8;
-            }
-
-            $cartas = $this->modeloSala->listarCartasPorCategoria($idCategoria);
-
-            if ($cartas === false) {
-                echo "Error al cargar las cartas: " . $this->modeloSala->error;
-                return;
-            }
-
-            $this->vista = __DIR__ . "/../vista/v_seleccionarCartas.php";
-
-            return [
-                'idDificultad' => $idDificultad,
-                'idCategoria' => $idCategoria,
-                'maxCartas' => $maxCartas,
-                'cartas' => $cartas
-            ];
-        }
-
-        //valida las cartas elegidas, genera un codigo aleatorio y guarda la sala nueva
-        public function guardarSala()
-        {
-            if (!isset($_POST['idDificultad']) || !isset($_POST['idCategoria']) || !isset($_POST['cartas']) || empty($_POST['cartas'])) {
-                echo "Debes seleccionar las cartas para poder crear la sala.";
-                echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarCrearSala'>Volver</a>";
-                return;
-            }
-
-            $idDificultad = (int)$_POST['idDificultad'];
-            $idCategoria = (int)$_POST['idCategoria'];
-            $cartasSeleccionadas = $_POST['cartas'];
-
-            $maxCartas = 4;
-            if ($idDificultad === 2) {
-                $maxCartas = 6;
-            } elseif ($idDificultad === 3) {
-                $maxCartas = 8;
-            }
-
-            if (count($cartasSeleccionadas) !== $maxCartas) {
-                echo "Para esta dificultad debes seleccionar exactamente " . $maxCartas . " cartas.";
-                echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarCrearSala'>Volver</a>";
-                return;
-            }
-
-            $idAdmin = $this->obtenerIdUsuarioSesion();
-
-            if ($idAdmin <= 0) {
-                echo "No se ha detectado sesión de profesor iniciada. Vuelve a iniciar sesión.";
-                return;
-            }
-
-            $codigo = strtoupper(substr(md5(uniqid(rand(), true)), 0, 6));
-            $idSala = $this->modeloSala->guardarSala($codigo, $idAdmin, $idDificultad, $idCategoria, $cartasSeleccionadas);
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+            $idPartida = (int) ($_POST['idPartida'] ?? 0);
+            $idSala = $idPartida > 0 ? $this->modelo->crearSala($idPartida, $this->idAdminSesion()) : false;
 
             if ($idSala) {
-                header("Location: index.php?controlador=C_Sala&metodo=mostrarLobby&idSala=" . $idSala);
-                exit();
+                $sala = $this->modelo->obtenerSalaPorId($idSala);
+                $_SESSION["urlDestino"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+                $_SESSION["mensaje"] = "Sala creada con el código " . $sala['codigo'];
+                $this->vista = __DIR__ . "/../vista/v_correcto.php";
             } else {
-                echo "Error al guardar la sala: " . $this->modeloSala->error;
-                echo "<br>idAdmin usado: " . $idAdmin . " | idDificultad: " . $idDificultad . " | idCategoria: " . $idCategoria;
+                $_SESSION["error"] = "Error al crear la sala" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
         }
 
-        //carga la sala de espera del profesor con los datos de la sala y sus jugadores
-        public function mostrarLobby()
+        //borra una sala del admin a partir del id recibido por post
+        public function borrarSala()
         {
-            $idSala = isset($_GET['idSala']) ? (int)$_GET['idSala'] : 0;
-
-            if ($idSala <= 0) {
-                echo "Sala no válida.";
+            if (!$this->requiereAdmin()) {
                 return;
             }
 
-            $sala = $this->modeloSala->obtenerSalaPorId($idSala);
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+            $idSala = (int) ($_POST['idSala'] ?? 0);
 
-            if (!$sala) {
-                echo "La sala no existe.";
-                return;
+            if ($idSala > 0 && $this->modelo->borrarSala($idSala, $this->idAdminSesion())) {
+                $_SESSION["urlDestino"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+                $_SESSION["mensaje"] = "Sala eliminada correctamente";
+                $this->vista = __DIR__ . "/../vista/v_correcto.php";
+            } else {
+                $_SESSION["error"] = "Error al borrar la sala";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
-
-            $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
-            $this->vista = __DIR__ . "/../vista/v_lobby.php";
-
-            return [
-                'sala' => $sala,
-                'jugadores' => $jugadores ? $jugadores : []
-            ];
         }
 
-        //muestra el formulario para que el alumno meta el codigo y el nombre de grupo
+        //muestra el formulario para que el alumno meta el codigo de la sala
         public function mostrarUnirseSala()
         {
+            if ($this->idJugadorSesion() <= 0) {
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+                $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+                return;
+            }
+
             $this->vista = __DIR__ . "/../vista/v_unirseSala.php";
-            return [];
         }
 
-        //busca la sala por codigo y registra al alumno conectado en ella
+        //busca la sala por codigo, registra al jugador en su historial y le manda directo al tablero
         public function unirseSala()
         {
-            if (!isset($_POST['codigo']) || empty(trim($_POST['codigo'])) || !isset($_POST['nombreGrupo']) || empty(trim($_POST['nombreGrupo']))) {
-                echo "Debes escribir el código de la sala y el nombre de tu grupo.";
-                echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarUnirseSala'>Volver</a>";
+            if ($this->idJugadorSesion() <= 0) {
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+                $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
                 return;
             }
 
-            $codigo = strtoupper(trim($_POST['codigo']));
-            $nombreGrupo = trim($_POST['nombreGrupo']);
-            $sala = $this->modeloSala->buscarSalaPorCodigo($codigo);
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=mostrarUnirseSala";
+            $codigo = strtoupper(trim($_POST['codigo'] ?? ''));
 
+            if ($codigo === '') {
+                $_SESSION["error"] = "Debes escribir el código de la sala";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+                return;
+            }
+
+            $sala = $this->modelo->buscarSalaPorCodigo($codigo);
             if (!$sala) {
-                echo "No existe ninguna sala disponible con ese código.";
-                echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarUnirseSala'>Volver</a>";
+                $_SESSION["error"] = "No existe ninguna sala con ese código";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
                 return;
             }
 
-            $idJugador = $this->obtenerIdUsuarioSesion();
+            $registro = $this->modelo->registrarJugadorEnSala($this->idJugadorSesion(), (int) $sala['idSala']);
 
-            if ($idJugador <= 0) {
-                echo "No se ha detectado sesión de alumno iniciada. Vuelve a iniciar sesión.";
+            if ($registro === false) {
+                $_SESSION["error"] = "No se pudo unir a la sala" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+                $this->vista = __DIR__ . "/../vista/v_error.php";
                 return;
             }
 
-            $idSala = (int)$sala['idSala'];
-
-            if ($this->modeloSala->unirJugadorSala($idJugador, $idSala, $nombreGrupo)) {
-                header("Location: index.php?controlador=C_Sala&metodo=mostrarEsperaAlumno&idSala=" . $idSala);
-                exit();
-            } else {
-                echo "No se pudo unir a la sala: " . $this->modeloSala->error;
-            }
-        }
-
-        //abre la pantalla de espera del alumno hasta que el profesor empiece la partida
-        public function mostrarEsperaAlumno()
-        {
-            $idSala = isset($_GET['idSala']) ? (int)$_GET['idSala'] : 0;
-
-            if ($idSala <= 0) {
-                echo "Sala no válida.";
+            if ($registro['estado'] === 'TERMINADA') {
+                $_SESSION["error"] = "Ya has jugado esta sala";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
                 return;
             }
 
-            $sala = $this->modeloSala->obtenerSalaPorId($idSala);
-
-            if (!$sala) {
-                echo "La sala no existe.";
-                return;
-            }
-
-            $this->vista = __DIR__ . "/../vista/v_esperaAlumno.php";
-
-            return [
-                'sala' => $sala
-            ];
-        }
-
-        //devuelve en json el estado de la sala y los jugadores conectados para ir actualizando la pantalla
-        public function obtenerEstadoLobby()
-        {
-            $idSala = isset($_GET['idSala']) ? (int)$_GET['idSala'] : 0;
-
-            $sala = $this->modeloSala->obtenerSalaPorId($idSala);
-            $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
-
-            header('Content-Type: application/json');
-            echo json_encode([
-                'estado' => $sala ? $sala['estado'] : null,
-                'jugadores' => $jugadores ? $jugadores : []
-            ]);
+            //la partida del historial queda en PAUSADA hasta que el jugador la termine en el tablero
+            $_SESSION['idPartidaHistorial'] = $registro['idPartida'];
+            // Pasamos la categoría y dificultad de la partida para que el juego cargue las cartas correctas
+            header("Location: index.php?controlador=C_Juego&metodo=inicio&idSala=" . (int) $sala['idSala'] . "&idCategoria=" . (int) $sala['idCategoria'] . "&idDificultad=" . (int) $sala['idDificultad']);
             exit();
         }
 
-        //comprueba si hay grupos conectados y cambia el estado de la sala a JUGANDO
-        public function iniciarPartida()
-        {
-            $idSala = isset($_POST['idSala']) ? (int)$_POST['idSala'] : 0;
-
-            if ($idSala <= 0) {
-                echo "Sala no válida.";
-                return;
-            }
-
-            $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
-            if (empty($jugadores)) {
-                echo "Debe haber al menos un grupo conectado para iniciar la partida.";
-                echo "<br><a href='index.php?controlador=C_Sala&metodo=mostrarLobby&idSala=" . $idSala . "'>Volver al lobby</a>";
-                return;
-            }
-
-            if ($this->modeloSala->cambiarEstadoSala($idSala, 'JUGANDO')) {
-                header("Location: index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=" . $idSala);
-                exit();
-            } else {
-                echo "Error al iniciar la partida: " . $this->modeloSala->error;
-            }
-        }
-
-        //muestra el panel de seguimiento del profesor con la informacion de la sala y los grupos
+        //muestra el seguimiento de una sala del admin: cada jugador con su estado y resultados
         public function mostrarSeguimiento()
         {
-            $idSala = isset($_GET['idSala']) ? (int)$_GET['idSala'] : 0;
-
-            if ($idSala <= 0) {
-                echo "Sala no válida.";
+            if (!$this->requiereAdmin()) {
                 return;
             }
 
-            $sala = $this->modeloSala->obtenerSalaPorId($idSala);
-            $jugadores = $this->modeloSala->listarJugadoresSala($idSala);
+            $idSala = (int) ($_GET['idSala'] ?? 0);
+            $sala = $idSala > 0 ? $this->modelo->obtenerSalaPorId($idSala) : false;
 
-            if (!$sala) {
-                echo "La sala no existe.";
+            if (!$sala || (int) $sala['idAdmin'] !== $this->idAdminSesion()) {
+                $_SESSION["error"] = "La sala no existe o no pertenece a este administrador";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
                 return;
             }
 
@@ -336,26 +178,7 @@
 
             return [
                 'sala' => $sala,
-                'jugadores' => $jugadores ? $jugadores : []
+                'historial' => $this->modelo->listarHistorialSala($idSala) ?: [],
             ];
         }
-
-        //cambia el estado de la sala a FINALIZADA y vuelve a la vista de seguimiento
-        public function finalizarPartida()
-        {
-            $idSala = isset($_POST['idSala']) ? (int)$_POST['idSala'] : 0;
-
-            if ($idSala <= 0) {
-                echo "Sala no válida.";
-                return;
-            }
-
-            if ($this->modeloSala->cambiarEstadoSala($idSala, 'FINALIZADA')) {
-                header("Location: index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=" . $idSala);
-                exit();
-            } else {
-                echo "Error al finalizar la partida: " . $this->modeloSala->error;
-            }
-        }
     }
-?>

@@ -1,52 +1,51 @@
-<?php 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    //impide entrar a un administrador en la vista de union del alumno
-    if(($_SESSION['admin'] ?? true) === true){
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-        require __DIR__ . '\v_accesoDenegado.php';
-        exit;
-    }
+<?php
+    //solo jugadores: los admins no se unen a salas
+if (($_SESSION['admin'] ?? false) === true || !isset($_SESSION['id'])) {
+    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+    require __DIR__ . '/v_accesoDenegado.php';
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Unirse a una Sala</title>
+        <title>Unirse a una sala</title>
         <link rel="stylesheet" href="css/estilos.css">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        <main class="contenedor-formulario">
-            <section class="tarjeta-formulario">
-                <h1>UNIRSE A LA PARTIDA</h1>
-                <p class="subtitulo-formulario">
-                    Introduce el código PIN de la sala y el nombre de tu equipo
-                </p>
+        <header>
+            <div id="Icono">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
+                    <img src="img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+            <div class="acciones-auth">
+                <div id="Perfil"><?php echo htmlspecialchars($_SESSION["nickname"] ?? ""); ?></div>
+                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+        <hr id="Linea-Separadora">
 
-                <!-- envia el codigo pin y el nombre del grupo al controlador -->
+        <main class="contenedor-formulario">
+            <div class="tarjeta-formulario">
+                <h1>UNIRSE A UNA SALA</h1>
+                <p class="subtitulo-formulario">Escribe el código que te ha dado el profesor para jugar la partida de la sala.</p>
+
                 <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
                     <div class="campo-formulario">
-                        <label for="codigo">Código de la Sala (PIN):</label>
-                        <input type="text" id="codigo" name="codigo" maxlength="10" required placeholder="Ej: A4F9B2">
-                    </div>
-
-                    <div class="campo-formulario">
-                        <label for="nombreGrupo">Nombre del Grupo o Equipo:</label>
-                        <input type="text" id="nombreGrupo" name="nombreGrupo" maxlength="100" required placeholder="Ej: Los Igualitarios">
+                        <label for="codigo">Código de la sala:</label>
+                        <input type="text" name="codigo" id="codigo" maxlength="6" autocomplete="off" style="text-transform: uppercase;" required>
                     </div>
 
                     <div class="botones-formulario">
-                        <button type="submit" class="btn-guardar btn-bloque">Entrar a la Sala</button>
+                        <input type="submit" value="Jugar" class="btn-guardar">
+                        <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-volver">Volver</a>
                     </div>
                 </form>
-
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-atras">
-                    <span>←</span> Volver
-                </a>
-            </section>
+            </div>
         </main>
     </body>
 </html>
