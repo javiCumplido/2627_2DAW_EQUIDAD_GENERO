@@ -1,26 +1,20 @@
 <?php
 
+    require_once __DIR__ . "/C_AdminBase.php";
     require_once __DIR__ . "/../modelo/M_Sala.php";
+    require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
 
-    class C_Sala
+    class C_Sala extends C_AdminBase
     {
         private $modelo;
-        public $vista;
+        private $modeloPartidas;
 
         // __construct.
         // No devuelve nada
         public function __construct()
         {
             $this->modelo = new M_Sala();
-        }
-
-        //id del admin conectado, o 0 si no hay sesion de admin
-        private function idAdminSesion()
-        {
-            if (($_SESSION['admin'] ?? false) !== true) {
-                return 0;
-            }
-            return (int) ($_SESSION['id'] ?? 0);
+            $this->modeloPartidas = new M_PartidasPersonalizadas();
         }
 
         //id del jugador conectado, o 0 si no hay sesion de jugador
@@ -33,23 +27,6 @@
         }
 
         //el superadmin gestiona las salas de todas las partidas
-        private function esSuperAdminSesion()
-        {
-            return $this->idAdminSesion() > 0 && ($_SESSION['superAdmin'] ?? false) === true;
-        }
-
-        //comprueba que la sesion sea de un administrador; si no, carga acceso denegado
-        private function requiereAdmin()
-        {
-            if ($this->idAdminSesion() <= 0) {
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
-                $this->vista = __DIR__ . "/../vista/v-acceso-denegado.php";
-                return false;
-            }
-            return true;
-        }
-
-        //url de la pagina de salas de una partida
         private function urlSalas($idPartida)
         {
             return "index.php?controlador=C_Sala&metodo=listarSalas&idPartida=" . (int) $idPartida;
@@ -63,7 +40,7 @@
             }
 
             $idPartida = (int) ($_GET['idPartida'] ?? 0);
-            $partida = $idPartida > 0 ? $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion(), $this->esSuperAdminSesion()) : false;
+            $partida = $idPartida > 0 ? $this->modeloPartidas->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion(), $this->esSuperAdminSesion()) : false;
 
             if (!$partida) {
                 $_SESSION["error"] = "La partida no existe o no pertenece a este administrador";

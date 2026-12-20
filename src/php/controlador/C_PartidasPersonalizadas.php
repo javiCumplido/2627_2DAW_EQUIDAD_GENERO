@@ -1,43 +1,17 @@
 <?php
 
-    require_once __DIR__ . "/../modelo/M_Sala.php";
+    require_once __DIR__ . "/C_AdminBase.php";
+    require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
 
-class C_PartidasPersonalizadas
+class C_PartidasPersonalizadas extends C_AdminBase
 {
     private $modelo;
-    public $vista;
 
     // __construct.
     // No devuelve nada
     public function __construct()
     {
-        $this->modelo = new M_Sala();
-    }
-
-    //id del admin conectado, o 0 si no hay sesion de admin
-    private function idAdminSesion()
-    {
-        if (($_SESSION['admin'] ?? false) !== true) {
-            return 0;
-        }
-        return (int) ($_SESSION['id'] ?? 0);
-    }
-
-    //el superadmin ve, edita y reasigna todas las partidas, pero no crea ni se asigna ninguna
-    private function esSuperAdminSesion()
-    {
-        return $this->idAdminSesion() > 0 && ($_SESSION['superAdmin'] ?? false) === true;
-    }
-
-    //comprueba que la sesion sea de un administrador; si no, carga acceso denegado
-    private function requiereAdmin()
-    {
-        if ($this->idAdminSesion() <= 0) {
-            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
-            $this->vista = __DIR__ . "/../vista/v-acceso-denegado.php";
-            return false;
-        }
-        return true;
+        $this->modelo = new M_PartidasPersonalizadas();
     }
 
     //carga la vista de error con un mensaje y la vuelta al listado de partidas
