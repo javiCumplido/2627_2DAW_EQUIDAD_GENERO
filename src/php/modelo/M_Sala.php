@@ -354,11 +354,14 @@ class M_Sala extends Conexion
                          INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
                          LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
-                         WHERE pp.idAdmin = ?" . ($idPartida > 0 ? " AND pp.idPartidaPersonalizada = ?" : "") . "
+                         WHERE " . ($esSuperAdmin ? "1 = 1" : "pp.idAdmin = ?") . ($idPartida > 0 ? " AND pp.idPartidaPersonalizada = ?" : "") . "
                          ORDER BY s.idSala DESC";
-            $tipos = $idPartida > 0 ? "ii" : "i";
-            $parametros = $idPartida > 0 ? [$idAdmin, $idPartida] : [$idAdmin];
-            return $this->consultar($consulta, $tipos, $parametros);
+            $condiciones = $esSuperAdmin ? [] : [$idAdmin];
+            if ($idPartida > 0) {
+                $condiciones[] = $idPartida;
+            }
+            $tipos = str_repeat("i", count($condiciones));
+            return $this->consultar($consulta, $tipos, $condiciones);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
