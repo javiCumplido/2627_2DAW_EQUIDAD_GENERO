@@ -46,7 +46,7 @@ class M_Dificultad extends Conexion
     public function obtenerDificultades()
     {
         try {
-            $consulta = "SELECT * FROM Dificultad";
+            $consulta = "SELECT * FROM dificultad";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -67,7 +67,7 @@ class M_Dificultad extends Conexion
     public function obtenerDificultad($idDificultad)
     {
         try {
-            $consulta = "SELECT * FROM Dificultad WHERE idDificultad = ?";
+            $consulta = "SELECT * FROM dificultad WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idDificultad);
             $stmt->execute();
@@ -87,7 +87,7 @@ class M_Dificultad extends Conexion
     public function modificarDificultad($idDificultad, $cuadricula, $tiempo)
     {
         try {
-            $consulta = "UPDATE Dificultad SET Cuadricula = ?, Tiempo = ? WHERE idDificultad = ?";
+            $consulta = "UPDATE dificultad SET Cuadricula = ?, Tiempo = ? WHERE idDificultad = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("iii", $cuadricula, $tiempo, $idDificultad);
             $resultado = $stmt->execute();

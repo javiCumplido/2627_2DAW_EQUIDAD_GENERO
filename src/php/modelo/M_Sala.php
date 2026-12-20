@@ -45,7 +45,7 @@ class M_Sala extends Conexion
     public function listarDificultades()
     {
         try {
-            $resultado = $this->conexion->query("SELECT * FROM Dificultad");
+            $resultado = $this->conexion->query("SELECT * FROM dificultad");
 
             $datos = [];
             while ($fila = $resultado->fetch_assoc()) {
@@ -62,7 +62,7 @@ class M_Sala extends Conexion
     public function listarCategorias()
     {
         try {
-            $resultado = $this->conexion->query("SELECT * FROM Categoria");
+            $resultado = $this->conexion->query("SELECT * FROM categoria");
 
             $datos = [];
             while ($fila = $resultado->fetch_assoc()) {
@@ -79,7 +79,7 @@ class M_Sala extends Conexion
     public function listarCartasPorCategoria($idCategoria)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT * FROM Cartas WHERE idCategoria = ?");
+            $stmt = $this->conexion->prepare("SELECT * FROM cartas WHERE idCategoria = ?");
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
 
@@ -104,9 +104,9 @@ class M_Sala extends Conexion
 
             $nombreSala = $nombre ?: ("Sala " . $codigo);
 
-            // 1. Creamos primero la Partida_Personalizada
+            // 1. Creamos primero la partida_personalizada
             $stmtPP = $this->conexion->prepare(
-                "INSERT INTO Partida_Personalizada (nombre, descripcion, fechaCreacion, idAdmin, idCategoria, idDificultad)
+                "INSERT INTO partida_personalizada (nombre, descripcion, fechaCreacion, idAdmin, idCategoria, idDificultad)
                  VALUES (?, ?, NOW(), ?, ?, ?)"
             );
             $stmtPP->bind_param("ssiii", $nombreSala, $descripcion, $idAdmin, $idCategoria, $idDificultad);
@@ -114,9 +114,9 @@ class M_Sala extends Conexion
             $idPP = $this->conexion->insert_id;
             $stmtPP->close();
 
-            // 2. Asociamos las cartas seleccionadas en Cartas_Partida
+            // 2. Asociamos las cartas seleccionadas en cartas_partida
             $stmtCarta = $this->conexion->prepare(
-                "INSERT INTO Cartas_Partida (idPartidaPersonalizada, idCarta) VALUES (?, ?)"
+                "INSERT INTO cartas_partida (idPartidaPersonalizada, idCarta) VALUES (?, ?)"
             );
             foreach ($cartasSeleccionadas as $idCarta) {
                 $idCartaInt = (int)$idCarta;
@@ -125,9 +125,9 @@ class M_Sala extends Conexion
             }
             $stmtCarta->close();
 
-            // 3. Creamos la sala apuntando a la Partida_Personalizada
+            // 3. Creamos la sala apuntando a la partida_personalizada
             $stmtSala = $this->conexion->prepare(
-                "INSERT INTO Salas (codigo, nombre, descripcion, fechaCreacion, idPartidaPersonalizada)
+                "INSERT INTO salas (codigo, nombre, descripcion, fechaCreacion, idPartidaPersonalizada)
                  VALUES (?, ?, ?, NOW(), ?)"
             );
             $stmtSala->bind_param("sssi", $codigo, $nombreSala, $descripcion, $idPP);
@@ -148,8 +148,8 @@ class M_Sala extends Conexion
     {
         try {
             $consulta = "SELECT s.*, pp.idAdmin, pp.idCategoria, pp.idDificultad
-                         FROM Salas s
-                         INNER JOIN Partida_Personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          WHERE s.codigo = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("s", $codigo);
@@ -170,8 +170,8 @@ class M_Sala extends Conexion
     {
         try {
             $consulta = "SELECT s.*, pp.idAdmin, pp.idCategoria, pp.idDificultad
-                         FROM Salas s
-                         INNER JOIN Partida_Personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          WHERE s.idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idSala);
@@ -192,9 +192,9 @@ class M_Sala extends Conexion
     {
         try {
             $consulta = "SELECT DISTINCT hp.idJugador, u.Nickname
-                         FROM Historial_Partida hp
-                         INNER JOIN Jugador j ON hp.idJugador = j.idJugador
-                         INNER JOIN Usuario u ON j.idJugador = u.idUsuario
+                         FROM historial_partida hp
+                         INNER JOIN jugador j ON hp.idJugador = j.idJugador
+                         INNER JOIN usuario u ON j.idJugador = u.idUsuario
                          WHERE hp.idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idSala);
@@ -217,7 +217,7 @@ class M_Sala extends Conexion
     public function modificarCodigoSala($idSala, $nuevoCodigo)
     {
         try {
-            $stmt = $this->conexion->prepare("UPDATE Salas SET codigo = ? WHERE idSala = ?");
+            $stmt = $this->conexion->prepare("UPDATE salas SET codigo = ? WHERE idSala = ?");
             $stmt->bind_param("si", $nuevoCodigo, $idSala);
             $resultado = $stmt->execute();
             $stmt->close();
@@ -233,10 +233,10 @@ class M_Sala extends Conexion
     {
         try {
             $consulta = "SELECT c.*, co.idCartaOpuesta, co.Nombre AS nombreOpuesta, co.Mensaje AS mensajeOpuesta, co.Foto AS fotoOpuesta
-                         FROM Salas s
-                         INNER JOIN Cartas_Partida cp ON s.idPartidaPersonalizada = cp.idPartidaPersonalizada
-                         INNER JOIN Cartas c ON cp.idCarta = c.idCarta
-                         INNER JOIN Cartas_Opuestas co ON c.idCarta = co.idCarta
+                         FROM salas s
+                         INNER JOIN cartas_partida cp ON s.idPartidaPersonalizada = cp.idPartidaPersonalizada
+                         INNER JOIN cartas c ON cp.idCarta = c.idCarta
+                         INNER JOIN cartas_opuestas co ON c.idCarta = co.idCarta
                          WHERE s.idSala = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idSala);
@@ -261,11 +261,11 @@ class M_Sala extends Conexion
         try {
             $consulta = "SELECT s.*, pp.idCategoria, pp.idDificultad,
                                 c.Nombre AS categoria, d.Nombre AS dificultad,
-                                (SELECT COUNT(DISTINCT hp.idJugador) FROM Historial_Partida hp WHERE hp.idSala = s.idSala) AS totalJugadores
-                         FROM Salas s
-                         INNER JOIN Partida_Personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
-                         LEFT JOIN Categoria c ON pp.idCategoria = c.idCategoria
-                         LEFT JOIN Dificultad d ON pp.idDificultad = d.idDificultad
+                                (SELECT COUNT(DISTINCT hp.idJugador) FROM historial_partida hp WHERE hp.idSala = s.idSala) AS totalJugadores
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
+                         LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
                          WHERE pp.idAdmin = ?
                          ORDER BY s.idSala DESC";
             $stmt = $this->conexion->prepare($consulta);
@@ -289,8 +289,8 @@ class M_Sala extends Conexion
     public function actualizarSala($idSala, $idAdmin, $idDificultad, $idCategoria)
     {
         try {
-            $consulta = "UPDATE Partida_Personalizada pp
-                         INNER JOIN Salas s ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+            $consulta = "UPDATE partida_personalizada pp
+                         INNER JOIN salas s ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          SET pp.idDificultad = ?, pp.idCategoria = ?
                          WHERE s.idSala = ? AND pp.idAdmin = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -308,8 +308,8 @@ class M_Sala extends Conexion
     public function borrarSala($idSala, $idAdmin)
     {
         try {
-            $consulta = "DELETE s FROM Salas s
-                         INNER JOIN Partida_Personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+            $consulta = "DELETE s FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          WHERE s.idSala = ? AND pp.idAdmin = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("ii", $idSala, $idAdmin);

@@ -55,7 +55,7 @@ class M_Cartas extends Conexion
     public function guardarCategoria($categoria)
     {
         try {
-            $consulta = "INSERT INTO Categoria (Nombre) VALUES (?)";
+            $consulta = "INSERT INTO categoria (Nombre) VALUES (?)";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("s", $categoria);
             $resultado = $stmt->execute();
@@ -72,7 +72,7 @@ class M_Cartas extends Conexion
     public function listarCategorias()
     {
         try {
-            $consulta = "SELECT * FROM Categoria ORDER BY idCategoria ASC";
+            $consulta = "SELECT * FROM categoria ORDER BY idCategoria ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -94,7 +94,7 @@ class M_Cartas extends Conexion
     public function obtenerCategoria($idCategoria)
     {
         try {
-            $consulta = "SELECT * FROM Categoria WHERE idCategoria = ?";
+            $consulta = "SELECT * FROM categoria WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
@@ -115,7 +115,7 @@ class M_Cartas extends Conexion
     public function modificarCategoria($idCategoria, $categoria)
     {
         try {
-            $consulta = "UPDATE Categoria SET Nombre = ? WHERE idCategoria = ?";
+            $consulta = "UPDATE categoria SET Nombre = ? WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $categoria, $idCategoria);
             $resultado = $stmt->execute();
@@ -132,7 +132,7 @@ class M_Cartas extends Conexion
     public function borrarCategoria($idCategoria)
     {
         try {
-            $consulta = "DELETE FROM Categoria WHERE idCategoria = ?";
+            $consulta = "DELETE FROM categoria WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
             $resultado = $stmt->execute();
@@ -149,7 +149,7 @@ class M_Cartas extends Conexion
     public function guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
-            $consulta = "INSERT INTO Cartas (idCategoria, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
+            $consulta = "INSERT INTO cartas (idCategoria, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("isss", $idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta);
             $resultado = $stmt->execute();
@@ -166,7 +166,7 @@ class M_Cartas extends Conexion
     public function listarCartas()
     {
         try {
-            $consulta = "SELECT * FROM Cartas";
+            $consulta = "SELECT * FROM cartas";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -188,7 +188,7 @@ class M_Cartas extends Conexion
     public function guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
-            $consulta = "INSERT INTO Cartas_Opuestas (idCarta, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
+            $consulta = "INSERT INTO cartas_opuestas (idCarta, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("isss", $idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
             $resultado = $stmt->execute();
@@ -205,7 +205,7 @@ class M_Cartas extends Conexion
     public function listarCartasCategoria($idCategoria)
     {
         try {
-            $consulta = "SELECT * FROM Cartas WHERE idCategoria = ?";
+            $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
@@ -228,7 +228,7 @@ class M_Cartas extends Conexion
     public function obtenerCarta($idCarta)
     {
         try {
-            $consulta = "SELECT * FROM Cartas WHERE idCarta = ?";
+            $consulta = "SELECT * FROM cartas WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $stmt->execute();
@@ -249,7 +249,7 @@ class M_Cartas extends Conexion
     public function modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
-            $consulta = "UPDATE Cartas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCarta = ?";
+            $consulta = "UPDATE cartas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCarta);
             $resultado = $stmt->execute();
@@ -266,7 +266,7 @@ class M_Cartas extends Conexion
     public function borrarCarta($idCarta)
     {
         try {
-            $consulta = "DELETE FROM Cartas WHERE idCarta = ?";
+            $consulta = "DELETE FROM cartas WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $resultado = $stmt->execute();
@@ -283,7 +283,7 @@ class M_Cartas extends Conexion
     public function listarCartasOpuestas($idCarta)
     {
         try {
-            $consulta = "SELECT * FROM Cartas_Opuestas WHERE idCarta = ?";
+            $consulta = "SELECT * FROM cartas_opuestas WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $stmt->execute();
@@ -306,7 +306,7 @@ class M_Cartas extends Conexion
     public function obtenerCartaOpuesta($idCartaOpuesta)
     {
         try {
-            $consulta = "SELECT * FROM Cartas_Opuestas WHERE idCartaOpuesta = ?";
+            $consulta = "SELECT * FROM cartas_opuestas WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCartaOpuesta);
             $stmt->execute();
@@ -327,7 +327,7 @@ class M_Cartas extends Conexion
     public function modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
         try {
-            $consulta = "UPDATE Cartas_Opuestas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCartaOpuesta = ?";
+            $consulta = "UPDATE cartas_opuestas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("sssi", $nombreCarta, $mensajeCarta, $fotoCarta, $idCartaOpuesta);
             $resultado = $stmt->execute();
@@ -344,7 +344,7 @@ class M_Cartas extends Conexion
     public function borrarCartaOpuesta($idCartaOpuesta)
     {
         try {
-            $consulta = "DELETE FROM Cartas_Opuestas WHERE idCartaOpuesta = ?";
+            $consulta = "DELETE FROM cartas_opuestas WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCartaOpuesta);
             $resultado = $stmt->execute();
@@ -361,7 +361,7 @@ class M_Cartas extends Conexion
     public function listarDificultades()
     {
         try {
-            $consulta = "SELECT idDificultad, Nombre, Cuadricula, Tiempo FROM Dificultad ORDER BY idDificultad ASC";
+            $consulta = "SELECT idDificultad, Nombre, Cuadricula, Tiempo FROM dificultad ORDER BY idDificultad ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -391,8 +391,8 @@ class M_Cartas extends Conexion
                             co.Nombre AS nombreCartaOpuesta,
                             co.Mensaje AS mensajeCartaOpuesta,
                             co.Foto AS fotoCartaOpuesta
-                         FROM Cartas c
-                         INNER JOIN Cartas_Opuestas co ON co.idCarta = c.idCarta
+                         FROM cartas c
+                         INNER JOIN cartas_opuestas co ON co.idCarta = c.idCarta
                          WHERE c.idCategoria = ?
                          ORDER BY RAND()";
 
