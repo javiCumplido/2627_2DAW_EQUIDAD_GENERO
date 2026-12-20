@@ -28,16 +28,16 @@
                 <!-- formulario precargado con la cuadricula y el tiempo actual -->
                 <form action="index.php?controlador=C_Dificultad&metodo=modificarDificultad" method="POST">
 
-                    <input type="hidden" name="idDificultad" value="<?php echo $datos['idDificultad']; ?>">
+                    <input type="hidden" name="idDificultad" value="<?php echo $datos['id_dificultad']; ?>">
 
                     <div class="campo-formulario">
                         <label for="mensaje">Cuadrícula:</label>
-                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo $datos['Cuadricula']; ?>">
+                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo $datos['cuadricula']; ?>">
                     </div>
 
                     <div class="campo-formulario">
                         <label for="foto">Tiempo:</label>
-                        <input type="text" name="tiempo" id="tiempo" value="<?php echo $datos['Tiempo']; ?>">
+                        <input type="text" name="tiempo" id="tiempo" value="<?php echo $datos['tiempo']; ?>">
                     </div>
 
                     <div class="botones-formulario">

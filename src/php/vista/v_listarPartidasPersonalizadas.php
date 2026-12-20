@@ -41,7 +41,7 @@ require __DIR__ . '/_cabecera_admin.php';
                     <?php if (!empty($datos['partidas'])) : ?>
                         <?php foreach ($datos['partidas'] as $partida) : ?>
                             <tr>
-                                <td class="col-id"><?php echo (int) $partida['idPartidaPersonalizada']; ?></td>
+                                <td class="col-id"><?php echo (int) $partida['id_partida_personalizada']; ?></td>
                                 <td>
                                     <?php echo htmlspecialchars($partida['nombre']); ?>
                                     <div class="descripcion-tabla"><?php echo htmlspecialchars($partida['descripcion']); ?></div>
@@ -53,11 +53,11 @@ require __DIR__ . '/_cabecera_admin.php';
                                 <td><?php echo (int) $partida['totalSalas']; ?></td>
                                 <td class="col-acciones">
                                     <div class="grupo-acciones">
-                                        <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=<?php echo (int) $partida['idPartidaPersonalizada']; ?>" class="accion-btn">Editar</a>
-                                        <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $partida['idPartidaPersonalizada']; ?>" class="accion-btn">Salas</a>
+                                        <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=<?php echo (int) $partida['id_partida_personalizada']; ?>" class="accion-btn">Editar</a>
+                                        <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $partida['id_partida_personalizada']; ?>" class="accion-btn">Salas</a>
                                         <form action="index.php?controlador=C_PartidasPersonalizadas&metodo=borrarPartida" method="POST"
                                               onsubmit="return confirm('¿Seguro que quieres borrar esta partida? Se borrarán también sus salas.');">
-                                            <input type="hidden" name="idPartida" value="<?php echo (int) $partida['idPartidaPersonalizada']; ?>">
+                                            <input type="hidden" name="idPartida" value="<?php echo (int) $partida['id_partida_personalizada']; ?>">
                                             <button type="submit" class="accion-btn borrar">Borrar</button>
                                         </form>
                                     </div>

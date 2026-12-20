@@ -39,7 +39,7 @@
             $idSala = (int) ($_GET['idSala'] ?? 0);
             $salaElegida = null;
             foreach ($salas as $sala) {
-                if ((int) $sala['idSala'] === $idSala) {
+                if ((int) $sala['id_sala'] === $idSala) {
                     $salaElegida = $sala;
                     break;
                 }
@@ -53,14 +53,14 @@
             return [
                 'salas' => $salas,
                 'salaElegida' => $salaElegida,
-                'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['idSala']) ?: []) : [],
+                'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['id_sala']) ?: []) : [],
                 'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
                 'resultados' => $resultados,
                 //resumen: salas en las que ha jugado, partidas distintas y salas en las que ha quedado primero
                 'resumen' => [
                     'salas' => count($resultados),
                     'partidas' => count(array_unique(array_map(fn ($r) => $r['nombrePartida'], $resultados))),
-                    'victorias' => count(array_filter($resultados, fn ($r) => $r['Estado'] === 'TERMINADA' && (int) $r['puesto'] === 1)),
+                    'victorias' => count(array_filter($resultados, fn ($r) => $r['estado'] === 'TERMINADA' && (int) $r['puesto'] === 1)),
                 ],
             ];
         }

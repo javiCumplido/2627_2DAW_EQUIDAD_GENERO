@@ -30,8 +30,8 @@ require __DIR__ . '/_cabecera_admin.php';
                     <select name="idCategoria" id="idCategoria" required>
                         <option value="">-- Elige una categoría --</option>
                         <?php foreach ($datos['categorias'] as $categoria) : ?>
-                        <option value="<?php echo (int) $categoria['idCategoria']; ?>">
-                            <?php echo htmlspecialchars($categoria['Nombre']); ?>
+                        <option value="<?php echo (int) $categoria['id_categoria']; ?>">
+                            <?php echo htmlspecialchars($categoria['nombre']); ?>
                         </option>
                         <?php endforeach; ?>
                     </select>
@@ -42,8 +42,8 @@ require __DIR__ . '/_cabecera_admin.php';
                     <select name="idDificultad" id="idDificultad" required>
                         <option value="">-- Elige una dificultad --</option>
                         <?php foreach ($datos['dificultades'] as $dificultad) : ?>
-                        <option value="<?php echo (int) $dificultad['idDificultad']; ?>" data-parejas="<?php echo (int) floor(((int) $dificultad['Cuadricula']) / 2); ?>">
-                            <?php echo htmlspecialchars($dificultad['Nombre']); ?> (<?php echo (int) floor(((int) $dificultad['Cuadricula']) / 2); ?> parejas, <?php echo (int) $dificultad['Tiempo']; ?> s)
+                        <option value="<?php echo (int) $dificultad['id_dificultad']; ?>" data-parejas="<?php echo (int) floor(((int) $dificultad['cuadricula']) / 2); ?>">
+                            <?php echo htmlspecialchars($dificultad['nombre']); ?> (<?php echo (int) floor(((int) $dificultad['cuadricula']) / 2); ?> parejas, <?php echo (int) $dificultad['tiempo']; ?> s)
                         </option>
                         <?php endforeach; ?>
                     </select>

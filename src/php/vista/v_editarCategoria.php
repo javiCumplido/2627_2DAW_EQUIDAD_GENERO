@@ -29,11 +29,11 @@
                 <!-- envia el id oculto y el nuevo nombre de la categoria -->
                 <form action="index.php?controlador=C_Cartas&metodo=editarCategoria" method="POST">
 
-                    <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
+                    <input type="hidden" name="idCategoria" value="<?php echo $datos['id_categoria']; ?>">
 
                     <div class="campo-formulario">
                         <label for="categoria">Nombre:</label>
-                        <input type="text" name="categoria" id="categoria" value="<?php echo $datos['Nombre']; ?>">
+                        <input type="text" name="categoria" id="categoria" value="<?php echo $datos['nombre']; ?>">
                     </div>
 
                     <div class="botones-formulario">

@@ -140,7 +140,7 @@ class C_PartidasPersonalizadas
                 $this->error("El superadmin no puede asignarse una partida a sí mismo", $urlVolver);
                 return;
             }
-            $adminsValidos = array_map(fn ($a) => (int) $a['idAdmin'], $this->modelo->listarAdminsNormales() ?: []);
+            $adminsValidos = array_map(fn ($a) => (int) $a['id_admin'], $this->modelo->listarAdminsNormales() ?: []);
             if ($idAdminNuevo > 0 && !in_array($idAdminNuevo, $adminsValidos, true)) {
                 $this->error("El administrador elegido no existe o no es un administrador normal", $urlVolver);
                 return;
@@ -154,7 +154,7 @@ class C_PartidasPersonalizadas
 
         $dificultad = $this->modelo->obtenerDificultad($idDificultad);
         $cartas = $this->modelo->listarCartasPorCategoria($idCategoria);
-        $parejas = $dificultad ? (int) floor(((int) $dificultad['Cuadricula']) / 2) : 0;
+        $parejas = $dificultad ? (int) floor(((int) $dificultad['cuadricula']) / 2) : 0;
 
         if (!$dificultad || !$cartas || count($cartas) < $parejas) {
             $this->error("La categoría elegida no tiene cartas suficientes para esta dificultad", $urlVolver);
@@ -214,7 +214,7 @@ class C_PartidasPersonalizadas
                 $this->error("El superadmin no puede asignarse una partida a sí mismo", $urlVolver);
                 return;
             }
-            $adminsValidos = array_map(fn ($a) => (int) $a['idAdmin'], $this->modelo->listarAdminsNormales() ?: []);
+            $adminsValidos = array_map(fn ($a) => (int) $a['id_admin'], $this->modelo->listarAdminsNormales() ?: []);
             if ($idAdminNuevo > 0 && !in_array($idAdminNuevo, $adminsValidos, true)) {
                 $this->error("El administrador elegido no existe o no es un administrador normal", $urlVolver);
                 return;
@@ -223,8 +223,8 @@ class C_PartidasPersonalizadas
 
         $dificultad = $this->modelo->obtenerDificultad($idDificultad);
         $cartasCategoria = $this->modelo->listarCartasPorCategoria($idCategoria);
-        $idsValidos = $cartasCategoria ? array_map(fn ($f) => (int) $f['idCarta'], $cartasCategoria) : [];
-        $parejas = $dificultad ? (int) floor(((int) $dificultad['Cuadricula']) / 2) : 0;
+        $idsValidos = $cartasCategoria ? array_map(fn ($f) => (int) $f['id_carta'], $cartasCategoria) : [];
+        $parejas = $dificultad ? (int) floor(((int) $dificultad['cuadricula']) / 2) : 0;
 
         $validas = count(array_unique($cartasElegidas)) === count($cartasElegidas)
             && array_diff($cartasElegidas, $idsValidos) === [];

@@ -110,7 +110,7 @@
             $idSala = (int) ($_POST['idSala'] ?? 0);
             $sala = $idSala > 0 ? $this->modelo->obtenerSalaPorId($idSala) : false;
             $esSuperAdmin = $this->esSuperAdminSesion();
-            $idPartida = $sala && ($esSuperAdmin || (int) $sala['idAdmin'] === $this->idAdminSesion()) ? (int) $sala['idPartidaPersonalizada'] : 0;
+            $idPartida = $sala && ($esSuperAdmin || (int) $sala['id_admin'] === $this->idAdminSesion()) ? (int) $sala['id_partida_personalizada'] : 0;
             $_SESSION["urlVolver"] = $idPartida > 0 ? $this->urlSalas($idPartida) : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
 
             if ($idSala > 0 && $this->modelo->borrarSala($idSala, $this->idAdminSesion(), $this->esSuperAdminSesion())) {
@@ -160,7 +160,7 @@
                 return;
             }
 
-            $registro = $this->modelo->registrarJugadorEnSala($this->idJugadorSesion(), (int) $sala['idSala']);
+            $registro = $this->modelo->registrarJugadorEnSala($this->idJugadorSesion(), (int) $sala['id_sala']);
 
             if ($registro === false) {
                 $_SESSION["error"] = "No se pudo unir a la sala" . ($this->modelo->error ? ": " . $this->modelo->error : "");
@@ -177,7 +177,7 @@
             //la partida del historial queda en PAUSADA hasta que el jugador la termine en el tablero
             $_SESSION['idPartidaHistorial'] = $registro['idPartida'];
             // Pasamos la categoría y dificultad de la partida para que el juego cargue las cartas correctas
-            header("Location: index.php?controlador=C_Juego&metodo=inicio&idSala=" . (int) $sala['idSala'] . "&idCategoria=" . (int) $sala['idCategoria'] . "&idDificultad=" . (int) $sala['idDificultad']);
+            header("Location: index.php?controlador=C_Juego&metodo=inicio&idSala=" . (int) $sala['id_sala'] . "&idCategoria=" . (int) $sala['id_categoria'] . "&idDificultad=" . (int) $sala['id_dificultad']);
             exit();
         }
 
@@ -191,7 +191,7 @@
             $idSala = (int) ($_GET['idSala'] ?? 0);
             $sala = $idSala > 0 ? $this->modelo->obtenerSalaPorId($idSala) : false;
 
-            if (!$sala || !($this->esSuperAdminSesion() || (int) $sala['idAdmin'] === $this->idAdminSesion())) {
+            if (!$sala || !($this->esSuperAdminSesion() || (int) $sala['id_admin'] === $this->idAdminSesion())) {
                 $_SESSION["error"] = "La sala no existe o no pertenece a este administrador";
                 $_SESSION["urlVolver"] = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
                 $this->vista = __DIR__ . "/../vista/v_error.php";

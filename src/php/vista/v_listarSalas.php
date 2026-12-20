@@ -24,7 +24,7 @@ require __DIR__ . '/_cabecera_admin.php';
         <!-- añadir una sala nueva a esta partida -->
         <div class="tarjeta-tabla">
             <form action="index.php?controlador=C_Sala&metodo=crearSala" method="POST" class="cabecera-seccion filtro-seccion">
-                <input type="hidden" name="idPartida" value="<?php echo (int) $datos['partida']['idPartidaPersonalizada']; ?>">
+                <input type="hidden" name="idPartida" value="<?php echo (int) $datos['partida']['id_partida_personalizada']; ?>">
                 <button type="submit" class="btn-nuevo">+ Añadir sala a esta partida</button>
                 <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="btn-volver">Volver a partidas</a>
             </form>
@@ -47,18 +47,18 @@ require __DIR__ . '/_cabecera_admin.php';
                     <?php if (!empty($datos['salas'])) : ?>
                         <?php foreach ($datos['salas'] as $sala) : ?>
                             <tr>
-                                <td class="col-id"><?php echo (int) $sala['idSala']; ?></td>
+                                <td class="col-id"><?php echo (int) $sala['id_sala']; ?></td>
                                 <td><span class="codigo-sala"><?php echo htmlspecialchars($sala['codigo']); ?></span></td>
                                 <td><?php echo htmlspecialchars($sala['categoria'] ?? '-'); ?></td>
                                 <td><?php echo htmlspecialchars($sala['dificultad'] ?? '-'); ?></td>
                                 <td><?php echo (int) $sala['totalJugadores']; ?> (<?php echo (int) $sala['totalTerminadas']; ?> terminadas)</td>
-                                <td><?php echo htmlspecialchars(substr($sala['fechaCreacion'], 0, 16)); ?></td>
+                                <td><?php echo htmlspecialchars(substr($sala['fecha_creacion'], 0, 16)); ?></td>
                                 <td class="col-acciones">
                                     <div class="grupo-acciones">
-                                        <a href="index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=<?php echo (int) $sala['idSala']; ?>" class="accion-btn">Seguimiento</a>
+                                        <a href="index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=<?php echo (int) $sala['id_sala']; ?>" class="accion-btn">Seguimiento</a>
                                         <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST"
                                               onsubmit="return confirm('¿Seguro que quieres borrar la sala #<?php echo htmlspecialchars($sala['codigo']); ?>?');">
-                                            <input type="hidden" name="idSala" value="<?php echo (int) $sala['idSala']; ?>">
+                                            <input type="hidden" name="idSala" value="<?php echo (int) $sala['id_sala']; ?>">
                                             <button type="submit" class="accion-btn borrar">Borrar</button>
                                         </form>
                                     </div>

@@ -89,7 +89,7 @@
                         if (!isset($top3[$i])) continue;
                         $p = $top3[$i];
                         $pos = $i + 1;
-                        $nombre = $p['Nickname'];
+                        $nombre = $p['nickname'];
                 ?>
                     <div class="podio-item podio-<?php echo $pos; ?>">
                         <?php if ($pos === 1): ?>
@@ -99,11 +99,11 @@
                             <?php if (!empty($p["foto"])): ?>
                                 <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
                             <?php else: ?>
-                                <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
+                                <?php echo strtoupper(substr($p['nickname'], 0, 1)); ?>
                             <?php endif; ?>
                         </div>
                         <span class="podio-puesto"><?php echo $pos; ?>º</span>
-                        <strong class="podio-puntos"><?php echo (int)$p['puntuacionTotal']; ?> pts</strong>
+                        <strong class="podio-puntos"><?php echo (int)$p['puntuacion_total']; ?> pts</strong>
                         <span class="podio-nombre"><?php echo htmlspecialchars($nombre); ?></span>
                     </div>
                 <?php endforeach; ?>
@@ -131,12 +131,12 @@
                                         <?php if (!empty($dato["foto"])): ?>
                                             <img src="<?php echo htmlspecialchars($dato["foto"]); ?>" alt="Avatar">
                                         <?php else: ?>
-                                            <?php echo strtoupper(substr($dato['Nickname'], 0, 1)); ?>
+                                            <?php echo strtoupper(substr($dato['nickname'], 0, 1)); ?>
                                         <?php endif; ?>
                                     </span>
                                 </td>
-                                <td><?php echo $dato['Nickname']; ?></td>
-                                <td><?php echo $dato['puntuacionTotal']; ?> pts</td>
+                                <td><?php echo $dato['nickname']; ?></td>
+                                <td><?php echo $dato['puntuacion_total']; ?> pts</td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

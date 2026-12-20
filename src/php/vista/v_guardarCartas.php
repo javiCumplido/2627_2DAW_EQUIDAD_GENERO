@@ -34,7 +34,7 @@
                             <?php
                                 //rellena el desplegable con las categorias existentes
                                 foreach($datos as $fila){
-                                    echo "<option value='".$fila['idCategoria']."'>".$fila['Nombre']."</option>";
+                                    echo "<option value='".$fila['id_categoria']."'>".$fila['nombre']."</option>";
                                 }
                             ?>
                         </select>

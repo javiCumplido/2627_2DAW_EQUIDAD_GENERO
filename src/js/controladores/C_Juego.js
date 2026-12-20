@@ -142,7 +142,7 @@ export default class C_Juego {
             const tipoClase = carta.tipo === "opuesta" ? "opuesta" : "normal";
             btn.className = `carta ${tipoClase}`;
             btn.dataset.index = String(index);
-            btn.dataset.pareja = String(carta.idCarta);
+            btn.dataset.pareja = String(carta.id_carta);
 
             const rutaFoto = this.#normalizarRutaImagen(carta.foto ?? "");
             const esImagen = /\.(png|jpe?g|gif|webp|svg)$/i.test(rutaFoto);

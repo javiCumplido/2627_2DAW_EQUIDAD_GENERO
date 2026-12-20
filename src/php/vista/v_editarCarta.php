@@ -29,22 +29,22 @@
                 <!-- formulario precargado con los datos actuales de la carta -->
                 <form action="index.php?controlador=C_Cartas&metodo=editarCarta" method="POST" enctype="multipart/form-data">
 
-                    <input type="hidden" name="idCarta" value="<?php echo $datos['idCarta']; ?>">
-                    <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
-                    <input type="hidden" name="fotoActual" value="<?php echo $datos['Foto']; ?>">
+                    <input type="hidden" name="idCarta" value="<?php echo $datos['id_carta']; ?>">
+                    <input type="hidden" name="idCategoria" value="<?php echo $datos['id_categoria']; ?>">
+                    <input type="hidden" name="fotoActual" value="<?php echo $datos['foto']; ?>">
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
-                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['Nombre']; ?>">
+                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['nombre']; ?>">
                     </div>
 
                     <div class="campo-formulario">
                         <label for="mensaje">Mensaje:</label>
-                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['Mensaje']; ?>">
+                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['mensaje']; ?>">
                     </div>
 
                     <div class="campo-formulario">
-                        <img src="<?php echo $datos['Foto']; ?>" alt="Foto actual" width="120">
+                        <img src="<?php echo $datos['foto']; ?>" alt="Foto actual" width="120">
                         <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
                         <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
                         <small>Máximo 2 MB.</small>
@@ -52,7 +52,7 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
-                        <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo $datos['idCategoria']; ?>" class="btn-volver">Volver</a>
+                        <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo $datos['id_categoria']; ?>" class="btn-volver">Volver</a>
                     </div>
                 </form>
             </div>

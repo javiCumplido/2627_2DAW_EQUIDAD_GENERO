@@ -137,18 +137,18 @@ class C_Usuario
         $password = $_POST["password"];
         $usuario = $this->modelo->buscarUsuario($nickname);
 
-        if ($usuario && password_verify($password, $usuario["Password"])) {
-            $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
+        if ($usuario && password_verify($password, $usuario["password"])) {
+            $admin = $this->modelo->comprobarAdmin($usuario["id"]);
 
             if (!$admin) {
-                $datosJugador = $this->modelo->obtenerJugador($usuario["idUsuario"]);
+                $datosJugador = $this->modelo->obtenerJugador($usuario["id"]);
 
                 if ($datosJugador) {
-                    $_SESSION["id"] = $usuario["idUsuario"];
-                    $_SESSION["nickname"] = $usuario["Nickname"];
+                    $_SESSION["id"] = $usuario["id"];
+                    $_SESSION["nickname"] = $usuario["nickname"];
                     $_SESSION["admin"] = false;
                     $_SESSION["fotoActual"] = $usuario["foto"];
-                    $_SESSION["puntuacionTotal"] = $datosJugador["puntuacionTotal"];
+                    $_SESSION["puntuacionTotal"] = $datosJugador["puntuacion_total"];
                     $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
                     $_SESSION["mensaje"] = "Sesión iniciada correctamente";
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
@@ -176,14 +176,14 @@ class C_Usuario
         $password = $_POST["password"];
         $usuario = $this->modelo->buscarUsuario($nickname);
 
-        if ($usuario && password_verify($password, $usuario["Password"])) {
-            $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
+        if ($usuario && password_verify($password, $usuario["password"])) {
+            $admin = $this->modelo->comprobarAdmin($usuario["id"]);
 
             if ($admin) {
-                $_SESSION["id"] = $usuario["idUsuario"];
-                $_SESSION["nickname"] = $usuario["Nickname"];
+                $_SESSION["id"] = $usuario["id"];
+                $_SESSION["nickname"] = $usuario["nickname"];
                 $_SESSION["admin"] = true;
-                $_SESSION["superAdmin"] = $this->modelo->obtenerRol($usuario["idUsuario"]) === 'superadmin';
+                $_SESSION["superAdmin"] = $this->modelo->obtenerRol($usuario["id"]) === 'superadmin';
                 $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
                 $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
@@ -343,7 +343,7 @@ class C_Usuario
 
         $usuario = $this->modelo->buscarUsuario($nickname);
 
-        if ($usuario && password_verify($passwordActual, $usuario['Password'])) {
+        if ($usuario && password_verify($passwordActual, $usuario['password'])) {
             $modelo = new M_Usuario();
             $resultado = $modelo->cambiarContrasena($idUsuario, $passwordNueva);
 

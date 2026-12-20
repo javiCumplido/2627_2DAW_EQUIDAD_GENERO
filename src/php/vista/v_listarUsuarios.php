@@ -44,12 +44,12 @@ require __DIR__ . '/_cabecera_admin.php';
                         <?php if (!empty($datos)) : ?>
                             <?php foreach ($datos as $fila) : ?>
                                 <tr>
-                                    <td class="col-id"><?php echo (int)$fila['idUsuario']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Nickname']); ?></td>
+                                    <td class="col-id"><?php echo (int)$fila['id']; ?></td>
+                                    <td><?php echo htmlspecialchars($fila['nickname']); ?></td>
                                     <td><?php echo $rolMostrado; ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
-                                            <a href="index.php?controlador=C_Usuario&metodo=borrarUsuario&id=<?php echo (int)$fila['idUsuario']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar este usuario?');">Borrar</a>
+                                            <a href="index.php?controlador=C_Usuario&metodo=borrarUsuario&id=<?php echo (int)$fila['id']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar este usuario?');">Borrar</a>
                                         </div>
                                     </td>
                                 </tr>

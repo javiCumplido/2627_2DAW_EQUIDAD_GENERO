@@ -101,7 +101,7 @@
                                     <optgroup label="<?php echo htmlspecialchars($sala['nombrePartida']); ?>">
                                     <?php $partidaActual = $sala['nombrePartida']; ?>
                                 <?php endif; ?>
-                                <option value="<?php echo (int) $sala['idSala']; ?>"<?php echo (int) $sala['idSala'] === (int) $datos['salaElegida']['idSala'] ? ' selected' : ''; ?>>
+                                <option value="<?php echo (int) $sala['id_sala']; ?>"<?php echo (int) $sala['id_sala'] === (int) $datos['salaElegida']['id_sala'] ? ' selected' : ''; ?>>
                                     Sala #<?php echo htmlspecialchars($sala['codigo']); ?> · <?php echo (int) $sala['totalTerminadas']; ?> terminadas
                                 </option>
                             <?php endforeach; ?>
@@ -124,7 +124,7 @@
                             <?php
                                 $p = $top3[$i];
                                 $pos = $i + 1;
-                                $soyYo = (int) $p['idJugador'] === (int) $_SESSION['id'];
+                                $soyYo = (int) $p['id_jugador'] === (int) $_SESSION['id'];
                             ?>
                             <div class="podio-item podio-<?php echo $pos; ?>">
                                 <?php if ($pos === 1) : ?>
@@ -134,12 +134,12 @@
                                     <?php if (!empty($p["foto"])) : ?>
                                         <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
                                     <?php else : ?>
-                                        <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
+                                        <?php echo strtoupper(substr($p['nickname'], 0, 1)); ?>
                                     <?php endif; ?>
                                 </div>
                                 <span class="podio-puesto"><?php echo $pos; ?>º</span>
-                                <strong class="podio-puntos"><?php echo (int) $p['Puntuacion']; ?> pts</strong>
-                                <span class="podio-nombre"><?php echo htmlspecialchars($p['Nickname']); ?><?php echo $soyYo ? ' (tú)' : ''; ?></span>
+                                <strong class="podio-puntos"><?php echo (int) $p['puntuacion']; ?> pts</strong>
+                                <span class="podio-nombre"><?php echo htmlspecialchars($p['nickname']); ?><?php echo $soyYo ? ' (tú)' : ''; ?></span>
                             </div>
                         <?php endforeach; ?>
                     </section>
@@ -168,7 +168,7 @@
                                 <?php foreach ($ranking as $i => $p) : ?>
                                     <?php
                                         $pos = $i + 1;
-                                        $soyYo = (int) $p['idJugador'] === (int) $_SESSION['id'];
+                                        $soyYo = (int) $p['id_jugador'] === (int) $_SESSION['id'];
                                     ?>
                                     <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?><?php echo $soyYo ? ' fila-propia' : ''; ?>">
                                         <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
@@ -177,15 +177,15 @@
                                                 <?php if (!empty($p["foto"])) : ?>
                                                     <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
                                                 <?php else : ?>
-                                                    <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
+                                                    <?php echo strtoupper(substr($p['nickname'], 0, 1)); ?>
                                                 <?php endif; ?>
                                             </span>
                                         </td>
-                                        <td><?php echo htmlspecialchars($p['Nickname']); ?><?php echo $soyYo ? ' <span class="descripcion-tabla">(tú)</span>' : ''; ?></td>
-                                        <td><?php echo (int) $p['Puntuacion']; ?> pts</td>
-                                        <td><?php echo (int) $p['TiempoRestante']; ?> s</td>
-                                        <td><?php echo (int) $p['Fallos']; ?></td>
-                                        <td><?php echo htmlspecialchars(substr($p['FechaHora'], 0, 16)); ?></td>
+                                        <td><?php echo htmlspecialchars($p['nickname']); ?><?php echo $soyYo ? ' <span class="descripcion-tabla">(tú)</span>' : ''; ?></td>
+                                        <td><?php echo (int) $p['puntuacion']; ?> pts</td>
+                                        <td><?php echo (int) $p['tiempo_restante']; ?> s</td>
+                                        <td><?php echo (int) $p['fallos']; ?></td>
+                                        <td><?php echo htmlspecialchars(substr($p['fecha_hora'], 0, 16)); ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else : ?>
@@ -239,9 +239,9 @@
                                             </span>
                                         </td>
                                         <td><?php echo htmlspecialchars($fila['mejorJugador']); ?></td>
-                                        <td><?php echo (int) $fila['Puntuacion']; ?> pts</td>
-                                        <td><?php echo (int) $fila['TiempoRestante']; ?> s</td>
-                                        <td><?php echo (int) $fila['Fallos']; ?></td>
+                                        <td><?php echo (int) $fila['puntuacion']; ?> pts</td>
+                                        <td><?php echo (int) $fila['tiempo_restante']; ?> s</td>
+                                        <td><?php echo (int) $fila['fallos']; ?></td>
                                         <td><?php echo (int) $fila['totalTerminadas']; ?></td>
                                     </tr>
                                 <?php endforeach; ?>

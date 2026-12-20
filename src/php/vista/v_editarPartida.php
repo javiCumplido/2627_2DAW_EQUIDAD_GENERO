@@ -9,7 +9,7 @@ $tituloActivo = 'Partidas';
 $tituloPagina = 'Editar partida personalizada';
 require __DIR__ . '/_cabecera_admin.php';
 $partida = $datos['partida'];
-$idPartida = (int) $partida['idPartidaPersonalizada'];
+$idPartida = (int) $partida['id_partida_personalizada'];
 ?>
     <main class="contenedor-formulario">
         <div class="tarjeta-formulario">
@@ -25,8 +25,8 @@ $idPartida = (int) $partida['idPartidaPersonalizada'];
                     <select name="idAdmin" id="idAdmin">
                         <option value="0">Mantener a <?php echo htmlspecialchars($partida['nombreAdmin'] ?? 'este administrador'); ?></option>
                         <?php foreach ($datos['admins'] as $admin) : ?>
-                        <option value="<?php echo (int) $admin['idAdmin']; ?>">
-                            <?php echo htmlspecialchars($admin['Nickname']); ?>
+                        <option value="<?php echo (int) $admin['id_admin']; ?>">
+                            <?php echo htmlspecialchars($admin['nickname']); ?>
                         </option>
                         <?php endforeach; ?>
                     </select>
@@ -50,8 +50,8 @@ $idPartida = (int) $partida['idPartidaPersonalizada'];
                     <select name="idCategoria" id="idCategoria" required>
                         <option value="">-- Elige una categoría --</option>
                         <?php foreach ($datos['categorias'] as $categoria) : ?>
-                        <option value="<?php echo (int) $categoria['idCategoria']; ?>"<?php echo (int) $categoria['idCategoria'] === (int) $partida['idCategoria'] ? ' selected' : ''; ?>>
-                            <?php echo htmlspecialchars($categoria['Nombre']); ?>
+                        <option value="<?php echo (int) $categoria['id_categoria']; ?>"<?php echo (int) $categoria['id_categoria'] === (int) $partida['id_categoria'] ? ' selected' : ''; ?>>
+                            <?php echo htmlspecialchars($categoria['nombre']); ?>
                         </option>
                         <?php endforeach; ?>
                     </select>
@@ -62,8 +62,8 @@ $idPartida = (int) $partida['idPartidaPersonalizada'];
                     <select name="idDificultad" id="idDificultad" required>
                         <option value="">-- Elige una dificultad --</option>
                         <?php foreach ($datos['dificultades'] as $dificultad) : ?>
-                        <option value="<?php echo (int) $dificultad['idDificultad']; ?>"<?php echo (int) $dificultad['idDificultad'] === (int) $partida['idDificultad'] ? ' selected' : ''; ?>>
-                            <?php echo htmlspecialchars($dificultad['Nombre']); ?> (<?php echo (int) floor(((int) $dificultad['Cuadricula']) / 2); ?> parejas, <?php echo (int) $dificultad['Tiempo']; ?> s)
+                        <option value="<?php echo (int) $dificultad['id_dificultad']; ?>"<?php echo (int) $dificultad['id_dificultad'] === (int) $partida['id_dificultad'] ? ' selected' : ''; ?>>
+                            <?php echo htmlspecialchars($dificultad['nombre']); ?> (<?php echo (int) floor(((int) $dificultad['cuadricula']) / 2); ?> parejas, <?php echo (int) $dificultad['tiempo']; ?> s)
                         </option>
                         <?php endforeach; ?>
                     </select>

@@ -22,168 +22,135 @@ try {
 
     $sqlTablas = "
         CREATE TABLE IF NOT EXISTS Usuario (
-            idUsuario SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            Nickname VARCHAR(15) NOT NULL,
-            Password VARCHAR(255) NOT NULL,
-            foto VARCHAR(255) NULL DEFAULT NULL,
-            CONSTRAINT pk_usuario PRIMARY KEY (idUsuario),
-            CONSTRAINT uq_usuario_nickname UNIQUE (Nickname)
-        ) ENGINE=InnoDB;
-
+          `id` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
+          `nickname` varchar(15) NOT NULL,
+          `password` varchar(255) NOT NULL,
+          `foto` varchar(255) DEFAULT NULL,
+          PRIMARY KEY (`id`),
+          UNIQUE KEY `uq_usuario_nickname` (`nickname`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
         CREATE TABLE IF NOT EXISTS Admin (
-            idAdmin SMALLINT UNSIGNED NOT NULL,
-            SuperAdmin TINYINT(1) NOT NULL DEFAULT 0,
-            CONSTRAINT pk_admin PRIMARY KEY (idAdmin),
-            CONSTRAINT fk_admin_usuario FOREIGN KEY (idAdmin)
-                REFERENCES Usuario(idUsuario)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE
-        ) ENGINE=InnoDB;
-
+          `id` smallint(5) unsigned NOT NULL,
+          `es_super_admin` bit(1) NOT NULL DEFAULT b'0',
+          PRIMARY KEY (`id`),
+          CONSTRAINT `fk_admin_usuario` FOREIGN KEY (`id`) REFERENCES `Usuario` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
         CREATE TABLE IF NOT EXISTS Jugador (
-            idJugador SMALLINT UNSIGNED NOT NULL,
-            puntuacionTotal INT UNSIGNED NULL DEFAULT NULL,
-            CONSTRAINT pk_jugador PRIMARY KEY (idJugador),
-            CONSTRAINT fk_jugador_usuario FOREIGN KEY (idJugador)
-                REFERENCES Usuario(idUsuario)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE
-        ) ENGINE=InnoDB;
-
+          `id` smallint(5) unsigned NOT NULL,
+          `puntuacion_total` int(10) unsigned DEFAULT NULL,
+          PRIMARY KEY (`id`),
+          CONSTRAINT `fk_jugador_usuario` FOREIGN KEY (`id`) REFERENCES `Usuario` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
         CREATE TABLE IF NOT EXISTS Dificultad (
-            idDificultad TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            Nombre VARCHAR(100) NOT NULL,
-            Cuadricula TINYINT UNSIGNED NOT NULL,
-            Tiempo SMALLINT UNSIGNED NOT NULL,
-            CONSTRAINT pk_dificultad PRIMARY KEY (idDificultad),
-            INDEX idx_dificultad_nombre (Nombre)
-        ) ENGINE=InnoDB;
-
+          `id` tinyint(3) unsigned NOT NULL AUTO_INCREMENT,
+          `nombre` varchar(100) NOT NULL,
+          `cuadricula` tinyint(3) unsigned NOT NULL,
+          `tiempo` smallint(5) unsigned NOT NULL,
+          PRIMARY KEY (`id`),
+          KEY `idx_dificultad_nombre` (`nombre`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
         CREATE TABLE IF NOT EXISTS Categoria (
-            idCategoria SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            Nombre VARCHAR(150) NOT NULL,
-            CONSTRAINT pk_categoria PRIMARY KEY (idCategoria),
-            CONSTRAINT uq_categoria_nombre UNIQUE (Nombre)
-        ) ENGINE=InnoDB;
-
-        CREATE TABLE IF NOT EXISTS Cartas (
-            idCarta SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            Nombre VARCHAR(100) NOT NULL,
-            Mensaje VARCHAR(255) NOT NULL DEFAULT 'sin mensaje',
-            Foto VARCHAR(255) NOT NULL,
-            idCategoria SMALLINT UNSIGNED NOT NULL,
-            CONSTRAINT pk_cartas PRIMARY KEY (idCarta),
-            CONSTRAINT fk_cartas_categoria FOREIGN KEY (idCategoria)
-                REFERENCES Categoria(idCategoria)
-                ON DELETE RESTRICT
-                ON UPDATE CASCADE,
-            INDEX idx_cartas_nombre (Nombre)
-        ) ENGINE=InnoDB;
-
-        CREATE TABLE IF NOT EXISTS Cartas_Opuestas (
-            idCartaOpuesta SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            Nombre VARCHAR(100) NOT NULL,
-            Mensaje VARCHAR(255) NOT NULL DEFAULT 'sin mensaje',
-            Foto VARCHAR(255) NOT NULL,
-            idCarta SMALLINT UNSIGNED NOT NULL,
-            CONSTRAINT pk_cartas_opuestas PRIMARY KEY (idCartaOpuesta),
-            CONSTRAINT uq_cartas_opuestas_idcarta UNIQUE (idCarta),
-            CONSTRAINT fk_cartas_opuestas_cartas FOREIGN KEY (idCarta)
-                REFERENCES Cartas(idCarta)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            INDEX idx_cartas_opuestas_nombre (Nombre)
-        ) ENGINE=InnoDB;
-
-        CREATE TABLE IF NOT EXISTS Partida_Personalizada (
-            idPartidaPersonalizada MEDIUMINT NOT NULL AUTO_INCREMENT,
-            nombre VARCHAR(150) NOT NULL,
-            descripcion VARCHAR(255) NOT NULL DEFAULT 'sin descripcion',
-            fechaCreacion DATETIME NOT NULL,
-            idAdmin SMALLINT UNSIGNED NOT NULL,
-            idCategoria SMALLINT UNSIGNED NOT NULL,
-            idDificultad TINYINT UNSIGNED NOT NULL,
-            CONSTRAINT pk_partida_personalizada PRIMARY KEY (idPartidaPersonalizada),
-            CONSTRAINT fk_pp_admin FOREIGN KEY (idAdmin)
-                REFERENCES Admin(idAdmin)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            CONSTRAINT fk_pp_categoria FOREIGN KEY (idCategoria)
-                REFERENCES Categoria(idCategoria)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            CONSTRAINT fk_pp_dificultad FOREIGN KEY (idDificultad)
-                REFERENCES Dificultad(idDificultad)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            INDEX idx_pp_nombre (nombre),
-            INDEX idx_pp_fecha (fechaCreacion)
-        ) ENGINE=InnoDB;
-
-        CREATE TABLE IF NOT EXISTS Cartas_Partida (
-            idPartidaPersonalizada MEDIUMINT NOT NULL,
-            idCarta SMALLINT UNSIGNED NOT NULL,
-            CONSTRAINT pk_cartas_partida PRIMARY KEY (idPartidaPersonalizada, idCarta),
-            CONSTRAINT fk_cp_partida FOREIGN KEY (idPartidaPersonalizada)
-                REFERENCES Partida_Personalizada(idPartidaPersonalizada)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            CONSTRAINT fk_cp_carta FOREIGN KEY (idCarta)
-                REFERENCES Cartas(idCarta)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE
-        ) ENGINE=InnoDB;
-
-        CREATE TABLE IF NOT EXISTS Salas (
-            idSala INT NOT NULL AUTO_INCREMENT,
-            codigo VARCHAR(100) NOT NULL,
-            nombre VARCHAR(120) NOT NULL,
-            descripcion VARCHAR(255) NOT NULL DEFAULT 'sin descripcion',
-            fechaCreacion DATETIME NOT NULL,
-            idPartidaPersonalizada MEDIUMINT NOT NULL,
-            CONSTRAINT pk_salas PRIMARY KEY (idSala),
-            CONSTRAINT uq_salas_codigo UNIQUE (codigo),
-            CONSTRAINT fk_salas_pp FOREIGN KEY (idPartidaPersonalizada)
-                REFERENCES Partida_Personalizada(idPartidaPersonalizada)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            INDEX idx_salas_nombre (nombre),
-            INDEX idx_salas_fecha (fechaCreacion)
-        ) ENGINE=InnoDB;
-
-        CREATE TABLE IF NOT EXISTS Historial_Partida (
-            idPartida INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            FechaHora DATETIME NOT NULL,
-            Puntuacion SMALLINT UNSIGNED NOT NULL DEFAULT 0,
-            Vidas TINYINT UNSIGNED NOT NULL DEFAULT 0,
-            TiempoTotal SMALLINT UNSIGNED NOT NULL,
-            TiempoRestante SMALLINT UNSIGNED NOT NULL,
-            Fallos TINYINT UNSIGNED NOT NULL,
-            Estado VARCHAR(100) NOT NULL,
-            idJugador SMALLINT UNSIGNED NOT NULL,
-            idCategoria SMALLINT UNSIGNED NOT NULL,
-            idDificultad TINYINT UNSIGNED NOT NULL,
-            idSala INT NULL DEFAULT NULL,
-            CONSTRAINT pk_historial_partida PRIMARY KEY (idPartida),
-            CONSTRAINT chk_historial_estado CHECK (Estado IN ('TERMINADA', 'PAUSADA')),
-            CONSTRAINT fk_hp_jugador FOREIGN KEY (idJugador)
-                REFERENCES Jugador(idJugador)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            CONSTRAINT fk_hp_categoria FOREIGN KEY (idCategoria)
-                REFERENCES Categoria(idCategoria)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            CONSTRAINT fk_hp_dificultad FOREIGN KEY (idDificultad)
-                REFERENCES Dificultad(idDificultad)
-                ON DELETE CASCADE
-                ON UPDATE CASCADE,
-            CONSTRAINT fk_hp_sala FOREIGN KEY (idSala)
-                REFERENCES Salas(idSala)
-                ON DELETE SET NULL
-                ON UPDATE SET NULL,
-            INDEX idx_hp_fechahora (FechaHora)
-        ) ENGINE=InnoDB;
+          `id` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
+          `nombre` varchar(150) NOT NULL,
+          PRIMARY KEY (`id`),
+          UNIQUE KEY `uq_categoria_nombre` (`nombre`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
+        CREATE TABLE IF NOT EXISTS Carta (
+          `id` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
+          `nombre` varchar(100) NOT NULL,
+          `mensaje` varchar(255) NOT NULL,
+          `Foto` varchar(255) NOT NULL,
+          `id_categoria` smallint(5) unsigned NOT NULL,
+          PRIMARY KEY (`id`),
+          KEY `idx_cartas_nombre` (`nombre`),
+          KEY `fk_cartas_categoria` (`id_categoria`),
+          CONSTRAINT `fk_cartas_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `Categoria` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
+        CREATE TABLE IF NOT EXISTS CartaOpuesta (
+          `id` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
+          `nombre` varchar(100) NOT NULL,
+          `mensaje` varchar(255) NOT NULL,
+          `Foto` varchar(255) NOT NULL,
+          `id_carta` smallint(5) unsigned NOT NULL,
+          PRIMARY KEY (`id`),
+          UNIQUE KEY `uq_cartas_opuestas_idcarta` (`id_carta`),
+          KEY `idx_cartas_opuestas_nombre` (`nombre`),
+          CONSTRAINT `fk_cartas_opuestas_cartas` FOREIGN KEY (`id_carta`) REFERENCES `Carta` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
+        CREATE TABLE IF NOT EXISTS PartidaPersonalizada (
+          `id` mediumint(9) NOT NULL AUTO_INCREMENT,
+          `nombre` varchar(150) NOT NULL,
+          `descripcion` varchar(255) NOT NULL DEFAULT 'sin descripcion',
+          `fecha_creacion` datetime NOT NULL,
+          `id_admin` smallint(5) unsigned NOT NULL,
+          `id_categoria` smallint(5) unsigned NOT NULL,
+          `id_dificultad` tinyint(3) unsigned NOT NULL,
+          PRIMARY KEY (`id`),
+          KEY `fk_pp_admin` (`id_admin`),
+          KEY `fk_pp_categoria` (`id_categoria`),
+          KEY `fk_pp_dificultad` (`id_dificultad`),
+          KEY `idx_pp_nombre` (`nombre`),
+          KEY `idx_pp_fecha` (`fecha_creacion`),
+          CONSTRAINT `fk_pp_admin` FOREIGN KEY (`id_admin`) REFERENCES `Admin` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+          CONSTRAINT `fk_pp_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `Categoria` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+          CONSTRAINT `fk_pp_dificultad` FOREIGN KEY (`id_dificultad`) REFERENCES `Dificultad` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
+        CREATE TABLE IF NOT EXISTS CartaPartida (
+          `id_partida_personalizada` mediumint(9) NOT NULL,
+          `id_carta` smallint(5) unsigned NOT NULL,
+          PRIMARY KEY (`id_partida_personalizada`,`id_carta`),
+          KEY `fk_cp_carta` (`id_carta`),
+          CONSTRAINT `fk_cp_carta` FOREIGN KEY (`id_carta`) REFERENCES `Carta` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+          CONSTRAINT `fk_cp_partida` FOREIGN KEY (`id_partida_personalizada`) REFERENCES `PartidaPersonalizada` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
+        CREATE TABLE IF NOT EXISTS Sala (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `codigo` varchar(100) NOT NULL,
+          `nombre` varchar(120) NOT NULL,
+          `descripcion` varchar(255) NOT NULL DEFAULT 'sin descripcion',
+          `fecha_creacion` datetime NOT NULL,
+          `id_partida_personalizada` mediumint(9) NOT NULL,
+          PRIMARY KEY (`id`),
+          UNIQUE KEY `uq_salas_codigo` (`codigo`),
+          KEY `fk_salas_pp` (`id_partida_personalizada`),
+          KEY `idx_salas_nombre` (`nombre`),
+          KEY `idx_salas_fecha` (`fecha_creacion`),
+          CONSTRAINT `fk_salas_pp` FOREIGN KEY (`id_partida_personalizada`) REFERENCES `PartidaPersonalizada` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+        
+        CREATE TABLE IF NOT EXISTS HistorialPartida (
+          `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+          `fecha_hora` datetime NOT NULL,
+          `puntuacion` smallint(5) unsigned NOT NULL,
+          `vidas` tinyint(3) unsigned NOT NULL,
+          `tiempo_total` smallint(5) unsigned NOT NULL,
+          `tiempo_restante` smallint(5) unsigned NOT NULL,
+          `fallos` tinyint(3) unsigned NOT NULL,
+          `estado` varchar(100) NOT NULL,
+          `id_jugador` smallint(5) unsigned NOT NULL,
+          `id_categoria` smallint(5) unsigned NOT NULL,
+          `id_dificultad` tinyint(3) unsigned NOT NULL,
+          `id_sala` int(11) DEFAULT NULL,
+          PRIMARY KEY (`id`),
+          KEY `fk_hp_jugador` (`id_jugador`),
+          KEY `fk_hp_categoria` (`id_categoria`),
+          KEY `fk_hp_dificultad` (`id_dificultad`),
+          KEY `fk_hp_sala` (`id_sala`),
+          KEY `idx_hp_fechahora` (`fecha_hora`),
+          CONSTRAINT `fk_hp_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `Categoria` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+          CONSTRAINT `fk_hp_dificultad` FOREIGN KEY (`id_dificultad`) REFERENCES `Dificultad` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+          CONSTRAINT `fk_hp_jugador` FOREIGN KEY (`id_jugador`) REFERENCES `Jugador` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+          CONSTRAINT `fk_hp_sala` FOREIGN KEY (`id_sala`) REFERENCES `Sala` (`id`) ON DELETE SET NULL ON UPDATE SET NULL
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
     ";
 
     if ($conn->multi_query($sqlTablas)) {
@@ -200,9 +167,9 @@ try {
     if ($row['total'] == 0) {
         $conn->begin_transaction();
 
-        $stmtUsuario = $conn->prepare("INSERT INTO Usuario (Nickname, Password, foto) VALUES (?, ?, NULL)");
-        $stmtAdmin   = $conn->prepare("INSERT INTO Admin (idAdmin, SuperAdmin) VALUES (?, ?)");
-        $stmtJugador = $conn->prepare("INSERT INTO Jugador (idJugador, puntuacionTotal) VALUES (?, 0)");
+        $stmtUsuario = $conn->prepare("INSERT INTO Usuario (nickname, password, foto) VALUES (?, ?, NULL)");
+        $stmtAdmin   = $conn->prepare("INSERT INTO Admin (id, es_super_admin) VALUES (?, ?)");
+        $stmtJugador = $conn->prepare("INSERT INTO Jugador (id, puntuacion_total) VALUES (?, 0)");
 
         // Usuarios iniciales (superadmin, admin normal y jugador de prueba)
         $nick = 'superadmin';
@@ -231,7 +198,7 @@ try {
         $stmtJugador->bind_param('i', $idUsuario);
         $stmtJugador->execute();
 
-        $stmtDificultad = $conn->prepare("INSERT INTO Dificultad (Nombre, Cuadricula, Tiempo) VALUES (?, ?, ?)");
+        $stmtDificultad = $conn->prepare("INSERT INTO Dificultad (nombre, cuadricula, tiempo) VALUES (?, ?, ?)");
         $dificultades = [
             ['Fácil', 4, 90],
             ['Medio', 6, 120],
@@ -242,7 +209,7 @@ try {
             $stmtDificultad->execute();
         }
 
-        $stmtCategoria = $conn->prepare("INSERT INTO Categoria (Nombre) VALUES (?)");
+        $stmtCategoria = $conn->prepare("INSERT INTO Categoria (nombre) VALUES (?)");
         $categorias = [
             'Igualdad en el hogar',
             'Corresponsabilidad',
@@ -255,8 +222,8 @@ try {
             $idsCategorias[$cat] = $conn->insert_id;
         }
 
-        $stmtCarta   = $conn->prepare("INSERT INTO Cartas (Nombre, Mensaje, Foto, idCategoria) VALUES (?, ?, ?, ?)");
-        $stmtOpuesta = $conn->prepare("INSERT INTO Cartas_Opuestas (Nombre, Mensaje, Foto, idCarta) VALUES (?, ?, ?, ?)");
+        $stmtCarta   = $conn->prepare("INSERT INTO Carta (nombre, mensaje, foto, id_categoria) VALUES (?, ?, ?, ?)");
+        $stmtOpuesta = $conn->prepare("INSERT INTO CartaOpuesta (nombre, mensaje, foto, id_carta) VALUES (?, ?, ?, ?)");
 
         $mazo = [
             [

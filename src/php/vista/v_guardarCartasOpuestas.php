@@ -34,7 +34,7 @@
                             <?php
                                 //muestra todas las cartas normales en el desplegable
                                 foreach($datos as $fila){
-                                    echo "<option value='".$fila['idCarta']."'>".$fila['Nombre']."</option>";
+                                    echo "<option value='".$fila['id_carta']."'>".$fila['nombre']."</option>";
                                 }
                             ?>
                         </select>

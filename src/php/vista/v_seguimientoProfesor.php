@@ -18,13 +18,13 @@ require __DIR__ . '/_cabecera_admin.php';
                     Partida: <strong><?php echo htmlspecialchars($datos['sala']['nombrePartida']); ?></strong>
                     &nbsp;|&nbsp; <?php echo htmlspecialchars($datos['sala']['categoria'] ?? '-'); ?>
                     &nbsp;|&nbsp; <?php echo htmlspecialchars($datos['sala']['dificultad'] ?? '-'); ?>
-                    &nbsp;|&nbsp; <?php echo (int) $datos['sala']['Tiempo']; ?> s
+                    &nbsp;|&nbsp; <?php echo (int) $datos['sala']['tiempo']; ?> s
                 </p>
             </div>
             <div>
                 Jugadores: <?php echo count($datos['historial']); ?>
             </div>
-            <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $datos['sala']['idPartidaPersonalizada']; ?>" class="btn-volver">Volver a las salas</a>
+            <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $datos['sala']['id_partida_personalizada']; ?>" class="btn-volver">Volver a las salas</a>
         </div>
 
         <div class="tarjeta-tabla">
@@ -44,17 +44,17 @@ require __DIR__ . '/_cabecera_admin.php';
                     <?php if (!empty($datos['historial'])) : ?>
                         <?php foreach ($datos['historial'] as $fila) : ?>
                             <tr>
-                                <td class="col-id"><?php echo (int) $fila['idPartida']; ?></td>
-                                <td><?php echo htmlspecialchars($fila['Nickname']); ?></td>
+                                <td class="col-id"><?php echo (int) $fila['id_partida']; ?></td>
+                                <td><?php echo htmlspecialchars($fila['nickname']); ?></td>
                                 <td>
-                                    <span class="badge-estado<?php echo $fila['Estado'] === 'TERMINADA' ? '-jugando' : ''; ?>">
-                                        <?php echo $fila['Estado'] === 'TERMINADA' ? 'Terminada' : 'Jugando'; ?>
+                                    <span class="badge-estado<?php echo $fila['estado'] === 'TERMINADA' ? '-jugando' : ''; ?>">
+                                        <?php echo $fila['estado'] === 'TERMINADA' ? 'Terminada' : 'Jugando'; ?>
                                     </span>
                                 </td>
-                                <td><?php echo (int) $fila['Puntuacion']; ?></td>
-                                <td><?php echo (int) $fila['TiempoRestante']; ?> s</td>
-                                <td><?php echo (int) $fila['Fallos']; ?></td>
-                                <td><?php echo htmlspecialchars($fila['FechaHora']); ?></td>
+                                <td><?php echo (int) $fila['puntuacion']; ?></td>
+                                <td><?php echo (int) $fila['tiempo_restante']; ?> s</td>
+                                <td><?php echo (int) $fila['fallos']; ?></td>
+                                <td><?php echo htmlspecialchars($fila['fecha_hora']); ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php else : ?>

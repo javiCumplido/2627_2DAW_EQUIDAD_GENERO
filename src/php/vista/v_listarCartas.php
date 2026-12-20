@@ -42,15 +42,15 @@ require __DIR__ . '/_cabecera_admin.php';
                         <?php
                         foreach ($datos as $fila) {
                             echo "<tr>";
-                                echo "<td class='col-id'>" . $fila['idCarta'] . "</td>";
-                                echo "<td>" . $fila['Nombre'] . "</td>";
-                                echo "<td>" . $fila['Mensaje'] . "</td>";
-                                echo "<td>" . $fila['Foto'] . "</td>";
+                                echo "<td class='col-id'>" . $fila['id_carta'] . "</td>";
+                                echo "<td>" . $fila['nombre'] . "</td>";
+                                echo "<td>" . $fila['mensaje'] . "</td>";
+                                echo "<td>" . $fila['foto'] . "</td>";
                                 echo "<td class='col-acciones'>";
                                     echo "<div class='grupo-acciones'>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCarta&id=" . $fila['idCarta'] . "' class='accion-btn editar'>Editar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCarta&id=" . $fila['idCarta'] . "' class='accion-btn borrar'>Borrar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $fila['idCarta'] . "' class='accion-btn ver'>Ver Opuestas</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCarta&id=" . $fila['id_carta'] . "' class='accion-btn editar'>Editar</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCarta&id=" . $fila['id_carta'] . "' class='accion-btn borrar'>Borrar</a>";
+                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $fila['id_carta'] . "' class='accion-btn ver'>Ver Opuestas</a>";
                                     echo "</div>";
                                 echo "</td>";
                             echo "</tr>";

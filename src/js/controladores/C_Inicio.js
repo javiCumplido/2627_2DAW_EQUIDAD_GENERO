@@ -69,12 +69,12 @@ class C_Inicio {
             if (Array.isArray(config?.dificultades) && config.dificultades.length > 0) {
                 selectDif.innerHTML = config.dificultades
                     .map((d) => {
-                        const cuadricula = Number(d.Cuadricula ?? d.cuadricula);
-                        const tiempo = d.Tiempo ?? d.tiempo;
-                        const nombre = d.Nombre ?? d.nombre;
+                        const cuadricula = Number(d.cuadricula ?? d.cuadricula);
+                        const tiempo = d.tiempo ?? d.tiempo;
+                        const nombre = d.nombre ?? d.nombre;
                         const parejas = Math.floor(cuadricula / 2);
-                        const selected = Number(d.idDificultad) === 2 ? "selected" : "";
-                        return `<option value="${d.idDificultad}" data-parejas="${parejas}" data-tiempo="${tiempo}" ${selected}>${nombre} (${parejas} parejas · ${tiempo}s)</option>`;
+                        const selected = Number(d.id_dificultad) === 2 ? "selected" : "";
+                        return `<option value="${d.id_dificultad}" data-parejas="${parejas}" data-tiempo="${tiempo}" ${selected}>${nombre} (${parejas} parejas · ${tiempo}s)</option>`;
                     })
                     .join("");
             }
@@ -82,8 +82,8 @@ class C_Inicio {
             if (Array.isArray(config?.categorias) && config.categorias.length > 0) {
                 selectCat.innerHTML = config.categorias
                     .map((c) => {
-                        const nombre = c.Nombre ?? c.nombre ?? "Sin nombre";
-                        return `<option value="${c.idCategoria}">${nombre}</option>`;
+                        const nombre = c.nombre ?? c.nombre ?? "Sin nombre";
+                        return `<option value="${c.id_categoria}">${nombre}</option>`;
                     })
                     .join("");
             }

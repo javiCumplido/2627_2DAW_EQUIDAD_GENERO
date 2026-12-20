@@ -65,19 +65,19 @@ class C_Juego
                         $totalCartas = count($cartasSala);
                         $numParejas  = max(1, (int) floor($totalCartas / 2));
                         $dificultadNombre = $sala['dificultad'] ?? 'Normal';
-                        $tiempo      = (int) ($sala['Tiempo'] ?? 120);
+                        $tiempo      = (int) ($sala['tiempo'] ?? 120);
 
                         $mazo = [];
                         foreach ($cartasSala as $fila) {
                             $mazo[] = [
-                                'idCarta' => (int) $fila['idCarta'],
+                                'idCarta' => (int) $fila['id_carta'],
                                 'tipo'    => 'normal',
-                                'nombre'  => $fila['Nombre'] ?? '',
-                                'mensaje' => $fila['Mensaje'] ?? '',
-                                'foto'    => $fila['Foto'] ?? '',
+                                'nombre'  => $fila['nombre'] ?? '',
+                                'mensaje' => $fila['mensaje'] ?? '',
+                                'foto'    => $fila['foto'] ?? '',
                             ];
                             $mazo[] = [
-                                'idCarta' => (int) $fila['idCarta'],
+                                'idCarta' => (int) $fila['id_carta'],
                                 'tipo'    => 'opuesta',
                                 'nombre'  => $fila['nombreOpuesta'] ?? '',
                                 'mensaje' => $fila['mensajeOpuesta'] ?? '',
@@ -99,30 +99,30 @@ class C_Juego
 
             // Modo normal: cargar cartas aleatorias por categoría (compatibilidad)
             // Consultar dificultad en BD
-            $sqlDif = "SELECT Nombre, Cuadricula, Tiempo FROM dificultad WHERE idDificultad = ?";
+            $sqlDif = "SELECT nombre, cuadricula, tiempo FROM Dificultad WHERE id_dificultad = ?";
             $stmtDif = $this->db->conexion->prepare($sqlDif);
             $stmtDif->bind_param("i", $idDificultad);
             $stmtDif->execute();
             $resDif = $stmtDif->get_result()->fetch_assoc();
             $stmtDif->close();
 
-            $dificultadNombre = $resDif['Nombre'] ?? 'Normal';
-            $totalCartas = $parejasPedidas > 0 ? $parejasPedidas * 2 : (int) ($resDif['Cuadricula'] ?? 12);
+            $dificultadNombre = $resDif['nombre'] ?? 'Normal';
+            $totalCartas = $parejasPedidas > 0 ? $parejasPedidas * 2 : (int) ($resDif['cuadricula'] ?? 12);
             $numParejas  = max(1, (int) floor($totalCartas / 2));
-            $tiempo      = $tiempoPedido > 0 ? $tiempoPedido : (int) ($resDif['Tiempo'] ?? 120);
+            $tiempo      = $tiempoPedido > 0 ? $tiempoPedido : (int) ($resDif['tiempo'] ?? 120);
 
             // Consultar cartas normales y sus opuestas de la categoría seleccionada
             $sql = "SELECT 
-                        c.idCarta,
-                        c.Nombre AS nombreNormal,
-                        c.Mensaje AS mensajeNormal,
-                        c.Foto AS fotoNormal,
-                        o.Nombre AS nombreOpuesta,
-                        o.Mensaje AS mensajeOpuesta,
-                        o.Foto AS fotoOpuesta
-                    FROM cartas c
-                    INNER JOIN cartas_opuestas o ON o.idCarta = c.idCarta
-                    WHERE c.idCategoria = ?
+                        c.id_carta,
+                        c.nombre AS nombreNormal,
+                        c.mensaje AS mensajeNormal,
+                        c.foto AS fotoNormal,
+                        o.nombre AS nombreOpuesta,
+                        o.mensaje AS mensajeOpuesta,
+                        o.foto AS fotoOpuesta
+                    FROM Carta c
+                    INNER JOIN CartaOpuesta o ON o.id_carta = c.id
+                    WHERE c.id_categoria = ?
                     ORDER BY RAND()
                     LIMIT ?";
 
@@ -134,14 +134,14 @@ class C_Juego
             $mazo = [];
             while ($fila = $resultado->fetch_assoc()) {
                 $mazo[] = [
-                    'idCarta' => (int) $fila['idCarta'],
+                    'idCarta' => (int) $fila['id_carta'],
                     'tipo'    => 'normal',
                     'nombre'  => $fila['nombreNormal'],
                     'mensaje' => $fila['mensajeNormal'],
                     'foto'    => $fila['fotoNormal'],
                 ];
                 $mazo[] = [
-                    'idCarta' => (int) $fila['idCarta'],
+                    'idCarta' => (int) $fila['id_carta'],
                     'tipo'    => 'opuesta',
                     'nombre'  => $fila['nombreOpuesta'],
                     'mensaje' => $fila['mensajeOpuesta'],
@@ -209,14 +209,14 @@ class C_Juego
             }
 
             if ($idUsuario) {
-                $sql = "UPDATE jugador SET puntuacionTotal = COALESCE(puntuacionTotal, 0) + ? WHERE idJugador = ?";
+                $sql = "UPDATE Jugador SET puntuacion_total = COALESCE(puntuacion_total, 0) + ? WHERE id = ?";
                 $stmt = $this->db->conexion->prepare($sql);
                 $stmt->bind_param("ii", $puntos, $idUsuario);
             } else {
-                $sql = "UPDATE jugador j
-                        INNER JOIN usuario u ON j.idJugador = u.idUsuario
-                        SET j.puntuacionTotal = COALESCE(j.puntuacionTotal, 0) + ?
-                        WHERE u.Nickname = ?";
+                $sql = "UPDATE Jugador j
+                        INNER JOIN Usuario u ON j.id = u.id
+                        SET j.puntuacion_total = COALESCE(j.puntuacion_total, 0) + ?
+                        WHERE u.nickname = ?";
                 $stmt = $this->db->conexion->prepare($sql);
                 $stmt->bind_param("is", $puntos, $nickname);
             }
