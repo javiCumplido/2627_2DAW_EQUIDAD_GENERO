@@ -2354,3 +2354,12 @@ dialog.popup-caja::backdrop {
     height: 100%;
     object-fit: cover;
 }
+/* Estadisticas de grupos: ganador de una sala y primera fila de cada partida */
+.tabla-datos tbody tr.ganador-ranking td {
+    background-color: rgba(255, 213, 79, 0.18);
+    font-weight: 600;
+}
+
+.tabla-datos tbody tr.inicio-grupo td {
+    border-top: 2px solid rgba(255, 255, 255, 0.18);
+}

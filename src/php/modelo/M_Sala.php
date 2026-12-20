@@ -346,7 +346,7 @@ class M_Sala extends Conexion
     public function listarSalasPorAdmin($idAdmin, $idPartida = 0, $esSuperAdmin = false)
     {
         try {
-            $consulta = "SELECT s.*, pp.nombre AS nombrePartida, pp.idAdmin,
+            $consulta = "SELECT s.*, pp.nombre AS nombrePartida, pp.idAdmin, u.Nickname AS nombreAdmin,
                                 c.Nombre AS categoria, d.Nombre AS dificultad,
                                 (SELECT COUNT(*) FROM historial_partida hp WHERE hp.idSala = s.idSala) AS totalJugadores,
                                 (SELECT COUNT(*) FROM historial_partida hp WHERE hp.idSala = s.idSala AND hp.Estado = 'TERMINADA') AS totalTerminadas
@@ -354,6 +354,7 @@ class M_Sala extends Conexion
                          INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
                          LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
+                         LEFT JOIN usuario u ON u.idUsuario = pp.idAdmin
                          WHERE " . ($esSuperAdmin ? "1 = 1" : "pp.idAdmin = ?") . ($idPartida > 0 ? " AND pp.idPartidaPersonalizada = ?" : "") . "
                          ORDER BY s.idSala DESC";
             $condiciones = $esSuperAdmin ? [] : [$idAdmin];
@@ -472,6 +473,50 @@ class M_Sala extends Conexion
                          WHERE hp.idSala = ?
                          ORDER BY hp.Estado ASC, hp.Puntuacion DESC, hp.idPartida ASC";
             return $this->consultar($consulta, "i", [$idSala]);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    // ---------------- Estadisticas de grupos ----------------
+
+    //ranking de una sala: solo partidas terminadas, ordenadas por puntos, menos fallos y mas tiempo restante
+    public function listarRankingSala($idSala)
+    {
+        try {
+            $consulta = "SELECT hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.FechaHora, u.Nickname
+                         FROM historial_partida hp
+                         INNER JOIN usuario u ON hp.idJugador = u.idUsuario
+                         WHERE hp.idSala = ? AND hp.Estado = 'TERMINADA'
+                         ORDER BY hp.Puntuacion DESC, hp.Fallos ASC, hp.TiempoRestante DESC, hp.FechaHora ASC";
+            return $this->consultar($consulta, "i", [$idSala]);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    //el mejor resultado de cada sala (una fila por sala), con su partida y cuantos jugadores la terminaron;
+    //un admin normal solo ve las salas de sus partidas y el superadmin las de todas
+    public function listarMejoresPorSala($idAdmin, $esSuperAdmin = false)
+    {
+        try {
+            $consulta = "SELECT pp.nombre AS nombrePartida, pp.idAdmin, s.idSala, s.codigo,
+                                u.Nickname AS mejorJugador, hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.FechaHora,
+                                (SELECT COUNT(*) FROM historial_partida h WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA') AS totalTerminadas
+                         FROM historial_partida hp
+                         INNER JOIN salas s ON s.idSala = hp.idSala
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         INNER JOIN usuario u ON u.idUsuario = hp.idJugador
+                         WHERE hp.Estado = 'TERMINADA'
+                           AND hp.idPartida = (SELECT h.idPartida FROM historial_partida h
+                                               WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA'
+                                               ORDER BY h.Puntuacion DESC, h.Fallos ASC, h.TiempoRestante DESC, h.idPartida ASC
+                                               LIMIT 1)"
+                         . ($esSuperAdmin ? "" : " AND pp.idAdmin = ?") . "
+                         ORDER BY pp.nombre ASC, s.codigo ASC";
+            return $this->consultar($consulta, "i", $esSuperAdmin ? [] : [$idAdmin]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
