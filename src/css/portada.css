@@ -1,3 +1,5 @@
+/* autor: Iván Rodríguez Gómez - Landero */
+
 /*portada principal*/
 .contenedor:has(.seccion) {
   max-width: 96.25rem; /*16px padre / 1540px hija*/
