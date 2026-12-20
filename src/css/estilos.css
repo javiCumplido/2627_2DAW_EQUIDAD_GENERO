@@ -2453,3 +2453,53 @@ section.cabecera-seccion {
   color: rgb(200, 193, 220);
   box-shadow: inset 3px 0 0 rgb(134, 95, 240);
 }
+
+/* Estadisticas de grupos: tarjetas de resumen y estado de una sala */
+.tarjetas-resumen {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.tarjeta-resumen {
+  flex: 1 1 160px;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resumen-numero {
+  color: white;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.resumen-texto {
+  color: rgb(168, 163, 194);
+  font-size: 13px;
+}
+
+.estado-terminada,
+.estado-pausada {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-terminada {
+  background-color: rgba(25, 195, 125, 0.18);
+  color: rgb(25, 195, 125);
+}
+
+.estado-pausada {
+  background-color: rgba(255, 213, 79, 0.18);
+  color: rgb(255, 213, 79);
+}

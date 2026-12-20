@@ -72,8 +72,23 @@
                     <p class="descripcion-tabla" style="text-align: center;">Todavía no has jugado en ninguna sala. Únete con un código desde el panel.</p>
                 </div>
             <?php else : ?>
-                <!-- filtro de sala -->
-                <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion filtro-seccion">
+                <!-- resumen del jugador -->
+                <section class="tarjetas-resumen">
+                    <div class="tarjeta-resumen">
+                        <span class="resumen-numero"><?php echo (int) $datos['resumen']['salas']; ?></span>
+                        <span class="resumen-texto">Salas jugadas</span>
+                    </div>
+                    <div class="tarjeta-resumen">
+                        <span class="resumen-numero"><?php echo (int) $datos['resumen']['partidas']; ?></span>
+                        <span class="resumen-texto">Partidas jugadas</span>
+                    </div>
+                    <div class="tarjeta-resumen">
+                        <span class="resumen-numero"><?php echo (int) $datos['resumen']['victorias']; ?></span>
+                        <span class="resumen-texto">Victorias</span>
+                    </div>
+                </section>
+
+                <!-- filtro de sala -->                <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion filtro-seccion">
                     <input type="hidden" name="controlador" value="C_Estadisticas">
                     <input type="hidden" name="metodo" value="mostrarEstadisticasGrupos">
                     <div>
@@ -238,7 +253,80 @@
                         </tbody>
                     </table>
                 </div>
+                <!-- resultados del jugador en cada sala -->
+                <div class="cabecera-seccion">
+                    <div>
+                        <p class="migas">RESULTADOS POR SALA</p>
+                        <h2>Mis resultados por sala</h2>
+                        <p class="descripcion-tabla">Tu resultado y tu puesto en cada sala en la que has jugado.</p>
+                    </div>
+                </div>
+
+                <div class="tarjeta-tabla tarjeta-ranking-tabla">
+                    <table class="tabla-datos tabla-estadisticas">
+                        <thead>
+                            <tr>
+                                <th>PARTIDA</th>
+                                <th>SALA</th>
+                                <th>MIS PUNTOS</th>
+                                <th>MI PUESTO</th>
+                                <th>TIEMPO RESTANTE</th>
+                                <th>FALLOS</th>
+                                <th>ESTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($datos['resultados'] as $fila) : ?>
+                                <?php $terminada = $fila['Estado'] === 'TERMINADA'; ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($fila['nombrePartida']); ?></td>
+                                    <td>Sala #<?php echo htmlspecialchars($fila['codigo']); ?></td>
+                                    <td><?php echo $terminada ? ((int) $fila['Puntuacion'] . ' pts') : '-'; ?></td>
+                                    <td><?php echo $terminada ? ((int) $fila['puesto'] . 'º de ' . (int) $fila['totalTerminadas']) : '-'; ?></td>
+                                    <td><?php echo $terminada ? ((int) $fila['TiempoRestante'] . ' s') : '-'; ?></td>
+                                    <td><?php echo $terminada ? (int) $fila['Fallos'] : '-'; ?></td>
+                                    <td><span class="estado-<?php echo $terminada ? 'terminada' : 'pausada'; ?>"><?php echo $terminada ? 'Terminada' : 'En pausa'; ?></span></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- partidas por salas: cuantas veces se ha lanzado cada partida y como han ido sus salas -->
+                <div class="cabecera-seccion">
+                    <div>
+                        <p class="migas">PARTIDAS POR SALAS</p>
+                        <h2>Partidas por salas</h2>
+                        <p class="descripcion-tabla">Cada sala es un lanzamiento de la partida. Compara cómo han ido los distintos grupos.</p>
+                    </div>
+                </div>
+
+                <div class="tarjeta-tabla tarjeta-ranking-tabla">
+                    <table class="tabla-datos tabla-estadisticas">
+                        <thead>
+                            <tr>
+                                <th>PARTIDA</th>
+                                <th>SALAS LANZADAS</th>
+                                <th>JUGADORES</th>
+                                <th>TERMINADAS</th>
+                                <th>MEDIA DE PUNTOS</th>
+                                <th>MEJOR RESULTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($datos['partidasPorSalas'] as $fila) : ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($fila['nombrePartida']); ?></td>
+                                    <td><?php echo (int) $fila['salas']; ?></td>
+                                    <td><?php echo (int) $fila['jugadores']; ?></td>
+                                    <td><?php echo (int) $fila['terminadas']; ?></td>
+                                    <td><?php echo $fila['mediaPuntos'] !== null ? ((int) $fila['mediaPuntos'] . ' pts') : '-'; ?></td>
+                                    <td><?php echo $fila['mejorPuntos'] !== null ? ((int) $fila['mejorPuntos'] . ' pts') : '-'; ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
             <?php endif; ?>
-        </main>
-    </body>
+        </main>    </body>
 </html>

@@ -33,6 +33,7 @@
 
             $idJugador = $this->idJugadorSesion();
             $salas = $this->modelo->listarSalasDeJugador($idJugador) ?: [];
+            $resultados = $this->modelo->listarResultadosPorSala($idJugador) ?: [];
 
             //la sala a ranking: la pedida por get si esta entre las del jugador, o la mas reciente
             $idSala = (int) ($_GET['idSala'] ?? 0);
@@ -54,6 +55,14 @@
                 'salaElegida' => $salaElegida,
                 'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['idSala']) ?: []) : [],
                 'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
+                'resultados' => $resultados,
+                'partidasPorSalas' => $this->modelo->listarPartidasPorSalas($idJugador) ?: [],
+                //resumen: salas en las que ha jugado, partidas distintas y salas en las que ha quedado primero
+                'resumen' => [
+                    'salas' => count($resultados),
+                    'partidas' => count(array_unique(array_map(fn ($r) => $r['nombrePartida'], $resultados))),
+                    'victorias' => count(array_filter($resultados, fn ($r) => $r['Estado'] === 'TERMINADA' && (int) $r['puesto'] === 1)),
+                ],
             ];
         }
     }

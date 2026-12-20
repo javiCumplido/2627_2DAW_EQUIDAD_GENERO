@@ -543,4 +543,49 @@ class M_Sala extends Conexion
             return false;
         }
     }
+
+    //resultados del jugador en cada sala en la que ha jugado, con su puesto entre los que la terminaron
+    public function listarResultadosPorSala($idJugador)
+    {
+        try {
+            $consulta = "SELECT pp.nombre AS nombrePartida, s.idSala, s.codigo,
+                                hp.Puntuacion, hp.TiempoRestante, hp.Fallos, hp.Estado, hp.FechaHora,
+                                (SELECT COUNT(*) FROM historial_partida h WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA') AS totalTerminadas,
+                                (SELECT COUNT(*) FROM historial_partida h
+                                 WHERE h.idSala = s.idSala AND h.Estado = 'TERMINADA'
+                                   AND (h.Puntuacion > hp.Puntuacion OR (h.Puntuacion = hp.Puntuacion AND h.idPartida < hp.idPartida))) + 1 AS puesto
+                         FROM historial_partida hp
+                         INNER JOIN salas s ON s.idSala = hp.idSala
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         WHERE hp.idJugador = ?
+                         ORDER BY hp.idPartida DESC";
+            return $this->consultar($consulta, "i", [$idJugador]);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    //por cada partida en la que el jugador ha jugado: cuantas salas se han lanzado y como han ido
+    public function listarPartidasPorSalas($idJugador)
+    {
+        try {
+            $consulta = "SELECT pp.nombre AS nombrePartida,
+                                COUNT(DISTINCT s.idSala) AS salas,
+                                COUNT(hp.idPartida) AS jugadores,
+                                SUM(hp.Estado = 'TERMINADA') AS terminadas,
+                                ROUND(AVG(CASE WHEN hp.Estado = 'TERMINADA' THEN hp.Puntuacion END)) AS mediaPuntos,
+                                MAX(CASE WHEN hp.Estado = 'TERMINADA' THEN hp.Puntuacion END) AS mejorPuntos
+                         FROM salas s
+                         INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
+                         INNER JOIN historial_partida hp ON hp.idSala = s.idSala
+                         WHERE s.idSala IN (SELECT j.idSala FROM historial_partida j WHERE j.idJugador = ?)
+                         GROUP BY pp.idPartidaPersonalizada, pp.nombre
+                         ORDER BY pp.nombre ASC";
+            return $this->consultar($consulta, "i", [$idJugador]);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
 }
