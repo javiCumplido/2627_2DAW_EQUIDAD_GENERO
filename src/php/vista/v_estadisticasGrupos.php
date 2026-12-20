@@ -82,7 +82,7 @@
                 </section>
 
                 <div class="tarjeta-tabla">
-                    <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion">
+                    <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion filtro-seccion">
                         <input type="hidden" name="controlador" value="C_Estadisticas">
                         <input type="hidden" name="metodo" value="mostrarEstadisticasGrupos">
                         <div>

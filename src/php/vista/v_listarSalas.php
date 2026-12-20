@@ -23,7 +23,7 @@ require __DIR__ . '/_cabecera_admin.php';
 
         <!-- añadir una sala nueva a esta partida -->
         <div class="tarjeta-tabla">
-            <form action="index.php?controlador=C_Sala&metodo=crearSala" method="POST" class="cabecera-seccion">
+            <form action="index.php?controlador=C_Sala&metodo=crearSala" method="POST" class="cabecera-seccion filtro-seccion">
                 <input type="hidden" name="idPartida" value="<?php echo (int) $datos['partida']['idPartidaPersonalizada']; ?>">
                 <button type="submit" class="btn-nuevo">+ Añadir sala a esta partida</button>
                 <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="btn-volver">Volver a partidas</a>

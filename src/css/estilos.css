@@ -2363,3 +2363,87 @@ dialog.popup-caja::backdrop {
 .tabla-datos tbody tr.inicio-grupo td {
     border-top: 2px solid rgba(255, 255, 255, 0.18);
 }
+
+/* Texto secundario: descripcion bajo un nombre, subtitulo bajo un titulo */
+.descripcion-tabla {
+  color: rgb(168, 163, 194);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 4px 0 0 0;
+}
+
+/* Subtitulos (h2) dentro de una seccion: ranking por sala, mejor de cada grupo */
+section.cabecera-seccion {
+  margin-top: 36px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.cabecera-seccion h2 {
+  font-size: 20px;
+  color: white;
+  margin: 0 0 4px 0;
+}
+
+.cabecera-seccion h2 + .descripcion-tabla {
+  margin: 0;
+}
+
+/* Filtros en linea: desplegable de sala en Salas y en Grupos */
+.filtro-seccion {
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.filtro-seccion label {
+  color: rgb(200, 193, 220);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filtro-seccion select {
+  background-color: rgb(44, 36, 68);
+  border: 1px solid rgb(63, 52, 94);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filtro-seccion select:hover {
+  border-color: rgb(134, 95, 240);
+}
+
+.filtro-seccion select:focus {
+  border-color: rgb(134, 95, 240);
+  box-shadow: 0 0 0 3px rgba(134, 95, 240, 0.22);
+}
+
+.filtro-seccion optgroup {
+  background-color: rgb(35, 28, 56);
+  color: rgb(200, 193, 220);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.filtro-seccion option {
+  background-color: rgb(35, 28, 56);
+  color: white;
+  font-weight: 400;
+}
+
+/* Seleccion de cartas de una partida: casilla y fila elegida */
+.carta-elegida {
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(124, 82, 245);
+  cursor: pointer;
+}
+
+.tabla-datos tr:has(.carta-elegida:checked) td {
+  background-color: rgba(124, 82, 245, 0.16);
+}
