@@ -641,9 +641,9 @@ class M_Sala extends Conexion
                                                WHERE h.id_sala = s.id AND h.estado = 'TERMINADA'
                                                ORDER BY h.puntuacion DESC, h.fallos ASC, h.tiempo_restante DESC, h.id ASC
                                                LIMIT 1)
-                           AND s.id IN (SELECT j.id_sala FROM HistorialPartida j WHERE j.id_jugador = ?)
+                           " . ($idJugador > 0 ? "AND s.id IN (SELECT j.id_sala FROM HistorialPartida j WHERE j.id_jugador = ?)" : "") . "
                          ORDER BY pp.nombre ASC, s.codigo ASC";
-            return $this->consultar($consulta, "i", [$idJugador]);
+            return $this->consultar($consulta, $idJugador > 0 ? "i" : "", $idJugador > 0 ? [$idJugador] : []);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;

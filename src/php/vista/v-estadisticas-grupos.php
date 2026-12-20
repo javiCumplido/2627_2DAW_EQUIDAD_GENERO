@@ -3,8 +3,10 @@
         session_start();
     }
 
-    // bloquea el acceso a administradores y a invitados
-    if (($_SESSION['admin'] ?? false) === true || empty($_SESSION['id'])) {
+    $estaLogueado = !empty($_SESSION['id']) && ($_SESSION['admin'] ?? false) !== true;
+
+    // bloquea el acceso a administradores
+    if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
         require __DIR__ . '/v-acceso-denegado.php';
         exit;
@@ -42,6 +44,7 @@
                 </div>
             </nav>
 
+            <?php if ($estaLogueado) : ?>
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
@@ -55,6 +58,12 @@
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
+            <?php else : ?>
+            <div class="acciones-auth">
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador" class="btn-auth-login">Iniciar sesión</a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador" class="btn-auth-registro">Registrarse</a>
+            </div>
+            <?php endif; ?>
         </header>
 
         <hr id="Linea-Separadora">
@@ -72,7 +81,8 @@
                     <p class="descripcion-tabla" class="texto-centrado">Todavía no has jugado en ninguna sala. Únete con un código desde el panel.</p>
                 </div>
             <?php else : ?>
-                <!-- resumen del jugador -->
+                <!-- resumen del jugador: solo con sesion iniciada -->
+                <?php if ($datos['estaLogueado']) : ?>
                 <section class="tarjetas-resumen">
                     <div class="tarjeta-resumen">
                         <span class="resumen-numero"><?php echo (int) $datos['resumen']['salas']; ?></span>
@@ -87,6 +97,7 @@
                         <span class="resumen-texto">Victorias</span>
                     </div>
                 </section>
+                <?php endif; ?>
 
                 <!-- filtro de sala -->                <form action="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos" method="GET" class="cabecera-seccion filtro-seccion">
                     <input type="hidden" name="controlador" value="C_Estadisticas">
@@ -124,7 +135,7 @@
                             <?php
                                 $p = $top3[$i];
                                 $pos = $i + 1;
-                                $soyYo = (int) $p['id_jugador'] === (int) $_SESSION['id'];
+                                $soyYo = $datos['estaLogueado'] && (int) $p['id_jugador'] === (int) $_SESSION['id'];
                             ?>
                             <div class="podio-item podio-<?php echo $pos; ?>">
                                 <?php if ($pos === 1) : ?>
@@ -168,7 +179,7 @@
                                 <?php foreach ($ranking as $i => $p) : ?>
                                     <?php
                                         $pos = $i + 1;
-                                        $soyYo = (int) $p['id_jugador'] === (int) $_SESSION['id'];
+                                        $soyYo = $datos['estaLogueado'] && (int) $p['id_jugador'] === (int) $_SESSION['id'];
                                     ?>
                                     <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?><?php echo $soyYo ? ' fila-propia' : ''; ?>">
                                         <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>

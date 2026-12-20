@@ -31,14 +31,9 @@
          */
         public function mostrarEstadisticasGrupos()
         {
-            if ($this->idJugadorSesion() <= 0) {
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
-                $this->vista = __DIR__ . "/../vista/v-acceso-denegado.php";
-                return;
-            }
-
-            $idJugador = $this->idJugadorSesion();
-            $salas = $this->modelo->listarSalasDeJugador($idJugador) ?: [];
+                $idJugador = $this->idJugadorSesion();
+            //el ranking por sala y el mejor de cada sala son de todos: se listan todas las salas
+            $salas = $this->modelo->listarSalasPorAdmin(0, 0, true) ?: [];
             $resultados = $this->modelo->listarResultadosPorSala($idJugador) ?: [];
 
             //la sala a ranking: la pedida por get si esta entre las del jugador, o la mas reciente
@@ -57,7 +52,8 @@
             $this->vista = __DIR__ . "/../vista/v-estadisticas-grupos.php";
 
             return [
-                'salas' => $salas,
+                'estaLogueado' => $idJugador > 0,
+            'salas' => $salas,
                 'salaElegida' => $salaElegida,
                 'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['id_sala']) ?: []) : [],
                 'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
