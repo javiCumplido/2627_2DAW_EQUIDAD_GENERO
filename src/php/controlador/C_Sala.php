@@ -30,6 +30,12 @@
             return (int) ($_SESSION['id'] ?? 0);
         }
 
+        //el superadmin gestiona las salas de todas las partidas
+        private function esSuperAdminSesion()
+        {
+            return $this->idAdminSesion() > 0 && ($_SESSION['superAdmin'] ?? false) === true;
+        }
+
         //comprueba que la sesion sea de un administrador; si no, carga acceso denegado
         private function requiereAdmin()
         {
@@ -55,7 +61,7 @@
             }
 
             $idPartida = (int) ($_GET['idPartida'] ?? 0);
-            $partida = $idPartida > 0 ? $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion()) : false;
+            $partida = $idPartida > 0 ? $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion(), $this->esSuperAdminSesion()) : false;
 
             if (!$partida) {
                 $_SESSION["error"] = "La partida no existe o no pertenece a este administrador";
@@ -68,7 +74,7 @@
 
             return [
                 'partida' => $partida,
-                'salas' => $this->modelo->listarSalasPorAdmin($this->idAdminSesion(), $idPartida) ?: [],
+                'salas' => $this->modelo->listarSalasPorAdmin($this->idAdminSesion(), $idPartida, $this->esSuperAdminSesion()) ?: [],
             ];
         }
 
@@ -81,7 +87,7 @@
 
             $idPartida = (int) ($_POST['idPartida'] ?? 0);
             $_SESSION["urlVolver"] = $this->urlSalas($idPartida);
-            $idSala = $idPartida > 0 ? $this->modelo->crearSala($idPartida, $this->idAdminSesion()) : false;
+            $idSala = $idPartida > 0 ? $this->modelo->crearSala($idPartida, $this->idAdminSesion(), $this->esSuperAdminSesion()) : false;
 
             if ($idSala) {
                 $sala = $this->modelo->obtenerSalaPorId($idSala);
@@ -103,10 +109,11 @@
 
             $idSala = (int) ($_POST['idSala'] ?? 0);
             $sala = $idSala > 0 ? $this->modelo->obtenerSalaPorId($idSala) : false;
-            $idPartida = $sala && (int) $sala['idAdmin'] === $this->idAdminSesion() ? (int) $sala['idPartidaPersonalizada'] : 0;
+            $esSuperAdmin = $this->esSuperAdminSesion();
+            $idPartida = $sala && ($esSuperAdmin || (int) $sala['idAdmin'] === $this->idAdminSesion()) ? (int) $sala['idPartidaPersonalizada'] : 0;
             $_SESSION["urlVolver"] = $idPartida > 0 ? $this->urlSalas($idPartida) : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
 
-            if ($idSala > 0 && $this->modelo->borrarSala($idSala, $this->idAdminSesion())) {
+            if ($idSala > 0 && $this->modelo->borrarSala($idSala, $this->idAdminSesion(), $this->esSuperAdminSesion())) {
                 $_SESSION["urlDestino"] = $this->urlSalas($idPartida);
                 $_SESSION["mensaje"] = "Sala eliminada correctamente";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
@@ -184,7 +191,7 @@
             $idSala = (int) ($_GET['idSala'] ?? 0);
             $sala = $idSala > 0 ? $this->modelo->obtenerSalaPorId($idSala) : false;
 
-            if (!$sala || (int) $sala['idAdmin'] !== $this->idAdminSesion()) {
+            if (!$sala || !($this->esSuperAdminSesion() || (int) $sala['idAdmin'] === $this->idAdminSesion())) {
                 $_SESSION["error"] = "La sala no existe o no pertenece a este administrador";
                 $_SESSION["urlVolver"] = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
                 $this->vista = __DIR__ . "/../vista/v_error.php";

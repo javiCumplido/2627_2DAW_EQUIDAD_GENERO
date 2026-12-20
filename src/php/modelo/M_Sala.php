@@ -106,34 +106,41 @@ class M_Sala extends Conexion
     // ---------------- Partidas personalizadas ----------------
 
     //partidas creadas por un admin con el nombre de su categoria y dificultad y cuantas cartas y salas tienen
-    public function listarPartidasPorAdmin($idAdmin)
+    //partidas de un admin con sus contadores; el superadmin ve las de todos los admin con el nickname de su dueño
+    public function listarPartidasPorAdmin($idAdmin, $esSuperAdmin = false)
     {
         try {
             $consulta = "SELECT pp.*, c.Nombre AS categoria, d.Nombre AS dificultad, d.Cuadricula,
+                                u.Nickname AS nombreAdmin,
                                 (SELECT COUNT(*) FROM cartas_partida cp WHERE cp.idPartidaPersonalizada = pp.idPartidaPersonalizada) AS totalCartas,
                                 (SELECT COUNT(*) FROM salas s WHERE s.idPartidaPersonalizada = pp.idPartidaPersonalizada) AS totalSalas
                          FROM partida_personalizada pp
                          LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
                          LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
-                         WHERE pp.idAdmin = ?
-                         ORDER BY pp.fechaCreacion DESC, pp.idPartidaPersonalizada DESC";
-            return $this->consultar($consulta, "i", [$idAdmin]);
+                         LEFT JOIN usuario u ON u.idUsuario = pp.idAdmin"
+                         . ($esSuperAdmin ? "" : " WHERE pp.idAdmin = ?") . "
+                         ORDER BY pp.idAdmin, pp.fechaCreacion DESC, pp.idPartidaPersonalizada DESC";
+            return $this->consultar($consulta, "i", $esSuperAdmin ? [] : [$idAdmin]);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
         }
     }
 
-    //devuelve una partida con su categoria y dificultad; solo si pertenece al admin indicado
-    public function obtenerPartidaDeAdmin($idPartida, $idAdmin)
+    //devuelve una partida con su categoria y dificultad; solo si pertenece al admin indicado (el superadmin puede ver cualquiera)
+    public function obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin = false)
     {
         try {
-            $consulta = "SELECT pp.*, c.Nombre AS categoria, d.Nombre AS dificultad, d.Cuadricula, d.Tiempo
+            $consulta = "SELECT pp.*, c.Nombre AS categoria, d.Nombre AS dificultad, d.Cuadricula, d.Tiempo,
+                                u.Nickname AS nombreAdmin
                          FROM partida_personalizada pp
                          LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
                          LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
-                         WHERE pp.idPartidaPersonalizada = ? AND pp.idAdmin = ?";
-            $filas = $this->consultar($consulta, "ii", [$idPartida, $idAdmin]);
+                         LEFT JOIN usuario u ON u.idUsuario = pp.idAdmin
+                         WHERE pp.idPartidaPersonalizada = ?" . ($esSuperAdmin ? "" : " AND pp.idAdmin = ?");
+            $tipos = $esSuperAdmin ? "i" : "ii";
+            $parametros = $esSuperAdmin ? [$idPartida] : [$idPartida, $idAdmin];
+            $filas = $this->consultar($consulta, $tipos, $parametros);
             return $filas[0] ?? false;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
@@ -173,12 +180,72 @@ class M_Sala extends Conexion
         }
     }
 
-    //borra una partida solo si pertenece al admin; sus salas se borran en cascada
-    public function borrarPartida($idPartida, $idAdmin)
+    //cambia los datos y las cartas de una partida, y opcionalmente su admin dueño, en una transaccion
+    public function modificarPartida($idPartida, $nombre, $descripcion, $idCategoria, $idDificultad, $cartas, $idAdminNuevo = 0)
     {
         try {
-            $stmt = $this->conexion->prepare("DELETE FROM partida_personalizada WHERE idPartidaPersonalizada = ? AND idAdmin = ?");
-            $stmt->bind_param("ii", $idPartida, $idAdmin);
+            $this->conexion->begin_transaction();
+
+            $sql = "UPDATE partida_personalizada SET nombre = ?, descripcion = ?, idCategoria = ?, idDificultad = ?"
+                 . ($idAdminNuevo > 0 ? ", idAdmin = ?" : "") . " WHERE idPartidaPersonalizada = ?";
+            $stmt = $this->conexion->prepare($sql);
+            if ($idAdminNuevo > 0) {
+                $stmt->bind_param("ssiiii", $nombre, $descripcion, $idCategoria, $idDificultad, $idAdminNuevo, $idPartida);
+            } else {
+                $stmt->bind_param("ssiii", $nombre, $descripcion, $idCategoria, $idDificultad, $idPartida);
+            }
+            $stmt->execute();
+            $stmt->close();
+
+            $stmt = $this->conexion->prepare("DELETE FROM cartas_partida WHERE idPartidaPersonalizada = ?");
+            $stmt->bind_param("i", $idPartida);
+            $stmt->execute();
+            $stmt->close();
+
+            $stmt = $this->conexion->prepare("INSERT INTO cartas_partida (idPartidaPersonalizada, idCarta) VALUES (?, ?)");
+            foreach ($cartas as $idCarta) {
+                $idCarta = (int) $idCarta;
+                $stmt->bind_param("ii", $idPartida, $idCarta);
+                $stmt->execute();
+            }
+            $stmt->close();
+
+            $this->conexion->commit();
+            return true;
+        } catch (mysqli_sql_exception $e) {
+            $this->conexion->rollback();
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    //admins normales (no superadmin) con su nickname, para elegir el dueño de una partida
+    public function listarAdminsNormales()
+    {
+        try {
+            $consulta = "SELECT a.idAdmin, u.Nickname
+                         FROM admin a
+                         INNER JOIN usuario u ON u.idUsuario = a.idAdmin
+                         WHERE a.SuperAdmin = 0
+                         ORDER BY u.Nickname";
+            return $this->consultar($consulta, "", []);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    //borra una partida solo si pertenece al admin (el superadmin puede borrar cualquiera); sus salas se borran en cascada
+    public function borrarPartida($idPartida, $idAdmin, $esSuperAdmin = false)
+    {
+        try {
+            $sql = "DELETE FROM partida_personalizada WHERE idPartidaPersonalizada = ?" . ($esSuperAdmin ? "" : " AND idAdmin = ?");
+            $stmt = $this->conexion->prepare($sql);
+            if ($esSuperAdmin) {
+                $stmt->bind_param("i", $idPartida);
+            } else {
+                $stmt->bind_param("ii", $idPartida, $idAdmin);
+            }
             $stmt->execute();
             $borradas = $stmt->affected_rows;
             $stmt->close();
@@ -192,9 +259,9 @@ class M_Sala extends Conexion
     // ---------------- Salas ----------------
 
     //crea una sala nueva para una partida del admin con un codigo unico de 6 caracteres y devuelve su id
-    public function crearSala($idPartida, $idAdmin)
+    public function crearSala($idPartida, $idAdmin, $esSuperAdmin = false)
     {
-        $partida = $this->obtenerPartidaDeAdmin($idPartida, $idAdmin);
+        $partida = $this->obtenerPartidaDeAdmin($idPartida, $idAdmin, $esSuperAdmin);
         if (!$partida) {
             $this->error = "La partida no existe o no pertenece a este administrador";
             return false;
@@ -276,10 +343,10 @@ class M_Sala extends Conexion
     }
 
     //salas de las partidas de un admin con su partida y cuantos jugadores las han jugado; con idPartida > 0 solo las de esa partida
-    public function listarSalasPorAdmin($idAdmin, $idPartida = 0)
+    public function listarSalasPorAdmin($idAdmin, $idPartida = 0, $esSuperAdmin = false)
     {
         try {
-            $consulta = "SELECT s.*, pp.nombre AS nombrePartida,
+            $consulta = "SELECT s.*, pp.nombre AS nombrePartida, pp.idAdmin,
                                 c.Nombre AS categoria, d.Nombre AS dificultad,
                                 (SELECT COUNT(*) FROM historial_partida hp WHERE hp.idSala = s.idSala) AS totalJugadores,
                                 (SELECT COUNT(*) FROM historial_partida hp WHERE hp.idSala = s.idSala AND hp.Estado = 'TERMINADA') AS totalTerminadas
@@ -298,16 +365,19 @@ class M_Sala extends Conexion
         }
     }
 
-    //borra una sala solo si su partida pertenece al admin
-    public function borrarSala($idSala, $idAdmin)
+    //borra una sala solo si su partida pertenece al admin (el superadmin puede borrar cualquiera)
+    public function borrarSala($idSala, $idAdmin, $esSuperAdmin = false)
     {
         try {
-            $stmt = $this->conexion->prepare(
-                "DELETE s FROM salas s
+            $sql = "DELETE s FROM salas s
                  INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
-                 WHERE s.idSala = ? AND pp.idAdmin = ?"
-            );
-            $stmt->bind_param("ii", $idSala, $idAdmin);
+                 WHERE s.idSala = ?" . ($esSuperAdmin ? "" : " AND pp.idAdmin = ?");
+            $stmt = $this->conexion->prepare($sql);
+            if ($esSuperAdmin) {
+                $stmt->bind_param("i", $idSala);
+            } else {
+                $stmt->bind_param("ii", $idSala, $idAdmin);
+            }
             $stmt->execute();
             $borradas = $stmt->affected_rows;
             $stmt->close();

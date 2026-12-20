@@ -6,13 +6,13 @@ if (($_SESSION['admin'] ?? false) !== true) {
     exit;
 }
 $tituloActivo = 'Partidas';
-$tituloPagina = 'Seleccionar cartas';
+$tituloPagina = (int) ($datos['idPartida'] ?? 0) > 0 ? 'Editar partida' : 'Seleccionar cartas';
 require __DIR__ . '/_cabecera_admin.php';
 ?>
     <main class="contenedor">
         <div class="cabecera-seccion">
             <div>
-                <p class="migas">DASHBOARD / PARTIDAS / NUEVA PARTIDA / CARTAS</p>
+                <p class="migas">DASHBOARD / PARTIDAS / <?php echo (int) ($datos['idPartida'] ?? 0) > 0 ? 'EDITAR PARTIDA' : 'NUEVA PARTIDA'; ?> / CARTAS</p>
                 <h1>Selecciona <?php echo (int) $datos['parejas']; ?> cartas</h1>
             </div>
             <div>
@@ -26,6 +26,8 @@ require __DIR__ . '/_cabecera_admin.php';
             <input type="hidden" name="descripcion" value="<?php echo htmlspecialchars($datos['descripcion']); ?>">
             <input type="hidden" name="idCategoria" value="<?php echo (int) $datos['idCategoria']; ?>">
             <input type="hidden" name="idDificultad" value="<?php echo (int) $datos['idDificultad']; ?>">
+            <input type="hidden" name="idPartida" value="<?php echo (int) ($datos['idPartida'] ?? 0); ?>">
+            <input type="hidden" name="idAdmin" value="<?php echo (int) ($datos['idAdminNuevo'] ?? 0); ?>">
 
             <div class="tarjeta-tabla">
                 <table class="tabla-datos">
@@ -54,7 +56,7 @@ require __DIR__ . '/_cabecera_admin.php';
 
             <div class="botones-formulario">
                 <input type="submit" value="Guardar partida" class="btn-guardar" id="btnGuardar">
-                <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida" class="btn-volver">Volver</a>
+                <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=<?php echo (int) ($datos['idPartida'] ?? 0) > 0 ? 'mostrarEditarPartida&idPartida=' . (int) $datos['idPartida'] : 'mostrarCrearPartida'; ?>" class="btn-volver">Volver</a>
             </div>
         </form>
     </main>

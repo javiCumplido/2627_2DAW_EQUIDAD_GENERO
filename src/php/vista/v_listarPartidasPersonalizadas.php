@@ -18,7 +18,9 @@ require __DIR__ . '/_cabecera_admin.php';
             <div>
                 Total: <?php echo count($datos['partidas']); ?>
             </div>
+            <?php if (!$datos['esSuperAdmin']) : ?>
             <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida" class="btn-nuevo">+ Nueva partida</a>
+            <?php endif; ?>
         </div>
 
         <div class="tarjeta-tabla">
@@ -27,6 +29,7 @@ require __DIR__ . '/_cabecera_admin.php';
                     <tr>
                         <th class="col-id">ID</th>
                         <th>Nombre</th>
+                        <?php if ($datos['esSuperAdmin']) : ?><th>Administrador</th><?php endif; ?>
                         <th>Categoría</th>
                         <th>Dificultad</th>
                         <th>Cartas</th>
@@ -43,12 +46,14 @@ require __DIR__ . '/_cabecera_admin.php';
                                     <?php echo htmlspecialchars($partida['nombre']); ?>
                                     <div class="descripcion-tabla"><?php echo htmlspecialchars($partida['descripcion']); ?></div>
                                 </td>
+                                <?php if ($datos['esSuperAdmin']) : ?><td><?php echo htmlspecialchars($partida['nombreAdmin'] ?? '-'); ?></td><?php endif; ?>
                                 <td><?php echo htmlspecialchars($partida['categoria'] ?? '-'); ?></td>
                                 <td><?php echo htmlspecialchars($partida['dificultad'] ?? '-'); ?></td>
                                 <td><?php echo (int) $partida['totalCartas']; ?></td>
                                 <td><?php echo (int) $partida['totalSalas']; ?></td>
                                 <td class="col-acciones">
                                     <div class="grupo-acciones">
+                                        <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=<?php echo (int) $partida['idPartidaPersonalizada']; ?>" class="accion-btn">Editar</a>
                                         <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $partida['idPartidaPersonalizada']; ?>" class="accion-btn">Salas</a>
                                         <form action="index.php?controlador=C_PartidasPersonalizadas&metodo=borrarPartida" method="POST"
                                               onsubmit="return confirm('¿Seguro que quieres borrar esta partida? Se borrarán también sus salas.');">
@@ -61,7 +66,7 @@ require __DIR__ . '/_cabecera_admin.php';
                         <?php endforeach; ?>
                     <?php else : ?>
                         <tr>
-                            <td colspan="7" style="text-align: center; color: rgb(156, 149, 184);">No has creado ninguna partida personalizada.</td>
+                            <td colspan="<?php echo $datos['esSuperAdmin'] ? 8 : 7; ?>" style="text-align: center; color: rgb(156, 149, 184);"><?php echo $datos['esSuperAdmin'] ? 'Ningún administrador ha creado todavía una partida personalizada.' : 'No has creado ninguna partida personalizada.'; ?></td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
