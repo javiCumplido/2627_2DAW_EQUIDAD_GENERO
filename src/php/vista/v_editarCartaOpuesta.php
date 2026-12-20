@@ -6,7 +6,7 @@
     //solo permite el acceso a administradores
     if(($_SESSION['admin'] ?? false) !== true){
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
