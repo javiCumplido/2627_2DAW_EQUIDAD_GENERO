@@ -22,6 +22,11 @@ class C_Juego
         $idSala = isset($_GET['idSala']) ? (int) $_GET['idSala'] : 0;
         $sala = $idSala > 0 ? $this->modeloSala->obtenerSalaPorId($idSala) : false;
 
+        //fuera de una sala no hay historial pendiente: un juego suelto no debe tocar el de una sala anterior
+        if ($idSala <= 0) {
+            unset($_SESSION['idPartidaHistorial']);
+        }
+
         return [
             'idSala' => $sala ? $idSala : 0,
             'dificultadNombre' => $sala ? ($sala['dificultad'] ?? 'Normal') : '',
@@ -43,8 +48,16 @@ class C_Juego
             $parejasPedidas = isset($_GET['parejas']) ? (int) $_GET['parejas'] : 0;
             $tiempoPedido   = isset($_GET['tiempo']) ? (int) $_GET['tiempo'] : 0;
 
-            // Si se proporciona idSala, cargar las cartas de la sala en lugar de aleatorias
+            // Si se proporciona idSala, cargar las cartas de la sala en lugar de aleatorias;
+            // solo para un jugador con sesion que tenga esa sala pendiente de terminar
             if ($idSala > 0) {
+                $idJugador = (int) ($_SESSION['id'] ?? 0);
+                $esJugador = (($_SESSION['admin'] ?? true) !== true) && $idJugador > 0;
+                if (!$esJugador || !$this->modeloSala->tieneHistorialPendiente($idJugador, $idSala)) {
+                    http_response_code(403);
+                    echo json_encode(['ok' => false, 'error' => 'No tienes acceso a esta sala'], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
                 $sala = $this->modeloSala->obtenerSalaPorId($idSala);
                 if ($sala) {
                     $cartasSala = $this->modeloSala->listarCartasSala($idSala);

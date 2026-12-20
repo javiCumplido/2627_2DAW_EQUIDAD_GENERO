@@ -355,6 +355,18 @@ class M_Sala extends Conexion
         }
     }
 
+    //dice si un jugador tiene una partida de la sala pendiente de terminar (PAUSADA), para dejarle cargar su tablero
+    public function tieneHistorialPendiente($idJugador, $idSala)
+    {
+        try {
+            $consulta = "SELECT idPartida FROM historial_partida WHERE idJugador = ? AND idSala = ? AND Estado = 'PAUSADA'";
+            return count($this->consultar($consulta, "ii", [$idJugador, $idSala])) > 0;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
     //marca como TERMINADA la partida del historial de un jugador en una sala con sus puntos, tiempo restante y fallos
     public function terminarPartida($idPartida, $idJugador, $puntos, $tiempoRestante, $fallos)
     {
@@ -362,7 +374,7 @@ class M_Sala extends Conexion
             $stmt = $this->conexion->prepare(
                 "UPDATE historial_partida
                  SET Puntuacion = ?, TiempoRestante = ?, Fallos = ?, Estado = 'TERMINADA', FechaHora = NOW()
-                 WHERE idPartida = ? AND idJugador = ?"
+                 WHERE idPartida = ? AND idJugador = ? AND Estado = 'PAUSADA'"
             );
             $stmt->bind_param("iiiii", $puntos, $tiempoRestante, $fallos, $idPartida, $idJugador);
             $stmt->execute();
