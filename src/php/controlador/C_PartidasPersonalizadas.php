@@ -12,6 +12,36 @@ class C_PartidasPersonalizadas extends C_AdminBase
         $this->modelo = new M_PartidasPersonalizadas();
     }
 
+    // direccion a la que se vuelve si falla algo al crear o editar una partida
+    private function urlVolver($idPartida)
+    {
+        return $idPartida > 0
+            ? "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=" . (int) $idPartida
+            : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida";
+    }
+
+    // dueño nuevo que elige el superadmin (0 si no lo cambia); si no es valido devuelve null y carga la vista de error
+    private function duenoNuevo($idPartida, $esSuperAdmin, $urlVolver)
+    {
+        if ($idPartida <= 0 || !$esSuperAdmin) {
+            return 0;
+        }
+
+        $idAdminNuevo = (int) ($_POST['idAdmin'] ?? 0);
+        if ($idAdminNuevo === $this->idAdminSesion()) {
+            $this->error("El superadmin no puede asignarse una partida a sí mismo", $urlVolver);
+            return null;
+        }
+
+        $adminsValidos = array_map(fn ($a) => (int) $a['id_admin'], $this->modelo->listarAdminsNormales() ?: []);
+        if ($idAdminNuevo > 0 && !in_array($idAdminNuevo, $adminsValidos, true)) {
+            $this->error("El administrador elegido no existe o no es un administrador normal", $urlVolver);
+            return null;
+        }
+
+        return $idAdminNuevo;
+    }
+
     //carga la vista de error con un mensaje y la vuelta al listado de partidas
     private function error($mensaje, $urlVolver = null)
     {
@@ -98,23 +128,11 @@ class C_PartidasPersonalizadas extends C_AdminBase
             return;
         }
 
-        $urlVolver = $idPartida > 0
-            ? "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=$idPartida"
-            : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida";
+        $urlVolver = $this->urlVolver($idPartida);
 
-        //dueño elegido por el superadmin (0 si no cambia); nunca puede asignarse una partida a si mismo
-        $idAdminNuevo = 0;
-        if ($idPartida > 0 && $esSuperAdmin) {
-            $idAdminNuevo = (int) ($_POST['idAdmin'] ?? 0);
-            if ($idAdminNuevo === $this->idAdminSesion()) {
-                $this->error("El superadmin no puede asignarse una partida a sí mismo", $urlVolver);
-                return;
-            }
-            $adminsValidos = array_map(fn ($a) => (int) $a['id_admin'], $this->modelo->listarAdminsNormales() ?: []);
-            if ($idAdminNuevo > 0 && !in_array($idAdminNuevo, $adminsValidos, true)) {
-                $this->error("El administrador elegido no existe o no es un administrador normal", $urlVolver);
-                return;
-            }
+        $idAdminNuevo = $this->duenoNuevo($idPartida, $esSuperAdmin, $urlVolver);
+        if ($idAdminNuevo === null) {
+            return;
         }
 
         if ($nombre === '' || $idCategoria <= 0 || $idDificultad <= 0) {
@@ -163,9 +181,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
         $idDificultad = (int) ($_POST['idDificultad'] ?? 0);
         $cartasElegidas = isset($_POST['cartas']) && is_array($_POST['cartas']) ? array_map('intval', $_POST['cartas']) : [];
 
-        $urlVolver = $idPartida > 0
-            ? "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=$idPartida"
-            : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida";
+        $urlVolver = $this->urlVolver($idPartida);
 
         if ($idPartida > 0) {
             $partida = $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion(), $esSuperAdmin);
@@ -178,19 +194,9 @@ class C_PartidasPersonalizadas extends C_AdminBase
             return;
         }
 
-        //el dueño solo lo cambia el superadmin, y nunca a si mismo
-        $idAdminNuevo = 0;
-        if ($idPartida > 0 && $esSuperAdmin) {
-            $idAdminNuevo = (int) ($_POST['idAdmin'] ?? 0);
-            if ($idAdminNuevo === $this->idAdminSesion()) {
-                $this->error("El superadmin no puede asignarse una partida a sí mismo", $urlVolver);
-                return;
-            }
-            $adminsValidos = array_map(fn ($a) => (int) $a['id_admin'], $this->modelo->listarAdminsNormales() ?: []);
-            if ($idAdminNuevo > 0 && !in_array($idAdminNuevo, $adminsValidos, true)) {
-                $this->error("El administrador elegido no existe o no es un administrador normal", $urlVolver);
-                return;
-            }
+        $idAdminNuevo = $this->duenoNuevo($idPartida, $esSuperAdmin, $urlVolver);
+        if ($idAdminNuevo === null) {
+            return;
         }
 
         $dificultad = $this->modelo->obtenerDificultad($idDificultad);
