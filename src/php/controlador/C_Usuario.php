@@ -7,6 +7,28 @@ class C_Usuario
     private $modelo;
     public $vista;
 
+    //comprueba que la sesion sea de un administrador (normal o superadmin); si no, carga acceso denegado
+    private function requiereAdmin()
+    {
+        if (($_SESSION['admin'] ?? false) !== true) {
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return false;
+        }
+        return true;
+    }
+
+    //comprueba que la sesion sea la del superadmin; si no, carga acceso denegado
+    private function requiereSuperAdmin()
+    {
+        if (!$this->requiereAdmin() || ($_SESSION['superAdmin'] ?? false) !== true) {
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return false;
+        }
+        return true;
+    }
+
     //instancia el modelo de usuario al crear el controlador
     public function __construct()
     {
@@ -24,9 +46,13 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
     }
 
-    //carga la vista del formulario para añadir un administrador nuevo
+    //carga el formulario para añadir un administrador nuevo (solo superadmin)
     public function mostrarAnadirAdmin()
     {
+        if (!$this->requiereSuperAdmin()) {
+            return;
+        }
+
         $this->vista = __DIR__ . "/../vista/v_anadirAdmin.php";
     }
 
@@ -157,6 +183,7 @@ class C_Usuario
                 $_SESSION["id"] = $usuario["idUsuario"];
                 $_SESSION["nickname"] = $usuario["Nickname"];
                 $_SESSION["admin"] = true;
+                $_SESSION["superAdmin"] = $this->modelo->obtenerRol($usuario["idUsuario"]) === 'superadmin';
                 $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
                 $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
@@ -172,51 +199,80 @@ class C_Usuario
         }
     }
 
-    //destruye la sesion activa y carga la vista de despedida
+    //destruye la sesion activa; un admin vuelve al inicio de sesion de admin y un jugador a la vista de despedida
     public function cerrarSesion()
     {
+        $eraAdmin = ($_SESSION['admin'] ?? false) === true;
+
         session_destroy();
-        $this->vista = __DIR__ . "/../vista/v_cerrarSesion.php";
-    }
+        $_SESSION = [];
 
-    //obtiene todos los usuarios de la base de datos y carga la vista del listado
-    public function listarUsuarios()
-    {
-        $this->vista = __DIR__ . "/../vista/v_listarUsuarios.php";
-        $datos = $this->modelo->listarUsuarios();
-
-        return $datos;
-    }
-
-    //borra un usuario a partir del id recibido por la url
-    public function borrarUsuario()
-    {
-        if (isset($_GET['id'])) {
-            $idUsuario = $_GET['id'];
-
-            if ($idUsuario != "") {
-                $resultado = $this->modelo->borrarUsuario($idUsuario);
-
-                if ($resultado) {
-                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                    $_SESSION["mensaje"] = "Usuario eliminado correctamente";
-                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                } else {
-                    $_SESSION["error"] = "Error al borrar usuario";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Error al borrar usuario";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
+        if ($eraAdmin) {
+            $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
+        } else {
+            $this->vista = __DIR__ . "/../vista/v_cerrarSesion.php";
         }
     }
 
-    //recoge nickname y contraseña del formulario y da de alta un nuevo administrador
+    //carga la vista del listado: los jugadores si es admin normal, los admins normales si es superadmin
+    public function listarUsuarios()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_listarUsuarios.php";
+
+        if (($_SESSION['superAdmin'] ?? false) === true) {
+            return $this->modelo->listarAdmins();
+        }
+        return $this->modelo->listarJugadores();
+    }
+
+    //borra un usuario segun quien lo pide: el admin normal solo jugadores, el superadmin solo admins normales
+    public function borrarUsuario()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+
+        if (!isset($_GET['id'])) {
+            $_SESSION["error"] = "Error al borrar usuario";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $idUsuario = (int) $_GET['id'];
+        $rolObjetivo = $this->modelo->obtenerRol($idUsuario);
+        $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
+        $permitido = $esSuperAdmin ? $rolObjetivo === 'admin' : $rolObjetivo === 'jugador';
+
+        if ($permitido) {
+            $resultado = $this->modelo->borrarUsuario($idUsuario);
+
+            if ($resultado) {
+                $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+                $_SESSION["mensaje"] = "Usuario eliminado correctamente";
+                $this->vista = __DIR__ . "/../vista/v_correcto.php";
+            } else {
+                $_SESSION["error"] = "Error al borrar usuario";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+            }
+        } else {
+            $_SESSION["error"] = "No tienes permisos para borrar este usuario";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+        }
+    }
+
+    //recoge nickname y contraseña del formulario y da de alta un nuevo administrador normal (solo superadmin)
     public function crearAdmin()
     {
+        if (!$this->requiereSuperAdmin()) {
+            return;
+        }
+
         if (isset($_POST["nickname"]) && isset($_POST["password"])) {
             $nickname = trim($_POST['nickname']);
             $password = trim($_POST['password']);

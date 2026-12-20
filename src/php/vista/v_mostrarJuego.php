@@ -38,7 +38,7 @@
                 <div class="mesa-titulo">
                     <h1>Tablero de juego</h1>
                     <p class="mesa-sub">
-                        <span class="info-dificultad">Dificultad: <strong>Normal</strong></span>
+                        <span class="info-dificultad">Dificultad: <strong><?= htmlspecialchars($datos['dificultadNombre'] ?: 'Normal') ?></strong></span>
                         <span class="mesa-punto">·</span>
                         <span>Igualdad de género y referentes</span>
                     </p>

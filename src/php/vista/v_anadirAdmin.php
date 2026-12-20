@@ -3,10 +3,10 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //comprueba si el usuario es administrador y si no lo manda a la vista de error
-    if(($_SESSION['admin'] ?? false) !== true){
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+    //solo el superadmin puede añadir administradores; si no, manda a acceso denegado
+    if (($_SESSION['admin'] ?? false) !== true || ($_SESSION['superAdmin'] ?? false) !== true) {
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>

@@ -8,6 +8,7 @@ export default class C_Juego {
     #tiempoRestante = 120;
     #timerCronometro = null;
     #movimientos = 0;
+    #fallos = 0;
     #parejasEncontradas = 0;
     #totalParejas = 0;
     #puntuacion = 0;
@@ -51,9 +52,10 @@ export default class C_Juego {
         this.#idDificultad = params.get("dificultad") || params.get("idDificultad") || 2;
         const parejas = params.get("parejas") || "";
         const tiempo = params.get("tiempo") || "";
+        const idSala = params.get("idSala") || "";
 
         try {
-            const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}`;
+            const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}&idSala=${encodeURIComponent(idSala)}`;
             const resp = await fetch(url);
             const data = await resp.json();
 
@@ -98,6 +100,7 @@ export default class C_Juego {
         this.#bloqueado = false;
         this.#terminado = false;
         this.#movimientos = 0;
+        this.#fallos = 0;
         this.#parejasEncontradas = 0;
         this.#puntuacion = 0;
 
@@ -210,6 +213,7 @@ export default class C_Juego {
                 this.#finalizarPartida(true);
             }
         } else {
+            this.#fallos++;
             this.#bloqueado = true;
             setTimeout(() => {
                 c1.classList.remove("volteada");
@@ -346,6 +350,8 @@ export default class C_Juego {
             try {
                 const formData = new FormData();
                 formData.append("puntos", String(this.#puntuacion));
+                formData.append("tiempoRestante", String(Math.max(0, Math.round(this.#tiempoRestante))));
+                formData.append("fallos", String(this.#fallos));
 
                 await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
                     method: "POST",

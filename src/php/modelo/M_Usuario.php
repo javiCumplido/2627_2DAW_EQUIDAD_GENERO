@@ -50,13 +50,13 @@ class M_Usuario extends Conexion
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO Usuario (Nickname, Password) VALUES (?, ?)");
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (Nickname, Password) VALUES (?, ?)");
             $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
             $stmtUsuario->execute();
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtJugador = $this->conexion->prepare("INSERT INTO Jugador (idJugador, puntuacionTotal) VALUES (?, 0)");
+            $stmtJugador = $this->conexion->prepare("INSERT INTO jugador (idJugador, puntuacionTotal) VALUES (?, 0)");
             $stmtJugador->bind_param("i", $idUsuario);
             $stmtJugador->execute();
             $stmtJugador->close();
@@ -73,7 +73,7 @@ class M_Usuario extends Conexion
     public function buscarUsuario($nickname)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT * FROM Usuario WHERE Nickname = ?");
+            $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE Nickname = ?");
             $stmt->bind_param("s", $nickname);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -90,7 +90,7 @@ class M_Usuario extends Conexion
     public function comprobarAdmin($idUsuario)
     {
         try {
-            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM Admin WHERE idAdmin = ?");
+            $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idAdmin = ?");
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -104,12 +104,70 @@ class M_Usuario extends Conexion
         }
     }
 
-    public function listarUsuarios()
+    //devuelve el rol de un usuario: 'superadmin', 'admin', 'jugador' o null si no existe
+    public function obtenerRol($idUsuario)
     {
         try {
-            $consulta = "SELECT Usuario.*, (Admin.idAdmin IS NOT NULL) AS esAdmin
-                         FROM Usuario
-                         LEFT JOIN Admin ON Usuario.idUsuario = Admin.idAdmin";
+            $consulta = "SELECT (a.idAdmin IS NOT NULL) AS esAdmin, COALESCE(a.SuperAdmin + 0, 0) AS esSuperAdmin
+                         FROM usuario u
+                         LEFT JOIN admin a ON a.idAdmin = u.idUsuario
+                         WHERE u.idUsuario = ?";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->bind_param("i", $idUsuario);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            $fila = $resultado->fetch_assoc();
+            $stmt->close();
+
+            if (!$fila) {
+                return null;
+            }
+            if ($fila['esSuperAdmin']) {
+                return 'superadmin';
+            }
+            if ($fila['esAdmin']) {
+                return 'admin';
+            }
+            return 'jugador';
+        } catch (mysqli_sql_exception $e) {
+            $this->errores($e);
+            return null;
+        }
+    }
+
+    //lista de jugadores (usuarios sin fila en admin), para el panel de admins normales
+    public function listarJugadores()
+    {
+        try {
+            $consulta = "SELECT u.* FROM usuario u
+                         LEFT JOIN admin a ON a.idAdmin = u.idUsuario
+                         WHERE a.idAdmin IS NULL
+                         ORDER BY u.idUsuario ASC";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+
+            $datos = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $datos[] = $fila;
+            }
+
+            $stmt->close();
+            return $datos;
+        } catch (mysqli_sql_exception $e) {
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    //lista de admins normales (excluye al superadmin), para el panel del superadmin
+    public function listarAdmins()
+    {
+        try {
+            $consulta = "SELECT u.* FROM usuario u
+                         INNER JOIN admin a ON a.idAdmin = u.idUsuario
+                         WHERE a.SuperAdmin = 0
+                         ORDER BY u.idUsuario ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -130,7 +188,7 @@ class M_Usuario extends Conexion
     public function borrarUsuario($idUsuario)
     {
         try {
-            $consulta = "DELETE FROM Usuario WHERE idUsuario = ?";
+            $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
             $resultado = $stmt->execute();
@@ -146,7 +204,7 @@ class M_Usuario extends Conexion
     public function obtenerJugador($idUsuario)
     {
         try {
-            $consulta = "SELECT * FROM Jugador WHERE idJugador = ?";
+            $consulta = "SELECT * FROM jugador WHERE idJugador = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
@@ -170,13 +228,13 @@ class M_Usuario extends Conexion
 
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmtUsuario = $this->conexion->prepare("INSERT INTO Usuario (Nickname, Password) VALUES (?, ?)");
+            $stmtUsuario = $this->conexion->prepare("INSERT INTO usuario (Nickname, Password) VALUES (?, ?)");
             $stmtUsuario->bind_param("ss", $nickname, $passwordHash);
             $stmtUsuario->execute();
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtAdmin = $this->conexion->prepare("INSERT INTO Admin (idAdmin, SuperAdmin) VALUES (?, 0)");
+            $stmtAdmin = $this->conexion->prepare("INSERT INTO admin (idAdmin, SuperAdmin) VALUES (?, 0)");
             $stmtAdmin->bind_param("i", $idUsuario);
             $stmtAdmin->execute();
             $stmtAdmin->close();
@@ -193,7 +251,7 @@ class M_Usuario extends Conexion
     public function cambiarNombre($idUsuario, $nickname)
     {
         try {
-            $consulta = "UPDATE Usuario SET Nickname = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE usuario SET Nickname = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $nickname, $idUsuario);
             $resultado = $stmt->execute();
@@ -211,7 +269,7 @@ class M_Usuario extends Conexion
         try {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-            $consulta = "UPDATE Usuario SET Password = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE usuario SET Password = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $passwordHash, $idUsuario);
             $resultado = $stmt->execute();
@@ -227,7 +285,7 @@ class M_Usuario extends Conexion
     public function guardarRutaFoto($idUsuario, $foto)
     {
         try {
-            $consulta = "UPDATE Usuario SET foto = ? WHERE idUsuario = ?";
+            $consulta = "UPDATE usuario SET foto = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("si", $foto, $idUsuario);
             $resultado = $stmt->execute();
