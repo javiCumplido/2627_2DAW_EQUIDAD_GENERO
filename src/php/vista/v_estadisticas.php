@@ -4,7 +4,6 @@
     }
     $logueado = !empty($_SESSION['nickname']);
 
-    // bloquea el acceso a administradores
     if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
         require __DIR__ . '/v_accesoDenegado.php';
@@ -12,7 +11,6 @@
     }
 
     $top3 = array_slice($datos, 0, 3);
-
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -46,18 +44,18 @@
                 </div>
             </nav>
 
-            <!-- muestra perfil si hay sesion o botones de login/registro si es invitado -->
             <?php if ($logueado): ?>
+                <?php $inicialHeader = strtoupper(function_exists('mb_substr') ? mb_substr($_SESSION['nickname'], 0, 1, 'UTF-8') : substr($_SESSION['nickname'], 0, 1)); ?>
                 <div class="acciones-auth">
                     <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                         <span class="avatar-mini">
                             <?php if (!empty($_SESSION["fotoActual"])): ?>
-                                <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                                <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"], ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                             <?php else: ?>
-                                <?php echo strtoupper(substr($_SESSION['nickname'], 0, 1)); ?>
+                                <?php echo htmlspecialchars($inicialHeader, ENT_QUOTES, 'UTF-8'); ?>
                             <?php endif; ?>
                         </span>
-                        <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
+                        <span><?php echo htmlspecialchars($_SESSION['nickname'], ENT_QUOTES, 'UTF-8'); ?></span>
                     </a>
                     <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
                 </div>
@@ -79,15 +77,15 @@
                 </div>
             </div>
 
-            <!-- podio 2º, 1º y 3º en orden visual -->
             <section class="podio-simple">
                 <?php
-                    $ordenPodio = [1, 0, 2]; // 2º a la izquierda, 1º en el centro, 3º a la derecha
+                    $ordenPodio = [1, 0, 2];
                     foreach ($ordenPodio as $i):
                         if (!isset($top3[$i])) continue;
                         $p = $top3[$i];
                         $pos = $i + 1;
                         $nombre = $p['Nickname'];
+                        $inicialP = strtoupper(function_exists('mb_substr') ? mb_substr($nombre, 0, 1, 'UTF-8') : substr($nombre, 0, 1));
                 ?>
                     <div class="podio-item podio-<?php echo $pos; ?>">
                         <?php if ($pos === 1): ?>
@@ -95,19 +93,18 @@
                         <?php endif; ?>
                         <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">
                             <?php if (!empty($p["foto"])): ?>
-                                <img src="<?php echo htmlspecialchars($p["foto"]); ?>" alt="Avatar">
+                                <img src="<?php echo htmlspecialchars($p["foto"], ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                             <?php else: ?>
-                                <?php echo strtoupper(substr($p['Nickname'], 0, 1)); ?>
+                                <?php echo htmlspecialchars($inicialP, ENT_QUOTES, 'UTF-8'); ?>
                             <?php endif; ?>
                         </div>
                         <span class="podio-puesto"><?php echo $pos; ?>º</span>
                         <strong class="podio-puntos"><?php echo (int)$p['puntuacionTotal']; ?> pts</strong>
-                        <span class="podio-nombre"><?php echo htmlspecialchars($nombre); ?></span>
+                        <span class="podio-nombre"><?php echo htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8'); ?></span>
                     </div>
                 <?php endforeach; ?>
             </section>
 
-            <!-- tabla original -->
             <div class="tarjeta-tabla tarjeta-ranking-tabla">
                 <table class="tabla-datos tabla-estadisticas">
                     <thead>
@@ -119,22 +116,23 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($datos as $i =>$dato):
-                            $pos =$i + 1;
+                        <?php foreach ($datos as $i => $dato):
+                            $pos = $i + 1;
+                            $inicialD = strtoupper(function_exists('mb_substr') ? mb_substr($dato['Nickname'], 0, 1, 'UTF-8') : substr($dato['Nickname'], 0, 1));
                         ?>
                             <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?>">
                                 <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
                                 <td>
                                     <span class="avatar-mini">
                                         <?php if (!empty($dato["foto"])): ?>
-                                            <img src="<?php echo htmlspecialchars($dato["foto"]); ?>" alt="Avatar">
+                                            <img src="<?php echo htmlspecialchars($dato["foto"], ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                                         <?php else: ?>
-                                            <?php echo strtoupper(substr($dato['Nickname'], 0, 1)); ?>
+                                            <?php echo htmlspecialchars($inicialD, ENT_QUOTES, 'UTF-8'); ?>
                                         <?php endif; ?>
                                     </span>
                                 </td>
-                                <td><?php echo $dato['Nickname']; ?></td>
-                                <td><?php echo $dato['puntuacionTotal']; ?> pts</td>
+                                <td><?php echo htmlspecialchars($dato['Nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td><?php echo (int)$dato['puntuacionTotal']; ?> pts</td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
@@ -145,6 +143,7 @@
         <script>
             document.addEventListener("DOMContentLoaded", () => {
                 const canvas = document.getElementById("confetti-canvas");
+                if (!canvas) return;
                 const ctx = canvas.getContext("2d");
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;

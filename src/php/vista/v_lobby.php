@@ -1,15 +1,13 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -31,7 +29,7 @@
                     <a href="index.php?controlador=C_Sala&metodo=listarSalas">Salas</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
@@ -41,12 +39,13 @@
                 </div>
             </nav>
 
-            <div class="zona-usuario">
+            <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
             </div>
         </header>
+
         <main class="contenedor-formulario">
             <section class="tarjeta-formulario tarjeta-lobby">
                 <h1>SALA DE ESPERA (PROFESOR)</h1>
@@ -54,18 +53,16 @@
                     Comparte este código PIN con tus alumnos para que se unan
                 </p>
 
-                <!-- caja destacada con el codigo pin de la sala -->
                 <div class="caja-pin">
                     <span class="etiqueta-pin">CÓDIGO DE SALA</span>
-                    <div class="codigo-pin"><?php echo htmlspecialchars($datos['sala']['codigo']); ?></div>
+                    <div class="codigo-pin"><?php echo htmlspecialchars($datos['sala']['codigo'], ENT_QUOTES, 'UTF-8'); ?></div>
                 </div>
 
                 <hr class="separador-lobby">
 
-                <!-- contador y lista dinamica de grupos conectados -->
                 <div class="bloque-jugadores">
                     <h2 class="titulo-grupos">
-                        Grupos conectados 
+                        Grupos conectados
                         <span class="badge-contador">(<span id="contador-jugadores"><?php echo count($datos['jugadores']); ?></span>)</span>
                     </h2>
 
@@ -75,15 +72,14 @@
                         <?php } else { ?>
                             <?php foreach ($datos['jugadores'] as $jugador) { ?>
                                 <li class="item-jugador">
-                                    <strong><?php echo htmlspecialchars($jugador['nombreGrupo']); ?></strong>
-                                    <span class="nickname-jugador">(<?php echo htmlspecialchars($jugador['nickname']); ?>)</span>
+                                    <strong><?php echo htmlspecialchars($jugador['nombreGrupo'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                                    <span class="nickname-jugador">(<?php echo htmlspecialchars($jugador['nickname'], ENT_QUOTES, 'UTF-8'); ?>)</span>
                                 </li>
                             <?php } ?>
                         <?php } ?>
                     </ul>
                 </div>
 
-                <!-- formulario para arrancar la partida -->
                 <form action="index.php?controlador=C_Sala&metodo=iniciarPartida" method="POST">
                     <input type="hidden" name="idSala" value="<?php echo (int)$datos['sala']['idSala']; ?>">
                     <div class="botones-formulario">
@@ -95,7 +91,15 @@
                 <script>
                     const idSala = <?php echo (int)$datos['sala']['idSala']; ?>;
 
-                    //refresca la lista de jugadores conectados cada 3 segundos
+                    function escapeHtml(str) {
+                        return String(str ?? '')
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;')
+                            .replace(/'/g, '&#039;');
+                    }
+
                     setInterval(() => {
                         fetch(`index.php?controlador=C_Sala&metodo=obtenerEstadoLobby&idSala=${idSala}`)
                             .then(response => response.json())
@@ -109,7 +113,7 @@
                                     lista.innerHTML = '<li class="item-jugador item-esperando">Esperando a que se unan los grupos...</li>';
                                 } else {
                                     lista.innerHTML = data.jugadores.map(j =>
-                                        `<li class="item-jugador"><strong>${j.nombreGrupo}</strong> <span class="nickname-jugador">(${j.nickname})</span></li>`
+                                        `<li class="item-jugador"><strong>${escapeHtml(j.nombreGrupo)}</strong> <span class="nickname-jugador">(${escapeHtml(j.nickname)})</span></li>`
                                     ).join('');
                                 }
                             })

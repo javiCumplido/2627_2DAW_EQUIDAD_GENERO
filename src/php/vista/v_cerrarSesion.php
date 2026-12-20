@@ -8,8 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Operación completada</title>
         <link rel="stylesheet" href="css/base.css">
-        <!-- redirige automaticamente tras 3 segundos si el usuario no pulsa el boton -->
-        <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($urlDestino); ?>">
+        <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($urlDestino, ENT_QUOTES, 'UTF-8'); ?>">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
@@ -22,7 +21,7 @@
                     Operación realizada correctamente. Redirigiendo...
                 </p>
 
-                <a href="<?php echo htmlspecialchars($urlDestino); ?>" class="btn-guardar btn-bloque enlace-boton">
+                <a href="<?php echo htmlspecialchars($urlDestino, ENT_QUOTES, 'UTF-8'); ?>" class="btn-guardar btn-bloque enlace-boton">
                     Continuar ahora
                 </a>
             </section>

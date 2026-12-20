@@ -1,6 +1,7 @@
-<!-- la sesion ya viene iniciada desde el controlador de usuario -->
 <?php
-    //solo permite entrar a administradores
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 if (($_SESSION['admin'] ?? false) !== true) {
     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
     require __DIR__ . '/v_accesoDenegado.php';
@@ -26,7 +27,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
+                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas">Partidas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="activo">Usuarios</a>
@@ -41,7 +42,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
 
             <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -56,12 +57,11 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <h1>Usuarios</h1>
                 </div>
                 <div>
-                    Total: <?php echo count($datos) ?>
+                    Total: <?php echo count($datos); ?>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirAdmin" class="btn-nuevo">+ Añadir Admin</a>
             </div>
 
-            <!-- tabla con todos los usuarios registrados y si son admin -->
             <div class="tarjeta-tabla">
                 <table class="tabla-datos">
                     <thead>
@@ -78,16 +78,8 @@ if (($_SESSION['admin'] ?? false) !== true) {
                             <?php foreach ($datos as $fila) : ?>
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['idUsuario']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Nickname']); ?></td>
-                                    <td>
-                                        <?php
-                                            if($fila['esAdmin']){
-                                                echo 'Sí';
-                                            }else{
-                                                echo 'No';
-                                            }
-                                        ?>
-                                    </td>
+                                    <td><?php echo htmlspecialchars($fila['Nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo !empty($fila['esAdmin']) ? 'Sí' : 'No'; ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
                                             <a href="index.php?controlador=C_Usuario&metodo=borrarUsuario&id=<?php echo (int)$fila['idUsuario']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar este usuario?');">Borrar</a>

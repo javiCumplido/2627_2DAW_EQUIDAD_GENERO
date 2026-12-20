@@ -3,8 +3,7 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //impide entrar a un administrador en la vista de espera del alumno
-    if (($_SESSION['admin'] ?? true) === true) {
+    if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
         require __DIR__ . '/v_accesoDenegado.php';
         exit;
@@ -25,7 +24,7 @@
             <div class="tarjeta-formulario tarjeta-lobby">
                 <div class="caja-pin">
                     <span class="etiqueta-pin">SALA</span>
-                    <span class="codigo-pin"><?php echo htmlspecialchars($sala['codigo'] ?? ''); ?></span>
+                    <span class="codigo-pin"><?php echo htmlspecialchars($sala['codigo'] ?? '', ENT_QUOTES, 'UTF-8'); ?></span>
                 </div>
 
                 <h1>¡Te has unido a la sala!</h1>
@@ -45,7 +44,6 @@
         <script>
             const idSala = <?php echo (int)($sala['idSala'] ?? 0); ?>;
 
-            //consulta cada 2 segundos si el profesor ha cambiado la sala a estado JUGANDO
             setInterval(() => {
                 if (!idSala) return;
 

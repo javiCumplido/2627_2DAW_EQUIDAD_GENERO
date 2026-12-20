@@ -1,16 +1,13 @@
-<?php 
-    //inicia la sesion si no esta abierta
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite el acceso a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -26,14 +23,12 @@
                 <h1>EDITAR CATEGORÍA</h1>
                 <p class="subtitulo-formulario">Modifica el nombre de la categoría</p>
 
-                <!-- envia el id oculto y el nuevo nombre de la categoria -->
                 <form action="index.php?controlador=C_Cartas&metodo=editarCategoria" method="POST">
-
-                    <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
+                    <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['idCategoria']; ?>">
 
                     <div class="campo-formulario">
                         <label for="categoria">Nombre:</label>
-                        <input type="text" name="categoria" id="categoria" value="<?php echo $datos['Nombre']; ?>">
+                        <input type="text" name="categoria" id="categoria" value="<?php echo htmlspecialchars($datos['Nombre'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="botones-formulario">

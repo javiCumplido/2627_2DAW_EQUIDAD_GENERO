@@ -2,17 +2,18 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
-    $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
-    $fotoActual     = $datos['usuario']['foto'] ?? '';
-    $esAdmin        = !empty($datos['usuario']['Admin']);
-
-    if (($_SESSION['admin'] ?? true) === true) {
-        $_SESSION["error"] = "No puedes acceder a esta página";
-        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=mostrarHomeUsuario";
-        require __DIR__ . '/v_error.php';
+    if (($_SESSION['admin'] ?? false) === true) {
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
+
+    $nicknameRaw    = $_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador';
+    $nicknameActual = htmlspecialchars($nicknameRaw, ENT_QUOTES, 'UTF-8');
+    $fotoActual     = $datos['usuario']['foto'] ?? '';
+    $fotoHeader     = $_SESSION["fotoActual"] ?? $fotoActual;
+    $esAdmin        = !empty($datos['usuario']['Admin']);
+    $inicial        = strtoupper(function_exists('mb_substr') ? mb_substr($nicknameRaw, 0, 1, 'UTF-8') : substr($nicknameRaw, 0, 1));
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -25,7 +26,6 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        <!-- cabecera con navegacion y acceso al perfil -->
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">
@@ -46,16 +46,15 @@
             </nav>
 
             <div class="acciones-auth">
-                <!-- muestra la foto subida o la inicial del nombre -->
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
-                        <?php if (!empty($_SESSION["fotoActual"])): ?>
-                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                        <?php if (!empty($fotoHeader)): ?>
+                            <img src="<?php echo htmlspecialchars($fotoHeader, ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                         <?php else: ?>
-                            <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                            <?php echo htmlspecialchars($inicial, ENT_QUOTES, 'UTF-8'); ?>
                         <?php endif; ?>
                     </span>
-                    <span><?php echo htmlspecialchars($_SESSION['nickname'] ?? 'Jugador'); ?></span>
+                    <span><?php echo $nicknameActual; ?></span>
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -73,15 +72,13 @@
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-volver">← Volver al inicio</a>
                 </div>
 
-                <!-- muestra aviso de exito o error si viene del controlador -->
                 <?php if (!empty($datos['mensaje'])): ?>
                     <div class="cfg-alerta <?php echo ($datos['tipoMensaje'] ?? 'exito') === 'error' ? 'error' : 'exito'; ?>">
-                        <?php echo htmlspecialchars($datos['mensaje']); ?>
+                        <?php echo htmlspecialchars($datos['mensaje'], ENT_QUOTES, 'UTF-8'); ?>
                     </div>
                 <?php endif; ?>
 
                 <div class="cfg-cuadrantes">
-                    <!-- cuadrante 1: foto de perfil a ancho completo -->
                     <form action="index.php?controlador=C_Usuario&metodo=actualizarFotoPerfil" method="POST" enctype="multipart/form-data" class="cfg-cuadrante cfg-cuadrante-ancho">
                         <div class="cfg-cuadrante-top">
                             <h2>Foto de perfil</h2>
@@ -90,10 +87,10 @@
 
                         <div class="cfg-avatar-box">
                             <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">
-                                <?php if (!empty($_SESSION["fotoActual"])): ?>
-                                    <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                                <?php if (!empty($fotoHeader)): ?>
+                                    <img src="<?php echo htmlspecialchars($fotoHeader, ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                                 <?php else: ?>
-                                    <?php echo strtoupper(substr($nicknameActual, 0, 1)); ?>
+                                    <?php echo htmlspecialchars($inicial, ENT_QUOTES, 'UTF-8'); ?>
                                 <?php endif; ?>
                             </div>
 
@@ -115,7 +112,6 @@
                         </div>
                     </form>
 
-                    <!-- cuadrante 2: nickname -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarNombre" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
                             <h2>Cambiar nombre de Usuario</h2>
@@ -135,7 +131,6 @@
                         </div>
                     </form>
 
-                    <!-- cuadrante 3: cambiar contraseña -->
                     <form action="index.php?controlador=C_Usuario&metodo=cambiarContrasena" method="POST" class="cfg-cuadrante">
                         <div class="cfg-cuadrante-top">
                             <h2>Seguridad</h2>

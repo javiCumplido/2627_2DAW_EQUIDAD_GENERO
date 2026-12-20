@@ -4,56 +4,59 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Cartas extends Conexion
 {
+    public string $error = "";
+
     private function errores(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
             case 1062:
-                echo "Dato repetido en la base de datos";
+                $this->error = "Dato repetido en la base de datos";
                 break;
             case 1451:
-                echo "No se puede borrar porque tiene registros relacionados";
+                $this->error = "No se puede borrar porque tiene registros relacionados";
                 break;
             case 1452:
-                echo "La clave foranea no existe";
+                $this->error = "La clave foranea no existe";
                 break;
             case 1048:
-                echo "No puedes dejar un campo vacio";
+                $this->error = "No puedes dejar un campo vacio";
                 break;
             case 1364:
-                echo "Falta introducir un campo obligatorio";
+                $this->error = "Falta introducir un campo obligatorio";
                 break;
             case 1406:
-                echo "El texto introducido es demasiado largo";
+                $this->error = "El texto introducido es demasiado largo";
                 break;
             case 1366:
-                echo "El valor introducido no es correcto";
+                $this->error = "El valor introducido no es correcto";
                 break;
             case 1049:
-                echo "La base de datos no existe";
+                $this->error = "La base de datos no existe";
                 break;
             case 1146:
-                echo "La tabla no existe";
+                $this->error = "La tabla no existe";
                 break;
             case 1054:
-                echo "La columna no existe";
+                $this->error = "La columna no existe";
                 break;
             case 1064:
-                echo "Error en la sintaxis SQL";
+                $this->error = "Error en la sintaxis SQL";
                 break;
             case 2002:
-                echo "No se ha podido conectar con el servidor";
+                $this->error = "No se ha podido conectar con el servidor";
                 break;
             case 2006:
-                echo "Se ha perdido la conexion con MySQL";
+                $this->error = "Se ha perdido la conexion con MySQL";
                 break;
             default:
-                echo "Error: " . $e->getMessage();
+                $this->error = "Error: " . $e->getMessage();
                 break;
         }
     }
 
     public function guardarCategoria($categoria)
     {
+        $this->error = "";
         try {
             $consulta = "INSERT INTO categoria (Nombre) VALUES (?)";
             $stmt = $this->conexion->prepare($consulta);
@@ -61,7 +64,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -71,8 +74,9 @@ class M_Cartas extends Conexion
 
     public function listarCategorias()
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM categoria ORDER BY idCategoria ASC";
+            $consulta = "SELECT idCategoria AS id_categoria, Nombre AS nombre FROM categoria ORDER BY idCategoria ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -93,18 +97,17 @@ class M_Cartas extends Conexion
 
     public function obtenerCategoria($idCategoria)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM categoria WHERE idCategoria = ?";
+            $consulta = "SELECT idCategoria AS id_categoria, Nombre AS nombre FROM categoria WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
             $resultado = $stmt->get_result();
+            $fila = $resultado ? $resultado->fetch_assoc() : null;
             $stmt->close();
 
-            if ($resultado && $resultado->num_rows > 0) {
-                return $resultado->fetch_assoc();
-            }
-            return false;
+            return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -114,6 +117,7 @@ class M_Cartas extends Conexion
 
     public function modificarCategoria($idCategoria, $categoria)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE categoria SET Nombre = ? WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -121,7 +125,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -131,6 +135,7 @@ class M_Cartas extends Conexion
 
     public function borrarCategoria($idCategoria)
     {
+        $this->error = "";
         try {
             $consulta = "DELETE FROM categoria WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -138,7 +143,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -148,6 +153,7 @@ class M_Cartas extends Conexion
 
     public function guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
+        $this->error = "";
         try {
             $consulta = "INSERT INTO cartas (idCategoria, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
             $stmt = $this->conexion->prepare($consulta);
@@ -155,7 +161,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -165,8 +171,10 @@ class M_Cartas extends Conexion
 
     public function listarCartas()
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM cartas";
+            $consulta = "SELECT idCarta AS id_carta, idCategoria AS id_categoria, Nombre AS nombre, Mensaje AS mensaje, Foto AS foto
+                         FROM cartas ORDER BY idCarta ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -187,6 +195,7 @@ class M_Cartas extends Conexion
 
     public function guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
+        $this->error = "";
         try {
             $consulta = "INSERT INTO cartas_opuestas (idCarta, Nombre, Mensaje, Foto) VALUES (?, ?, ?, ?)";
             $stmt = $this->conexion->prepare($consulta);
@@ -194,7 +203,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -204,8 +213,10 @@ class M_Cartas extends Conexion
 
     public function listarCartasCategoria($idCategoria)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM cartas WHERE idCategoria = ?";
+            $consulta = "SELECT idCarta AS id_carta, idCategoria AS id_categoria, Nombre AS nombre, Mensaje AS mensaje, Foto AS foto
+                         FROM cartas WHERE idCategoria = ? ORDER BY idCarta ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
@@ -227,18 +238,18 @@ class M_Cartas extends Conexion
 
     public function obtenerCarta($idCarta)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM cartas WHERE idCarta = ?";
+            $consulta = "SELECT idCarta AS id_carta, idCategoria AS id_categoria, Nombre AS nombre, Mensaje AS mensaje, Foto AS foto
+                         FROM cartas WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $stmt->execute();
             $resultado = $stmt->get_result();
+            $fila = $resultado ? $resultado->fetch_assoc() : null;
             $stmt->close();
 
-            if ($resultado && $resultado->num_rows > 0) {
-                return $resultado->fetch_assoc();
-            }
-            return false;
+            return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -248,6 +259,7 @@ class M_Cartas extends Conexion
 
     public function modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE cartas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -255,7 +267,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -265,6 +277,7 @@ class M_Cartas extends Conexion
 
     public function borrarCarta($idCarta)
     {
+        $this->error = "";
         try {
             $consulta = "DELETE FROM cartas WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -272,7 +285,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -282,8 +295,10 @@ class M_Cartas extends Conexion
 
     public function listarCartasOpuestas($idCarta)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM cartas_opuestas WHERE idCarta = ?";
+            $consulta = "SELECT idCartaOpuesta AS id_carta_opuesta, idCarta AS id_carta, Nombre AS nombre, Mensaje AS mensaje, Foto AS foto
+                         FROM cartas_opuestas WHERE idCarta = ? ORDER BY idCartaOpuesta ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $stmt->execute();
@@ -305,18 +320,18 @@ class M_Cartas extends Conexion
 
     public function obtenerCartaOpuesta($idCartaOpuesta)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM cartas_opuestas WHERE idCartaOpuesta = ?";
+            $consulta = "SELECT idCartaOpuesta AS id_carta_opuesta, idCarta AS id_carta, Nombre AS nombre, Mensaje AS mensaje, Foto AS foto
+                         FROM cartas_opuestas WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCartaOpuesta);
             $stmt->execute();
             $resultado = $stmt->get_result();
+            $fila = $resultado ? $resultado->fetch_assoc() : null;
             $stmt->close();
 
-            if ($resultado && $resultado->num_rows > 0) {
-                return $resultado->fetch_assoc();
-            }
-            return false;
+            return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -326,6 +341,7 @@ class M_Cartas extends Conexion
 
     public function modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE cartas_opuestas SET Nombre = ?, Mensaje = ?, Foto = ? WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -333,7 +349,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -343,6 +359,7 @@ class M_Cartas extends Conexion
 
     public function borrarCartaOpuesta($idCartaOpuesta)
     {
+        $this->error = "";
         try {
             $consulta = "DELETE FROM cartas_opuestas WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -350,7 +367,7 @@ class M_Cartas extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return (bool)$resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -360,8 +377,10 @@ class M_Cartas extends Conexion
 
     public function listarDificultades()
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT idDificultad, Nombre, Cuadricula, Tiempo FROM dificultad ORDER BY idDificultad ASC";
+            $consulta = "SELECT idDificultad AS id_dificultad, Nombre AS nombre, Cuadricula AS cuadricula, Tiempo AS tiempo
+                         FROM dificultad ORDER BY idDificultad ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -382,12 +401,13 @@ class M_Cartas extends Conexion
 
     public function cartasCategoria($idCategoria)
     {
+        $this->error = "";
         try {
             $consulta = "SELECT
-                            c.idCarta,
-                            c.Nombre,
-                            c.Mensaje,
-                            c.Foto,
+                            c.idCarta AS id_carta,
+                            c.Nombre AS nombre,
+                            c.Mensaje AS mensaje,
+                            c.Foto AS foto,
                             co.Nombre AS nombreCartaOpuesta,
                             co.Mensaje AS mensajeCartaOpuesta,
                             co.Foto AS fotoCartaOpuesta

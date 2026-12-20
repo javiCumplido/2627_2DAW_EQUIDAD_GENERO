@@ -2,7 +2,6 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-    //solo permite entrar a administradores
 if (($_SESSION['admin'] ?? false) !== true) {
     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
     require __DIR__ . '/v_accesoDenegado.php';
@@ -28,7 +27,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
+                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas">Partidas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
@@ -43,7 +42,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
 
             <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -58,11 +57,10 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <h1>Dificultades</h1>
                 </div>
                 <div>
-                    Total: <?php echo count($datos) ?>
+                    Total: <?php echo count($datos); ?>
                 </div>
             </div>
 
-            <!-- tabla con las dificultades configuradas -->
             <div class="tarjeta-tabla">
                 <table class="tabla-datos">
                     <thead>
@@ -80,9 +78,9 @@ if (($_SESSION['admin'] ?? false) !== true) {
                             <?php foreach ($datos as $fila) : ?>
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['idDificultad']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Nombre']); ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Cuadricula']); ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Tiempo']); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Cuadricula'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['Tiempo'], ENT_QUOTES, 'UTF-8'); ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
                                             <a href="index.php?controlador=C_Dificultad&metodo=v_modificarDificultad&id=<?php echo (int)$fila['idDificultad']; ?>" class="accion-btn editar">Editar</a>

@@ -10,8 +10,6 @@
     </head>
     <body>
         <main class="pantalla-login-dividida">
-            
-            <!-- panel izquierdo con informacion del juego -->
             <section class="login-panel-info">
                 <div class="login-info-contenido">
                     <div class="login-marca-cabecera">
@@ -41,7 +39,7 @@
                                 <p>Conoce a mujeres y colectivos que cambiaron la historia.</p>
                             </div>
                         </div>
-                        
+
                         <div class="login-paso-item">
                             <img src="img/informacion3.png" alt="Juega y compite">
                             <div class="login-paso-texto">
@@ -53,7 +51,6 @@
                 </div>
             </section>
 
-            <!-- panel derecho con el formulario de alta -->
             <section class="login-panel-formulario">
                 <div class="contenedor-formulario contenedor-login">
                     <section class="tarjeta-formulario">
@@ -89,7 +86,6 @@
                     <a href="index.php" class="btn-atras"><span>&larr;</span>Volver</a>
                 </div>
             </section>
-
         </main>
     </body>
 </html>

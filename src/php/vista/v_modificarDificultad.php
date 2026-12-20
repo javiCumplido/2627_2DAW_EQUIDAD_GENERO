@@ -1,15 +1,13 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -24,20 +22,18 @@
             <div class="tarjeta-formulario">
                 <h1>EDITAR DIFICULTAD</h1>
                 <p class="subtitulo-formulario">Modifica los datos de esta dificultad</p>
-                
-                <!-- formulario precargado con la cuadricula y el tiempo actual -->
-                <form action="index.php?controlador=C_Dificultad&metodo=modificarDificultad" method="POST">
 
-                    <input type="hidden" name="idDificultad" value="<?php echo $datos['idDificultad']; ?>">
+                <form action="index.php?controlador=C_Dificultad&metodo=modificarDificultad" method="POST">
+                    <input type="hidden" name="idDificultad" value="<?php echo (int)$datos['idDificultad']; ?>">
 
                     <div class="campo-formulario">
-                        <label for="mensaje">Cuadrícula:</label>
-                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo $datos['Cuadricula']; ?>">
+                        <label for="cuadricula">Cuadrícula:</label>
+                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo htmlspecialchars($datos['Cuadricula'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="campo-formulario">
-                        <label for="foto">Tiempo:</label>
-                        <input type="text" name="tiempo" id="tiempo" value="<?php echo $datos['Tiempo']; ?>">
+                        <label for="tiempo">Tiempo:</label>
+                        <input type="text" name="tiempo" id="tiempo" value="<?php echo htmlspecialchars($datos['Tiempo'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="botones-formulario">

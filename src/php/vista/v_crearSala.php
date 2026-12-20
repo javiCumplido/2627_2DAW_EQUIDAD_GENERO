@@ -1,17 +1,14 @@
-<?php 
-    //inicia la sesion si no esta abierta
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite el acceso a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_error.php';
+        require __DIR__ . '/v_error.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -23,7 +20,6 @@
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
-        <!-- cabecera del panel de administracion -->
         <header>
             <div id="Icono">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHome"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
@@ -40,16 +36,17 @@
                     <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades">Dificultades</a>
                 </div>
             </nav>
 
-            <div class="zona-usuario">
+            <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
             </div>
         </header>
+
         <main class="contenedor-formulario">
             <section class="tarjeta-formulario">
                 <h1>SELECCIONA DIFICULTAD Y CATEGORÍA</h1>
@@ -57,16 +54,14 @@
                     Configura los parámetros de la sala antes de continuar
                 </p>
 
-                <!-- envia dificultad y categoria al paso siguiente de seleccion de cartas -->
                 <form action="index.php?controlador=C_Sala&metodo=seleccionarCartas" method="POST">
-                    
                     <div class="campo-formulario">
                         <label for="idDificultad">Dificultad:</label>
                         <select id="idDificultad" name="idDificultad" required>
                             <option value="">Selecciona una Dificultad</option>
                             <?php foreach ($datos['dificultades'] as $dif) { ?>
-                                <option value="<?php echo $dif['idDificultad']; ?>">
-                                    <?php echo $dif['nombre']; ?>
+                                <option value="<?php echo (int)$dif['idDificultad']; ?>">
+                                    <?php echo htmlspecialchars($dif['nombre'], ENT_QUOTES, 'UTF-8'); ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -77,8 +72,8 @@
                         <select id="idCategoria" name="idCategoria" required>
                             <option value="">Selecciona una Categoria</option>
                             <?php foreach ($datos['categorias'] as $cat) { ?>
-                                <option value="<?php echo $cat['idCategoria']; ?>">
-                                    <?php echo $cat['nombre']; ?>
+                                <option value="<?php echo (int)$cat['idCategoria']; ?>">
+                                    <?php echo htmlspecialchars($cat['nombre'], ENT_QUOTES, 'UTF-8'); ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -88,7 +83,6 @@
                         <input type="submit" value="Siguiente" class="btn-guardar">
                         <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="btn-volver">Volver</a>
                     </div>
-
                 </form>
             </section>
         </main>

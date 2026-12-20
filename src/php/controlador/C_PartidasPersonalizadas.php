@@ -1,19 +1,246 @@
 <?php
 
-require_once __DIR__ . "/../config/configdb.php";
+require_once __DIR__ . "/C_AdminBase.php";
+require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
 
-class C_PartidasPersonalizadas extends Conexion
+class C_PartidasPersonalizadas extends C_AdminBase
 {
-    public string $vista;
+    private $modelo;
 
     public function __construct()
     {
-        
+        $this->modelo = new M_PartidasPersonalizadas();
+    }
+
+    private function urlVolver($idPartida)
+    {
+        return $idPartida > 0
+            ? "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarEditarPartida&idPartida=" . (int) $idPartida
+            : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida";
+    }
+
+    private function duenoNuevo($idPartida, $esSuperAdmin, $urlVolver)
+    {
+        if ($idPartida <= 0 || !$esSuperAdmin) {
+            return 0;
+        }
+
+        $idAdminNuevo = (int) ($_POST['idAdmin'] ?? 0);
+        if ($idAdminNuevo === $this->idAdminSesion()) {
+            $this->error("El superadmin no puede asignarse una partida a sí mismo", $urlVolver);
+            return null;
+        }
+
+        $adminsValidos = array_map(fn ($a) => (int) $a['id_admin'], $this->modelo->listarAdminsNormales() ?: []);
+        if ($idAdminNuevo > 0 && !in_array($idAdminNuevo, $adminsValidos, true)) {
+            $this->error("El administrador elegido no existe o no es un administrador normal", $urlVolver);
+            return null;
+        }
+
+        return $idAdminNuevo;
+    }
+
+    private function error($mensaje, $urlVolver = null)
+    {
+        $_SESSION["error"] = $mensaje;
+        $_SESSION["urlVolver"] = $urlVolver ?? "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
+        $this->vista = __DIR__ . "/../vista/v_error.php";
     }
 
     public function mostrarListarPartidasPersonalizadas()
     {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
         $this->vista = __DIR__ . "/../vista/v_listarPartidasPersonalizadas.php";
-        $this->conexion->query("select * from ");
+
+        return [
+            'esSuperAdmin' => $this->esSuperAdminSesion(),
+            'partidas' => $this->modelo->listarPartidasPorAdmin($this->idAdminSesion(), $this->esSuperAdminSesion()) ?: [],
+        ];
+    }
+
+    public function mostrarCrearPartida()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        if ($this->esSuperAdminSesion()) {
+            $this->error("Solo los administradores pueden crear partidas; el superadmin puede editar las existentes");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_crearSala.php";
+
+        return [
+            'categorias' => $this->modelo->listarCategorias() ?: [],
+            'dificultades' => $this->modelo->listarDificultades() ?: [],
+        ];
+    }
+
+    public function mostrarEditarPartida()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $idPartida = (int) ($_GET['idPartida'] ?? 0);
+        $esSuperAdmin = $this->esSuperAdminSesion();
+        $partida = $idPartida > 0 ? $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion(), $esSuperAdmin) : false;
+
+        if (!$partida) {
+            $this->error("La partida no existe o no pertenece a este administrador");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_crearSala.php";
+
+        return [
+            'partida' => $partida,
+            'esSuperAdmin' => $esSuperAdmin,
+            'admins' => $esSuperAdmin ? ($this->modelo->listarAdminsNormales() ?: []) : [],
+            'categorias' => $this->modelo->listarCategorias() ?: [],
+            'dificultades' => $this->modelo->listarDificultades() ?: [],
+        ];
+    }
+
+    public function seleccionarCartas()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $esSuperAdmin = $this->esSuperAdminSesion();
+        $idPartida = (int) ($_POST['idPartida'] ?? 0);
+        $nombre = trim($_POST['nombre'] ?? '');
+        $descripcion = trim($_POST['descripcion'] ?? '');
+        $idCategoria = (int) ($_POST['idCategoria'] ?? 0);
+        $idDificultad = (int) ($_POST['idDificultad'] ?? 0);
+
+        if ($idPartida <= 0 && $esSuperAdmin) {
+            $this->error("Solo los administradores pueden crear partidas; el superadmin puede editar las existentes");
+            return;
+        }
+
+        $urlVolver = $this->urlVolver($idPartida);
+        $idAdminNuevo = $this->duenoNuevo($idPartida, $esSuperAdmin, $urlVolver);
+        if ($idAdminNuevo === null) {
+            return;
+        }
+
+        if ($nombre === '' || $idCategoria <= 0 || $idDificultad <= 0) {
+            $this->error("Debes escribir un nombre y elegir una categoría y una dificultad", $urlVolver);
+            return;
+        }
+
+        $dificultad = $this->modelo->obtenerDificultad($idDificultad);
+        $cartas = $this->modelo->listarCartasPorCategoria($idCategoria);
+        $parejas = $dificultad ? (int) floor(((int) $dificultad['cuadricula']) / 2) : 0;
+
+        if (!$dificultad || !$cartas || count($cartas) < $parejas) {
+            $this->error("La categoría elegida no tiene cartas suficientes para esta dificultad", $urlVolver);
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_seleccionarCartas.php";
+
+        return [
+            'idPartida' => $idPartida,
+            'idAdminNuevo' => $idAdminNuevo,
+            'nombre' => $nombre,
+            'descripcion' => $descripcion,
+            'idCategoria' => $idCategoria,
+            'idDificultad' => $idDificultad,
+            'parejas' => $parejas,
+            'cartas' => $cartas,
+            'cartasElegidas' => $idPartida > 0 ? array_map(fn ($fila) => (int) $fila['id_carta'], $this->modelo->listarIdCartasDePartida($idPartida) ?: []) : [],
+        ];
+    }
+
+    public function guardarPartida()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $esSuperAdmin = $this->esSuperAdminSesion();
+        $idPartida = (int) ($_POST['idPartida'] ?? 0);
+        $nombre = trim($_POST['nombre'] ?? '');
+        $descripcion = trim($_POST['descripcion'] ?? '');
+        $idCategoria = (int) ($_POST['idCategoria'] ?? 0);
+        $idDificultad = (int) ($_POST['idDificultad'] ?? 0);
+        $cartasElegidas = isset($_POST['cartas']) && is_array($_POST['cartas']) ? array_map('intval', $_POST['cartas']) : [];
+
+        $urlVolver = $this->urlVolver($idPartida);
+
+        if ($idPartida > 0) {
+            $partida = $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion(), $esSuperAdmin);
+            if (!$partida) {
+                $this->error("La partida no existe o no pertenece a este administrador");
+                return;
+            }
+        } elseif ($esSuperAdmin) {
+            $this->error("Solo los administradores pueden crear partidas; el superadmin puede editar las existentes");
+            return;
+        }
+
+        $idAdminNuevo = $this->duenoNuevo($idPartida, $esSuperAdmin, $urlVolver);
+        if ($idAdminNuevo === null) {
+            return;
+        }
+
+        $dificultad = $this->modelo->obtenerDificultad($idDificultad);
+        $cartasCategoria = $this->modelo->listarCartasPorCategoria($idCategoria);
+        $idsValidos = $cartasCategoria ? array_map(fn ($f) => (int) $f['id_carta'], $cartasCategoria) : [];
+        $parejas = $dificultad ? (int) floor(((int) $dificultad['cuadricula']) / 2) : 0;
+
+        $validas = count(array_unique($cartasElegidas)) === count($cartasElegidas)
+            && array_diff($cartasElegidas, $idsValidos) === [];
+
+        if ($nombre === '' || $parejas <= 0 || count($cartasElegidas) !== $parejas || !$validas) {
+            $this->error("Debes elegir exactamente $parejas cartas de la categoría", $urlVolver);
+            return;
+        }
+
+        $descripcion = $descripcion !== '' ? $descripcion : null;
+        $listado = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
+
+        if ($idPartida > 0) {
+            $ok = $this->modelo->modificarPartida($idPartida, $nombre, $descripcion, $idCategoria, $idDificultad, $cartasElegidas, $idAdminNuevo);
+            $mensaje = "Partida personalizada modificada correctamente";
+            $mensajeError = "Error al modificar la partida";
+        } else {
+            $ok = $this->modelo->guardarPartida($this->idAdminSesion(), $nombre, $descripcion, $idCategoria, $idDificultad, $cartasElegidas);
+            $mensaje = "Partida personalizada creada correctamente";
+            $mensajeError = "Error al guardar la partida";
+        }
+
+        if ($ok) {
+            $_SESSION["urlDestino"] = $listado;
+            $_SESSION["mensaje"] = $mensaje;
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->error($mensajeError . ($this->modelo->error ? ": " . $this->modelo->error : ""), $urlVolver);
+        }
+    }
+
+    public function borrarPartida()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $_SESSION["urlVolver"] = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
+        $idPartida = (int) ($_POST['idPartida'] ?? 0);
+
+        if ($idPartida > 0 && $this->modelo->borrarPartida($idPartida, $this->idAdminSesion(), $this->esSuperAdminSesion())) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
+            $_SESSION["mensaje"] = "Partida eliminada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->error("Error al borrar la partida");
+        }
     }
 }

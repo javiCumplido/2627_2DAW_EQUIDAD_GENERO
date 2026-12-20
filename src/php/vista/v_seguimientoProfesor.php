@@ -1,8 +1,7 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite entrar a administradores
     if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
         require __DIR__ . '/v_accesoDenegado.php';
@@ -44,7 +43,7 @@
 
             <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -56,21 +55,19 @@
             <section class="tarjeta-formulario tarjeta-lobby">
                 <h1>PARTIDA EN CURSO</h1>
                 <p class="subtitulo-formulario">
-                    Sala <strong class="codigo-sala-texto"><?php echo htmlspecialchars($datos['sala']['codigo']); ?></strong>
+                    Sala <strong class="codigo-sala-texto"><?php echo htmlspecialchars($datos['sala']['codigo'], ENT_QUOTES, 'UTF-8'); ?></strong>
                 </p>
 
-                <!-- muestra el estado actual de la sala -->
                 <div class="caja-estado-partida">
                     <span class="etiqueta-pin">ESTADO ACTUAL</span>
                     <span class="badge-estado-jugando">
                         <span class="punto-vivo"></span>
-                        <?php echo htmlspecialchars($datos['sala']['estado']); ?>
+                        <?php echo htmlspecialchars($datos['sala']['estado'], ENT_QUOTES, 'UTF-8'); ?>
                     </span>
                 </div>
 
                 <hr class="separador-lobby">
 
-                <!-- listado de grupos conectados en esta partida -->
                 <div class="bloque-jugadores">
                     <h2 class="titulo-grupos">
                         Grupos participando
@@ -83,15 +80,14 @@
                         <?php } else { ?>
                             <?php foreach ($datos['jugadores'] as $jugador) { ?>
                                 <li class="item-jugador">
-                                    <strong><?php echo htmlspecialchars($jugador['nombreGrupo']); ?></strong>
-                                    <span class="nickname-jugador">(<?php echo htmlspecialchars($jugador['nickname']); ?>)</span>
+                                    <strong><?php echo htmlspecialchars($jugador['nombreGrupo'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                                    <span class="nickname-jugador">(<?php echo htmlspecialchars($jugador['nickname'], ENT_QUOTES, 'UTF-8'); ?>)</span>
                                 </li>
                             <?php } ?>
                         <?php } ?>
                     </ul>
                 </div>
 
-                <!-- boton para cerrar y finalizar la partida -->
                 <form action="index.php?controlador=C_Sala&metodo=finalizarPartida" method="POST">
                     <input type="hidden" name="idSala" value="<?php echo (int)$datos['sala']['idSala']; ?>">
                     <div class="botones-formulario">

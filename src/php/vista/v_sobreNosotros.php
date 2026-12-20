@@ -3,13 +3,15 @@
         session_start();
     }
     $logueado = !empty($_SESSION['nickname']);
-    // impide entrar a un administrador en esta vista publica de jugadores
     if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["error"] = "No puedes acceder a esta página";
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
         require __DIR__ . '/v_error.php';
         exit;
     }
+
+    $nicknameRaw = $_SESSION['nickname'] ?? 'Jugador';
+    $inicial     = strtoupper(function_exists('mb_substr') ? mb_substr($nicknameRaw, 0, 1, 'UTF-8') : substr($nicknameRaw, 0, 1));
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -46,12 +48,12 @@
                     <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                         <span class="avatar-mini">
                             <?php if (!empty($_SESSION["fotoActual"])): ?>
-                                <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                                <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"], ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                             <?php else: ?>
-                                <?php echo strtoupper(substr($_SESSION['nickname'], 0, 1)); ?>
+                                <?php echo htmlspecialchars($inicial, ENT_QUOTES, 'UTF-8'); ?>
                             <?php endif; ?>
                         </span>
-                        <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
+                        <span><?php echo htmlspecialchars($nicknameRaw, ENT_QUOTES, 'UTF-8'); ?></span>
                     </a>
                     <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
                 </div>
@@ -104,7 +106,7 @@
                                 <div class="miembro-tags">
                                     <span>Disciplinado</span>
                                     <span>Solitario</span>
-                                    <span>Empático</span>
+                                    <span>Tranquilo</span>
                                 </div>
                             </div>
                         </div>

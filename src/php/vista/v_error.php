@@ -1,3 +1,13 @@
+<?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $mensajeError =$_SESSION["error"] ?? "No se ha podido completar la acción.";
+    unset($_SESSION["error"]);
+
+    $urlVolver =$_SESSION["urlVolver"] ?? "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+    unset($_SESSION["urlVolver"]);
+?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -14,23 +24,10 @@
 
                 <h1>Algo ha salido mal</h1>
                 <p class="subtitulo-formulario">
-                    <?php
-                        //muestra el error guardado en sesion y luego lo limpia
-                        if(!empty($_SESSION["error"])){
-                            echo $_SESSION["error"];
-                            unset($_SESSION["error"]);
-                        }else{
-                            echo "No se ha podido completar la acción.";
-                        }
-                    ?>
+                    <?php echo htmlspecialchars($mensajeError, ENT_QUOTES, 'UTF-8'); ?>
                 </p>
 
-                <?php
-                    //recoge la url de retorno desde la sesion y la limpia
-                    $urlVolver = $_SESSION["urlVolver"] ?? "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
-                    unset($_SESSION["urlVolver"]);
-                ?>
-                <a href="<?php echo $urlVolver; ?>" class="btn-guardar btn-bloque enlace-boton">
+                <a href="<?php echo htmlspecialchars($urlVolver, ENT_QUOTES, 'UTF-8'); ?>" class="btn-guardar btn-bloque enlace-boton">
                     Volver a intentarlo
                 </a>
             </section>

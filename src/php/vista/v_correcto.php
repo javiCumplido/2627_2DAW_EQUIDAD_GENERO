@@ -1,9 +1,10 @@
-<?php 
-    $nicknameActual = htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador');
-    $correoActual   = htmlspecialchars($datos['usuario']['correo'] ?? '');
-    $fotoActual     = $datos['usuario']['foto'] ?? '';
-    $esAdmin        = !empty($datos['usuario']['Admin']);
-    $urlDestino = $_SESSION['urlDestino'] ?? 'index.php';
+<?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $urlDestino =$_SESSION['urlDestino'] ?? 'index.php';
+    $mensaje =$_SESSION["mensaje"] ?? "Operación realizada correctamente. Redirigiendo...";
+    unset($_SESSION["mensaje"]);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -21,17 +22,10 @@
 
                 <h1>¡Todo listo!</h1>
                 <p class="subtitulo-formulario">
-                    <?php
-                        if (!empty($_SESSION["mensaje"])) {
-                            echo $_SESSION["mensaje"];
-                            unset($_SESSION["mensaje"]);
-                        } else {
-                            echo "Operación realizada correctamente. Redirigiendo...";
-                        }
-                    ?>
+                    <?php echo htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8'); ?>
                 </p>
 
-                <a id="btn-continuar" href="<?php echo htmlspecialchars($urlDestino); ?>" class="btn-guardar btn-bloque enlace-boton">
+                <a id="btn-continuar" href="<?php echo htmlspecialchars($urlDestino, ENT_QUOTES, 'UTF-8'); ?>" class="btn-guardar btn-bloque enlace-boton">
                     Continuar ahora
                 </a>
             </section>

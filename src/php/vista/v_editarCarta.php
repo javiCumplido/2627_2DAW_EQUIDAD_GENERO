@@ -1,16 +1,13 @@
-<?php 
-    //inicia la sesion si no esta abierta
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite el acceso a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -25,26 +22,26 @@
             <div class="tarjeta-formulario">
                 <h1>EDITAR CARTA</h1>
                 <p class="subtitulo-formulario">Modifica los datos de esta carta</p>
-                
-                <!-- formulario precargado con los datos actuales de la carta -->
-                <form action="index.php?controlador=C_Cartas&metodo=editarCarta" method="POST" enctype="multipart/form-data">
 
-                    <input type="hidden" name="idCarta" value="<?php echo $datos['idCarta']; ?>">
-                    <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
-                    <input type="hidden" name="fotoActual" value="<?php echo $datos['Foto']; ?>">
+                <form action="index.php?controlador=C_Cartas&metodo=editarCarta" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="idCarta" value="<?php echo (int)$datos['idCarta']; ?>">
+                    <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['idCategoria']; ?>">
+                    <input type="hidden" name="fotoActual" value="<?php echo htmlspecialchars($datos['Foto'], ENT_QUOTES, 'UTF-8'); ?>">
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
-                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['Nombre']; ?>">
+                        <input type="text" name="nombre" id="nombre" value="<?php echo htmlspecialchars($datos['Nombre'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="campo-formulario">
                         <label for="mensaje">Mensaje:</label>
-                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['Mensaje']; ?>">
+                        <input type="text" name="mensaje" id="mensaje" value="<?php echo htmlspecialchars($datos['Mensaje'], ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
 
                     <div class="campo-formulario">
-                        <img src="<?php echo $datos['Foto']; ?>" alt="Foto actual" width="120">
+                        <?php if (!empty($datos['Foto'])): ?>
+                            <img src="<?php echo htmlspecialchars($datos['Foto'], ENT_QUOTES, 'UTF-8'); ?>" alt="Foto actual" width="120">
+                        <?php endif; ?>
                         <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
                         <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
                         <small>Máximo 2 MB.</small>
@@ -52,7 +49,7 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
-                        <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo $datos['idCategoria']; ?>" class="btn-volver">Volver</a>
+                        <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo (int)$datos['idCategoria']; ?>" class="btn-volver">Volver</a>
                     </div>
                 </form>
             </div>

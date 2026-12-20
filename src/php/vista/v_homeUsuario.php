@@ -1,15 +1,24 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //impide entrar a un administrador en la pantalla de inicio del jugador
-    if(($_SESSION['admin'] ?? true) === true){
+    if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
-?>
 
+    // Si entra directo sin sesión de jugador, lo mandamos al login (o ajusta según tu flujo)
+    if (empty($_SESSION['id']) && empty($_SESSION['nickname'])) {
+        header("Location: index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador");
+        exit;
+    }
+
+    $nicknameRaw = $_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'Jugador';
+    $nickname    = htmlspecialchars($nicknameRaw, ENT_QUOTES, 'UTF-8');
+    $fotoActual  = $_SESSION['fotoActual'] ?? ($datos['usuario']['foto'] ?? '');
+    $inicial     = strtoupper(function_exists('mb_substr') ? mb_substr($nicknameRaw, 0, 1, 'UTF-8') : substr($nicknameRaw, 0, 1));
+?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -44,13 +53,13 @@
             <div class="acciones-auth">
                 <a href="index.php?controlador=C_Usuario&metodo=configurarPerfil" id="Perfil" class="enlace-perfil-header">
                     <span class="avatar-mini">
-                        <?php if (!empty($_SESSION["fotoActual"])): ?>
-                            <img src="<?php echo htmlspecialchars($_SESSION["fotoActual"]); ?>" alt="Avatar">
+                        <?php if (!empty($fotoActual)): ?>
+                            <img src="<?php echo htmlspecialchars($fotoActual, ENT_QUOTES, 'UTF-8'); ?>" alt="Avatar">
                         <?php else: ?>
-                            <?php echo strtoupper(substr($_SESSION['nickname'], 0, 1)); ?>
+                            <?php echo htmlspecialchars($inicial, ENT_QUOTES, 'UTF-8'); ?>
                         <?php endif; ?>
                     </span>
-                        <span><?php echo htmlspecialchars($_SESSION['nickname']); ?></span>
+                    <span><?php echo $nickname; ?></span>
                 </a>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -63,7 +72,7 @@
                 <div class="info">
                     <h1 class="titulo">
                         <span class="blanco">¡HOLA,</span>
-                        <span class="morado"><?php echo strtoupper(htmlspecialchars($_SESSION['nickname'] ?? $datos['usuario']['nickname'] ?? 'JUGADOR')); ?></span>!
+                        <span class="morado"><?php echo strtoupper($nickname); ?></span>!
                     </h1>
 
                     <p class="descripcion">
@@ -86,7 +95,6 @@
             </section>
         </main>
 
-        <!-- ventana emergente para elegir dificultad y categoria antes de jugar en solitario -->
         <dialog id="dialogConfigurarPartida" class="popup-caja">
             <form id="formConfigurarPartida" method="dialog">
                 <h2>Configurar partida</h2>
@@ -113,9 +121,7 @@
                 </div>
 
                 <div class="popup-botones">
-                    <button type="button" id="btnCancelarDialog" class="btn-como-jugar">
-                        Cancelar
-                    </button>
+                    <button type="button" id="btnCancelarDialog" class="btn-como-jugar">Cancelar</button>
                     <button type="submit" class="btn-jugar">
                         <span class="triangulo-play">▶</span> Empezar partida
                     </button>

@@ -16,22 +16,20 @@
                 Hola de nuevo. Sigue donde lo dejaste.
             </p>
 
-            <!-- muestra mensaje de error si el controlador lo envia -->
             <?php if (isset($mensajeError)): ?>
                 <div class="alerta-error">
-                    <?= htmlspecialchars($mensajeError) ?>
+                    <?= htmlspecialchars($mensajeError, ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>
 
-            <!-- formulario de acceso exclusivo para administradores -->
             <form action="index.php?controlador=C_Usuario&metodo=iniciarSesionAdmin" method="POST">
                 <div class="campo-formulario">
                     <label for="nickname">Nickname</label>
-                    <input 
-                        type="text" 
-                        id="nickname" 
-                        name="nickname" 
-                        placeholder="Introduce tu nickname" 
+                    <input
+                        type="text"
+                        id="nickname"
+                        name="nickname"
+                        placeholder="Introduce tu nickname"
                         autocomplete="username"
                         required
                     >

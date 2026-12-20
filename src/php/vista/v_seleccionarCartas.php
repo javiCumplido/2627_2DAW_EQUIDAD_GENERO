@@ -1,15 +1,13 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -24,8 +22,8 @@
             <div class="tarjeta-formulario">
                 <h1>Seleccionar cartas para la partida</h1>
                 <p class="subtitulo-formulario">
-                    Debes seleccionar exactamente <strong><?php echo $datos['maxCartas']; ?></strong> cartas 
-                    <span class="badge-contador">(<span id="contador">0</span>/<?php echo $datos['maxCartas']; ?>)</span>
+                    Debes seleccionar exactamente <strong><?php echo (int)$datos['maxCartas']; ?></strong> cartas
+                    <span class="badge-contador">(<span id="contador">0</span>/<?php echo (int)$datos['maxCartas']; ?>)</span>
                 </p>
 
                 <?php if (empty($datos['cartas'])) { ?>
@@ -35,18 +33,18 @@
                     </div>
                 <?php } else { ?>
                     <form id="formCartas" action="index.php?controlador=C_Sala&metodo=guardarSala" method="POST">
-                        <input type="hidden" name="idDificultad" value="<?php echo $datos['idDificultad']; ?>">
-                        <input type="hidden" name="idCategoria" value="<?php echo $datos['idCategoria']; ?>">
+                        <input type="hidden" name="idDificultad" value="<?php echo (int)$datos['idDificultad']; ?>">
+                        <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['idCategoria']; ?>">
 
                         <div class="lista-cartas-scroll">
                             <?php foreach ($datos['cartas'] as $carta) { ?>
                                 <div class="item-carta">
                                     <label>
-                                        <input type="checkbox" class="check-carta" name="cartas[]" value="<?php echo $carta['idCarta']; ?>">
+                                        <input type="checkbox" class="check-carta" name="cartas[]" value="<?php echo (int)$carta['idCarta']; ?>">
                                         <div class="info-carta">
-                                            <strong><?php echo htmlspecialchars($carta['Nombre']); ?></strong>
-                                            <?php if (!empty($carta['mensaje'])) { ?>
-                                                <span><?php echo htmlspecialchars($carta['Mensaje']); ?></span>
+                                            <strong><?php echo htmlspecialchars($carta['Nombre'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                                            <?php if (!empty($carta['Mensaje'])) { ?>
+                                                <span><?php echo htmlspecialchars($carta['Mensaje'], ENT_QUOTES, 'UTF-8'); ?></span>
                                             <?php } ?>
                                         </div>
                                     </label>
@@ -70,7 +68,6 @@
 
                             btnCrear.disabled = true;
 
-                            //activa o desactiva checkboxes y el boton segun el numero de cartas marcadas
                             function actualizarEstado() {
                                 const seleccionadas = document.querySelectorAll('.check-carta:checked').length;
                                 contadorSpan.textContent = seleccionadas;
@@ -87,7 +84,6 @@
                                 checkbox.addEventListener('change', actualizarEstado);
                             });
 
-                            //impide enviar el formulario si no coincide con el maximo exacto
                             formCartas.addEventListener('submit', (e) => {
                                 const seleccionadas = document.querySelectorAll('.check-carta:checked').length;
                                 if (seleccionadas !== maxCartas) {

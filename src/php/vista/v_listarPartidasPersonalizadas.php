@@ -2,7 +2,6 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-    //solo permite entrar a administradores
 if (($_SESSION['admin'] ?? false) !== true) {
     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
     require __DIR__ . '/v_accesoDenegado.php';
@@ -16,6 +15,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Mis Salas</title>
         <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/salas.css">
         <link rel="icon" href="img/icono.png" type="image/png">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     </head>
@@ -44,7 +44,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
 
             <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -55,54 +55,52 @@ if (($_SESSION['admin'] ?? false) !== true) {
         <main class="contenedor-salas">
             <div class="cabecera-salas">
                 <div>
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-atras">
-                        <span class="material-symbols-outlined">arrow_back</span>
-                        <span>Volver</span>
-                    </a>
-                    <h1>Mis Partidas</h1>
-                    <p class="subtitulo-salas">Gestiona las partidas que has creado o crea una nueva partida para tus grupos.</p>
+                    <h1>Mis Salas</h1>
+                    <p class="subtitulo-salas">Gestiona las salas que has creado o crea una nueva partida para tus grupos.</p>
                 </div>
 
-                <a href="index.php?controlador=C_PartidaPersonalizada&metodo=crearPartida" class="btn-jugar">
+                <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala" class="btn-jugar">
                     <span class="material-symbols-outlined">add_circle</span>
-                    <span>Crear Partida</span>
+                    <span>Crear sala</span>
                 </a>
             </div>
 
-            <!-- si no hay salas muestra una tarjeta vacia con enlace para crear la primera -->
             <?php if (empty($datos['salas'])) : ?>
                 <div class="tarjeta-vacia">
                     <span class="material-symbols-outlined icono-vacio">meeting_room</span>
-                    <h2>Todavía no has creado ninguna partida</h2>
-                    <p>Pulsa en «Crear Partida» para configurar la dificultad, categoría y cartas de tu primera partida.</p>
+                    <h2>Todavía no has creado ninguna sala</h2>
+                    <p>Pulsa en «Crear sala» para configurar la dificultad, categoría y cartas de tu primera partida.</p>
+                    <a href="index.php?controlador=C_Sala&metodo=mostrarCrearSala" class="btn-jugar">
+                        <span class="material-symbols-outlined">add</span>
+                        <span>Crear mi primera sala</span>
+                    </a>
                 </div>
             <?php else : ?>
-                <!-- recorre las salas creadas y asigna la clase css segun su estado -->
                 <div class="grid-salas">
                     <?php foreach ($datos['salas'] as $sala) : ?>
                         <?php
                             $estado = strtoupper($sala['estado'] ?? 'ESPERANDO');
                             $claseEstado = 'estado-esperando';
-                        if ($estado === 'JUGANDO') {
-                            $claseEstado = 'estado-jugando';
-                        } elseif ($estado === 'FINALIZADA') {
-                            $claseEstado = 'estado-finalizada';
-                        }
+                            if ($estado === 'JUGANDO') {
+                                $claseEstado = 'estado-jugando';
+                            } elseif ($estado === 'FINALIZADA') {
+                                $claseEstado = 'estado-finalizada';
+                            }
                         ?>
                         <article class="tarjeta-sala">
                             <div class="tarjeta-sala-top">
-                                <span class="codigo-sala">#<?= htmlspecialchars($sala['codigo']) ?></span>
-                                <span class="badge-estado <?= $claseEstado ?>"><?= htmlspecialchars($estado) ?></span>
+                                <span class="codigo-sala">#<?= htmlspecialchars($sala['codigo'], ENT_QUOTES, 'UTF-8') ?></span>
+                                <span class="badge-estado <?= $claseEstado ?>"><?= htmlspecialchars($estado, ENT_QUOTES, 'UTF-8') ?></span>
                             </div>
 
                             <div class="tarjeta-sala-info">
                                 <div class="dato-sala">
                                     <span class="material-symbols-outlined">category</span>
-                                    <span><?= htmlspecialchars($sala['categoria'] ?? 'Sin categoría') ?></span>
+                                    <span><?= htmlspecialchars($sala['categoria'] ?? 'Sin categoría', ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
                                 <div class="dato-sala">
                                     <span class="material-symbols-outlined">speed</span>
-                                    <span><?= htmlspecialchars($sala['dificultad'] ?? 'Normal') ?></span>
+                                    <span><?= htmlspecialchars($sala['dificultad'] ?? 'Normal', ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
                                 <div class="dato-sala">
                                     <span class="material-symbols-outlined">groups</span>
@@ -128,7 +126,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
                                     <span>Modificar</span>
                                 </a>
 
-                                <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST" class="form-borrar-sala" onsubmit="return confirm('¿Seguro que quieres borrar la sala #<?= htmlspecialchars($sala['codigo']) ?>? Se eliminarán también sus datos asociados.');">
+                                <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST" class="form-borrar-sala" onsubmit="return confirm('¿Seguro que quieres borrar la sala #<?= htmlspecialchars($sala['codigo'], ENT_QUOTES, 'UTF-8') ?>? Se eliminarán también sus datos asociados.');">
                                     <input type="hidden" name="idSala" value="<?= (int)$sala['idSala'] ?>">
                                     <input type="submit" value="Borrar" class="btn-accion-sala btn-borrar" title="Borrar sala">
                                 </form>

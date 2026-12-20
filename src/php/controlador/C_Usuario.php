@@ -1,19 +1,38 @@
 <?php
 
-    require_once __DIR__ . "/../modelo/M_Usuario.php";
+require_once __DIR__ . "/../modelo/M_Usuario.php";
+require_once __DIR__ . "/../modelo/M_Sala.php";
 
 class C_Usuario
 {
     private $modelo;
     public $vista;
 
-    //instancia el modelo de usuario al crear el controlador
+    private function requiereAdmin()
+    {
+        if (($_SESSION['admin'] ?? false) !== true) {
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return false;
+        }
+        return true;
+    }
+
+    private function requiereSuperAdmin()
+    {
+        if (!$this->requiereAdmin() || ($_SESSION['superAdmin'] ?? false) !== true) {
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return false;
+        }
+        return true;
+    }
+
     public function __construct()
     {
         $this->modelo = new M_Usuario();
     }
 
-    //carga la vista de inicio de sesion del administrador
     public function mostrarInicioSesionAdmin()
     {
         $this->vista = __DIR__ . "/../vista/v_inicioSesionAdmin.php";
@@ -24,66 +43,109 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
     }
 
-    //carga la vista del formulario para añadir un administrador nuevo
     public function mostrarAnadirAdmin()
     {
+        if (!$this->requiereSuperAdmin()) {
+            return;
+        }
         $this->vista = __DIR__ . "/../vista/v_anadirAdmin.php";
     }
 
-    //carga la vista de inicio de sesion del jugador
     public function mostrarInicioSesionJugador()
     {
         $this->vista = __DIR__ . "/../vista/v_inicioSesionJugador.php";
     }
 
-    //carga la vista del formulario de registro para jugadores
     public function mostrarRegistrarJugador()
     {
         $this->vista = __DIR__ . "/../vista/v_registroJugador.php";
     }
 
-    //carga la vista de informacion sobre nosotros
     public function mostrarSobreNosotros()
     {
         $this->vista = __DIR__ . "/../vista/v_sobreNosotros.php";
     }
 
-    //carga la vista de estadisticas e historial
     public function mostrarEstadisticas()
     {
         $this->vista = __DIR__ . "/../vista/v_estadisticas.php";
 
-        $datos = $this->modelo->obtenerRanking();
-
-        return $datos;
+        return [
+            'ranking' => $this->modelo->obtenerRanking() ?: [],
+            'resumen' => $this->obtenerResumenJugador(),
+        ];
     }
 
-    //carga la pagina de inicio principal
+    private function obtenerResumenJugador()
+    {
+        $esJugador = ($_SESSION['admin'] ?? false) !== true && !empty($_SESSION['id']);
+        if (!$esJugador) {
+            return null;
+        }
+
+        $idJugador = (int) $_SESSION['id'];
+        $ranking = $this->modelo->obtenerRanking() ?: [];
+        $puesto = 0;
+        $puntos = 0;
+        foreach ($ranking as $posicion => $fila) {
+            if ((int) $fila['id_jugador'] === $idJugador) {
+                $puesto = $posicion + 1;
+                $puntos = (int) $fila['puntuacion_total'];
+                break;
+            }
+        }
+
+        $modeloSala = new M_Sala();
+        $resultados = $modeloSala->listarResultadosPorSala($idJugador) ?: [];
+        $victorias = count(array_filter($resultados, fn ($r) => $r['estado'] === 'TERMINADA' && (int) $r['puesto'] === 1));
+
+        return [
+            'puesto' => $puesto,
+            'totalJugadores' => count($ranking),
+            'puntos' => $puntos,
+            'salas' => count($resultados),
+            'victorias' => $victorias,
+        ];
+    }
+
     public function mostrarHome()
     {
         $this->vista = __DIR__ . "/../vista/v_home.php";
     }
 
-    //carga la vista de configuracion del perfil
     public function configurarPerfil()
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['id']) && empty($_SESSION['nickname'])) {
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return;
+        }
         $this->vista = __DIR__ . "/../vista/v_configurarPerfil.php";
     }
 
-    //carga la pagina de inicio del usuario logueado
     public function mostrarHomeUsuario()
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['id']) && empty($_SESSION['nickname'])) {
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return;
+        }
         $this->vista = __DIR__ . "/../vista/v_homeUsuario.php";
     }
 
-    //comprueba las contraseñas, registra un jugador nuevo y guarda sus datos en sesion
     public function registrar()
     {
-        $nickname = $_POST["nickname"];
-        $password = $_POST["password"];
-        $repetir = $_POST["repetir"];
+        $nickname = trim($_POST["nickname"] ?? "");
+        $password = $_POST["password"] ?? "";
+        $repetir = $_POST["repetir"] ?? "";
 
-        if ($password == $repetir) {
+        if ($password === $repetir) {
             $idNuevo = $this->modelo->registrar($nickname, $password);
             if ($idNuevo) {
                 $_SESSION["id"] = $idNuevo;
@@ -93,7 +155,7 @@ class C_Usuario
                 $_SESSION["mensaje"] = "Usuario registrado con éxito";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
             } else {
-                $_SESSION["error"] = "Error al registrar usuario";
+                $_SESSION["error"] = "Error al registrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarRegistrarJugador";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }
@@ -104,269 +166,255 @@ class C_Usuario
         }
     }
 
-    //verifica el usuario y la contraseña, comprueba que no sea admin e inicia sesion como jugador
     public function iniciarSesion()
     {
-        $nickname = $_POST["nickname"];
-        $password = $_POST["password"];
+        $nickname = $_POST["nickname"] ?? "";
+        $password = $_POST["password"] ?? "";
         $usuario = $this->modelo->buscarUsuario($nickname);
 
-        if ($usuario && password_verify($password, $usuario["Password"])) {
-            $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
+        if ($usuario && password_verify($password, $usuario["password"])) {
+            $admin = $this->modelo->comprobarAdmin($usuario["id"]);
 
             if (!$admin) {
-                $datosJugador = $this->modelo->obtenerJugador($usuario["idUsuario"]);
-
+                $datosJugador = $this->modelo->obtenerJugador($usuario["id"]);
                 if ($datosJugador) {
-                    $_SESSION["id"] = $usuario["idUsuario"];
-                    $_SESSION["nickname"] = $usuario["Nickname"];
+                    $_SESSION["id"] = $usuario["id"];
+                    $_SESSION["nickname"] = $usuario["nickname"];
                     $_SESSION["admin"] = false;
                     $_SESSION["fotoActual"] = $usuario["foto"];
-                    $_SESSION["puntuacionTotal"] = $datosJugador["puntuacionTotal"];
+                    $_SESSION["puntuacionTotal"] = $datosJugador["puntuacion_total"];
                     $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
                     $_SESSION["mensaje"] = "Sesión iniciada correctamente";
                     $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                } else {
-                    $_SESSION["error"] = "Error al iniciar sesión";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                    return;
                 }
-            } else {
-                $_SESSION["error"] = "Error al iniciar sesión";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
             }
-        } else {
-            $_SESSION["error"] = "Error al iniciar sesión";
-            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
-            $this->vista = __DIR__ . "/../vista/v_error.php";
         }
+
+        $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionJugador";
+        $this->vista = __DIR__ . "/../vista/v_error.php";
     }
 
-    //verifica credenciales y comprueba el permiso de administrador para iniciar sesion en el panel
     public function iniciarSesionAdmin()
     {
-        $nickname = $_POST["nickname"];
-        $password = $_POST["password"];
+        $nickname = $_POST["nickname"] ?? "";
+        $password = $_POST["password"] ?? "";
         $usuario = $this->modelo->buscarUsuario($nickname);
 
-        if ($usuario && password_verify($password, $usuario["Password"])) {
-            $admin = $this->modelo->comprobarAdmin($usuario["idUsuario"]);
-
+        if ($usuario && password_verify($password, $usuario["password"])) {
+            $admin = $this->modelo->comprobarAdmin($usuario["id"]);
             if ($admin) {
-                $_SESSION["id"] = $usuario["idUsuario"];
-                $_SESSION["nickname"] = $usuario["Nickname"];
+                $_SESSION["id"] = $usuario["id"];
+                $_SESSION["nickname"] = $usuario["nickname"];
                 $_SESSION["admin"] = true;
+                $_SESSION["superAdmin"] = $this->modelo->obtenerRol($usuario["id"]) === 'superadmin';
                 $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
                 $_SESSION["mensaje"] = "Sesión de admin iniciada correctamente";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
-            } else {
-                $_SESSION["error"] = "Error al iniciar sesión";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
+                return;
             }
+        }
+
+        $_SESSION["error"] = "Error al iniciar sesión" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+        $this->vista = __DIR__ . "/../vista/v_error.php";
+    }
+
+    public function cerrarSesion()
+    {
+        $eraAdmin = ($_SESSION['admin'] ?? false) === true;
+        session_destroy();
+        $_SESSION = [];
+
+        $this->vista = $eraAdmin
+            ? __DIR__ . "/../vista/v_inicioSesionAdmin.php"
+            : __DIR__ . "/../vista/v_cerrarSesion.php";
+    }
+
+    public function listarUsuarios()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_listarUsuarios.php";
+
+        if (($_SESSION['superAdmin'] ?? false) === true) {
+            return $this->modelo->listarAdmins();
+        }
+        return $this->modelo->listarJugadores();
+    }
+
+    public function borrarUsuario()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+
+        if (!isset($_POST['id'])) {
+            $_SESSION["error"] = "Error al borrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $idUsuario = (int) $_POST['id'];
+        $rolObjetivo = $this->modelo->obtenerRol($idUsuario);
+        $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
+        $permitido = $esSuperAdmin ? $rolObjetivo === 'admin' : $rolObjetivo === 'jugador';
+
+        if (!$permitido) {
+            $_SESSION["error"] = "No tienes permisos para borrar este usuario";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return;
+        }
+
+        if ($this->modelo->borrarUsuario($idUsuario)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $_SESSION["mensaje"] = "Usuario eliminado correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
         } else {
-            $_SESSION["error"] = "Error al iniciar sesión";
-            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarInicioSesionAdmin";
+            $_SESSION["error"] = "Error al borrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $this->vista = __DIR__ . "/../vista/v_error.php";
         }
     }
 
-    //destruye la sesion activa y carga la vista de despedida
-    public function cerrarSesion()
-    {
-        session_destroy();
-        $this->vista = __DIR__ . "/../vista/v_cerrarSesion.php";
-    }
-
-    //obtiene todos los usuarios de la base de datos y carga la vista del listado
-    public function listarUsuarios()
-    {
-        $this->vista = __DIR__ . "/../vista/v_listarUsuarios.php";
-        $datos = $this->modelo->listarUsuarios();
-
-        return $datos;
-    }
-
-    //borra un usuario a partir del id recibido por la url
-    public function borrarUsuario()
-    {
-        if (isset($_GET['id'])) {
-            $idUsuario = $_GET['id'];
-
-            if ($idUsuario != "") {
-                $resultado = $this->modelo->borrarUsuario($idUsuario);
-
-                if ($resultado) {
-                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                    $_SESSION["mensaje"] = "Usuario eliminado correctamente";
-                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                } else {
-                    $_SESSION["error"] = "Error al borrar usuario";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Error al borrar usuario";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
-        }
-    }
-
-    //recoge nickname y contraseña del formulario y da de alta un nuevo administrador
     public function crearAdmin()
     {
-        if (isset($_POST["nickname"]) && isset($_POST["password"])) {
-            $nickname = trim($_POST['nickname']);
-            $password = trim($_POST['password']);
+        if (!$this->requiereSuperAdmin()) {
+            return;
+        }
 
-            if ($nickname != "" && $password != "") {
-                $resultado = $this->modelo->crearAdmin($nickname, $password);
+        $nickname = trim($_POST["nickname"] ?? "");
+        $password = trim($_POST["password"] ?? "");
 
-                if ($resultado) {
-                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                    $_SESSION["mensaje"] = "Admin creado correctamente";
-                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                } else {
-                    $_SESSION["error"] = "Error al añadir admin";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Error al añadir admin";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
+        if ($nickname !== "" && $password !== "" && $this->modelo->crearAdmin($nickname, $password)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $_SESSION["mensaje"] = "Admin creado correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
         } else {
-            $_SESSION["error"] = "Error al añadir admin";
+            $_SESSION["error"] = "Error al añadir admin" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
             $this->vista = __DIR__ . "/../vista/v_error.php";
         }
     }
 
-    //actualiza el nickname del usuario en la base de datos y en la sesion
     public function cambiarNombre()
     {
-        if (isset($_POST["nickname"]) && isset($_SESSION['id'])) {
-            $nickname = trim($_POST['nickname']);
-            $idUsuario = $_SESSION['id'];
+        $nickname = trim($_POST["nickname"] ?? "");
+        $idUsuario = $_SESSION['id'] ?? null;
 
-            if ($nickname != "") {
-                $resultado = $this->modelo->cambiarNombre($idUsuario, $nickname);
-
-                if ($resultado) {
-                    $_SESSION['nickname'] = $nickname;
-                    $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                    $_SESSION["mensaje"] = "Nombre modificado correctamente";
-                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                } else {
-                    $_SESSION["error"] = "Error al modificar nombre";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Error al modificar nombre";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
+        if ($idUsuario && $nickname !== "" && $this->modelo->cambiarNombre($idUsuario, $nickname)) {
+            $_SESSION['nickname'] = $nickname;
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $_SESSION["mensaje"] = "Nombre modificado correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
         } else {
-            $_SESSION["error"] = "Error al modificar nombre";
+            $_SESSION["error"] = "Error al modificar nombre" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v_error.php";
         }
     }
 
-    //verifica la contraseña actual y guarda la nueva en la base de datos
     public function cambiarContrasena()
     {
-        $nickname = $_SESSION["nickname"];
-        $idUsuario = $_SESSION['id'];
-        $passwordActual = $_POST["passwordActual"];
-        $passwordNueva = $_POST["passwordNueva"];
+        $nickname = $_SESSION["nickname"] ?? "";
+        $idUsuario = $_SESSION['id'] ?? 0;
+        $passwordActual = $_POST["passwordActual"] ?? "";
+        $passwordNueva = $_POST["passwordNueva"] ?? "";
 
         $usuario = $this->modelo->buscarUsuario($nickname);
 
-        if ($usuario && password_verify($passwordActual, $usuario['Password'])) {
-            $modelo = new M_Usuario();
-            $resultado = $modelo->cambiarContrasena($idUsuario, $passwordNueva);
-
-            if ($resultado) {
-                $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                $_SESSION["mensaje"] = "Contraseña modificada correctamente";
-                $this->vista = __DIR__ . "/../vista/v_correcto.php";
-            } else {
-                $_SESSION["error"] = "Error al modificar contraseña";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
+        if ($usuario && password_verify($passwordActual, $usuario['password']) && $this->modelo->cambiarContrasena($idUsuario, $passwordNueva)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $_SESSION["mensaje"] = "Contraseña modificada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
         } else {
-            $_SESSION["error"] = "Error al modificar contraseña";
+            $_SESSION["error"] = "Error al modificar contraseña" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v_error.php";
         }
     }
 
-    //valida el tamaño y tipo de imagen, la mueve a la carpeta de perfiles y guarda su ruta
     public function actualizarFotoPerfil()
     {
-        if (isset($_FILES["fotoPerfil"]) && $_FILES["fotoPerfil"]["error"] === UPLOAD_ERR_OK) {
-            $foto = $_FILES['fotoPerfil'];
+        $idUsuario = $_SESSION['id'] ?? 0;
+        if ($idUsuario <= 0) {
+            $_SESSION["error"] = "Error al modificar foto";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
 
-            $tamañoMax = 2 * 1024 * 1024;
-            if ($foto['size'] < $tamañoMax) {
-                $finfo = new finfo(FILEINFO_MIME_TYPE);
-                $mimeType = $finfo->file($foto['tmp_name']);
-                $permitidos = [
-                    'image/jpeg' => 'jpg',
-                    'image/png'  => 'png',
-                    'image/webp' => 'webp'
-                ];
-
-                if (array_key_exists($mimeType, $permitidos)) {
-                    $directorioDestino = 'img/uploads/perfiles/';
-                    if (!is_dir($directorioDestino)) {
-                        mkdir($directorioDestino, 0755, true);
-                    }
-
-                    $extension = $permitidos[$mimeType];
-                    $nombreUnico = uniqid('avatar_', true) . '.' . $extension;
-                    $rutaFinal = $directorioDestino . $nombreUnico;
-
-                    if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
-                        $idUsuario = $_SESSION['id'];
-                        $resultado = $this->modelo->guardarRutaFoto($idUsuario, $rutaFinal);
-
-                        if ($resultado) {
-                            $_SESSION["fotoActual"] = $rutaFinal;
-                            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                            $_SESSION["mensaje"] = "Foto modificada correctamente";
-                            $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                        } else {
-                            $_SESSION["error"] = "Error al modificar foto";
-                            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                            $this->vista = __DIR__ . "/../vista/v_error.php";
-                        }
-                    } else {
-                        $_SESSION["error"] = "Error al modificar foto";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "Error al modificar foto";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
+        if (($_POST['accionFoto'] ?? '') === 'eliminar') {
+            if ($this->modelo->guardarRutaFoto($idUsuario, null)) {
+                $_SESSION["fotoActual"] = null;
+                $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+                $_SESSION["mensaje"] = "Foto eliminada correctamente";
+                $this->vista = __DIR__ . "/../vista/v_correcto.php";
             } else {
-                $_SESSION["error"] = "Error al modificar foto";
+                $_SESSION["error"] = "Error al eliminar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
                 $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
             }
-        } else {
+            return;
+        }
+
+        if (!isset($_FILES["fotoPerfil"]) || $_FILES["fotoPerfil"]["error"] !== UPLOAD_ERR_OK) {
             $_SESSION["error"] = "Error al modificar foto";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $foto = $_FILES['fotoPerfil'];
+        $tamanoMax = 2 * 1024 * 1024;
+        if ($foto['size'] >= $tamanoMax) {
+            $_SESSION["error"] = "La imagen supera el tamaño máximo de 2 MB";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mimeType = $finfo->file($foto['tmp_name']);
+        $permitidos = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+        ];
+
+        if (!array_key_exists($mimeType, $permitidos)) {
+            $_SESSION["error"] = "Formato de imagen no permitido";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $directorioDestino = 'img/uploads/perfiles/';
+        if (!is_dir($directorioDestino)) {
+            mkdir($directorioDestino, 0755, true);
+        }
+
+        $rutaFinal = $directorioDestino . uniqid('avatar_', true) . '.' . $permitidos[$mimeType];
+        if (!move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
+            $_SESSION["error"] = "Error al modificar foto";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        if ($this->modelo->guardarRutaFoto($idUsuario, $rutaFinal)) {
+            $_SESSION["fotoActual"] = $rutaFinal;
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
+            $_SESSION["mensaje"] = "Foto modificada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $_SESSION["error"] = "Error al modificar foto" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v_error.php";
         }
     }
 }
-

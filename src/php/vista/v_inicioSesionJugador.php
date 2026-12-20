@@ -10,11 +10,8 @@
     </head>
     <body>
         <main class="pantalla-login-dividida">
-            
-            <!-- panel izquierdo con informacion del juego -->
             <section class="login-panel-info">
                 <div class="login-info-contenido">
-
                     <div class="login-marca-cabecera">
                         <img src="img/icono.png" alt="Logotipo Memory Equidad">
                         <div class="login-marca-texto">
@@ -51,11 +48,9 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
-            <!-- panel derecho con el formulario de inicio de sesion -->
             <section class="login-panel-formulario">
                 <div class="contenedor-formulario contenedor-login">
                     <section class="tarjeta-formulario">
@@ -88,7 +83,6 @@
                     <a href="index.php" class="btn-atras"><span>&larr;</span>Volver</a>
                 </div>
             </section>
-
         </main>
     </body>
 </html>

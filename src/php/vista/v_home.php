@@ -10,8 +10,6 @@
 </head>
 
 <body id="arriba">
-
-    <!-- cabecera principal para usuarios no logueados -->
     <header>
         <div id="Icono">
             <a href="index.php?controlador=C_Usuario&metodo=mostrarHome">
@@ -40,11 +38,8 @@
     <hr id="Linea-Separadora">
 
     <main class="contenedor">
-
-        <!-- bloque de presentacion del juego -->
         <section class="seccion">
             <div class="info">
-                <!-- data-texto guarda el texto extra para los estilos decorativos -->
                 <h1 class="titulo">
                     <span class="blanco" data-texto="MEMORY">MEMORY</span>
                     <span class="morado" data-texto="EQUIDAD">EQUIDAD</span>
@@ -81,9 +76,7 @@
             </div>
         </section>
 
-        <!-- seccion explicativa de los pasos del juego -->
         <section id="como-se-juega" class="seccion-como-jugar">
-
             <h2 class="titulo-como-jugar">
                 <span class="blanco">¿CÓMO</span> <span class="morado">FUNCIONA?</span>
             </h2>
@@ -93,48 +86,41 @@
             </p>
 
             <ul class="lista-como-jugar">
-
                 <li class="item-como-jugar">
                     <div class="texto-como-jugar">
                         <h3>1. Entra con tu código PIN o juega en solitario</h3>
                         <p>Únete a una partida o juega por tu cuenta.</p>
                     </div>
                 </li>
-
                 <li class="item-como-jugar">
                     <div class="texto-como-jugar">
                         <h3>2. Levanta una carta</h3>
                         <p>Descubre una situación de desigualdad o una acción a favor de la equidad.</p>
                     </div>
                 </li>
-
                 <li class="item-como-jugar">
                     <div class="texto-como-jugar">
                         <h3>3. Encuentra su pareja</h3>
                         <p>Relaciona cada problema con su posible solución.</p>
                     </div>
                 </li>
-
                 <li class="item-como-jugar">
                     <div class="texto-como-jugar">
                         <h3>4. Consigue puntos</h3>
                         <p>Acertar las parejas te dará puntos y mensajes sobre igualdad.</p>
                     </div>
                 </li>
-
                 <li class="item-como-jugar">
                     <div class="texto-como-jugar">
                         <h3>5. Completa el tablero</h3>
                         <p>Encuentra todas las parejas antes de que termine el tiempo.</p>
                     </div>
                 </li>
-
             </ul>
 
             <div class="contenedor-subir">
                 <a href="#arriba" class="btn-subir">Volver arriba</a>
             </div>
-
         </section>
     </main>
 </body>

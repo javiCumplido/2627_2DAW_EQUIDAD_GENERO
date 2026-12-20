@@ -1,15 +1,13 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //impide entrar a un administrador en la pantalla del tablero
-    if (($_SESSION['admin'] ?? true) === true) {
+    if (($_SESSION['admin'] ?? false) === true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
         require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!doctype html>
 <html lang="es">
     <head>
@@ -30,7 +28,7 @@
 
         <hr id="Linea-Separadora" />
 
-        <main class="contenedor juego mesa-juego" data-controlador="<?= $nombreControlador ?>">
+        <main class="contenedor juego mesa-juego" data-controlador="<?= htmlspecialchars($nombreControlador ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <div class="mesa-top">
                 <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="btn-atras">
                     <span>←</span> Volver al panel
@@ -48,7 +46,6 @@
                 <div class="mesa-top-hueco" aria-hidden="true"></div>
             </div>
 
-            <!-- barra superior con tiempo, movimientos, parejas y puntuacion -->
             <div class="hud">
                 <div class="hud-item">
                     <span class="material-symbols-outlined">schedule</span>
@@ -68,7 +65,6 @@
                 </div>
             </div>
 
-            <!-- zona del tablero flanqueada por las cartas especiales -->
             <div class="escenario">
                 <div class="poder poder-izq">
                     <button type="button" id="btnQuemar" class="carta-especial carta-fuego">

@@ -1,15 +1,13 @@
-<?php 
+<?php
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    //solo permite entrar a administradores
-    if(($_SESSION['admin'] ?? false) !== true){
+    if (($_SESSION['admin'] ?? false) !== true) {
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-        require __DIR__ . '\v_accesoDenegado.php';
+        require __DIR__ . '/v_accesoDenegado.php';
         exit;
     }
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -25,16 +23,13 @@
                 <h1>GUARDADO DE CARTAS</h1>
                 <p class="subtitulo-formulario">Introduce los datos de la nueva carta</p>
 
-                <!-- formulario para insertar una carta normal -->
                 <form action="index.php?controlador=C_Cartas&metodo=guardarCartas" method="POST" enctype="multipart/form-data">
-
                     <div class="campo-formulario">
                         <label for="categoria">Categorías:</label>
                         <select name="categoria" id="categoria">
                             <?php
-                                //rellena el desplegable con las categorias existentes
-                                foreach($datos as $fila){
-                                    echo "<option value='".$fila['idCategoria']."'>".$fila['Nombre']."</option>";
+                                foreach ($datos as $fila) {
+                                    echo "<option value='" . (int)$fila['idCategoria'] . "'>" . htmlspecialchars($fila['Nombre'], ENT_QUOTES, 'UTF-8') . "</option>";
                                 }
                             ?>
                         </select>
@@ -42,7 +37,7 @@
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
-                        <input type="text" name="nombre" id="nombre">
+                        <input type="text" name="nombre" id="nombre" required>
                     </div>
 
                     <div class="campo-formulario">

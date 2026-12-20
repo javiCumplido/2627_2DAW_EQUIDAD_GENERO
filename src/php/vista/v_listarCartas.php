@@ -2,10 +2,9 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-    //solo permite entrar a administradores
 if (($_SESSION['admin'] ?? false) !== true) {
     $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
-    require __DIR__ . '\v_accesoDenegado.php';
+    require __DIR__ . '/v_accesoDenegado.php';
     exit;
 }
 ?>
@@ -21,12 +20,12 @@ if (($_SESSION['admin'] ?? false) !== true) {
     <body>
         <header>
             <div id="Icono">
-                <a><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+                <a href="index.php?controlador=C_Cartas&metodo=inicio"><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
             </div>
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
+                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas">Partidas</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
@@ -35,13 +34,13 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <a href="index.php?controlador=C_Cartas&metodo=inicio" class="activo">Categorías</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
+                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades">Dificultades</a>
                 </div>
             </nav>
 
             <div class="acciones-auth">
                 <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
+                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado", ENT_QUOTES, 'UTF-8'); ?>
                 </div>
                 <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
             </div>
@@ -56,12 +55,11 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <h1>Cartas de la Categoría</h1>
                 </div>
                 <div>
-                    Total: <?php echo count($datos) ?>
+                    Total: <?php echo count($datos); ?>
                 </div>
                 <a href="index.php?controlador=C_Cartas&metodo=listarCategorias" class="btn-nuevo">+ Añadir Carta</a>
             </div>
 
-            <!-- tabla con las cartas normales y sus acciones -->
             <div class="tarjeta-tabla">
                 <table class="tabla-datos">
                     <thead>
@@ -70,28 +68,26 @@ if (($_SESSION['admin'] ?? false) !== true) {
                             <th>Nombre</th>
                             <th>Mensaje</th>
                             <th>Foto</th>
-                            <th class="col-acciones" colspan="3">Acciones</th>
+                            <th class="col-acciones">Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <?php
-                        foreach ($datos as $fila) {
-                            echo "<tr>";
-                                echo "<td class='col-id'>" . $fila['idCarta'] . "</td>";
-                                echo "<td>" . $fila['Nombre'] . "</td>";
-                                echo "<td>" . $fila['Mensaje'] . "</td>";
-                                echo "<td>" . $fila['Foto'] . "</td>";
-                                echo "<td class='col-acciones'>";
-                                    echo "<div class='grupo-acciones'>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCarta&id=" . $fila['idCarta'] . "' class='accion-btn editar'>Editar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCarta&id=" . $fila['idCarta'] . "' class='accion-btn borrar'>Borrar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $fila['idCarta'] . "' class='accion-btn ver'>Ver Opuestas</a>";
-                                    echo "</div>";
-                                echo "</td>";
-                            echo "</tr>";
-                        }
-                        ?>
+                        <?php foreach ($datos as $fila) : ?>
+                            <tr>
+                                <td class="col-id"><?php echo (int)$fila['idCarta']; ?></td>
+                                <td><?php echo htmlspecialchars($fila['Nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td><?php echo htmlspecialchars($fila['Mensaje'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td><?php echo htmlspecialchars($fila['Foto'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td class="col-acciones">
+                                    <div class="grupo-acciones">
+                                        <a href="index.php?controlador=C_Cartas&metodo=v_editarCarta&id=<?php echo (int)$fila['idCarta']; ?>" class="accion-btn editar">Editar</a>
+                                        <a href="index.php?controlador=C_Cartas&metodo=borrarCarta&id=<?php echo (int)$fila['idCarta']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar esta carta?');">Borrar</a>
+                                        <a href="index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=<?php echo (int)$fila['idCarta']; ?>" class="accion-btn ver">Ver Opuestas</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>

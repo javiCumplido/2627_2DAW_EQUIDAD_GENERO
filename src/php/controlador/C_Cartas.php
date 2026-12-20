@@ -1,647 +1,447 @@
 <?php
 
-    require_once __DIR__ . "/../modelo/M_Cartas.php";
+require_once __DIR__ . "/C_AdminBase.php";
+require_once __DIR__ . "/../modelo/M_Cartas.php";
 
-    class C_Cartas
+class C_Cartas extends C_AdminBase
+{
+    public $vista;
+    private $modelo;
+
+    function __construct()
     {
-        public $vista;
-        private $modelo;
+        $this->modelo = new M_Cartas();
+    }
 
-        function __construct()
-        {
-            $this->modelo = new M_Cartas();
+    private function subirImagen($archivo, $directorioDestino)
+    {
+        $tamanoMax = 2 * 1024 * 1024;
+        if (($archivo['size'] ?? 0) >= $tamanoMax) {
+            return [false, "La imagen supera el tamaño máximo de 2 MB"];
         }
 
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mimeType = $finfo->file($archivo['tmp_name']);
+        $permitidos = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+        ];
 
-        //carga las categorias en la pantalla de inicio del administrador
-        function inicio()
-        {
-            $datos = $this->modelo->listarCategorias();
-
-            $this->vista = __DIR__ . "/../vista/v_inicio.php";
-            return $datos;
+        if (!array_key_exists($mimeType, $permitidos)) {
+            return [false, "Formato de imagen no permitido (usa JPG, PNG o WEBP)"];
         }
 
-        //abre la vista del formulario para crear una categoria
-        function v_guardarCategoria()
-        {
-            $this->vista = __DIR__ . "/../vista/v_guardarCategoria.php";
+        if (!is_dir($directorioDestino) && !mkdir($directorioDestino, 0755, true)) {
+            return [false, "No se ha podido crear el directorio de imágenes"];
         }
 
-        //carga la vista del listado de cartas
-        function v_listarCartas()
-        {
-            $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
+        $rutaFinal = rtrim($directorioDestino, '/') . '/' . uniqid('carta_', true) . '.' . $permitidos[$mimeType];
+        if (!move_uploaded_file($archivo['tmp_name'], $rutaFinal)) {
+            return [false, "Error al guardar la foto"];
         }
 
-        //carga la vista del listado de cartas opuestas
-        function v_listarCartasOpuestas()
-        {
-            $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
+        return [true, $rutaFinal];
+    }
+
+    private function errorInicio($mensaje)
+    {
+        $_SESSION["error"] = $mensaje;
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+        $this->vista = __DIR__ . "/../vista/v_error.php";
+    }
+
+    function inicio()
+    {
+        $datos = $this->modelo->listarCategorias();
+        $this->vista = __DIR__ . "/../vista/v_inicio.php";
+        return $datos;
+    }
+
+    function v_guardarCategoria()
+    {
+        $this->vista = __DIR__ . "/../vista/v_guardarCategoria.php";
+    }
+
+    function v_listarCartas()
+    {
+        $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
+    }
+
+    function v_listarCartasOpuestas()
+    {
+        $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
+    }
+
+    function guardarCategoria()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
         }
 
-        //recibe el nombre del formulario y guarda la categoria nueva
-        function guardarCategoria()
-        {
-            if (isset($_POST['categoria'])) {
-                $categoria = trim($_POST['categoria']);
-
-                if ($categoria != "") {
-                    $resultado = $this->modelo->guardarCategoria($categoria);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Categoría añadida correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "Ha habido un error al añadir la categoría";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
+        $categoria = trim($_POST['categoria'] ?? '');
+        if ($categoria === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
         }
 
-        //obtiene todas las categorias y las manda al formulario de añadir cartas
-        function listarCategorias()
-        {
-            $this->vista = __DIR__ . "/../vista/v_guardarCartas.php";
-            $datos = $this->modelo->listarCategorias();
-
-            return $datos;
-        }
-
-        //busca una categoria por su id y carga el formulario para editarla
-        function v_editarCategoria()
-        {
-            if (isset($_GET['id'])) {
-                $idCategoria = $_GET['id'];
-
-                if ($idCategoria != "") {
-                    $this->vista = __DIR__ . "/../vista/v_editarCategoria.php";
-                    $datos = $this->modelo->obtenerCategoria($idCategoria);
-
-                    return $datos;
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //actualiza el nombre de la categoria en la base de datos
-        function editarCategoria()
-        {
-            if (isset($_POST['idCategoria']) && isset($_POST['categoria'])) {
-                $idCategoria = trim($_POST['idCategoria']);
-                $categoria = trim($_POST['categoria']);
-
-                if ($idCategoria != "" && $categoria != "") {
-                    $resultado = $this->modelo->modificarCategoria($idCategoria, $categoria);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Categoría modificada correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "Ha habido un error al modificar la categoría";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
-        }
-
-        //elimina una categoria a partir del id recibido por la url
-        function borrarCategoria()
-        {
-            if (isset($_GET['id'])) {
-                $idCategoria = $_GET['id'];
-
-                if ($idCategoria != "") {
-                    $resultado = $this->modelo->borrarCategoria($idCategoria);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Categoría borrada correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "Ha habido un error al borrar la categoría";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //recoge los datos del formulario y guarda una carta normal nueva
-        function guardarCartas()
-        {
-            if (isset($_POST['categoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
-                $idCategoria = trim($_POST['categoria']);
-                $nombreCarta = trim($_POST['nombre']);
-                $mensajeCarta = trim($_POST['mensaje']);
-                $foto = $_FILES['foto'];
-
-                $tamañoMax = 2 * 1024 * 1024;
-
-                if ($idCategoria != "" && $nombreCarta != "" && $mensajeCarta != "") {
-                    if ($foto['size'] < $tamañoMax) {
-                        $finfo = new finfo(FILEINFO_MIME_TYPE);
-                        $mimeType = $finfo->file($foto['tmp_name']);
-                        $permitidos = [
-                            'image/jpeg' => 'jpg',
-                            'image/png'  => 'png',
-                            'image/webp' => 'webp'
-                        ];
-
-                        if (array_key_exists($mimeType, $permitidos)) {
-                            $directorioDestino = 'img/uploads/cartas/';
-                            if (!is_dir($directorioDestino)) {
-                                mkdir($directorioDestino, 0755, true);
-                            }
-
-                            $extension = $permitidos[$mimeType];
-                            $nombreUnico = uniqid('carta_', true) . '.' . $extension;
-                            $rutaFinal = $directorioDestino . $nombreUnico;
-
-                            if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
-                                $resultado = $this->modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $rutaFinal);
-
-                                if ($resultado) {
-                                    $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                    $_SESSION["mensaje"] = "Carta añadida correctamente";
-                                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                                } else {
-                                    $_SESSION["error"] = "Ha habido un error al añadir la carta";
-                                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                                }
-                            } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
-                                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                $this->vista = __DIR__ . "/../vista/v_error.php";
-                            }
-                        } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
-                            $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                            $this->vista = __DIR__ . "/../vista/v_error.php";
-                        }
-                    } else {
-                        $_SESSION["error"] = "Error al guardar la foto";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
-        }
-
-        //saca todas las cartas para poder elegir a cual asociar la opuesta
-        function listarCartas()
-        {
-            $this->vista = __DIR__ . "/../vista/v_guardarCartasOpuestas.php";
-
-            $datos = $this->modelo->listarCartas();
-
-            return $datos;
-        }
-
-        //guarda una carta opuesta asociada a una carta normal
-        function guardarCartasOpuestas()
-        {
-            if (isset($_POST['carta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
-                $idCarta = trim($_POST['carta']);
-                $nombreCarta = trim($_POST['nombre']);
-                $mensajeCarta = trim($_POST['mensaje']);
-                $foto = $_FILES['foto'];
-
-                $tamañoMax = 2 * 1024 * 1024;
-
-                if ($idCarta != "" && $nombreCarta != "" && $mensajeCarta != "") {
-                    if ($foto['size'] < $tamañoMax) {
-                        $finfo = new finfo(FILEINFO_MIME_TYPE);
-                        $mimeType = $finfo->file($foto['tmp_name']);
-                        $permitidos = [
-                            'image/jpeg' => 'jpg',
-                            'image/png'  => 'png',
-                            'image/webp' => 'webp'
-                        ];
-
-                        if (array_key_exists($mimeType, $permitidos)) {
-                            $directorioDestino = 'img/uploads/cartasOpuestas/';
-                            if (!is_dir($directorioDestino)) {
-                                mkdir($directorioDestino, 0755, true);
-                            }
-
-                            $extension = $permitidos[$mimeType];
-                            $nombreUnico = uniqid('carta_', true) . '.' . $extension;
-                            $rutaFinal = $directorioDestino . $nombreUnico;
-
-                            if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
-                                $resultado = $this->modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $rutaFinal);
-
-                                if ($resultado) {
-                                    $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                    $_SESSION["mensaje"] = "Carta añadida correctamente";
-                                    $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                                } else {
-                                    $_SESSION["error"] = "Ha habido un error al añadir la carta";
-                                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                                }
-                            } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
-                                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                $this->vista = __DIR__ . "/../vista/v_error.php";
-                            }
-                        } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
-                            $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                            $this->vista = __DIR__ . "/../vista/v_error.php";
-                        }
-                    } else {
-                        $_SESSION["error"] = "Error al guardar la foto";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
-        }
-
-        //muestra todas las cartas que pertenecen a una categoria concreta
-        function verCartasCategoria()
-        {
-            if (isset($_GET['id'])) {
-                $idCategoria = $_GET['id'];
-
-                if ($idCategoria != "") {
-                    $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
-
-                    $datos = $this->modelo->listarCartasCategoria($idCategoria);
-
-                    return $datos;
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //obtiene los datos de una carta y carga el formulario para editarla
-        function v_editarCarta()
-        {
-            if (isset($_GET['id'])) {
-                $idCarta = $_GET['id'];
-
-                if ($idCarta != "") {
-                    $this->vista = __DIR__ . "/../vista/v_editarCarta.php";
-
-                    $datos = $this->modelo->obtenerCarta($idCarta);
-
-                    return $datos;
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //guarda los cambios realizados sobre una carta normal
-        function editarCarta()
-        {
-            if (isset($_POST['idCarta']) && isset($_POST['idCategoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['fotoActual'])) {
-                $idCarta = trim($_POST['idCarta']);
-                $idCategoria = trim($_POST['idCategoria']);
-                $nombreCarta = trim($_POST['nombre']);
-                $mensajeCarta = trim($_POST['mensaje']);
-                $fotoCarta = trim($_POST['fotoActual']);
-
-                if ($idCarta != "" && $idCategoria != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    if (isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
-                        $foto = $_FILES['foto'];
-                        $tamañoMax = 2 * 1024 * 1024;
-
-                        if ($foto['size'] < $tamañoMax) {
-                            $finfo = new finfo(FILEINFO_MIME_TYPE);
-                            $mimeType = $finfo->file($foto['tmp_name']);
-                            $permitidos = [
-                                'image/jpeg' => 'jpg',
-                                'image/png'  => 'png',
-                                'image/webp' => 'webp'
-                            ];
-
-                            if (array_key_exists($mimeType, $permitidos)) {
-                                $directorioDestino = 'img/uploads/cartas/';
-                                if (!is_dir($directorioDestino)) {
-                                    mkdir($directorioDestino, 0755, true);
-                                }
-
-                                $extension = $permitidos[$mimeType];
-                                $nombreUnico = uniqid('carta_', true) . '.' . $extension;
-                                $rutaFinal = $directorioDestino . $nombreUnico;
-
-                                if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
-                                    $fotoCarta = $rutaFinal;
-                                } else {
-                                    $_SESSION["error"] = "Error al guardar la foto";
-                                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                                    return;
-                                }
-                            } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
-                                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                $this->vista = __DIR__ . "/../vista/v_error.php";
-                                return;
-                            }
-                        } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
-                            $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                            $this->vista = __DIR__ . "/../vista/v_error.php";
-                            return;
-                        }
-                    }
-
-                    $resultado = $this->modelo->modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Carta modificada correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "Ha habido un error al modificar la carta";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
-        }
-
-        //borra una carta normal usando el id que llega por la url
-        function borrarCarta()
-        {
-            if (isset($_GET['id'])) {
-                $idCarta = $_GET['id'];
-
-                if ($idCarta != "") {
-                    $resultado = $this->modelo->borrarCarta($idCarta);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Carta borrada correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "Error al borrar carta";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //muestra las cartas opuestas asociadas a una carta concreta
-        function verCartasOpuestas()
-        {
-            if (isset($_GET['id'])) {
-                $idCarta = $_GET['id'];
-
-                if ($idCarta != "") {
-                    $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
-
-                    $datos = $this->modelo->listarCartasOpuestas($idCarta);
-
-                    return $datos;
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //busca una carta opuesta por su id y abre el formulario de edicion
-        function v_editarCartaOpuesta()
-        {
-            if (isset($_GET['id'])) {
-                $idCartaOpuesta = $_GET['id'];
-
-                if ($idCartaOpuesta != "") {
-                    $this->vista = __DIR__ . "/../vista/v_editarCartaOpuesta.php";
-
-                    $datos = $this->modelo->obtenerCartaOpuesta($idCartaOpuesta);
-
-                    return $datos;
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //actualiza los datos de una carta opuesta en la base de datos
-        function editarCartaOpuesta()
-        {
-            if (isset($_POST['idCartaOpuesta']) && isset($_POST['idCarta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['fotoActual'])) {
-                $idCartaOpuesta = trim($_POST['idCartaOpuesta']);
-                $idCarta = trim($_POST['idCarta']);
-                $nombreCarta = trim($_POST['nombre']);
-                $mensajeCarta = trim($_POST['mensaje']);
-                $fotoCarta = trim($_POST['fotoActual']);
-
-                if ($idCartaOpuesta != "" && $idCarta != "" && $nombreCarta != "" && $mensajeCarta != "" && $fotoCarta != "") {
-                    if (isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
-                        $foto = $_FILES['foto'];
-                        $tamañoMax = 2 * 1024 * 1024;
-
-                        if ($foto['size'] < $tamañoMax) {
-                            $finfo = new finfo(FILEINFO_MIME_TYPE);
-                            $mimeType = $finfo->file($foto['tmp_name']);
-                            $permitidos = [
-                                'image/jpeg' => 'jpg',
-                                'image/png'  => 'png',
-                                'image/webp' => 'webp'
-                            ];
-
-                            if (array_key_exists($mimeType, $permitidos)) {
-                                $directorioDestino = 'img/uploads/cartas/';
-                                if (!is_dir($directorioDestino)) {
-                                    mkdir($directorioDestino, 0755, true);
-                                }
-
-                                $extension = $permitidos[$mimeType];
-                                $nombreUnico = uniqid('carta_', true) . '.' . $extension;
-                                $rutaFinal = $directorioDestino . $nombreUnico;
-
-                                if (move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
-                                    $fotoCarta = $rutaFinal;
-                                } else {
-                                    $_SESSION["error"] = "Error al guardar la foto";
-                                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                                    return;
-                                }
-                            } else {
-                                $_SESSION["error"] = "Error al guardar la foto";
-                                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                                $this->vista = __DIR__ . "/../vista/v_error.php";
-                                return;
-                            }
-                        } else {
-                            $_SESSION["error"] = "Error al guardar la foto";
-                            $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                            $this->vista = __DIR__ . "/../vista/v_error.php";
-                            return;
-                        }
-                    }
-
-                    $resultado = $this->modelo->modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Carta modificada correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "Ha habido un error al modificar la carta";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            } else {
-                $_SESSION["error"] = "Hay algún campo vacío que provoca error";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-            }
-        }
-
-        //elimina una carta opuesta a partir del id recibido por la url
-        function borrarCartaOpuesta()
-        {
-            if (isset($_GET['id'])) {
-                $idCartaOpuesta = $_GET['id'];
-
-                if ($idCartaOpuesta != "") {
-                    $resultado = $this->modelo->borrarCartaOpuesta($idCartaOpuesta);
-
-                    if ($resultado) {
-                        $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $_SESSION["mensaje"] = "Carta opuesta borrada correctamente";
-                        $this->vista = __DIR__ . "/../vista/v_correcto.php";
-                    } else {
-                        $_SESSION["error"] = "No se ha introducido ningún dato";
-                        $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                        $this->vista = __DIR__ . "/../vista/v_error.php";
-                    }
-                } else {
-                    $_SESSION["error"] = "No se ha introducido ningún dato";
-                    $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
-                    $this->vista = __DIR__ . "/../vista/v_error.php";
-                }
-            }
-        }
-
-        //api que devuelve categorias y dificultades en json para el cuadro de inicio
-        function apiConfiguracion()
-        {
-            if (ob_get_length()) {
-                ob_clean();
-            }
-            header('Content-Type: application/json; charset=utf-8');
-            try {
-                $categorias = $this->modelo->listarCategorias();
-                $dificultades = $this->modelo->listarDificultades();
-
-                if ($categorias === false) {
-                    $categorias = [];
-                }
-                if ($dificultades === false) {
-                    $dificultades = [];
-                }
-
-                echo json_encode([
-                    'categorias'   => $categorias,
-                    'dificultades' => $dificultades
-                ], JSON_UNESCAPED_UNICODE);
-                exit;
-            } catch (Throwable $e) {
-                http_response_code(500);
-                echo json_encode(['error' => $e->getMessage()]);
-                exit;
-            }
-        }
-
-        //api que devuelve las cartas y sus opuestas segun la categoria
-        function apiCartasCategoria()
-        {
-            if (ob_get_length()) {
-                ob_clean();
-            }
-            header('Content-Type: application/json; charset=utf-8');
-            try {
-                $categoria = isset($_POST['idCategoria']) ? (int) $_POST['idCategoria'] : 0;
-                if ($categoria <= 0) {
-                    throw new Exception("No se ha recibido una categoria valida");
-                }
-
-                $datos = $this->modelo->cartasCategoria($categoria);
-                echo json_encode($datos);
-                exit;
-            } catch (Throwable $e) {
-                http_response_code(400);
-                echo json_encode(['error' => $e->getMessage()]);
-                exit;
-            }
+        if ($this->modelo->guardarCategoria($categoria)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Categoría añadida correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al añadir la categoría" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
         }
     }
-?>
+
+    function listarCategorias()
+    {
+        $this->vista = __DIR__ . "/../vista/v_guardarCartas.php";
+        return $this->modelo->listarCategorias();
+    }
+
+    function v_editarCategoria()
+    {
+        $idCategoria = trim($_GET['id'] ?? '');
+        if ($idCategoria === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_editarCategoria.php";
+        return $this->modelo->obtenerCategoria($idCategoria);
+    }
+
+    function editarCategoria()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        if (!isset($_POST['idCategoria'], $_POST['categoria'])) {
+            $this->errorInicio("Hay algún campo vacío que provoca error");
+            return;
+        }
+
+        $idCategoria = trim($_POST['idCategoria']);
+        $categoria = trim($_POST['categoria']);
+        if ($idCategoria === "" || $categoria === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        if ($this->modelo->modificarCategoria($idCategoria, $categoria)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Categoría modificada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al modificar la categoría" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function borrarCategoria()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $idCategoria = trim($_POST['id'] ?? '');
+        if ($idCategoria === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        if ($this->modelo->borrarCategoria($idCategoria)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Categoría borrada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al borrar la categoría" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function guardarCartas()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        if (!isset($_POST['categoria'], $_POST['nombre'], $_POST['mensaje'], $_FILES["foto"]) || $_FILES["foto"]["error"] !== UPLOAD_ERR_OK) {
+            $this->errorInicio("Hay algún campo vacío que provoca error");
+            return;
+        }
+
+        $idCategoria = trim($_POST['categoria']);
+        $nombreCarta = trim($_POST['nombre']);
+        $mensajeCarta = trim($_POST['mensaje']);
+        if ($idCategoria === "" || $nombreCarta === "" || $mensajeCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        [$okSubida, $resultadoSubida] = $this->subirImagen($_FILES['foto'], 'img/uploads/cartas/');
+        if (!$okSubida) {
+            $this->errorInicio($resultadoSubida);
+            return;
+        }
+
+        if ($this->modelo->guardarCartas($idCategoria, $nombreCarta, $mensajeCarta, $resultadoSubida)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Carta añadida correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al añadir la carta" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function listarCartas()
+    {
+        $this->vista = __DIR__ . "/../vista/v_guardarCartasOpuestas.php";
+        return $this->modelo->listarCartas();
+    }
+
+    function guardarCartasOpuestas()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        if (!isset($_POST['carta'], $_POST['nombre'], $_POST['mensaje'], $_FILES["foto"]) || $_FILES["foto"]["error"] !== UPLOAD_ERR_OK) {
+            $this->errorInicio("Hay algún campo vacío que provoca error");
+            return;
+        }
+
+        $idCarta = trim($_POST['carta']);
+        $nombreCarta = trim($_POST['nombre']);
+        $mensajeCarta = trim($_POST['mensaje']);
+        if ($idCarta === "" || $nombreCarta === "" || $mensajeCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        [$okSubida, $resultadoSubida] = $this->subirImagen($_FILES['foto'], 'img/uploads/cartasOpuestas/');
+        if (!$okSubida) {
+            $this->errorInicio($resultadoSubida);
+            return;
+        }
+
+        if ($this->modelo->guardarCartasOpuestas($idCarta, $nombreCarta, $mensajeCarta, $resultadoSubida)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Carta añadida correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al añadir la carta" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function verCartasCategoria()
+    {
+        $idCategoria = trim($_GET['id'] ?? '');
+        if ($idCategoria === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_listarCartas.php";
+        return $this->modelo->listarCartasCategoria($idCategoria);
+    }
+
+    function v_editarCarta()
+    {
+        $idCarta = trim($_GET['id'] ?? '');
+        if ($idCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_editarCarta.php";
+        return $this->modelo->obtenerCarta($idCarta);
+    }
+
+    function editarCarta()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        if (!isset($_POST['idCarta'], $_POST['idCategoria'], $_POST['nombre'], $_POST['mensaje'], $_POST['fotoActual'])) {
+            $this->errorInicio("Hay algún campo vacío que provoca error");
+            return;
+        }
+
+        $idCarta = trim($_POST['idCarta']);
+        $idCategoria = trim($_POST['idCategoria']);
+        $nombreCarta = trim($_POST['nombre']);
+        $mensajeCarta = trim($_POST['mensaje']);
+        $fotoCarta = trim($_POST['fotoActual']);
+        if ($idCarta === "" || $idCategoria === "" || $nombreCarta === "" || $mensajeCarta === "" || $fotoCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        if (isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
+            [$okSubida, $resultadoSubida] = $this->subirImagen($_FILES['foto'], 'img/uploads/cartas/');
+            if (!$okSubida) {
+                $this->errorInicio($resultadoSubida);
+                return;
+            }
+            $fotoCarta = $resultadoSubida;
+        }
+
+        if ($this->modelo->modificarCarta($idCarta, $nombreCarta, $mensajeCarta, $fotoCarta)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Carta modificada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al modificar la carta" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function borrarCarta()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $idCarta = trim($_POST['id'] ?? '');
+        if ($idCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        if ($this->modelo->borrarCarta($idCarta)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Carta borrada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Error al borrar carta" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function verCartasOpuestas()
+    {
+        $idCarta = trim($_GET['id'] ?? '');
+        if ($idCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_listarCartasOpuestas.php";
+        return $this->modelo->listarCartasOpuestas($idCarta);
+    }
+
+    function v_editarCartaOpuesta()
+    {
+        $idCartaOpuesta = trim($_GET['id'] ?? '');
+        if ($idCartaOpuesta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        $this->vista = __DIR__ . "/../vista/v_editarCartaOpuesta.php";
+        return $this->modelo->obtenerCartaOpuesta($idCartaOpuesta);
+    }
+
+    function editarCartaOpuesta()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        if (!isset($_POST['idCartaOpuesta'], $_POST['idCarta'], $_POST['nombre'], $_POST['mensaje'], $_POST['fotoActual'])) {
+            $this->errorInicio("Hay algún campo vacío que provoca error");
+            return;
+        }
+
+        $idCartaOpuesta = trim($_POST['idCartaOpuesta']);
+        $idCarta = trim($_POST['idCarta']);
+        $nombreCarta = trim($_POST['nombre']);
+        $mensajeCarta = trim($_POST['mensaje']);
+        $fotoCarta = trim($_POST['fotoActual']);
+        if ($idCartaOpuesta === "" || $idCarta === "" || $nombreCarta === "" || $mensajeCarta === "" || $fotoCarta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        if (isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
+            [$okSubida, $resultadoSubida] = $this->subirImagen($_FILES['foto'], 'img/uploads/cartas/');
+            if (!$okSubida) {
+                $this->errorInicio($resultadoSubida);
+                return;
+            }
+            $fotoCarta = $resultadoSubida;
+        }
+
+        if ($this->modelo->modificarCartaOpuesta($idCartaOpuesta, $nombreCarta, $mensajeCarta, $fotoCarta)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Carta modificada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Ha habido un error al modificar la carta" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function borrarCartaOpuesta()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+
+        $idCartaOpuesta = trim($_POST['id'] ?? '');
+        if ($idCartaOpuesta === "") {
+            $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        if ($this->modelo->borrarCartaOpuesta($idCartaOpuesta)) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Cartas&metodo=inicio";
+            $_SESSION["mensaje"] = "Carta opuesta borrada correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $this->errorInicio("Error al borrar carta opuesta" . ($this->modelo->error ? ": " . $this->modelo->error : ""));
+        }
+    }
+
+    function apiConfiguracion()
+    {
+        if (ob_get_length()) {
+            ob_clean();
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        try {
+            $categorias = $this->modelo->listarCategorias();
+            $dificultades = $this->modelo->listarDificultades();
+
+            echo json_encode([
+                'categorias'   => $categorias === false ? [] : $categorias,
+                'dificultades' => $dificultades === false ? [] : $dificultades,
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['error' => $e->getMessage()]);
+            exit;
+        }
+    }
+
+    function apiCartasCategoria()
+    {
+        if (ob_get_length()) {
+            ob_clean();
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        try {
+            $categoria = isset($_POST['idCategoria']) ? (int) $_POST['idCategoria'] : 0;
+            if ($categoria <= 0) {
+                throw new Exception("No se ha recibido una categoria valida");
+            }
+
+            echo json_encode($this->modelo->cartasCategoria($categoria));
+            exit;
+        } catch (Throwable $e) {
+            http_response_code(400);
+            echo json_encode(['error' => $e->getMessage()]);
+            exit;
+        }
+    }
+}

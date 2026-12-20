@@ -4,47 +4,50 @@ require_once __DIR__ . "/../config/configdb.php";
 
 class M_Usuario extends Conexion
 {
+    public string $error = "";
+
     private function errores(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
             case 1062:
-                echo "Ese nickname ya está en uso";
+                $this->error = "Ese nickname ya está en uso";
                 break;
             case 1048:
-                echo "No puedes dejar un campo vacio";
+                $this->error = "No puedes dejar un campo vacio";
                 break;
             case 1364:
-                echo "Falta introducir un campo obligatorio";
+                $this->error = "Falta introducir un campo obligatorio";
                 break;
             case 1406:
-                echo "El texto introducido es demasiado largo (máximo 15 caracteres para el nickname)";
+                $this->error = "El texto introducido es demasiado largo (máximo 15 caracteres para el nickname)";
                 break;
             case 1049:
-                echo "La base de datos no existe";
+                $this->error = "La base de datos no existe";
                 break;
             case 1146:
-                echo "La tabla no existe";
+                $this->error = "La tabla no existe";
                 break;
             case 1054:
-                echo "La columna no existe";
+                $this->error = "La columna no existe";
                 break;
             case 1064:
-                echo "Error en la sintaxis SQL";
+                $this->error = "Error en la sintaxis SQL";
                 break;
             case 2002:
-                echo "No se ha podido conectar con el servidor";
+                $this->error = "No se ha podido conectar con el servidor";
                 break;
             case 2006:
-                echo "Se ha perdido la conexion con MySQL";
+                $this->error = "Se ha perdido la conexion con MySQL";
                 break;
             default:
-                echo "Error: " . $e->getMessage();
+                $this->error = "Error: " . $e->getMessage();
                 break;
         }
     }
 
     public function registrar($nickname, $password)
     {
+        $this->error = "";
         try {
             $this->conexion->begin_transaction();
 
@@ -72,8 +75,12 @@ class M_Usuario extends Conexion
 
     public function buscarUsuario($nickname)
     {
+        $this->error = "";
         try {
-            $stmt = $this->conexion->prepare("SELECT * FROM usuario WHERE Nickname = ?");
+            $stmt = $this->conexion->prepare(
+                "SELECT idUsuario AS id, Nickname AS nickname, Password AS password, foto
+                 FROM usuario WHERE Nickname = ?"
+            );
             $stmt->bind_param("s", $nickname);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -89,6 +96,7 @@ class M_Usuario extends Conexion
 
     public function comprobarAdmin($idUsuario)
     {
+        $this->error = "";
         try {
             $stmt = $this->conexion->prepare("SELECT COUNT(*) > 0 AS existe_admin FROM admin WHERE idAdmin = ?");
             $stmt->bind_param("i", $idUsuario);
@@ -97,19 +105,49 @@ class M_Usuario extends Conexion
             $fila = $resultado->fetch_assoc();
             $stmt->close();
 
-            return (bool)$fila["existe_admin"];
+            return (bool) $fila["existe_admin"];
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
     }
 
-    public function listarUsuarios()
+    public function obtenerRol($idUsuario)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT usuario.*, (admin.idAdmin IS NOT NULL) AS esAdmin
-                         FROM usuario
-                         LEFT JOIN admin ON usuario.idUsuario = admin.idAdmin";
+            $stmtAdmin = $this->conexion->prepare("SELECT SuperAdmin FROM admin WHERE idAdmin = ? LIMIT 1");
+            $stmtAdmin->bind_param("i", $idUsuario);
+            $stmtAdmin->execute();
+            $admin = $stmtAdmin->get_result()->fetch_assoc();
+            $stmtAdmin->close();
+
+            if ($admin) {
+                return (int) $admin['SuperAdmin'] === 1 ? 'superadmin' : 'admin';
+            }
+
+            $stmtJug = $this->conexion->prepare("SELECT idJugador FROM jugador WHERE idJugador = ? LIMIT 1");
+            $stmtJug->bind_param("i", $idUsuario);
+            $stmtJug->execute();
+            $jug = $stmtJug->get_result()->fetch_assoc();
+            $stmtJug->close();
+
+            return $jug ? 'jugador' : null;
+        } catch (mysqli_sql_exception $e) {
+            $this->errores($e);
+            return null;
+        }
+    }
+
+    public function listarAdmins()
+    {
+        $this->error = "";
+        try {
+            $consulta = "SELECT u.idUsuario AS id, u.Nickname AS nickname
+                         FROM usuario u
+                         INNER JOIN admin a ON u.idUsuario = a.idAdmin
+                         WHERE a.SuperAdmin = 0
+                         ORDER BY u.idUsuario ASC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -118,8 +156,57 @@ class M_Usuario extends Conexion
             while ($fila = $resultado->fetch_assoc()) {
                 $datos[] = $fila;
             }
-
             $stmt->close();
+
+            return $datos;
+        } catch (mysqli_sql_exception $e) {
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    public function listarJugadores()
+    {
+        $this->error = "";
+        try {
+            $consulta = "SELECT u.idUsuario AS id, u.Nickname AS nickname
+                         FROM usuario u
+                         INNER JOIN jugador j ON u.idUsuario = j.idJugador
+                         ORDER BY u.idUsuario ASC";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+
+            $datos = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $datos[] = $fila;
+            }
+            $stmt->close();
+
+            return $datos;
+        } catch (mysqli_sql_exception $e) {
+            $this->errores($e);
+            return false;
+        }
+    }
+
+    public function listarUsuarios()
+    {
+        $this->error = "";
+        try {
+            $consulta = "SELECT u.idUsuario AS id, u.Nickname AS nickname, (a.idAdmin IS NOT NULL) AS esAdmin
+                         FROM usuario u
+                         LEFT JOIN admin a ON u.idUsuario = a.idAdmin";
+            $stmt = $this->conexion->prepare($consulta);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+
+            $datos = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $datos[] = $fila;
+            }
+            $stmt->close();
+
             return $datos;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
@@ -129,6 +216,7 @@ class M_Usuario extends Conexion
 
     public function borrarUsuario($idUsuario)
     {
+        $this->error = "";
         try {
             $consulta = "DELETE FROM usuario WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -136,7 +224,7 @@ class M_Usuario extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return $resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
@@ -145,18 +233,18 @@ class M_Usuario extends Conexion
 
     public function obtenerJugador($idUsuario)
     {
+        $this->error = "";
         try {
-            $consulta = "SELECT * FROM jugador WHERE idJugador = ?";
+            $consulta = "SELECT idJugador AS id_jugador, puntuacionTotal AS puntuacion_total
+                         FROM jugador WHERE idJugador = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idUsuario);
             $stmt->execute();
             $resultado = $stmt->get_result();
+            $fila = $resultado ? $resultado->fetch_assoc() : null;
             $stmt->close();
 
-            if ($resultado && $resultado->num_rows > 0) {
-                return $resultado->fetch_assoc();
-            }
-            return false;
+            return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
@@ -165,6 +253,7 @@ class M_Usuario extends Conexion
 
     public function crearAdmin($nickname, $password)
     {
+        $this->error = "";
         try {
             $this->conexion->begin_transaction();
 
@@ -192,6 +281,7 @@ class M_Usuario extends Conexion
 
     public function cambiarNombre($idUsuario, $nickname)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE usuario SET Nickname = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -199,7 +289,7 @@ class M_Usuario extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return $resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
@@ -208,6 +298,7 @@ class M_Usuario extends Conexion
 
     public function cambiarContrasena($idUsuario, $password)
     {
+        $this->error = "";
         try {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -217,7 +308,7 @@ class M_Usuario extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return $resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
@@ -226,6 +317,7 @@ class M_Usuario extends Conexion
 
     public function guardarRutaFoto($idUsuario, $foto)
     {
+        $this->error = "";
         try {
             $consulta = "UPDATE usuario SET foto = ? WHERE idUsuario = ?";
             $stmt = $this->conexion->prepare($consulta);
@@ -233,16 +325,21 @@ class M_Usuario extends Conexion
             $resultado = $stmt->execute();
             $stmt->close();
 
-            return $resultado;
+            return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
     }
 
-    public function obtenerRanking(){
-        try{
-            $consulta = "SELECT jugador.idJugador, usuario.Nickname, usuario.foto, jugador.puntuacionTotal FROM usuario INNER JOIN jugador ON jugador.idJugador = usuario.idUsuario ORDER BY jugador.puntuacionTotal DESC";
+    public function obtenerRanking()
+    {
+        $this->error = "";
+        try {
+            $consulta = "SELECT j.idJugador AS id_jugador, u.Nickname AS nickname, u.foto, j.puntuacionTotal AS puntuacion_total
+                         FROM usuario u
+                         INNER JOIN jugador j ON j.idJugador = u.idUsuario
+                         ORDER BY j.puntuacionTotal DESC";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -251,10 +348,10 @@ class M_Usuario extends Conexion
             while ($fila = $resultado->fetch_assoc()) {
                 $datos[] = $fila;
             }
-
             $stmt->close();
+
             return $datos;
-        }catch(mysqli_sql_exception $e){
+        } catch (mysqli_sql_exception $e) {
             $this->errores($e);
             return false;
         }
