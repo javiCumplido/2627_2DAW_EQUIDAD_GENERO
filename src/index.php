@@ -1,4 +1,5 @@
 <?php
+
 // Controlador frontal: recibe el controlador y el metodo por URL, carga la clase correspondiente
 // (el archivo se llama igual que la clase: C_Usuario -> php/controlador/C_Usuario.php),
 // ejecuta el metodo y pinta la vista que asigne.
@@ -10,7 +11,7 @@ const RUTA_CONTROLADORES = __DIR__ . '/php/controlador/';
 
 // Carga la clase del controlador pedido por URL o el controlador por defecto.
 // Solo comprueba que exista su archivo; si no existe, responde 404.
-// Devuelve string: nombre de la clase cargada.
+// Al terminar devuelve el nombre de la clase que ha cargado.
 function cargarControlador(): string
 {
     $nombreControlador = trim($_GET['controlador'] ?? '') ?: CONTROLADOR_POR_DEFECTO;

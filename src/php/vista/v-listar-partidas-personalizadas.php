@@ -29,7 +29,9 @@ require __DIR__ . '/cabecera-admin.php';
                     <tr>
                         <th class="col-id">ID</th>
                         <th>Nombre</th>
-                        <?php if ($datos['esSuperAdmin']) : ?><th>Administrador</th><?php endif; ?>
+                        <?php if ($datos['esSuperAdmin']) :
+                            ?><th>Administrador</th><?php
+                        endif; ?>
                         <th>Categoría</th>
                         <th>Dificultad</th>
                         <th>Cartas</th>
@@ -46,7 +48,9 @@ require __DIR__ . '/cabecera-admin.php';
                                     <?php echo htmlspecialchars($partida['nombre']); ?>
                                     <div class="descripcion-tabla"><?php echo htmlspecialchars($partida['descripcion'] ?? ''); ?></div>
                                 </td>
-                                <?php if ($datos['esSuperAdmin']) : ?><td><?php echo htmlspecialchars($partida['nombreAdmin'] ?? '-'); ?></td><?php endif; ?>
+                                <?php if ($datos['esSuperAdmin']) :
+                                    ?><td><?php echo htmlspecialchars($partida['nombreAdmin'] ?? '-'); ?></td><?php
+                                endif; ?>
                                 <td><?php echo htmlspecialchars($partida['categoria'] ?? '-'); ?></td>
                                 <td><?php echo htmlspecialchars($partida['dificultad'] ?? '-'); ?></td>
                                 <td><?php echo (int) $partida['totalCartas']; ?></td>
