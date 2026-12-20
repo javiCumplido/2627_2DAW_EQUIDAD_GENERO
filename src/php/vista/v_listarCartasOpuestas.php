@@ -8,46 +8,10 @@ if (($_SESSION['admin'] ?? false) !== true) {
     require __DIR__ . '\v_accesoDenegado.php';
     exit;
 }
+$tituloActivo = 'Categorias';
+$tituloPagina = 'Listado de Cartas Opuestas';
+require __DIR__ . '/_cabecera_admin.php';
 ?>
-<!DOCTYPE html>
-<html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Listado de Cartas Opuestas</title>
-        <link rel="stylesheet" href="css/estilos.css">
-        <link rel="icon" href="img/icono.png" type="image/png">
-    </head>
-    <body>
-        <header>
-            <div id="Icono">
-                <a><img src="img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
-            </div>
-
-            <nav id="Botones">
-                <div class="btn">
-                    <a href="index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas" class="activo">Partidas</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios">Usuarios</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Cartas&metodo=inicio">Categorías</a>
-                </div>
-                <div class="btn">
-                    <a href="index.php?controlador=C_Dificultad&metodo=listarDificultades" class="activo">Dificultades</a>
-                </div>
-            </nav>
-
-            <div class="acciones-auth">
-                <div id="Perfil">
-                    <?php echo htmlspecialchars($_SESSION["nickname"] ?? "Invitado"); ?>
-                </div>
-                <a href="index.php?controlador=C_Usuario&metodo=cerrarSesion" class="btn-auth-login">➜]</a>
-            </div>
-        </header>
-
-        <hr id="Linea-Separadora">
 
         <main class="contenedor">
             <div class="cabecera-seccion">
