@@ -1,39 +1,37 @@
-/* autor - Javier Cumplido Barahona */
-
 /*seleccion de cartas pa crear sala*/
 #formCartas {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
 }
 
 /*contador de cartas seleccionadas*/
 .badge-contador {
   display: inline-block;
   background-color: rgba(124, 82, 245, 0.2);
-  border: 1px solid rgba(134, 95, 240, 0.5);
+  border: 0.0625rem solid rgba(134, 95, 240, 0.5); /*16px padre / 1px hija*/
   color: rgb(240, 236, 252);
   font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 99px;
-  margin-left: 6px;
+  padding: 0.125rem 0.625rem; /*16px padre / 2px y 10px hija*/
+  border-radius: 99rem;
+  margin-left: 0.375rem; /*16px padre / 6px hija*/
 }
 
 /*scroll si hay muchas cartas*/
 .lista-cartas-scroll {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 380px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
+  max-height: 23.75rem; /*16px padre / 380px hija*/
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 0.25rem; /*16px padre / 4px hija*/
 }
 
 /*fila seleccionable de carta*/
 .item-carta {
   background-color: rgb(44, 36, 68);
-  border: 1px solid rgb(63, 52, 94);
-  border-radius: 8px;
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
   transition: 0.2s;
 }
 
@@ -57,58 +55,51 @@
 .item-carta label {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: 0.875rem; /*16px padre / 14px hija*/
+  padding: 0.875rem 1rem; /*16px padre / 14px y 16px hija*/
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   color: rgb(240, 236, 252);
 }
 
 .info-carta {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 0.1875rem; /*16px padre / 3px hija*/
 }
 
-.info-carta strong { 
-  color: white; 
-  font-size: 15px; 
-}
-
-.info-carta span { 
-  color: rgb(168, 163, 194); 
-  font-size: 13px; 
-}
+.info-carta strong { color: white; font-size: 0.9375rem; } /*16px padre / 15px hija*/
+.info-carta span { color: rgb(168, 163, 194); font-size: 0.8125rem; } /*16px padre / 13px hija*/
 
 .check-carta {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem; /*16px padre / 18px hija*/
+  height: 1.125rem; /*16px padre / 18px hija*/
   accent-color: rgb(124, 82, 245);
   cursor: pointer;
 }
 
 /*sala de espera y seguimiento*/
 .tarjeta-lobby {
-  max-width: 620px;
+  max-width: 38.75rem; /*16px padre / 620px hija*/
   text-align: center;
 }
 
 /*caja donde sale el pin grande*/
 .caja-pin {
   background: rgba(18, 10, 36, 0.85);
-  border: 2px solid #9d4edd;
-  border-radius: 12px;
-  padding: 18px 24px;
-  margin: 20px 0;
-  box-shadow: 0 0 20px rgba(157, 78, 221, 0.35);
+  border: 0.125rem solid #9d4edd; /*16px padre / 2px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  padding: 1.125rem 1.5rem; /*16px padre / 18px y 24px hija*/
+  margin: 1.25rem 0; /*16px padre / 20px hija*/
+  box-shadow: 0 0 1.25rem rgba(157, 78, 221, 0.35); /*16px padre / 20px hija*/
 }
 
 .etiqueta-pin {
   display: block;
   font-size: 0.85rem;
-  letter-spacing: 2px;
+  letter-spacing: 0.12em; /*13.6px padre / 2px hija*/
   color: #c77dff;
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem; /*16px padre / 8px hija*/
 }
 
 /*pin numerico de sala*/
@@ -116,27 +107,27 @@
   font-family: "Bitcount Prop Single", monospace, sans-serif;
   font-size: 3rem;
   font-weight: bold;
-  letter-spacing: 8px;
+  letter-spacing: 0.17em; /*48px padre / 8px hija*/
   color: #ffffff;
-  text-shadow: 0 0 12px rgba(199, 125, 255, 0.8);
+  text-shadow: 0 0 0.75rem rgba(199, 125, 255, 0.8); /*16px padre / 12px hija*/
 }
 
 .separador-lobby {
   border: none;
-  border-top: 1px solid rgba(157, 78, 221, 0.3);
-  margin: 22px 0;
+  border-top: 0.0625rem solid rgba(157, 78, 221, 0.3); /*16px padre / 1px hija*/
+  margin: 1.375rem 0; /*16px padre / 22px hija*/
 }
 
 /*seccion de jugadores conectados*/
 .bloque-jugadores {
   text-align: left;
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem; /*16px padre / 24px hija*/
 }
 
 .titulo-grupos {
   font-size: 1.15rem;
   color: #e0aaff;
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem; /*16px padre / 12px hija*/
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -146,19 +137,19 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  max-height: 230px;
+  max-height: 14.375rem; /*16px padre / 230px hija*/
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
 }
 
 /*fila de jugador en sala*/
 .item-jugador {
   background: rgba(36, 20, 66, 0.85);
-  border: 1px solid rgba(157, 78, 221, 0.45);
-  border-radius: 8px;
-  padding: 12px 16px;
+  border: 0.0625rem solid rgba(157, 78, 221, 0.45); /*16px padre / 1px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  padding: 0.75rem 1rem; /*16px padre / 12px y 16px hija*/
   color: #ffffff;
   display: flex;
   justify-content: space-between;
@@ -168,7 +159,7 @@
 
 .item-jugador:hover {
   border-color: #c77dff;
-  transform: translateX(4px);
+  transform: translateX(0.25rem); /*16px padre / 4px hija*/
 }
 
 /*placeholder de espera*/
@@ -187,43 +178,43 @@
 .codigo-sala-texto {
   color: rgb(148, 108, 245);
   font-size: 1.15rem;
-  letter-spacing: 2px;
+  letter-spacing: 0.12em; /*18.4px padre / 2px hija*/
 }
 
 /*estado en vivo de partida*/
 .caja-estado-partida {
   background: rgba(18, 10, 36, 0.85);
-  border: 1px solid rgba(25, 195, 125, 0.45);
-  border-radius: 12px;
-  padding: 16px 24px;
-  margin: 20px 0;
+  border: 0.0625rem solid rgba(25, 195, 125, 0.45); /*16px padre / 1px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  padding: 1rem 1.5rem; /*16px padre / 16px y 24px hija*/
+  margin: 1.25rem 0; /*16px padre / 20px hija*/
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem; /*16px padre / 8px hija*/
 }
 
 .badge-estado-jugando {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
   background-color: rgba(25, 195, 125, 0.15);
-  border: 1px solid rgba(25, 195, 125, 0.5);
+  border: 0.0625rem solid rgba(25, 195, 125, 0.5); /*16px padre / 1px hija*/
   color: rgb(46, 213, 144);
   font-weight: 700;
   font-size: 1rem;
-  letter-spacing: 1.5px;
-  padding: 6px 18px;
-  border-radius: 99px;
+  letter-spacing: 0.09em; /*16px padre / 1.5px hija*/
+  padding: 0.375rem 1.125rem; /*16px padre / 6px y 18px hija*/
+  border-radius: 99rem;
 }
 
 /*indicador luminoso de partida activa*/
 .punto-vivo {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem; /*16px padre / 10px hija*/
+  height: 0.625rem; /*16px padre / 10px hija*/
   border-radius: 50%;
   background-color: rgb(46, 213, 144);
-  box-shadow: 0 0 8px rgb(46, 213, 144);
+  box-shadow: 0 0 0.5rem rgb(46, 213, 144); /*16px padre / 8px hija*/
 }
 
 /*boton para cerrar partida*/
@@ -232,9 +223,9 @@
   background-color: rgb(225, 65, 65);
   color: white;
   border: none;
-  border-radius: 8px;
-  padding: 14px 22px;
-  font-size: 15px;
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  padding: 0.875rem 1.375rem; /*16px padre / 14px y 22px hija*/
+  font-size: 0.9375rem; /*16px padre / 15px hija*/
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
@@ -242,14 +233,14 @@
 
 .btn-finalizar:hover {
   background-color: rgb(196, 49, 49);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem); /*16px padre / -2px hija*/
 }
 
 /*listado de salas*/
 .contenedor-salas {
-  max-width: 1120px;
+  max-width: 70rem; /*16px padre / 1120px hija*/
   margin: 0 auto;
-  padding: 32px 20px 60px;
+  padding: 2rem 1.25rem 3.75rem; /*16px padre / 32px 20px 60px hija*/
 }
 
 /*cabecera del catalogo de salas*/
@@ -257,15 +248,15 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
+  gap: 1.25rem; /*16px padre / 20px hija*/
   flex-wrap: wrap;
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.875rem; /*16px padre / 30px hija*/
+  padding-bottom: 1.25rem; /*16px padre / 20px hija*/
+  border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.1); /*16px padre / 1px hija*/
 }
 
 .cabecera-salas h1 {
-  margin: 10px 0 4px;
+  margin: 0.625rem 0 0.25rem; /*16px padre / 10px y 4px hija*/
   font-size: 2rem;
 }
 
@@ -278,24 +269,24 @@
 /*cuando no hay ninguna sala creada*/
 .tarjeta-vacia {
   background: rgba(255, 255, 255, 0.04);
-  border: 1px dashed rgba(148, 108, 245, 0.45);
-  border-radius: 18px;
-  padding: 54px 24px;
+  border: 0.0625rem dashed rgba(148, 108, 245, 0.45); /*16px padre / 1px hija*/
+  border-radius: 1.125rem; /*16px padre / 18px hija*/
+  padding: 3.375rem 1.5rem; /*16px padre / 54px y 24px hija*/
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem; /*16px padre / 12px hija*/
 }
 
 .tarjeta-vacia .icono-vacio {
-  font-size: 56px;
+  font-size: 3.5rem; /*16px padre / 56px hija*/
   color: rgb(148, 108, 245);
 }
 
 .tarjeta-vacia p {
-  max-width: 440px;
-  margin: 0 0 10px;
+  max-width: 27.5rem; /*16px padre / 440px hija*/
+  margin: 0 0 0.625rem; /*16px padre / 10px hija*/
   color: rgba(255, 255, 255, 0.7);
 }
 
@@ -303,27 +294,27 @@
 .grid-salas {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 1.25rem; /*16px padre / 20px hija*/
 }
 
 /*tarjeta individual de sala*/
 .tarjeta-sala {
-  flex: 1 1 310px;
+  flex: 1 1 19.375rem; /*16px padre / 310px hija*/
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 20px;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.1); /*16px padre / 1px hija*/
+  border-radius: 1rem; /*16px padre / 16px hija*/
+  padding: 1.25rem; /*16px padre / 20px hija*/
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tarjeta-sala:hover {
-  transform: translateY(-3px);
+  transform: translateY(-0.1875rem); /*16px padre / -3px hija*/
   border-color: rgba(148, 108, 245, 0.6);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35); /*16px padre / 12px y 28px hija*/
 }
 
 .tarjeta-sala-top {
@@ -335,55 +326,55 @@
 .codigo-sala {
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.04em; /*21.6px padre / 1px hija*/
   color: #fff;
 }
 
 /*etiqueta de estado de sala*/
 .badge-estado {
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 0.25rem 0.625rem; /*16px padre / 4px y 10px hija*/
+  border-radius: 99rem;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em; /*12px padre / 0.5px hija*/
 }
 
 /*estados de sala*/
 .estado-esperando {
   background: rgba(245, 197, 66, 0.16);
   color: #f5c542;
-  border: 1px solid rgba(245, 197, 66, 0.35);
+  border: 0.0625rem solid rgba(245, 197, 66, 0.35); /*16px padre / 1px hija*/
 }
 
 .estado-jugando {
   background: rgba(25, 195, 125, 0.16);
   color: #19c37d;
-  border: 1px solid rgba(25, 195, 125, 0.35);
+  border: 0.0625rem solid rgba(25, 195, 125, 0.35); /*16px padre / 1px hija*/
 }
 
 .estado-finalizada {
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.18); /*16px padre / 1px hija*/
 }
 
 /*metadatos de sala*/
 .tarjeta-sala-info {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 0.5625rem; /*16px padre / 9px hija*/
 }
 
 .dato-sala {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem; /*16px padre / 8px hija*/
   font-size: 0.92rem;
   color: rgba(255, 255, 255, 0.85);
 }
 
 .dato-sala .material-symbols-outlined {
-  font-size: 19px;
+  font-size: 1.1875rem; /*16px padre / 19px hija*/
   color: rgb(148, 108, 245);
 }
 
@@ -391,96 +382,80 @@
 .tarjeta-sala-acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 0.5rem; /*16px padre / 8px hija*/
+  padding-top: 0.875rem; /*16px padre / 14px hija*/
+  border-top: 0.0625rem solid rgba(255, 255, 255, 0.08); /*16px padre / 1px hija*/
 }
 
-.form-borrar-sala { 
-  margin: 0; 
-}
+.form-borrar-sala { margin: 0; }
 
 .btn-accion-sala {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: 0.3125rem; /*16px padre / 5px hija*/
+  padding: 0.5rem 0.75rem; /*16px padre / 8px y 12px hija*/
+  border-radius: 0.625rem; /*16px padre / 10px hija*/
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid transparent;
+  border: 0.0625rem solid transparent; /*16px padre / 1px hija*/
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.btn-accion-sala .material-symbols-outlined { 
-  font-size: 18px; 
-}
+.btn-accion-sala .material-symbols-outlined { font-size: 1.125rem; } /*16px padre / 18px hija*/
 
 /*variantes de accion en sala*/
-.btn-entrar { 
-  background: rgb(148, 108, 245); 
-  color: #fff; 
-}
-
-.btn-entrar:hover { 
-  background: rgb(130, 88, 235); 
-}
+.btn-entrar { background: rgb(148, 108, 245); color: #fff; }
+.btn-entrar:hover { background: rgb(130, 88, 235); }
 
 .btn-editar {
   background: rgba(88, 184, 255, 0.14);
   color: #58b8ff;
   border-color: rgba(88, 184, 255, 0.3);
 }
-
-.btn-editar:hover { 
-  background: rgba(88, 184, 255, 0.24); 
-}
+.btn-editar:hover { background: rgba(88, 184, 255, 0.24); }
 
 .btn-borrar {
   background: rgba(225, 65, 65, 0.14);
   color: #ff6b6b;
   border-color: rgba(225, 65, 65, 0.3);
 }
-
-.btn-borrar:hover { 
-  background: rgba(225, 65, 65, 0.26); 
-}
+.btn-borrar:hover { background: rgba(225, 65, 65, 0.26); }
 
 /*estadisticas e historial*/
 .contenedor-stats-simple {
-  max-width: 960px;
+  max-width: 60rem; /*16px padre / 960px hija*/
 }
 
 .estadisticas-resumen {
   display: flex;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 1rem; /*16px padre / 16px hija*/
+  margin-bottom: 1.25rem; /*16px padre / 20px hija*/
 }
 
 /*kpi de estadisticas*/
 .tarjeta-resumen-stat {
   flex: 1;
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 10px;
-  padding: 16px 20px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.625rem; /*16px padre / 10px hija*/
+  padding: 1rem 1.25rem; /*16px padre / 16px y 20px hija*/
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem; /*16px padre / 4px hija*/
 }
 
 .etiqueta-stat {
-  font-size: 11px;
+  font-size: 0.6875rem; /*16px padre / 11px hija*/
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.05em; /*11px padre / 0.6px hija*/
   color: rgb(142, 134, 173);
 }
 
 .numero-stat {
-  font-size: 24px;
+  font-size: 1.5rem; /*16px padre / 24px hija*/
   font-weight: 700;
   color: white;
 }
@@ -491,14 +466,14 @@
 
 /*ajustes de tabla de estadisticas*/
 .tabla-estadisticas th {
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  padding: 12px 14px;
+  font-size: 0.75rem; /*16px padre / 12px hija*/
+  letter-spacing: 0.04em; /*12px padre / 0.5px hija*/
+  padding: 0.75rem 0.875rem; /*16px padre / 12px y 14px hija*/
 }
 
 .tabla-estadisticas td {
-  padding: 12px 14px;
-  font-size: 14px;
+  padding: 0.75rem 0.875rem; /*16px padre / 12px y 14px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
 }
 
 .texto-secundario-tabla {
@@ -509,23 +484,23 @@
 .badge-grupo-si {
   display: inline-block;
   background-color: rgba(25, 195, 125, 0.15);
-  border: 1px solid rgba(25, 195, 125, 0.35);
+  border: 0.0625rem solid rgba(25, 195, 125, 0.35); /*16px padre / 1px hija*/
   color: rgb(46, 213, 144);
   font-weight: 600;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 0.6875rem; /*16px padre / 11px hija*/
+  padding: 0.125rem 0.5rem; /*16px padre / 2px y 8px hija*/
+  border-radius: 0.25rem; /*16px padre / 4px hija*/
 }
 
 .badge-grupo-no {
   display: inline-block;
   background-color: rgb(44, 36, 68);
-  border: 1px solid rgb(63, 52, 94);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
   color: rgb(156, 149, 184);
   font-weight: 600;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 0.6875rem; /*16px padre / 11px hija*/
+  padding: 0.125rem 0.5rem; /*16px padre / 2px y 8px hija*/
+  border-radius: 0.25rem; /*16px padre / 4px hija*/
 }
 
 .nombre-grupo-tabla {
@@ -533,13 +508,14 @@
   color: white;
 }
 
-.tabla-estadisticas th.col-tiempo,.tabla-estadisticas td.col-tiempo {
+.tabla-estadisticas th.col-tiempo,
+.tabla-estadisticas td.col-tiempo {
   text-align: right;
   color: rgb(200, 193, 220);
 }
 
 /*resumen apilado en movil*/
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) { /*16px padre / 600px hija*/
   .estadisticas-resumen {
     flex-direction: column;
   }
@@ -566,8 +542,8 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 18px;
-  margin: 28px 0 28px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
+  margin: 1.75rem 0 1.75rem; /*16px padre / 28px hija*/
 }
 
 /*escalon base del podio*/
@@ -575,39 +551,39 @@
   position: relative;
   flex: 1;
   background: linear-gradient(180deg, rgb(42, 34, 65) 0%, rgb(31, 24, 50) 100%);
-  border: 1px solid rgb(63, 52, 94);
-  border-radius: 16px;
-  padding: 24px 16px 20px;
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
+  border-radius: 1rem; /*16px padre / 16px hija*/
+  padding: 1.5rem 1rem 1.25rem; /*16px padre / 24px 16px 20px hija*/
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  gap: 0.5rem; /*16px padre / 8px hija*/
+  box-shadow: 0 0.625rem 1.5rem rgba(0, 0, 0, 0.28); /*16px padre / 10px y 24px hija*/
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .podio-item:hover {
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem); /*16px padre / -4px hija*/
 }
 
 /*puestos del podio*/
 .podio-1 {
-  min-height: 185px;
-  border: 1.5px solid rgba(255, 215, 0, 0.75);
+  min-height: 11.5625rem; /*16px padre / 185px hija*/
+  border: 0.09375rem solid rgba(255, 215, 0, 0.75); /*16px padre / 1.5px hija*/
   background: linear-gradient(180deg, rgba(255, 215, 0, 0.12) 0%, rgb(35, 28, 56) 55%, rgb(29, 23, 46) 100%);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 215, 0, 0.12);
+  box-shadow: 0 0.75rem 1.875rem rgba(0, 0, 0, 0.35), 0 0 1.25rem rgba(255, 215, 0, 0.12); /*16px padre / 12px, 30px, 20px hija*/
 }
 
 .podio-2 {
-  min-height: 150px;
+  min-height: 9.375rem; /*16px padre / 150px hija*/
   border-color: rgba(203, 213, 225, 0.55);
   background: linear-gradient(180deg, rgba(203, 213, 225, 0.08) 0%, rgb(35, 28, 56) 60%);
 }
 
 .podio-3 {
-  min-height: 135px;
+  min-height: 8.4375rem; /*16px padre / 135px hija*/
   border-color: rgba(205, 127, 50, 0.55);
   background: linear-gradient(180deg, rgba(205, 127, 50, 0.08) 0%, rgb(35, 28, 56) 60%);
 }
@@ -615,19 +591,19 @@
 /*corona del primer puesto*/
 .corona-top1 {
   position: absolute;
-  top: -20px;
-  font-size: 30px;
+  top: -1.25rem; /*16px padre / -20px hija*/
+  font-size: 1.875rem; /*16px padre / 30px hija*/
 }
 
 .podio-puesto {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 12px;
-  border-radius: 99px;
-  font-size: 12px;
+  padding: 0.1875rem 0.75rem; /*16px padre / 3px y 12px hija*/
+  border-radius: 99rem;
+  font-size: 0.75rem; /*16px padre / 12px hija*/
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em; /*12px padre / 0.5px hija*/
   background-color: rgba(255, 255, 255, 0.07);
   color: rgb(200, 193, 220);
 }
@@ -648,19 +624,19 @@
 }
 
 .podio-puntos {
-  font-size: 26px;
+  font-size: 1.625rem; /*16px padre / 26px hija*/
   font-weight: 800;
   color: white;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em; /*26px padre / -0.5px hija*/
 }
 
 .podio-1 .podio-puntos {
-  font-size: 30px;
+  font-size: 1.875rem; /*16px padre / 30px hija*/
   color: rgb(255, 238, 165);
 }
 
 .podio-nombre {
-  font-size: 13.5px;
+  font-size: 0.84375rem; /*16px padre / 13.5px hija*/
   font-weight: 500;
   color: rgb(178, 172, 203);
 }
@@ -668,25 +644,25 @@
 /*tabla de ranking*/
 .tarjeta-ranking-tabla {
   position: relative;
-  border-radius: 16px;
+  border-radius: 1rem; /*16px padre / 16px hija*/
   border-color: rgba(134, 95, 240, 0.35);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.25); /*16px padre / 12px y 28px hija*/
 }
 
 .corona-esquina {
   position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
+  top: 0.625rem; /*16px padre / 10px hija*/
+  right: 0.75rem; /*16px padre / 12px hija*/
+  width: 2.25rem; /*16px padre / 36px hija*/
+  height: 2.25rem; /*16px padre / 36px hija*/
   border-radius: 50%;
   background: linear-gradient(135deg, rgb(48, 38, 78), rgb(29, 23, 46));
-  border: 2px solid rgb(255, 215, 0);
+  border: 0.125rem solid rgb(255, 215, 0); /*16px padre / 2px hija*/
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  font-size: 1.125rem; /*16px padre / 18px hija*/
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.35); /*16px padre / 4px y 10px hija*/
 }
 
 .fila-primero {
@@ -702,7 +678,7 @@
 }
 
 /*podio en vertical para pantallas estrechas*/
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) { /*16px padre / 600px hija*/
   .podio-simple {
     flex-direction: column;
     align-items: stretch;
@@ -711,48 +687,48 @@
 
 /*configuracion del perfil*/
 .perfil-avatar-cuadrado {
-  width: 96px;
-  height: 96px;
-  border-radius: 14px;
+  width: 6rem; /*16px padre / 96px hija*/
+  height: 6rem; /*16px padre / 96px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
   background: linear-gradient(135deg, rgb(124, 82, 245), rgb(82, 52, 175));
-  border: 2px solid rgb(148, 108, 245);
+  border: 0.125rem solid rgb(148, 108, 245); /*16px padre / 2px hija*/
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40px;
+  font-size: 2.5rem; /*16px padre / 40px hija*/
   font-weight: 800;
   color: white;
 }
 
-.cfg-wrapper { max-width: 960px; margin: 40px auto 80px auto; }
+.cfg-wrapper { max-width: 60rem; margin: 2.5rem auto 5rem auto; } /*16px padre / 960px, 40px, 80px hija*/
 
 .cfg-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 26px;
+  margin-bottom: 1.625rem; /*16px padre / 26px hija*/
 }
 
-.cfg-header h1 { margin: 0; font-size: 30px; font-weight: 800; color: white; }
+.cfg-header h1 { margin: 0; font-size: 1.875rem; font-weight: 800; color: white; } /*16px padre / 30px hija*/
 
 /*alertas de configuracion*/
 .cfg-alerta {
-  padding: 14px 20px;
-  border-radius: 12px;
-  font-size: 14px;
+  padding: 0.875rem 1.25rem; /*16px padre / 14px y 20px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
-  margin-bottom: 22px;
+  margin-bottom: 1.375rem; /*16px padre / 22px hija*/
 }
 
 .cfg-alerta.exito {
   background-color: rgba(25, 195, 125, 0.15);
-  border: 1px solid rgba(25, 195, 125, 0.45);
+  border: 0.0625rem solid rgba(25, 195, 125, 0.45); /*16px padre / 1px hija*/
   color: rgb(46, 213, 144);
 }
 
 .cfg-alerta.error {
   background-color: rgba(225, 65, 65, 0.15);
-  border: 1px solid rgba(225, 65, 65, 0.45);
+  border: 0.0625rem solid rgba(225, 65, 65, 0.45); /*16px padre / 1px hija*/
   color: rgb(245, 100, 100);
 }
 
@@ -760,19 +736,19 @@
 .cfg-cuadrantes {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 1.25rem; /*16px padre / 20px hija*/
 }
 
 .cfg-cuadrante {
-  flex: 1 1 400px;
+  flex: 1 1 25rem; /*16px padre / 400px hija*/
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 14px;
-  padding: 24px 26px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
+  padding: 1.5rem 1.625rem; /*16px padre / 24px y 26px hija*/
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
 }
 
 .cfg-cuadrante-ancho {
@@ -783,89 +759,53 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgb(52, 43, 80);
+  padding-bottom: 0.75rem; /*16px padre / 12px hija*/
+  border-bottom: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
 }
 
-.cfg-cuadrante-top h2 { 
-  margin: 0; 
-  font-size: 18px; 
-  font-weight: 700; 
-  color: white; 
-}
+.cfg-cuadrante-top h2 { margin: 0; font-size: 1.125rem; font-weight: 700; color: white; } /*16px padre / 18px hija*/
+.cfg-cuadrante-top span { font-size: 0.75rem; color: rgb(156, 149, 184); } /*16px padre / 12px hija*/
 
-.cfg-cuadrante-top span { 
-  font-size: 12px; 
-  color: rgb(156, 149, 184); 
-}
-
-.cfg-avatar-box { 
-  display: flex; 
-  align-items: center; 
-  gap: 22px; 
-  flex: 1; 
-}
-
-.cfg-avatar { 
-  overflow: hidden; 
-}
-
-.cfg-avatar img { 
-  width: 100%; 
-  height: 100%; 
-  display: block; 
-}
+.cfg-avatar-box { display: flex; align-items: center; gap: 1.375rem; flex: 1; } /*16px padre / 22px hija*/
+.cfg-avatar { overflow: hidden; }
+.cfg-avatar img { width: 100%; height: 100%; display: block; }
 
 .cfg-avatar-acciones {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 0.5rem; /*16px padre / 8px hija*/
 }
 
-.cfg-avatar-acciones small { 
-  font-size: 12.5px; 
-  color: rgb(156, 149, 184); 
-  line-height: 1.4; 
-}
+.cfg-avatar-acciones small { font-size: 0.78125rem; color: rgb(156, 149, 184); line-height: 1.4; } /*16px padre / 12.5px hija*/
 
 .cfg-btn-archivo {
   display: inline-block;
   background-color: rgb(44, 36, 68);
-  border: 1px solid rgb(134, 95, 240);
+  border: 0.0625rem solid rgb(134, 95, 240); /*16px padre / 1px hija*/
   color: white;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 13.5px;
+  padding: 0.625rem 1.125rem; /*16px padre / 10px y 18px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  font-size: 0.84375rem; /*16px padre / 13.5px hija*/
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.cfg-btn-archivo:hover { 
-  background-color: rgb(124, 82, 245); 
-}
+.cfg-btn-archivo:hover { background-color: rgb(124, 82, 245); }
 
-.cfg-campos { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 14px; 
-  flex: 1; 
-}
-
-.cfg-campos .campo-formulario { 
-  margin-bottom: 0; 
-}
+.cfg-campos { display: flex; flex-direction: column; gap: 0.875rem; flex: 1; } /*16px padre / 14px hija*/
+.cfg-campos .campo-formulario { margin-bottom: 0; }
 
 .cfg-cuadrante-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 14px;
-  border-top: 1px solid rgb(52, 43, 80);
+  padding-top: 0.875rem; /*16px padre / 14px hija*/
+  border-top: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) { /*16px padre / 700px hija*/
   .cfg-cuadrantes {
     flex-direction: column;
   }
@@ -873,14 +813,14 @@
 
 /*avatar grande en ajustes*/
 .cfg-avatar-grande {
-  width: 140px;
-  height: 140px;
-  font-size: 56px;
+  width: 8.75rem; /*16px padre / 140px hija*/
+  height: 8.75rem; /*16px padre / 140px hija*/
+  font-size: 3.5rem; /*16px padre / 56px hija*/
 }
 
 .cfg-avatar-nombre {
-  margin: 0 0 6px 0;
-  font-size: 24px;
+  margin: 0 0 0.375rem 0; /*16px padre / 6px hija*/
+  font-size: 1.5rem; /*16px padre / 24px hija*/
   font-weight: 700;
   color: white;
 }

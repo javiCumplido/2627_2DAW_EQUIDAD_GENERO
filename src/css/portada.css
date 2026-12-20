@@ -1,9 +1,7 @@
-/* autor: Iván Rodríguez Gómez - Landero */
-
 /*portada principal*/
 .contenedor:has(.seccion) {
-  max-width: 1540px;
-  padding: 0 50px;
+  max-width: 96.25rem; /*16px padre / 1540px hija*/
+  padding: 0 3.125rem; /*16px padre / 50px hija*/
 }
 
 /*bloque hero de portada*/
@@ -11,16 +9,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 80px;
-  padding: 40px 0;
-  min-height: calc(100vh - 140px);
+  gap: 5rem; /*16px padre / 80px hija*/
+  padding: 2.5rem 0; /*16px padre / 40px hija*/
+  min-height: calc(100vh - 8.75rem); /*16px padre / 140px hija*/
   overflow: hidden;
 }
 
 /*columna de texto de portada*/
 .info {
   flex: 1;
-  max-width: 720px;
+  max-width: 45rem; /*16px padre / 720px hija*/
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -32,14 +30,15 @@
   width: 100%;
   max-width: 100%;
   white-space: nowrap;
-  font-size: clamp(16px, 3.2vw, 48px);
+  font-size: clamp(1rem, 3.2vw, 3rem); /*16px padre / 16px y 48px hija*/
   font-weight: 900;
   line-height: 1.1;
-  margin: 0 0 30px 0;
-  letter-spacing: -1px;
+  margin: 0 0 1.875rem 0; /*16px padre / 30px hija*/
+  letter-spacing: -0.02em; /*48px padre / -1px hija*/
 }
 
-.titulo .blanco,.titulo .morado {
+.titulo .blanco,
+.titulo .morado {
   display: inline;
   font-size: inherit;
 }
@@ -48,35 +47,35 @@
 .titulo .blanco {
   color: white;
   text-shadow:
-    2px 0 2px rgba(255, 255, 255, 0.25),
-    -6px 6px 6px rgba(10, 7, 18, 0.85),
-    -14px 12px 14px rgba(10, 7, 18, 0.65),
-    -24px 20px 22px rgba(10, 7, 18, 0.45);
+    0.125rem 0 0.125rem rgba(255, 255, 255, 0.25), /*48px padre / 2px hija*/
+    -0.375rem 0.375rem 0.375rem rgba(10, 7, 18, 0.85), /*48px padre / 6px hija*/
+    -0.875rem 0.75rem 0.875rem rgba(10, 7, 18, 0.65), /*48px padre / 12px-14px hija*/
+    -1.5rem 1.25rem 1.375rem rgba(10, 7, 18, 0.45); /*48px padre / 20px-24px hija*/
 }
 
 .titulo .morado {
   color: rgb(148, 108, 245);
   text-shadow:
-    2px 0 2px rgba(210, 190, 255, 0.3),
-    -6px 6px 6px rgba(14, 8, 28, 0.9),
-    -14px 12px 14px rgba(55, 32, 115, 0.6),
-    -24px 20px 22px rgba(10, 7, 18, 0.5);
+    0.125rem 0 0.125rem rgba(210, 190, 255, 0.3), /*48px padre / 2px hija*/
+    -0.375rem 0.375rem 0.375rem rgba(14, 8, 28, 0.9), /*48px padre / 6px hija*/
+    -0.875rem 0.75rem 0.875rem rgba(55, 32, 115, 0.6), /*48px padre / 12px-14px hija*/
+    -1.5rem 1.25rem 1.375rem rgba(10, 7, 18, 0.5); /*48px padre / 20px-24px hija*/
 }
 
 /*texto descriptivo de portada*/
 .descripcion {
   color: rgb(186, 180, 212);
-  font-size: 21px;
+  font-size: 1.3125rem; /*16px padre / 21px hija*/
   line-height: 1.65;
-  margin: 0 0 40px 0;
+  margin: 0 0 2.5rem 0; /*16px padre / 40px hija*/
 }
 
 /*fila de botones principales*/
 .botones {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 42px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
+  margin-bottom: 2.625rem; /*16px padre / 42px hija*/
 }
 
 /*boton jugar con efecto tecla*/
@@ -84,18 +83,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
   background: linear-gradient(180deg, rgb(32, 208, 136), rgb(22, 180, 115));
   color: white;
   border: none;
   text-decoration: none;
-  padding: 18px 34px;
-  border-radius: 12px;
+  padding: 1.125rem 2.125rem; /*16px padre / 18px y 34px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
   font-family: inherit;
-  font-size: 18px;
+  font-size: 1.125rem; /*16px padre / 18px hija*/
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 0 rgb(16, 138, 88), 0 12px 24px rgba(25, 195, 125, 0.25);
+  box-shadow: 0 0.375rem 0 rgb(16, 138, 88), 0 0.75rem 1.5rem rgba(25, 195, 125, 0.25); /*16px padre / 6px, 12px, 24px hija*/
   transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
 }
 
@@ -104,13 +103,13 @@
 }
 
 .btn-jugar:active {
-  transform: translateY(6px);
+  transform: translateY(0.375rem); /*16px padre / 6px hija*/
   box-shadow: 0 0 0 rgb(16, 138, 88);
 }
 
 /*icono de reproduccion*/
 .triangulo-play {
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
 }
 
 /*boton secundario como jugar*/
@@ -118,18 +117,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(63, 52, 94);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
   color: white;
   text-decoration: none;
-  padding: 18px 32px;
-  border-radius: 12px;
+  padding: 1.125rem 2rem; /*16px padre / 18px y 32px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
   font-family: inherit;
-  font-size: 18px;
+  font-size: 1.125rem; /*16px padre / 18px hija*/
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 0 rgb(20, 16, 33);
+  box-shadow: 0 0.375rem 0 rgb(20, 16, 33); /*16px padre / 6px hija*/
   transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
 }
 
@@ -139,7 +138,7 @@
 }
 
 .btn-como-jugar:active {
-  transform: translateY(6px);
+  transform: translateY(0.375rem); /*16px padre / 6px hija*/
   box-shadow: 0 0 0 rgb(20, 16, 33);
 }
 
@@ -148,9 +147,9 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 1rem; /*16px padre / 16px hija*/
   color: rgb(156, 149, 184);
-  font-size: 16px;
+  font-size: 1rem; /*16px padre / 16px hija*/
   font-weight: 500;
 }
 
@@ -162,7 +161,7 @@
 .item-caracteristica {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem; /*16px padre / 6px hija*/
 }
 
 /*columna de imagen decorativa*/
@@ -177,7 +176,7 @@
 /*gira la imagen*/
 .ilustracion img {
   width: 100%;
-  max-width: 900px;
+  max-width: 56.25rem; /*16px padre / 900px hija*/
   height: auto;
   display: block;
   transform: scale(1.2) rotate(40deg);
@@ -187,35 +186,30 @@
 
 /*seccion como se juega*/
 .seccion-como-jugar {
-  max-width: 1150px;
-  margin: 70px auto 90px auto;
-  padding: 40px 20px;
-  scroll-margin-top: 30px;
+  max-width: 71.875rem; /*16px padre / 1150px hija*/
+  margin: 4.375rem auto 5.625rem auto; /*16px padre / 70px y 90px hija*/
+  padding: 2.5rem 1.25rem; /*16px padre / 40px y 20px hija*/
+  scroll-margin-top: 1.875rem; /*16px padre / 30px hija*/
 }
 
 /*titulo de guia*/
 .titulo-como-jugar {
   text-align: center;
-  font-size: 42px;
+  font-size: 2.625rem; /*16px padre / 42px hija*/
   font-weight: 800;
-  margin: 0 0 12px 0;
+  margin: 0 0 0.75rem 0; /*16px padre / 12px hija*/
 }
 
-.titulo-como-jugar .blanco { 
-  color: white; 
-}
-
-.titulo-como-jugar .morado { 
-  color: rgb(148, 108, 245); 
-}
+.titulo-como-jugar .blanco { color: white; }
+.titulo-como-jugar .morado { color: rgb(148, 108, 245); }
 
 /*subtitulo de guia*/
 .subtitulo-como-jugar {
   text-align: center;
   color: rgb(178, 172, 203);
-  font-size: 18px;
-  max-width: 720px;
-  margin: 0 auto 42px auto;
+  font-size: 1.125rem; /*16px padre / 18px hija*/
+  max-width: 45rem; /*16px padre / 720px hija*/
+  margin: 0 auto 2.625rem auto; /*16px padre / 42px hija*/
   line-height: 1.6;
 }
 
@@ -226,36 +220,36 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
 }
 
 /*tarjeta de cada paso*/
 .item-como-jugar {
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 14px;
-  padding: 24px 28px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
+  padding: 1.5rem 1.75rem; /*16px padre / 24px y 28px hija*/
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 1.375rem; /*16px padre / 22px hija*/
   transition: 0.2s;
 }
 
 .item-como-jugar:hover {
   border-color: rgb(134, 95, 240);
-  transform: translateX(6px);
+  transform: translateX(0.375rem); /*16px padre / 6px hija*/
 }
 
 .texto-como-jugar h3 {
   color: white;
-  font-size: 19px;
+  font-size: 1.1875rem; /*16px padre / 19px hija*/
   font-weight: 700;
-  margin: 0 0 6px 0;
+  margin: 0 0 0.375rem 0; /*16px padre / 6px hija*/
 }
 
 .texto-como-jugar p {
   color: rgb(178, 172, 203);
-  font-size: 15px;
+  font-size: 0.9375rem; /*16px padre / 15px hija*/
   line-height: 1.55;
   margin: 0;
 }
@@ -264,23 +258,23 @@
 .contenedor-subir {
   display: flex;
   justify-content: center;
-  margin-top: 38px;
+  margin-top: 2.375rem; /*16px padre / 38px hija*/
 }
 
 /*boton pa subir arriba del todo*/
 .btn-subir {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem; /*16px padre / 8px hija*/
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(63, 52, 94);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
   color: rgb(240, 236, 252);
   text-decoration: none;
-  padding: 14px 28px;
-  border-radius: 12px;
-  font-size: 16px;
+  padding: 0.875rem 1.75rem; /*16px padre / 14px y 28px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  font-size: 1rem; /*16px padre / 16px hija*/
   font-weight: 600;
-  box-shadow: 0 6px 0 rgb(20, 16, 33);
+  box-shadow: 0 0.375rem 0 rgb(20, 16, 33); /*16px padre / 6px hija*/
   transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
 }
 
@@ -290,22 +284,22 @@
 }
 
 .btn-subir:active {
-  transform: translateY(6px);
+  transform: translateY(0.375rem); /*16px padre / 6px hija*/
   box-shadow: 0 0 0 rgb(20, 16, 33);
 }
 
 /*login y registro*/
 .contenedor-login {
-  max-width: 440px;
-  margin: 90px auto;
+  max-width: 27.5rem; /*16px padre / 440px hija*/
+  margin: 5.625rem auto; /*16px padre / 90px hija*/
 }
 
 /*enlace auxiliar de registro*/
 .texto-registro {
   text-align: center;
   color: rgb(168, 163, 194);
-  font-size: 14px;
-  margin: 25px 0 0 0;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
+  margin: 1.5625rem 0 0 0; /*16px padre / 25px hija*/
 }
 
 .texto-registro a {
@@ -329,28 +323,28 @@
 .login-panel-info {
   flex: 1.1;
   background-color: rgb(25, 20, 41);
-  border-right: 1px solid rgb(46, 38, 62);
+  border-right: 0.0625rem solid rgb(46, 38, 62); /*16px padre / 1px hija*/
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 60px;
+  padding: 2.5rem 3.75rem; /*16px padre / 40px y 60px hija*/
 }
 
 .login-info-contenido {
   width: 100%;
-  max-width: 640px;
+  max-width: 40rem; /*16px padre / 640px hija*/
 }
 
 /*marca en login*/
 .login-marca-cabecera {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 28px;
+  gap: 1rem; /*16px padre / 16px hija*/
+  margin-bottom: 1.75rem; /*16px padre / 28px hija*/
 }
 
 .login-marca-cabecera img {
-  width: 76px;
+  width: 4.75rem; /*16px padre / 76px hija*/
   height: auto;
   display: block;
 }
@@ -358,65 +352,60 @@
 .login-marca-texto {
   display: flex;
   flex-direction: column;
-  font-size: 38px;
+  font-size: 2.375rem; /*16px padre / 38px hija*/
   font-weight: 900;
   line-height: 1;
 }
 
-.login-marca-texto .blanco { 
-  color: white; 
-}
-
-.login-marca-texto .morado { 
-  color: rgb(148, 108, 245); 
-}
+.login-marca-texto .blanco { color: white; }
+.login-marca-texto .morado { color: rgb(148, 108, 245); }
 
 /*lema de login*/
 .login-lema {
   color: white;
-  font-size: 36px;
+  font-size: 2.25rem; /*16px padre / 36px hija*/
   font-weight: 800;
-  margin: 0 0 8px 0;
+  margin: 0 0 0.5rem 0; /*16px padre / 8px hija*/
 }
 
 .login-descripcion-lema {
   color: rgb(168, 163, 194);
-  font-size: 17px;
-  margin: 0 0 28px 0;
+  font-size: 1.0625rem; /*16px padre / 17px hija*/
+  margin: 0 0 1.75rem 0; /*16px padre / 28px hija*/
 }
 
 /*pasos del panel izquierdo*/
 .login-lista-pasos {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem; /*16px padre / 16px hija*/
 }
 
 .login-paso-item {
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 14px;
-  padding: 22px 26px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
+  padding: 1.375rem 1.625rem; /*16px padre / 22px y 26px hija*/
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 1.375rem; /*16px padre / 22px hija*/
 }
 
 .login-paso-item img {
-  width: 82px;
-  height: 82px;
+  width: 5.125rem; /*16px padre / 82px hija*/
+  height: 5.125rem; /*16px padre / 82px hija*/
 }
 
 .login-paso-texto h3 {
   color: white;
-  font-size: 19px;
+  font-size: 1.1875rem; /*16px padre / 19px hija*/
   font-weight: 700;
-  margin: 0 0 6px 0;
+  margin: 0 0 0.375rem 0; /*16px padre / 6px hija*/
 }
 
 .login-paso-texto p {
   color: rgb(178, 172, 203);
-  font-size: 15px;
+  font-size: 0.9375rem; /*16px padre / 15px hija*/
   line-height: 1.45;
   margin: 0;
 }
@@ -428,78 +417,78 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 60px;
+  padding: 2.5rem 3.75rem; /*16px padre / 40px y 60px hija*/
 }
 
 /*ajustes de formulario dentro del panel dividido*/
 .login-panel-formulario .contenedor-formulario {
   width: 100%;
-  max-width: 550px;
+  max-width: 34.375rem; /*16px padre / 550px hija*/
   margin: 0 auto;
   padding: 0;
 }
 
 .login-panel-formulario .tarjeta-formulario {
-  padding: 46px 44px;
-  border-radius: 16px;
+  padding: 2.875rem 2.75rem; /*16px padre / 46px y 44px hija*/
+  border-radius: 1rem; /*16px padre / 16px hija*/
 }
 
 .login-panel-formulario .tarjeta-formulario h1 {
-  font-size: 36px;
-  margin-bottom: 10px;
+  font-size: 2.25rem; /*16px padre / 36px hija*/
+  margin-bottom: 0.625rem; /*16px padre / 10px hija*/
 }
 
 .login-panel-formulario .subtitulo-formulario {
-  font-size: 17px;
-  margin-bottom: 34px;
+  font-size: 1.0625rem; /*16px padre / 17px hija*/
+  margin-bottom: 2.125rem; /*16px padre / 34px hija*/
 }
 
 .login-panel-formulario .campo-formulario {
-  margin-bottom: 22px;
+  margin-bottom: 1.375rem; /*16px padre / 22px hija*/
 }
 
 .login-panel-formulario .campo-formulario label {
-  font-size: 16px;
-  margin-bottom: 9px;
+  font-size: 1rem; /*16px padre / 16px hija*/
+  margin-bottom: 0.5625rem; /*16px padre / 9px hija*/
 }
 
 .login-panel-formulario .campo-formulario input {
-  padding: 16px 18px;
-  font-size: 16px;
-  border-radius: 10px;
+  padding: 1rem 1.125rem; /*16px padre / 16px y 18px hija*/
+  font-size: 1rem; /*16px padre / 16px hija*/
+  border-radius: 0.625rem; /*16px padre / 10px hija*/
 }
 
 .login-panel-formulario .btn-guardar {
-  padding: 16px 24px;
-  font-size: 17px;
-  margin-top: 14px;
-  border-radius: 10px;
+  padding: 1rem 1.5rem; /*16px padre / 16px y 24px hija*/
+  font-size: 1.0625rem; /*16px padre / 17px hija*/
+  margin-top: 0.875rem; /*16px padre / 14px hija*/
+  border-radius: 0.625rem; /*16px padre / 10px hija*/
 }
 
 .login-panel-formulario .texto-registro {
-  font-size: 16px;
-  margin-top: 28px;
+  font-size: 1rem; /*16px padre / 16px hija*/
+  margin-top: 1.75rem; /*16px padre / 28px hija*/
 }
 
 /*pagina sobre nosotros*/
 .contenedor-sobre {
-  max-width: 960px;
+  max-width: 60rem; /*16px padre / 960px hija*/
 }
 
 /*caja introductoria*/
 .sobre-caja-intro {
   background-color: rgb(40, 32, 62);
-  border: 1px solid rgb(63, 52, 94);
-  border-left: 4px solid rgb(134, 95, 240);
-  border-radius: 14px;
-  padding: 24px 28px;
-  margin-bottom: 24px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
+  border-left: 0.25rem solid rgb(134, 95, 240); /*16px padre / 4px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
+  padding: 1.5rem 1.75rem; /*16px padre / 24px y 28px hija*/
+  margin-bottom: 1.5rem; /*16px padre / 24px hija*/
+  box-shadow: 0 0.625rem 1.5rem rgba(0, 0, 0, 0.25); /*16px padre / 10px y 24px hija*/
 }
 
 .sobre-caja-intro p {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem; /*16px padre / 16px hija*/
   line-height: 1.65;
   color: rgb(215, 209, 234);
 }
@@ -512,95 +501,84 @@
 .sobre-lista-equipo {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 24px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
+  margin-bottom: 1.5rem; /*16px padre / 24px hija*/
 }
 
 .fila-equipo {
   display: flex;
-  gap: 18px;
+  gap: 1.125rem; /*16px padre / 18px hija*/
 }
 
 /*tarjeta de miembro*/
 .tarjeta-miembro {
   flex: 1;
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 14px;
-  padding: 22px 24px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
+  padding: 1.375rem 1.5rem; /*16px padre / 22px y 24px hija*/
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.22); /*16px padre / 8px y 20px hija*/
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tarjeta-miembro:hover {
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem); /*16px padre / -4px hija*/
   border-color: rgb(134, 95, 240);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35); /*16px padre / 12px y 28px hija*/
 }
 
 .miembro-cabecera {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 1rem; /*16px padre / 16px hija*/
+  margin-bottom: 0.875rem; /*16px padre / 14px hija*/
 }
 
 .miembro-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 3.25rem; /*16px padre / 52px hija*/
+  height: 3.25rem; /*16px padre / 52px hija*/
+  border-radius: 0.875rem; /*16px padre / 14px hija*/
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 1.375rem; /*16px padre / 22px hija*/
   font-weight: 800;
   color: white;
 }
 
 /*colores de avatar por integrante*/
-.avatar-angelo { 
-  background-color: rgb(124, 82, 245); 
-}
-
-.avatar-ivan   { 
-  background-color: rgb(25, 195, 125); 
-}
-
-.avatar-javier { 
-  background-color: rgb(70, 145, 235); 
-}
-
-.avatar-manuel { 
-  background-color: rgb(230, 145, 20); 
-}
+.avatar-angelo { background-color: rgb(124, 82, 245); }
+.avatar-ivan   { background-color: rgb(25, 195, 125); }
+.avatar-javier { background-color: rgb(70, 145, 235); }
+.avatar-manuel { background-color: rgb(230, 145, 20); }
 
 .miembro-titulos h3 {
-  margin: 0 0 6px 0;
-  font-size: 20px;
+  margin: 0 0 0.375rem 0; /*16px padre / 6px hija*/
+  font-size: 1.25rem; /*16px padre / 20px hija*/
   color: white;
 }
 
 .miembro-tags {
   display: flex;
-  gap: 6px;
+  gap: 0.375rem; /*16px padre / 6px hija*/
 }
 
 .miembro-tags span {
   display: inline-block;
-  font-size: 11px;
+  font-size: 0.6875rem; /*16px padre / 11px hija*/
   font-weight: 600;
   color: rgb(196, 181, 253);
   background-color: rgba(134, 95, 240, 0.14);
-  border: 1px solid rgba(134, 95, 240, 0.35);
-  border-radius: 99px;
-  padding: 2px 10px;
+  border: 0.0625rem solid rgba(134, 95, 240, 0.35); /*16px padre / 1px hija*/
+  border-radius: 99rem;
+  padding: 0.125rem 0.625rem; /*16px padre / 2px y 10px hija*/
   margin: 0;
   white-space: nowrap;
 }
 
 .tarjeta-miembro p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 0.90625rem; /*16px padre / 14.5px hija*/
   line-height: 1.55;
   color: rgb(178, 172, 203);
 }
@@ -608,33 +586,34 @@
 /*datos generales del proyecto*/
 .sobre-resumen-proyecto {
   display: flex;
-  gap: 16px;
+  gap: 1rem; /*16px padre / 16px hija*/
 }
 
 .sobre-dato {
   flex: 1;
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 12px;
-  padding: 18px 20px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  padding: 1.125rem 1.25rem; /*16px padre / 18px y 20px hija*/
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem; /*16px padre / 4px hija*/
 }
 
 .sobre-dato strong {
-  font-size: 20px;
+  font-size: 1.25rem; /*16px padre / 20px hija*/
   color: rgb(148, 108, 245);
 }
 
 .sobre-dato span {
-  font-size: 13px;
+  font-size: 0.8125rem; /*16px padre / 13px hija*/
   color: rgb(178, 172, 203);
 }
 
-@media (max-width: 700px) {
-  .fila-equipo,.sobre-resumen-proyecto {
+@media (max-width: 43.75rem) { /*16px padre / 700px hija*/
+  .fila-equipo,
+  .sobre-resumen-proyecto {
     flex-direction: column;
   }
 }

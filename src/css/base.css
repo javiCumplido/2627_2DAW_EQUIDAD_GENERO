@@ -1,5 +1,3 @@
-/* autor : Angelo Gianpierre Gómez Cardoza */
-
 /*estilos generales*/
 * {
   box-sizing: border-box;
@@ -9,6 +7,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  font-size: 100%; /*16px padre / 16px hija*/
 }
 
 /*tema oscuro y tipografia principal*/
@@ -18,6 +17,7 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
   overflow-x: hidden;
+  font-size: 1rem; /*16px padre / 16px hija*/
 }
 
 /*cabecera y navegacion*/
@@ -27,13 +27,13 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 60px;
-  min-height: 70px;
+  padding: 0.75rem 4vw; /*12px padre / 12px hija en alto, 4vw en ancho*/
+  min-height: 4.375rem; /*16px padre / 70px hija*/
 }
 
 /*contenedor del logo*/
 #Icono {
-  width: 125px;
+  width: 7.8125rem; /*16px padre / 125px hija*/
 }
 
 /*imagen del logo con hover*/
@@ -54,50 +54,51 @@ header {
   left: 50%;
   transform: translateX(-50%);
   background-color: rgb(42, 34, 65);
-  border: 1px solid rgba(134, 95, 240, 0.2);
-  border-radius: 99px;
+  border: 0.0625rem solid rgba(134, 95, 240, 0.2); /*16px padre / 1px hija*/
+  border-radius: 99rem;
   display: flex;
   align-items: center;
-  padding: 5px;
-  gap: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  padding: 0.3125rem; /*16px padre / 5px hija*/
+  gap: 0.625rem; /*16px padre / 10px hija*/
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.22); /*16px padre / 4px y 16px hija*/
 }
 
 /*enlaces del menu*/
 .btn a {
   text-decoration: none;
   color: rgb(168, 163, 194);
-  padding: 8px 20px;
+  padding: 0.5rem 1.25rem; /*16px padre / 8px y 20px hija*/
   display: inline-block;
-  border-radius: 99px;
-  font-size: 14px;
+  border-radius: 99rem;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 500;
   transition: 0.2s;
 }
 
 /*estado activo y hover del menu*/
-.btn a:hover,.btn a.activo {
+.btn a:hover,
+.btn a.activo {
   background-color: rgb(134, 95, 240);
   color: white;
-  box-shadow: 0 4px 12px rgba(134, 95, 240, 0.35);
+  box-shadow: 0 0.25rem 0.75rem rgba(134, 95, 240, 0.35); /*16px padre / 4px y 12px hija*/
 }
 
 /*perfil y botones de entrar/registro*/
 .zona-usuario {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem; /*16px padre / 12px hija*/
 }
 
 /*pildora de perfil*/
 #Perfil {
   background-color: rgb(42, 34, 65);
-  border: 1px solid rgb(63, 52, 94);
-  border-radius: 99px;
-  padding: 6px 16px;
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
+  border-radius: 99rem;
+  padding: 0.375rem 1rem; /*16px padre / 6px y 16px hija*/
   display: flex;
   align-items: center;
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
   color: rgb(240, 236, 252);
 }
@@ -106,18 +107,18 @@ header {
 .acciones-auth {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem; /*16px padre / 12px hija*/
 }
 
 /*boton de iniciar sesion*/
 .btn-auth-login {
   background-color: transparent;
-  border: 1px solid rgb(63, 52, 94);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
   color: rgb(240, 236, 252);
   text-decoration: none;
-  padding: 10px 22px;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 0.625rem 1.375rem; /*16px padre / 10px y 22px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
   transition: 0.2s;
 }
@@ -125,7 +126,7 @@ header {
 .btn-auth-login:hover {
   background-color: rgba(134, 95, 240, 0.16);
   border-color: rgb(134, 95, 240);
-  transform: translateY(-1px);
+  transform: translateY(-0.0625rem); /*16px padre / -1px hija*/
 }
 
 /*boton de registro*/
@@ -133,9 +134,9 @@ header {
   background-color: rgb(124, 82, 245);
   color: white;
   text-decoration: none;
-  padding: 10px 22px;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 0.625rem 1.375rem; /*16px padre / 10px y 22px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
   transition: 0.2s;
 }
@@ -148,7 +149,7 @@ header {
 #Linea-Separadora {
   margin: 0;
   border: none;
-  height: 1px;
+  height: 0.0625rem; /*16px padre / 1px hija*/
   background-color: rgb(46, 38, 62);
 }
 
@@ -156,33 +157,33 @@ header {
 .enlace-perfil-header {
   text-decoration: none;
   color: rgb(240, 236, 252);
-  gap: 10px;
-  padding: 6px 16px 6px 8px;
+  gap: 0.625rem; /*16px padre / 10px hija*/
+  padding: 0.375rem 1rem 0.375rem 0.5rem; /*16px padre / 6px 16px 6px 8px hija*/
   transition: 0.2s;
 }
 
 .enlace-perfil-header:hover {
   border-color: rgb(134, 95, 240);
   background-color: rgb(52, 43, 80);
-  transform: translateY(-1px);
+  transform: translateY(-0.0625rem); /*16px padre / -1px hija*/
 }
 
 /*foto pequeñita del perfil arriba*/
 .avatar-mini {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  min-height: 28px;
+  width: 1.75rem; /*16px padre / 28px hija*/
+  height: 1.75rem; /*16px padre / 28px hija*/
+  min-width: 1.75rem; /*16px padre / 28px hija*/
+  min-height: 1.75rem; /*16px padre / 28px hija*/
   border-radius: 50%;
   background: linear-gradient(135deg, rgb(124, 82, 245), rgb(148, 108, 245));
   color: white;
-  font-size: 13px;
+  font-size: 0.8125rem; /*16px padre / 13px hija*/
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 0 0 2px rgba(148, 108, 245, 0.35);
+  box-shadow: 0 0 0 0.125rem rgba(148, 108, 245, 0.35); /*16px padre / 2px hija*/
 }
 
 .avatar-mini img {
@@ -193,14 +194,14 @@ header {
 
 /*rueda de ajustes*/
 .btn-ajustes-header {
-  width: 40px;
-  height: 40px;
+  width: 2.5rem; /*16px padre / 40px hija*/
+  height: 2.5rem; /*16px padre / 40px hija*/
   border-radius: 50%;
   background-color: rgb(42, 34, 65);
-  border: 1px solid rgb(63, 52, 94);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
   color: rgb(200, 193, 220);
   text-decoration: none;
-  font-size: 18px;
+  font-size: 1.125rem; /*16px padre / 18px hija*/
   display: flex;
   align-items: center;
   justify-content: center;
@@ -215,9 +216,9 @@ header {
 
 /*contenedores y cabeceras*/
 .contenedor {
-  max-width: 1150px;
-  margin: 40px auto;
-  padding: 0 20px;
+  max-width: 71.875rem; /*16px padre / 1150px hija*/
+  margin: 2.5rem auto; /*16px padre / 40px hija*/
+  padding: 0 1.25rem; /*16px padre / 20px hija*/
 }
 
 /*encabezado de seccion*/
@@ -225,22 +226,22 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 25px;
+  margin-bottom: 1.5625rem; /*16px padre / 25px hija*/
 }
 
 /*texto pequeñito de la ruta*/
 .migas {
-  font-size: 11px;
-  letter-spacing: 0.8px;
+  font-size: 0.6875rem; /*16px padre / 11px hija*/
+  letter-spacing: 0.05em; /*11px padre / 0.8px hija*/
   color: rgb(142, 134, 173);
-  margin: 0 0 8px 0;
+  margin: 0 0 0.5rem 0; /*16px padre / 8px hija*/
   font-weight: 600;
 }
 
 /*titulo principal de seccion*/
 .cabecera-seccion h1 {
-  font-size: 28px;
-  margin: 0 0 6px 0;
+  font-size: 1.75rem; /*16px padre / 28px hija*/
+  margin: 0 0 0.375rem 0; /*16px padre / 6px hija*/
   color: white;
 }
 
@@ -249,10 +250,10 @@ header {
   background-color: rgb(25, 195, 125);
   color: white;
   text-decoration: none;
-  padding: 12px 20px;
-  border-radius: 8px;
+  padding: 0.75rem 1.25rem; /*16px padre / 12px y 20px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   transition: 0.2s;
 }
 
@@ -263,9 +264,9 @@ header {
 /*tablas del admin*/
 .tarjeta-tabla {
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 12px;
-  padding: 20px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  padding: 1.25rem; /*16px padre / 20px hija*/
   overflow-x: auto;
 }
 
@@ -273,7 +274,7 @@ header {
 .tabla-datos {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
 }
 
 /*cabeceras de tabla*/
@@ -281,14 +282,14 @@ header {
   text-align: left;
   color: rgb(168, 163, 194);
   font-weight: 600;
-  padding: 12px 15px;
-  border-bottom: 1px solid rgb(52, 43, 80);
+  padding: 0.75rem 0.9375rem; /*16px padre / 12px y 15px hija*/
+  border-bottom: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
 }
 
 /*celdas de tabla*/
 .tabla-datos td {
-  padding: 14px 15px;
-  border-bottom: 1px solid rgb(46, 38, 70);
+  padding: 0.875rem 0.9375rem; /*16px padre / 14px y 15px hija*/
+  border-bottom: 0.0625rem solid rgb(46, 38, 70); /*16px padre / 1px hija*/
 }
 
 /*marca la fila al pasar el raton*/
@@ -298,12 +299,13 @@ header {
 
 /*columna de id*/
 .col-id {
-  width: 70px;
+  width: 4.375rem; /*16px padre / 70px hija*/
   color: rgb(185, 179, 212);
 }
 
 /*alineacion de columna de acciones*/
-.tabla-datos th.col-acciones,.tabla-datos td.col-acciones {
+.tabla-datos th.col-acciones,
+.tabla-datos td.col-acciones {
   text-align: right;
 }
 
@@ -311,15 +313,15 @@ header {
 .grupo-acciones {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 0.5rem; /*16px padre / 8px hija*/
 }
 
 /*estilo base de botones de accion*/
 .accion-btn {
   text-decoration: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: 0.375rem 0.75rem; /*16px padre / 6px y 12px hija*/
+  border-radius: 0.375rem; /*16px padre / 6px hija*/
+  font-size: 0.75rem; /*16px padre / 12px hija*/
   font-weight: 600;
   transition: 0.2s;
 }
@@ -328,7 +330,7 @@ header {
 .ver {
   background-color: rgba(25, 195, 125, 0.15);
   color: rgb(46, 213, 144);
-  border: 1px solid rgba(25, 195, 125, 0.4);
+  border: 0.0625rem solid rgba(25, 195, 125, 0.4); /*16px padre / 1px hija*/
 }
 
 .ver:hover {
@@ -357,48 +359,48 @@ header {
 
 /*formularios*/
 .contenedor-formulario {
-  max-width: 600px;
-  margin: 70px auto;
-  padding: 0 20px;
+  max-width: 37.5rem; /*16px padre / 600px hija*/
+  margin: 4.375rem auto; /*16px padre / 70px hija*/
+  padding: 0 1.25rem; /*16px padre / 20px hija*/
 }
 
 /*caja de formulario*/
 .tarjeta-formulario {
   background-color: rgb(35, 28, 56);
-  border: 1px solid rgb(52, 43, 80);
-  border-radius: 12px;
-  padding: 32px;
+  border: 0.0625rem solid rgb(52, 43, 80); /*16px padre / 1px hija*/
+  border-radius: 0.75rem; /*16px padre / 12px hija*/
+  padding: 2rem; /*16px padre / 32px hija*/
 }
 
 .tarjeta-formulario h1 {
   color: white;
-  font-size: 26px;
-  margin: 0 0 8px 0;
+  font-size: 1.625rem; /*16px padre / 26px hija*/
+  margin: 0 0 0.5rem 0; /*16px padre / 8px hija*/
 }
 
 /*descripcion secundaria del formulario*/
 .subtitulo-formulario {
   color: rgb(168, 163, 194);
-  font-size: 14px;
-  margin: 0 0 28px 0;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
+  margin: 0 0 1.75rem 0; /*16px padre / 28px hija*/
   line-height: 1.5;
 }
 
 /*aviso de error en formularios*/
 .alerta-error {
   background-color: rgba(225, 65, 65, 0.15);
-  border: 1px solid rgba(225, 65, 65, 0.45);
+  border: 0.0625rem solid rgba(225, 65, 65, 0.45); /*16px padre / 1px hija*/
   color: rgb(245, 100, 100);
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 0.75rem 1rem; /*16px padre / 12px y 16px hija*/
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem; /*16px padre / 20px hija*/
 }
 
 /*grupo de campo de formulario*/
 .campo-formulario {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem; /*16px padre / 20px hija*/
   text-align: left;
 }
 
@@ -412,36 +414,38 @@ header {
 .campo-formulario label {
   display: block;
   color: rgb(200, 193, 220);
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem; /*16px padre / 8px hija*/
 }
 
 /*inputs y selects de formulario*/
-.campo-formulario input,.campo-formulario select {
+.campo-formulario input,
+.campo-formulario select {
   width: 100%;
   background-color: rgb(44, 36, 68);
-  border: 1px solid rgb(63, 52, 94);
-  border-radius: 10px;
-  padding: 12px 14px;
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
+  border-radius: 0.625rem; /*16px padre / 10px hija*/
+  padding: 0.75rem 0.875rem; /*16px padre / 12px y 14px hija*/
   color: white;
-  font-size: 14px;
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 /*foco en inputs y selects*/
-.campo-formulario input:focus,.campo-formulario select:focus {
+.campo-formulario input:focus,
+.campo-formulario select:focus {
   border-color: rgb(134, 95, 240);
-  box-shadow: 0 0 0 3px rgba(134, 95, 240, 0.22);
+  box-shadow: 0 0 0 0.1875rem rgba(134, 95, 240, 0.22); /*16px padre / 3px hija*/
 }
 
 /*barra de botones del formulario*/
 .botones-formulario {
-  margin-top: 28px;
+  margin-top: 1.75rem; /*16px padre / 28px hija*/
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem; /*16px padre / 12px hija*/
 }
 
 /*boton guardar*/
@@ -449,9 +453,9 @@ header {
   background-color: rgb(124, 82, 245);
   color: white;
   border: none;
-  border-radius: 8px;
-  padding: 12px 22px;
-  font-size: 14px;
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  padding: 0.75rem 1.375rem; /*16px padre / 12px y 22px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
@@ -473,9 +477,9 @@ header {
   background-color: rgb(52, 43, 80);
   color: rgb(200, 193, 220);
   text-decoration: none;
-  border-radius: 8px;
-  padding: 12px 22px;
-  font-size: 14px;
+  border-radius: 0.5rem; /*16px padre / 8px hija*/
+  padding: 0.75rem 1.375rem; /*16px padre / 12px y 22px hija*/
+  font-size: 0.875rem; /*16px padre / 14px hija*/
   font-weight: 500;
   transition: 0.2s;
 }
@@ -488,8 +492,8 @@ header {
 /*boton a ancho completo*/
 .btn-bloque {
   width: 100%;
-  margin-top: 10px;
-  padding: 13px 16px;
+  margin-top: 0.625rem; /*16px padre / 10px hija*/
+  padding: 0.8125rem 1rem; /*16px padre / 13px y 16px hija*/
 }
 
 /*boton de volver atras pequeñito*/
@@ -497,21 +501,21 @@ header {
   display: flex;
   width: fit-content;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem; /*16px padre / 6px hija*/
   background-color: rgb(44, 36, 68);
-  border: 1px solid rgb(63, 52, 94);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
   color: rgb(168, 163, 194);
   text-decoration: none;
-  padding: 7px 15px;
-  border-radius: 99px;
-  font-size: 13px;
+  padding: 0.4375rem 0.9375rem; /*16px padre / 7px y 15px hija*/
+  border-radius: 99rem;
+  font-size: 0.8125rem; /*16px padre / 13px hija*/
   font-weight: 600;
-  margin: 20px 0 0 0;
+  margin: 1.25rem 0 0 0; /*16px padre / 20px hija*/
   transition: 0.2s;
 }
 
 .btn-atras span {
-  font-size: 15px;
+  font-size: 0.9375rem; /*16px padre / 15px hija*/
   line-height: 1;
   transition: transform 0.2s;
 }
@@ -523,7 +527,7 @@ header {
 }
 
 .btn-atras:hover span {
-  transform: translateX(-3px);
+  transform: translateX(-0.1875rem); /*16px padre / -3px hija*/
 }
 
 /*tarjetas de exito y error (boton perfectamente centrado)*/
@@ -532,34 +536,34 @@ header {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 40px 30px;
+  padding: 2.5rem 1.875rem; /*16px padre / 40px y 30px hija*/
 }
 
 /*circulo de estado*/
 .icono-estado {
-  width: 60px;
-  height: 60px;
+  width: 3.75rem; /*16px padre / 60px hija*/
+  height: 3.75rem; /*16px padre / 60px hija*/
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 1.75rem; /*16px padre / 28px hija*/
   font-weight: bold;
-  margin: 0 auto 20px auto;
+  margin: 0 auto 1.25rem auto; /*16px padre / 20px hija*/
 }
 
 /*estado exito*/
 .icono-estado.exito {
   background-color: rgba(25, 195, 125, 0.15);
   color: rgb(46, 213, 144);
-  border: 1px solid rgba(25, 195, 125, 0.4);
+  border: 0.0625rem solid rgba(25, 195, 125, 0.4); /*16px padre / 1px hija*/
 }
 
 /*estado error*/
 .icono-estado.error {
   background-color: rgba(225, 65, 65, 0.15);
   color: rgb(245, 100, 100);
-  border: 1px solid rgba(225, 65, 65, 0.4);
+  border: 0.0625rem solid rgba(225, 65, 65, 0.4); /*16px padre / 1px hija*/
 }
 
 /*enlace con apariencia de boton*/
@@ -578,7 +582,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 1.25rem; /*16px padre / 20px hija*/
   background: rgba(12, 8, 24, 0.78);
 }
 
@@ -587,80 +591,65 @@ header {
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 440px;
-  padding: 36px 30px 28px;
-  border-radius: 20px;
+  max-width: 27.5rem; /*16px padre / 440px hija*/
+  padding: 2.25rem 1.875rem 1.75rem; /*16px padre / 36px 30px 28px hija*/
+  border-radius: 1.25rem; /*16px padre / 20px hija*/
   text-align: center;
   color: white;
   background: linear-gradient(160deg, rgb(48, 38, 78), rgb(30, 24, 50));
-  border: 2px solid rgb(134, 95, 240);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  border: 0.125rem solid rgb(134, 95, 240); /*16px padre / 2px hija*/
+  box-shadow: 0 1.5rem 3.75rem rgba(0, 0, 0, 0.6); /*16px padre / 24px y 60px hija*/
 }
 
 dialog.popup-caja::backdrop {
   background: rgba(12, 8, 24, 0.75);
 }
 
-.popup-caja h2 { 
-  margin: 0 0 8px; 
-  font-size: 30px; 
-}
-
-.popup-mensaje { 
-  margin: 0 0 20px; 
-  color: rgb(200, 193, 220); 
-  font-size: 15px; 
-}
+.popup-caja h2 { margin: 0 0 0.5rem; font-size: 1.875rem; } /*16px padre / 8px y 30px hija*/
+.popup-mensaje { margin: 0 0 1.25rem; color: rgb(200, 193, 220); font-size: 0.9375rem; } /*16px padre / 20px y 15px hija*/
 
 /*botones del popup*/
 .popup-botones {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 0.75rem; /*16px padre / 12px hija*/
   flex-wrap: wrap;
-  margin-top: 24px;
+  margin-top: 1.5rem; /*16px padre / 24px hija*/
 }
 
-.popup-botones .btn-jugar,.popup-botones .btn-como-jugar {
-  padding: 13px 22px;
-  font-size: 15px;
+.popup-botones .btn-jugar,
+.popup-botones .btn-como-jugar {
+  padding: 0.8125rem 1.375rem; /*16px padre / 13px y 22px hija*/
+  font-size: 0.9375rem; /*16px padre / 15px hija*/
 }
 
 .popup-botones .popup-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px 26px;
-  border-radius: 99px;
-  border: 2px solid transparent;
+  gap: 0.5rem; /*16px padre / 8px hija*/
+  padding: 0.8125rem 1.625rem; /*16px padre / 13px y 26px hija*/
+  border-radius: 99rem;
+  border: 0.125rem solid transparent; /*16px padre / 2px hija*/
   font-family: inherit;
-  font-size: 15px;
+  font-size: 0.9375rem; /*16px padre / 15px hija*/
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.popup-botones .popup-btn:hover { 
-  transform: translateY(-2px); 
-}
+.popup-botones .popup-btn:hover { transform: translateY(-0.125rem); } /*16px padre / -2px hija*/
 
 .popup-botones .popup-btn-principal {
   background: rgb(124, 82, 245);
   color: white;
-  box-shadow: 0 8px 20px -6px rgba(124, 82, 245, 0.7);
+  box-shadow: 0 0.5rem 1.25rem -0.375rem rgba(124, 82, 245, 0.7); /*16px padre / 8px 20px -6px hija*/
 }
-
-.popup-botones .popup-btn-principal:hover { 
-  background: rgb(105, 63, 224); 
-}
+.popup-botones .popup-btn-principal:hover { background: rgb(105, 63, 224); }
 
 .popup-botones .popup-btn-secundario {
   background: transparent;
   color: white;
   border-color: rgb(134, 95, 240);
 }
-
-.popup-botones .popup-btn-secundario:hover { 
-  background: rgba(134, 95, 240, 0.2); 
-}
+.popup-botones .popup-btn-secundario:hover { background: rgba(134, 95, 240, 0.2); }
