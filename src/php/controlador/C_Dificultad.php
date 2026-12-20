@@ -1,5 +1,5 @@
 <?php
-    require_once __DIR__ . "/../modelo/m-dificultad.php";
+    require_once __DIR__ . "/../modelo/M_Dificultad.php";
 
     class C_Dificultad
     {

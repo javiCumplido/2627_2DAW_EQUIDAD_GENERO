@@ -1,6 +1,6 @@
 <?php
 
-    require_once __DIR__ . "/../modelo/m-cartas.php";
+    require_once __DIR__ . "/../modelo/M_Cartas.php";
 
     class C_Cartas
     {

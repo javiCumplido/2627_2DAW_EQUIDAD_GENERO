@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . "/../config/configdb.php";
-require_once __DIR__ . "/../modelo/m-sala.php";
+require_once __DIR__ . "/../modelo/M_Sala.php";
 
 class C_Juego
 {

@@ -125,6 +125,6 @@
             </form>
         </dialog>
 
-        <script type="module" src="js/controladores/c-inicio.js"></script>
+        <script type="module" src="js/controladores/C_Inicio.js"></script>
     </body>
 </html>

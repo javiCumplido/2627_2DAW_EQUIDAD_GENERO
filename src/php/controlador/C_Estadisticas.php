@@ -1,6 +1,6 @@
 <?php
 
-    require_once __DIR__ . "/../modelo/m-sala.php";
+    require_once __DIR__ . "/../modelo/M_Sala.php";
 
     //estadisticas de grupos (salas) del jugador conectado: ranking de una sala y mejor resultado de cada sala en la que ha jugado
     class C_Estadisticas
