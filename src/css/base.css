@@ -727,3 +727,16 @@ dialog.popup-caja::backdrop {
     justify-content: flex-start;
   }
 }
+
+/*insignia compacta de estado en tablas vinculadas a partida*/
+.tabla-datos .col-estado {
+  text-align: center;
+}
+
+.tabla-datos .badge-estado-jugando {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem; /*16px padre / 4px y 12px hija*/
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: normal;
+}

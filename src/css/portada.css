@@ -743,3 +743,14 @@
     flex-wrap: wrap;
   }
 }
+
+/*select dentro del panel dividido de login/registro*/
+.login-panel-formulario .campo-formulario select {
+  width: 100%;
+  background-color: rgb(44, 36, 68);
+  border: 0.0625rem solid rgb(63, 52, 94); /*16px padre / 1px hija*/
+  padding: 1rem 1.125rem; /*16px padre / 16px y 18px hija*/
+  font-size: 1rem; /*16px padre / 16px hija*/
+  border-radius: 0.625rem; /*16px padre / 10px hija*/
+  color: white;
+}
