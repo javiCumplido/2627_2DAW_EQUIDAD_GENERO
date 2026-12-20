@@ -52,7 +52,7 @@ require __DIR__ . '/_cabecera_admin.php';
                             <?php endforeach; ?>
                         <?php else : ?>
                             <tr>
-                                <td colspan="3" style="text-align: center; color: rgb(156, 149, 184);">No hay categorías creadas todavía.</td>
+                                <td colspan="3" class="mensaje-vacio">No hay categorías creadas todavía.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>

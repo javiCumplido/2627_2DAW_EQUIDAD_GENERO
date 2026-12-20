@@ -37,7 +37,7 @@ if (($_SESSION['admin'] ?? false) === true || !isset($_SESSION['id'])) {
                 <form action="index.php?controlador=C_Sala&metodo=unirseSala" method="POST">
                     <div class="campo-formulario">
                         <label for="codigo">Código de la sala:</label>
-                        <input type="text" name="codigo" id="codigo" maxlength="6" autocomplete="off" style="text-transform: uppercase;" required>
+                        <input type="text" name="codigo" id="codigo" maxlength="6" autocomplete="off" class="texto-mayusculas" required>
                     </div>
 
                     <div class="botones-formulario">

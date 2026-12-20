@@ -67,7 +67,7 @@ require __DIR__ . '/_cabecera_admin.php';
                         <?php endforeach; ?>
                     <?php else : ?>
                         <tr>
-                            <td colspan="7" style="text-align: center; color: rgb(156, 149, 184);">Esta partida aún no tiene salas.</td>
+                            <td colspan="7" class="mensaje-vacio">Esta partida aún no tiene salas.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

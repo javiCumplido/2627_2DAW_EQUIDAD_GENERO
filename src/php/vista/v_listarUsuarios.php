@@ -56,7 +56,7 @@ require __DIR__ . '/_cabecera_admin.php';
                             <?php endforeach; ?>
                         <?php else : ?>
                             <tr>
-                                <td colspan="4" style="text-align: center; color: rgb(156, 149, 184);">No hay usuarios registrados.</td>
+                                <td colspan="4" class="mensaje-vacio">No hay usuarios registrados.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>

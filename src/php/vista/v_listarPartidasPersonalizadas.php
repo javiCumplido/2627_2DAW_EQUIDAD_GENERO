@@ -66,7 +66,7 @@ require __DIR__ . '/_cabecera_admin.php';
                         <?php endforeach; ?>
                     <?php else : ?>
                         <tr>
-                            <td colspan="<?php echo $datos['esSuperAdmin'] ? 8 : 7; ?>" style="text-align: center; color: rgb(156, 149, 184);"><?php echo $datos['esSuperAdmin'] ? 'Ningún administrador ha creado todavía una partida personalizada.' : 'No has creado ninguna partida personalizada.'; ?></td>
+                            <td colspan="<?php echo $datos['esSuperAdmin'] ? 8 : 7; ?>" class="mensaje-vacio"><?php echo $datos['esSuperAdmin'] ? 'Ningún administrador ha creado todavía una partida personalizada.' : 'No has creado ninguna partida personalizada.'; ?></td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

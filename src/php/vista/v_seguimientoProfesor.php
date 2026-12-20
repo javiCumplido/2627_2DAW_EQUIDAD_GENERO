@@ -59,7 +59,7 @@ require __DIR__ . '/_cabecera_admin.php';
                         <?php endforeach; ?>
                     <?php else : ?>
                         <tr>
-                            <td colspan="7" style="text-align: center; color: rgb(156, 149, 184);">Todavía no se ha unido ningún jugador a esta sala.</td>
+                            <td colspan="7" class="mensaje-vacio">Todavía no se ha unido ningún jugador a esta sala.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

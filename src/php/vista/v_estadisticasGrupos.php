@@ -69,7 +69,7 @@
 
             <?php if (empty($datos['salas'])) : ?>
                 <div class="tarjeta-tabla">
-                    <p class="descripcion-tabla" style="text-align: center;">Todavía no has jugado en ninguna sala. Únete con un código desde el panel.</p>
+                    <p class="descripcion-tabla" class="texto-centrado">Todavía no has jugado en ninguna sala. Únete con un código desde el panel.</p>
                 </div>
             <?php else : ?>
                 <!-- resumen del jugador -->
@@ -190,7 +190,7 @@
                                 <?php endforeach; ?>
                             <?php else : ?>
                                 <tr>
-                                    <td colspan="7" style="text-align: center; color: rgb(156, 149, 184);">Ningún jugador ha terminado todavía esta sala.</td>
+                                    <td colspan="7" class="mensaje-vacio">Ningún jugador ha terminado todavía esta sala.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
@@ -247,7 +247,7 @@
                                 <?php endforeach; ?>
                             <?php else : ?>
                                 <tr>
-                                    <td colspan="8" style="text-align: center; color: rgb(156, 149, 184);">Ningún jugador ha terminado todavía una partida de estas salas.</td>
+                                    <td colspan="8" class="mensaje-vacio">Ningún jugador ha terminado todavía una partida de estas salas.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

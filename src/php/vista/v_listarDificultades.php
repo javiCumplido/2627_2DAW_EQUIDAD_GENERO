@@ -54,7 +54,7 @@ require __DIR__ . '/_cabecera_admin.php';
                             <?php endforeach; ?>
                         <?php else : ?>
                             <tr>
-                                <td colspan="5" style="text-align: center; color: rgb(156, 149, 184);">No hay dificultades configuradas.</td>
+                                <td colspan="5" class="mensaje-vacio">No hay dificultades configuradas.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>
