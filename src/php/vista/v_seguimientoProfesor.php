@@ -24,7 +24,7 @@ require __DIR__ . '/_cabecera_admin.php';
             <div>
                 Jugadores: <?php echo count($datos['historial']); ?>
             </div>
-            <a href="index.php?controlador=C_Sala&metodo=listarSalas" class="btn-volver">Volver</a>
+            <a href="index.php?controlador=C_Sala&metodo=listarSalas&idPartida=<?php echo (int) $datos['sala']['idPartidaPersonalizada']; ?>" class="btn-volver">Volver a las salas</a>
         </div>
 
         <div class="tarjeta-tabla">

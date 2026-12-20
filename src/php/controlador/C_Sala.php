@@ -41,19 +41,34 @@
             return true;
         }
 
-        //lista las salas de todas las partidas del admin, con sus partidas para poder añadir una sala nueva
+        //url de la pagina de salas de una partida
+        private function urlSalas($idPartida)
+        {
+            return "index.php?controlador=C_Sala&metodo=listarSalas&idPartida=" . (int) $idPartida;
+        }
+
+        //lista las salas de una partida del admin (idPartida por get) y la partida para poder añadirle una sala nueva
         public function listarSalas()
         {
             if (!$this->requiereAdmin()) {
                 return;
             }
 
+            $idPartida = (int) ($_GET['idPartida'] ?? 0);
+            $partida = $idPartida > 0 ? $this->modelo->obtenerPartidaDeAdmin($idPartida, $this->idAdminSesion()) : false;
+
+            if (!$partida) {
+                $_SESSION["error"] = "La partida no existe o no pertenece a este administrador";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
+                $this->vista = __DIR__ . "/../vista/v_error.php";
+                return;
+            }
+
             $this->vista = __DIR__ . "/../vista/v_listarSalas.php";
-            $idAdmin = $this->idAdminSesion();
 
             return [
-                'salas' => $this->modelo->listarSalasPorAdmin($idAdmin) ?: [],
-                'partidas' => $this->modelo->listarPartidasPorAdmin($idAdmin) ?: [],
+                'partida' => $partida,
+                'salas' => $this->modelo->listarSalasPorAdmin($this->idAdminSesion(), $idPartida) ?: [],
             ];
         }
 
@@ -64,13 +79,13 @@
                 return;
             }
 
-            $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=listarSalas";
             $idPartida = (int) ($_POST['idPartida'] ?? 0);
+            $_SESSION["urlVolver"] = $this->urlSalas($idPartida);
             $idSala = $idPartida > 0 ? $this->modelo->crearSala($idPartida, $this->idAdminSesion()) : false;
 
             if ($idSala) {
                 $sala = $this->modelo->obtenerSalaPorId($idSala);
-                $_SESSION["urlDestino"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+                $_SESSION["urlDestino"] = $this->urlSalas($idPartida);
                 $_SESSION["mensaje"] = "Sala creada con el código " . $sala['codigo'];
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
             } else {
@@ -86,11 +101,13 @@
                 return;
             }
 
-            $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=listarSalas";
             $idSala = (int) ($_POST['idSala'] ?? 0);
+            $sala = $idSala > 0 ? $this->modelo->obtenerSalaPorId($idSala) : false;
+            $idPartida = $sala && (int) $sala['idAdmin'] === $this->idAdminSesion() ? (int) $sala['idPartidaPersonalizada'] : 0;
+            $_SESSION["urlVolver"] = $idPartida > 0 ? $this->urlSalas($idPartida) : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
 
             if ($idSala > 0 && $this->modelo->borrarSala($idSala, $this->idAdminSesion())) {
-                $_SESSION["urlDestino"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+                $_SESSION["urlDestino"] = $this->urlSalas($idPartida);
                 $_SESSION["mensaje"] = "Sala eliminada correctamente";
                 $this->vista = __DIR__ . "/../vista/v_correcto.php";
             } else {
@@ -169,7 +186,7 @@
 
             if (!$sala || (int) $sala['idAdmin'] !== $this->idAdminSesion()) {
                 $_SESSION["error"] = "La sala no existe o no pertenece a este administrador";
-                $_SESSION["urlVolver"] = "index.php?controlador=C_Sala&metodo=listarSalas";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
                 $this->vista = __DIR__ . "/../vista/v_error.php";
                 return;
             }

@@ -1,10 +1,9 @@
 <?php
-// Cabecera comun de las vistas de administracion. Requiere $tituloActivo ('Partidas'|'Salas'|'Usuarios'|'Categorias'|'Dificultades') y $tituloPagina.
+// Cabecera comun de las vistas de administracion. Requiere $tituloActivo ('Partidas'|'Usuarios'|'Categorias'|'Dificultades') y $tituloPagina.
 // Solo la usan vistas que ya comprobaron que la sesion es de administrador.
 $nickAdmin = htmlspecialchars($_SESSION["nickname"] ?? "Admin");
 $enlaces = [
     'Partidas'      => 'index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas',
-    'Salas'         => 'index.php?controlador=C_Sala&metodo=listarSalas',
     'Usuarios'      => 'index.php?controlador=C_Usuario&metodo=listarUsuarios',
     'Categorias'    => 'index.php?controlador=C_Cartas&metodo=inicio',
     'Dificultades'  => 'index.php?controlador=C_Dificultad&metodo=listarDificultades',

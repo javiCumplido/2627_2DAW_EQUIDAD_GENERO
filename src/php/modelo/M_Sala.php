@@ -275,8 +275,8 @@ class M_Sala extends Conexion
         }
     }
 
-    //salas de todas las partidas de un admin con su partida y cuantos jugadores las han jugado
-    public function listarSalasPorAdmin($idAdmin)
+    //salas de las partidas de un admin con su partida y cuantos jugadores las han jugado; con idPartida > 0 solo las de esa partida
+    public function listarSalasPorAdmin($idAdmin, $idPartida = 0)
     {
         try {
             $consulta = "SELECT s.*, pp.nombre AS nombrePartida,
@@ -287,9 +287,11 @@ class M_Sala extends Conexion
                          INNER JOIN partida_personalizada pp ON s.idPartidaPersonalizada = pp.idPartidaPersonalizada
                          LEFT JOIN categoria c ON pp.idCategoria = c.idCategoria
                          LEFT JOIN dificultad d ON pp.idDificultad = d.idDificultad
-                         WHERE pp.idAdmin = ?
+                         WHERE pp.idAdmin = ?" . ($idPartida > 0 ? " AND pp.idPartidaPersonalizada = ?" : "") . "
                          ORDER BY s.idSala DESC";
-            return $this->consultar($consulta, "i", [$idAdmin]);
+            $tipos = $idPartida > 0 ? "ii" : "i";
+            $parametros = $idPartida > 0 ? [$idAdmin, $idPartida] : [$idAdmin];
+            return $this->consultar($consulta, $tipos, $parametros);
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;
