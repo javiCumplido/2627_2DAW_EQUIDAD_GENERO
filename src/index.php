@@ -1,36 +1,65 @@
 <?php
-
-//inicia la sesion global en el controlador frontal
+/**
+ * Controlador frontal: recibe el controlador y el metodo por URL, carga la clase correspondiente
+ * (el archivo se llama como la clase en kebab-case: C_Usuario -> php/controlador/c-usuario.php),
+ * ejecuta el metodo y pinta la vista que asigne.
+ */
 session_start();
 
-// Si todavía existe el instalador, redirige a él
-// if (file_exists(__DIR__ . '/instalacion/instalacion.php')) {
-//     header('Location: instalacion/instalacion.php');
-//     exit;
-// }
+const CONTROLADOR_POR_DEFECTO = 'C_Usuario';
+const METODO_POR_DEFECTO = 'mostrarHome';
+const RUTA_CONTROLADORES = __DIR__ . '/php/controlador/';
 
-    //determina el controlador a cargar desde la url o usa C_Usuario por defecto
-if (isset($_GET['controlador'])) {
-    $nombreControlador = $_GET['controlador'];
-} else {
-    $nombreControlador = "C_Usuario";
+/**
+ * Convierte el nombre de una clase al nombre de su archivo en kebab-case.
+ *
+ * @param string $clase Nombre de la clase, por ejemplo C_PartidasPersonalizadas.
+ * @return string Nombre de archivo sin extension, por ejemplo c-partidas-personalizadas.
+ */
+function obtenerArchivoControlador(string $clase): string
+{
+    $conGuiones = preg_replace('/(?<!^)[A-Z]/', '-$0', str_replace('_', '-', $clase));
+    $minusculas = strtolower(preg_replace('/-+/', '-', $conGuiones));
+    return ltrim($minusculas, '-');
 }
 
-    require_once __DIR__ . "/php/controlador/" . $nombreControlador . ".php";
+/**
+ * Carga la clase del controlador pedido por URL o el controlador por defecto.
+ * Solo admite nombres de clase validos cuyo archivo exista.
+ *
+ * @return string Nombre de la clase cargada.
+ */
+function cargarControlador(): string
+{
+    $nombreControlador = trim($_GET['controlador'] ?? '') ?: CONTROLADOR_POR_DEFECTO;
+    $esNombreValido = preg_match('/^[A-Z][A-Za-z_]+$/', $nombreControlador) === 1;
 
-    $controlador = new $nombreControlador();
+    if (!$esNombreValido) {
+        http_response_code(404);
+        exit('Controlador no valido');
+    }
 
-    //determina el metodo a ejecutar desde la url o usa mostrarHome por defecto
-if (isset($_GET['metodo'])) {
-    $metodo = $_GET['metodo'];
-} else {
-    $metodo = "mostrarHome";
+    $archivo = RUTA_CONTROLADORES . obtenerArchivoControlador($nombreControlador) . '.php';
+    if (!is_file($archivo)) {
+        http_response_code(404);
+        exit('Controlador no encontrado');
+    }
+
+    require_once $archivo;
+    return $nombreControlador;
 }
 
-    //ejecuta el metodo y guarda los datos que devuelve
-    $datos = $controlador->$metodo();
+$nombreControlador = cargarControlador();
+$controlador = new $nombreControlador();
 
-    //carga la vista asignada por el controlador
+$metodo = $_GET['metodo'] ?? METODO_POR_DEFECTO;
+if (!method_exists($controlador, $metodo)) {
+    http_response_code(404);
+    exit('Metodo no encontrado');
+}
+
+$datos = $controlador->$metodo();
+
 if (isset($controlador->vista)) {
     require_once $controlador->vista;
 }
