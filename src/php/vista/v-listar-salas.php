@@ -55,7 +55,7 @@ require __DIR__ . '/cabecera-admin.php';
                                 <td><?php echo htmlspecialchars(substr($sala['fecha_creacion'], 0, 16)); ?></td>
                                 <td class="col-acciones">
                                     <div class="grupo-acciones">
-                                        <a href="index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=<?php echo (int) $sala['id_sala']; ?>" class="accion-btn">Seguimiento</a>
+                                        <a href="index.php?controlador=C_Sala&metodo=mostrarSeguimiento&idSala=<?php echo (int) $sala['id_sala']; ?>" class="accion-btn ver">Seguimiento</a>
                                         <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST"
                                               onsubmit="return confirm('¿Seguro que quieres borrar la sala #<?php echo htmlspecialchars($sala['codigo']); ?>?');">
                                             <input type="hidden" name="idSala" value="<?php echo (int) $sala['id_sala']; ?>">
