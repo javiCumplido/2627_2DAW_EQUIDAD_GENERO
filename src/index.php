@@ -14,6 +14,12 @@ const RUTA_CONTROLADORES = __DIR__ . '/php/controlador/';
 function cargarControlador(): string
 {
     $nombreControlador = trim($_GET['controlador'] ?? '') ?: CONTROLADOR_POR_DEFECTO;
+    $esNombreValido = preg_match('/^[A-Z][A-Za-z_]+$/', $nombreControlador) === 1;
+
+    if (!$esNombreValido) {
+        http_response_code(404);
+        exit('Controlador no valido');
+    }
 
     $archivo = RUTA_CONTROLADORES . $nombreControlador . '.php';
     if (!file_exists($archivo)) {
