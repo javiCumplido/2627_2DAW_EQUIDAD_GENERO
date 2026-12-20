@@ -214,7 +214,7 @@ class M_PartidasPersonalizadas extends Conexion
             $this->conexion->begin_transaction();
 
             $sql = "UPDATE PartidaPersonalizada SET nombre = ?, descripcion = ?, id_categoria = ?, id_dificultad = ?"
-                 . ($idAdminNuevo > 0 ? ", id_admin = ?" : "") . " WHERE id_partida_personalizada = ?";
+                 . ($idAdminNuevo > 0 ? ", id_admin = ?" : "") . " WHERE id = ?";
             $stmt = $this->conexion->prepare($sql);
             if ($idAdminNuevo > 0) {
                 $stmt->bind_param("ssiiii", $nombre, $descripcion, $idCategoria, $idDificultad, $idAdminNuevo, $idPartida);

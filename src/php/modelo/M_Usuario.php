@@ -60,7 +60,7 @@ class M_Usuario extends Conexion
             $idUsuario = $this->conexion->insert_id;
             $stmtUsuario->close();
 
-            $stmtJugador = $this->conexion->prepare("INSERT INTO Jugador (id_jugador, puntuacion_total) VALUES (?, 0)");
+            $stmtJugador = $this->conexion->prepare("INSERT INTO Jugador (id, puntuacion_total) VALUES (?, 0)");
             $stmtJugador->bind_param("i", $idUsuario);
             $stmtJugador->execute();
             $stmtJugador->close();
