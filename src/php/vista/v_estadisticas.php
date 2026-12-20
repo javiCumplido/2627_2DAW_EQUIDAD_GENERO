@@ -41,6 +41,9 @@
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas" class="activo">Estadísticas</a>
                 </div>
                 <div class="btn">
+                    <a href="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos">Grupos</a>
+                </div>
+                <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
                 </div>
             </nav>
