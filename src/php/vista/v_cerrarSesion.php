@@ -7,7 +7,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Operación completada</title>
-        <link rel="stylesheet" href="css/estilos.css"/>
+        <link rel="stylesheet" href="css/base.css">
         <!-- redirige automaticamente tras 3 segundos si el usuario no pulsa el boton -->
         <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($urlDestino); ?>">
         <link rel="icon" href="img/icono.png" type="image/png">

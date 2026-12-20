@@ -16,7 +16,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Guardado de Cartas Opuestas</title>
-        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/base.css">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>

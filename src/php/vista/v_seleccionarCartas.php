@@ -16,7 +16,8 @@
         <meta charset="UTF-8">
         <title>Seleccionar Cartas</title>
         <link rel="icon" href="img/icono.png" type="image/png">
-        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/salas.css">
     </head>
     <body>
         <div class="contenedor-formulario">

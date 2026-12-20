@@ -1,0 +1,640 @@
+/* autor: Iván Rodríguez Gómez - Landero */
+
+/*portada principal*/
+.contenedor:has(.seccion) {
+  max-width: 1540px;
+  padding: 0 50px;
+}
+
+/*bloque hero de portada*/
+.seccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  padding: 40px 0;
+  min-height: calc(100vh - 140px);
+  overflow: hidden;
+}
+
+/*columna de texto de portada*/
+.info {
+  flex: 1;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/*titulo principal de portada*/
+.titulo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(16px, 3.2vw, 48px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 0 0 30px 0;
+  letter-spacing: -1px;
+}
+
+.titulo .blanco,.titulo .morado {
+  display: inline;
+  font-size: inherit;
+}
+
+/*sombra de las letras del titulo*/
+.titulo .blanco {
+  color: white;
+  text-shadow:
+    2px 0 2px rgba(255, 255, 255, 0.25),
+    -6px 6px 6px rgba(10, 7, 18, 0.85),
+    -14px 12px 14px rgba(10, 7, 18, 0.65),
+    -24px 20px 22px rgba(10, 7, 18, 0.45);
+}
+
+.titulo .morado {
+  color: rgb(148, 108, 245);
+  text-shadow:
+    2px 0 2px rgba(210, 190, 255, 0.3),
+    -6px 6px 6px rgba(14, 8, 28, 0.9),
+    -14px 12px 14px rgba(55, 32, 115, 0.6),
+    -24px 20px 22px rgba(10, 7, 18, 0.5);
+}
+
+/*texto descriptivo de portada*/
+.descripcion {
+  color: rgb(186, 180, 212);
+  font-size: 21px;
+  line-height: 1.65;
+  margin: 0 0 40px 0;
+}
+
+/*fila de botones principales*/
+.botones {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+/*boton jugar con efecto tecla*/
+.btn-jugar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(180deg, rgb(32, 208, 136), rgb(22, 180, 115));
+  color: white;
+  border: none;
+  text-decoration: none;
+  padding: 18px 34px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgb(16, 138, 88), 0 12px 24px rgba(25, 195, 125, 0.25);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
+}
+
+.btn-jugar:hover {
+  filter: brightness(1.07);
+}
+
+.btn-jugar:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgb(16, 138, 88);
+}
+
+/*icono de reproduccion*/
+.triangulo-play {
+  font-size: 14px;
+}
+
+/*boton secundario como jugar*/
+.btn-como-jugar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(63, 52, 94);
+  color: white;
+  text-decoration: none;
+  padding: 18px 32px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgb(20, 16, 33);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-como-jugar:hover {
+  background-color: rgb(42, 34, 65);
+  border-color: rgb(134, 95, 240);
+}
+
+.btn-como-jugar:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgb(20, 16, 33);
+}
+
+/*lista de ventajas en portada*/
+.caracteristicas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: rgb(156, 149, 184);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.caracteristicas p {
+  margin: 0;
+  color: rgb(75, 65, 102);
+}
+
+.item-caracteristica {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/*columna de imagen decorativa*/
+.ilustracion {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/*gira la imagen*/
+.ilustracion img {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+  transform: scale(1.2) rotate(40deg);
+  mix-blend-mode: lighten;
+  filter: contrast(1.08);
+}
+
+/*seccion como se juega*/
+.seccion-como-jugar {
+  max-width: 1150px;
+  margin: 70px auto 90px auto;
+  padding: 40px 20px;
+  scroll-margin-top: 30px;
+}
+
+/*titulo de guia*/
+.titulo-como-jugar {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+}
+
+.titulo-como-jugar .blanco { 
+  color: white; 
+}
+
+.titulo-como-jugar .morado { 
+  color: rgb(148, 108, 245); 
+}
+
+/*subtitulo de guia*/
+.subtitulo-como-jugar {
+  text-align: center;
+  color: rgb(178, 172, 203);
+  font-size: 18px;
+  max-width: 720px;
+  margin: 0 auto 42px auto;
+  line-height: 1.6;
+}
+
+/*lista vertical de pasos*/
+.lista-como-jugar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/*tarjeta de cada paso*/
+.item-como-jugar {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  transition: 0.2s;
+}
+
+.item-como-jugar:hover {
+  border-color: rgb(134, 95, 240);
+  transform: translateX(6px);
+}
+
+.texto-como-jugar h3 {
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.texto-como-jugar p {
+  color: rgb(178, 172, 203);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/*contenedor del boton volver arriba*/
+.contenedor-subir {
+  display: flex;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+/*boton pa subir arriba del todo*/
+.btn-subir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(63, 52, 94);
+  color: rgb(240, 236, 252);
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 0 rgb(20, 16, 33);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-subir:hover {
+  background-color: rgb(42, 34, 65);
+  border-color: rgb(134, 95, 240);
+}
+
+.btn-subir:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgb(20, 16, 33);
+}
+
+/*login y registro*/
+.contenedor-login {
+  max-width: 440px;
+  margin: 90px auto;
+}
+
+/*enlace auxiliar de registro*/
+.texto-registro {
+  text-align: center;
+  color: rgb(168, 163, 194);
+  font-size: 14px;
+  margin: 25px 0 0 0;
+}
+
+.texto-registro a {
+  color: rgb(134, 95, 240);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.texto-registro a:hover {
+  text-decoration: underline;
+}
+
+/*pantalla de login partida en dos*/
+.pantalla-login-dividida {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/*panel izquierdo informativo*/
+.login-panel-info {
+  flex: 1.1;
+  background-color: rgb(25, 20, 41);
+  border-right: 1px solid rgb(46, 38, 62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 60px;
+}
+
+.login-info-contenido {
+  width: 100%;
+  max-width: 640px;
+}
+
+/*marca en login*/
+.login-marca-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.login-marca-cabecera img {
+  width: 76px;
+  height: auto;
+  display: block;
+}
+
+.login-marca-texto {
+  display: flex;
+  flex-direction: column;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.login-marca-texto .blanco { 
+  color: white; 
+}
+
+.login-marca-texto .morado { 
+  color: rgb(148, 108, 245); 
+}
+
+/*lema de login*/
+.login-lema {
+  color: white;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+}
+
+.login-descripcion-lema {
+  color: rgb(168, 163, 194);
+  font-size: 17px;
+  margin: 0 0 28px 0;
+}
+
+/*pasos del panel izquierdo*/
+.login-lista-pasos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-paso-item {
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 14px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.login-paso-item img {
+  width: 82px;
+  height: 82px;
+}
+
+.login-paso-texto h3 {
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.login-paso-texto p {
+  color: rgb(178, 172, 203);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/*panel derecho con formulario*/
+.login-panel-formulario {
+  flex: 1;
+  background-color: rgb(29, 23, 46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 60px;
+}
+
+/*ajustes de formulario dentro del panel dividido*/
+.login-panel-formulario .contenedor-formulario {
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.login-panel-formulario .tarjeta-formulario {
+  padding: 46px 44px;
+  border-radius: 16px;
+}
+
+.login-panel-formulario .tarjeta-formulario h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.login-panel-formulario .subtitulo-formulario {
+  font-size: 17px;
+  margin-bottom: 34px;
+}
+
+.login-panel-formulario .campo-formulario {
+  margin-bottom: 22px;
+}
+
+.login-panel-formulario .campo-formulario label {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.login-panel-formulario .campo-formulario input {
+  padding: 16px 18px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.login-panel-formulario .btn-guardar {
+  padding: 16px 24px;
+  font-size: 17px;
+  margin-top: 14px;
+  border-radius: 10px;
+}
+
+.login-panel-formulario .texto-registro {
+  font-size: 16px;
+  margin-top: 28px;
+}
+
+/*pagina sobre nosotros*/
+.contenedor-sobre {
+  max-width: 960px;
+}
+
+/*caja introductoria*/
+.sobre-caja-intro {
+  background-color: rgb(40, 32, 62);
+  border: 1px solid rgb(63, 52, 94);
+  border-left: 4px solid rgb(134, 95, 240);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.sobre-caja-intro p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgb(215, 209, 234);
+}
+
+.sobre-caja-intro strong {
+  color: white;
+}
+
+/*rejilla del equipo*/
+.sobre-lista-equipo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.fila-equipo {
+  display: flex;
+  gap: 18px;
+}
+
+/*tarjeta de miembro*/
+.tarjeta-miembro {
+  flex: 1;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-miembro:hover {
+  transform: translateY(-4px);
+  border-color: rgb(134, 95, 240);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.miembro-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.miembro-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+}
+
+/*colores de avatar por integrante*/
+.avatar-angelo { 
+  background-color: rgb(124, 82, 245); 
+}
+
+.avatar-ivan   { 
+  background-color: rgb(25, 195, 125); 
+}
+
+.avatar-javier { 
+  background-color: rgb(70, 145, 235); 
+}
+
+.avatar-manuel { 
+  background-color: rgb(230, 145, 20); 
+}
+
+.miembro-titulos h3 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  color: white;
+}
+
+.miembro-tags {
+  display: flex;
+  gap: 6px;
+}
+
+.miembro-tags span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(196, 181, 253);
+  background-color: rgba(134, 95, 240, 0.14);
+  border: 1px solid rgba(134, 95, 240, 0.35);
+  border-radius: 99px;
+  padding: 2px 10px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tarjeta-miembro p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgb(178, 172, 203);
+}
+
+/*datos generales del proyecto*/
+.sobre-resumen-proyecto {
+  display: flex;
+  gap: 16px;
+}
+
+.sobre-dato {
+  flex: 1;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 12px;
+  padding: 18px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sobre-dato strong {
+  font-size: 20px;
+  color: rgb(148, 108, 245);
+}
+
+.sobre-dato span {
+  font-size: 13px;
+  color: rgb(178, 172, 203);
+}
+
+@media (max-width: 700px) {
+  .fila-equipo,.sobre-resumen-proyecto {
+    flex-direction: column;
+  }
+}

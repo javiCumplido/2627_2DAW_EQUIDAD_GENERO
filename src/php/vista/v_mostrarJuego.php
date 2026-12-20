@@ -16,7 +16,8 @@
         <meta charset="UTF-8" />
         <title>Memory Equidad - Juego</title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
-        <link rel="stylesheet" href="css/estilos.css" />
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/juego.css">
     </head>
     <body>
         <header>
