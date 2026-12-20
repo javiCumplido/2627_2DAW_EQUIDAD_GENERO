@@ -8,13 +8,35 @@ const CONTROLADOR_POR_DEFECTO = 'C_Usuario';
 const METODO_POR_DEFECTO = 'mostrarHome';
 const RUTA_CONTROLADORES = __DIR__ . '/php/controlador/';
 
+// Dice si un nombre de controlador sigue la forma del equipo: mayuscula inicial y despues
+// letras o guion bajo. Sin expresiones regulares.
+// $nombre (string): nombre recibido por URL.
+// Devuelve bool
+function esNombreValido(string $nombre): bool
+{
+    $mayusculas = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    $letras = $mayusculas . 'abcdefghijklmnopqrstuvwxyz_';
+
+    if ($nombre === '' || strpos($mayusculas, $nombre[0]) === false) {
+        return false;
+    }
+
+    for ($i = 1; $i < strlen($nombre); $i++) {
+        if (strpos($letras, $nombre[$i]) === false) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 // Carga la clase del controlador pedido por URL o el controlador por defecto.
 // Solo admite nombres de clase validos (mayuscula inicial y luego letras o guion bajo) cuyo archivo exista.
 // Devuelve string: nombre de la clase cargada.
 function cargarControlador(): string
 {
     $nombreControlador = trim($_GET['controlador'] ?? '') ?: CONTROLADOR_POR_DEFECTO;
-    $esNombreValido = preg_match('/^[A-Z][A-Za-z_]+$/', $nombreControlador) === 1;
+    $esNombreValido = esNombreValido($nombreControlador);
 
     if (!$esNombreValido) {
         http_response_code(404);
