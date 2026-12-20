@@ -1,8 +1,9 @@
 <?php
 
+    require_once __DIR__ . "/C_AdminBase.php";
     require_once __DIR__ . "/../modelo/M_Cartas.php";
 
-    class C_Cartas
+    class C_Cartas extends C_AdminBase
     {
         public $vista;
         private $modelo;
@@ -43,6 +44,11 @@
         //recibe el nombre del formulario y guarda la categoria nueva
         function guardarCategoria()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_POST['categoria'])) {
                 $categoria = trim($_POST['categoria']);
 
@@ -97,6 +103,11 @@
         //actualiza el nombre de la categoria en la base de datos
         function editarCategoria()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_POST['idCategoria']) && isset($_POST['categoria'])) {
                 $idCategoria = trim($_POST['idCategoria']);
                 $categoria = trim($_POST['categoria']);
@@ -128,6 +139,11 @@
         //elimina una categoria a partir del id recibido por la url
         function borrarCategoria()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_GET['id'])) {
                 $idCategoria = $_GET['id'];
 
@@ -154,6 +170,11 @@
         //recoge los datos del formulario y guarda una carta normal nueva
         function guardarCartas()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_POST['categoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
                 $idCategoria = trim($_POST['categoria']);
                 $nombreCarta = trim($_POST['nombre']);
@@ -234,6 +255,11 @@
         //guarda una carta opuesta asociada a una carta normal
         function guardarCartasOpuestas()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_POST['carta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_FILES["foto"]) && $_FILES["foto"]["error"] === UPLOAD_ERR_OK) {
                 $idCarta = trim($_POST['carta']);
                 $nombreCarta = trim($_POST['nombre']);
@@ -344,6 +370,11 @@
         //guarda los cambios realizados sobre una carta normal
         function editarCarta()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_POST['idCarta']) && isset($_POST['idCategoria']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['fotoActual'])) {
                 $idCarta = trim($_POST['idCarta']);
                 $idCategoria = trim($_POST['idCategoria']);
@@ -423,6 +454,11 @@
         //borra una carta normal usando el id que llega por la url
         function borrarCarta()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_GET['id'])) {
                 $idCarta = $_GET['id'];
 
@@ -489,6 +525,11 @@
         //actualiza los datos de una carta opuesta en la base de datos
         function editarCartaOpuesta()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_POST['idCartaOpuesta']) && isset($_POST['idCarta']) && isset($_POST['nombre']) && isset($_POST['mensaje']) && isset($_POST['fotoActual'])) {
                 $idCartaOpuesta = trim($_POST['idCartaOpuesta']);
                 $idCarta = trim($_POST['idCarta']);
@@ -568,6 +609,11 @@
         //elimina una carta opuesta a partir del id recibido por la url
         function borrarCartaOpuesta()
         {
+            //solo los administradores pueden guardar, editar o borrar
+            if (!$this->requiereAdmin()) {
+                return;
+            }
+
             if (isset($_GET['id'])) {
                 $idCartaOpuesta = $_GET['id'];
 

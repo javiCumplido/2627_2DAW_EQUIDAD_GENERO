@@ -150,10 +150,11 @@ class M_Cartas extends Conexion
             $consulta = "DELETE FROM Categoria WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
-            $resultado = $stmt->execute();
+            $stmt->execute();
+            $borradas = $stmt->affected_rows;
             $stmt->close();
 
-            return (bool)$resultado;
+            return $borradas > 0;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -189,7 +190,7 @@ class M_Cartas extends Conexion
     public function listarCartas()
     {
         try {
-            $consulta = "SELECT Carta.*, Carta.id AS id_carta FROM Carta";
+            $consulta = "SELECT Carta.*, Carta.Foto AS foto, Carta.id AS id_carta FROM Carta";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->execute();
             $resultado = $stmt->get_result();
@@ -237,7 +238,7 @@ class M_Cartas extends Conexion
     public function listarCartasCategoria($idCategoria)
     {
         try {
-            $consulta = "SELECT Carta.*, Carta.id AS id_carta FROM Carta WHERE id = ?";
+            $consulta = "SELECT Carta.*, Carta.Foto AS foto, Carta.id AS id_carta FROM Carta WHERE id_categoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
             $stmt->execute();
@@ -263,7 +264,7 @@ class M_Cartas extends Conexion
     public function obtenerCarta($idCarta)
     {
         try {
-            $consulta = "SELECT Carta.*, Carta.id AS id_carta FROM Carta WHERE id = ?";
+            $consulta = "SELECT Carta.*, Carta.Foto AS foto, Carta.id AS id_carta FROM Carta WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $stmt->execute();
@@ -313,10 +314,11 @@ class M_Cartas extends Conexion
             $consulta = "DELETE FROM Carta WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
-            $resultado = $stmt->execute();
+            $stmt->execute();
+            $borradas = $stmt->affected_rows;
             $stmt->close();
 
-            return (bool)$resultado;
+            return $borradas > 0;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
@@ -330,7 +332,7 @@ class M_Cartas extends Conexion
     public function listarCartasOpuestas($idCarta)
     {
         try {
-            $consulta = "SELECT CartaOpuesta.*, CartaOpuesta.id AS id_carta_opuesta FROM CartaOpuesta WHERE id = ?";
+            $consulta = "SELECT CartaOpuesta.*, CartaOpuesta.Foto AS foto, CartaOpuesta.id AS id_carta_opuesta FROM CartaOpuesta WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
             $stmt->execute();
@@ -356,7 +358,7 @@ class M_Cartas extends Conexion
     public function obtenerCartaOpuesta($idCartaOpuesta)
     {
         try {
-            $consulta = "SELECT CartaOpuesta.*, CartaOpuesta.id AS id_carta_opuesta FROM CartaOpuesta WHERE id = ?";
+            $consulta = "SELECT CartaOpuesta.*, CartaOpuesta.Foto AS foto, CartaOpuesta.id AS id_carta_opuesta FROM CartaOpuesta WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCartaOpuesta);
             $stmt->execute();
@@ -406,10 +408,11 @@ class M_Cartas extends Conexion
             $consulta = "DELETE FROM CartaOpuesta WHERE id = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCartaOpuesta);
-            $resultado = $stmt->execute();
+            $stmt->execute();
+            $borradas = $stmt->affected_rows;
             $stmt->close();
 
-            return (bool)$resultado;
+            return $borradas > 0;
         } catch (mysqli_sql_exception $e) {
             $this->errores($e);
         }
