@@ -100,7 +100,7 @@
                             </div>
 
                             <div class="cfg-avatar-acciones">
-                                <h3 class="cfg-avatar-nombre"><?php echo $nicknameActual; ?></h3>
+                                <h3 class="cfg-avatar-nombre"><?php echo htmlspecialchars($nicknameActual); ?></h3>
                                 <label for="fotoPerfil" class="cfg-btn-archivo">Elegir imagen</label>
                                 <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/png, image/jpeg, image/webp" hidden>
                                 <small>Máximo 2 MB. Si no subes foto se usa tu inicial.</small>
@@ -127,7 +127,7 @@
                         <div class="cfg-campos">
                             <div class="campo-formulario">
                                 <label for="nickname">Nombre de usuario</label>
-                                <input type="text" id="nickname" name="nickname" value="<?php echo $nicknameActual; ?>" maxlength="30" required>
+                                <input type="text" id="nickname" name="nickname" value="<?php echo htmlspecialchars($nicknameActual); ?>" maxlength="30" required>
                             </div>
                         </div>
 

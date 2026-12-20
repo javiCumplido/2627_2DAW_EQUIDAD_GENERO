@@ -162,7 +162,7 @@
                                         <?php endif; ?>
                                     </span>
                                 </td>
-                                <td><?php echo $dato['nickname']; ?></td>
+                                <td><?php echo htmlspecialchars($dato['nickname']); ?></td>
                                 <td><?php echo $dato['puntuacion_total']; ?> pts</td>
                             </tr>
                         <?php endforeach; ?>

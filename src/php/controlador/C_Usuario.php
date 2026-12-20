@@ -258,13 +258,13 @@ class C_Usuario
 
         $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
 
-        if (!isset($_GET['id'])) {
+        if (!isset($_POST['id'])) {
             $_SESSION["error"] = "Error al borrar usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
             $this->vista = __DIR__ . "/../vista/v-error.php";
             return;
         }
 
-        $idUsuario = (int) $_GET['id'];
+        $idUsuario = (int) $_POST['id'];
         $rolObjetivo = $this->modelo->obtenerRol($idUsuario);
         $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
         $permitido = $esSuperAdmin ? $rolObjetivo === 'admin' : $rolObjetivo === 'jugador';

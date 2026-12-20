@@ -39,23 +39,28 @@ require __DIR__ . '/cabecera-admin.php';
                     </thead>
 
                     <tbody>
-                        <?php
-                        foreach ($datos as $fila) {
-                            echo "<tr>";
-                                echo "<td class='col-id'>" . $fila['id_carta'] . "</td>";
-                                echo "<td>" . $fila['nombre'] . "</td>";
-                                echo "<td>" . $fila['mensaje'] . "</td>";
-                                echo "<td>" . $fila['foto'] . "</td>";
-                                echo "<td class='col-acciones'>";
-                                    echo "<div class='grupo-acciones'>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=v_editarCarta&id=" . $fila['id_carta'] . "' class='accion-btn editar'>Editar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=borrarCarta&id=" . $fila['id_carta'] . "' class='accion-btn borrar'>Borrar</a>";
-                                        echo "<a href='index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=" . $fila['id_carta'] . "' class='accion-btn ver'>Ver Opuestas</a>";
-                                    echo "</div>";
-                                echo "</td>";
-                            echo "</tr>";
-                        }
-                        ?>
+                        <?php if (!empty($datos)) : ?>
+                            <?php foreach ($datos as $fila) : ?>
+                            <tr>
+                                <td class="col-id"><?php echo (int) $fila['id_carta']; ?></td>
+                                <td><?php echo htmlspecialchars($fila['nombre']); ?></td>
+                                <td><?php echo htmlspecialchars($fila['mensaje']); ?></td>
+                                <td><?php echo htmlspecialchars($fila['foto']); ?></td>
+                                <td class="col-acciones">
+                                    <div class="grupo-acciones">
+                                        <a href="index.php?controlador=C_Cartas&metodo=v_editarCarta&id=<?php echo (int) $fila['id_carta']; ?>" class="accion-btn editar">Editar</a>
+                                        <form action="index.php?controlador=C_Cartas&metodo=borrarCarta" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar esta carta?');">
+                                            <input type="hidden" name="id" value="<?php echo (int) $fila['id_carta']; ?>">
+                                            <button type="submit" class="accion-btn borrar">Borrar</button>
+                                        </form>
+                                        <a href="index.php?controlador=C_Cartas&metodo=verCartasOpuestas&id=<?php echo (int) $fila['id_carta']; ?>" class="accion-btn ver">Ver Opuestas</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php else : ?>
+                            <tr><td colspan="5" class="mensaje-vacio">Esta categoría todavía no tiene cartas.</td></tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>

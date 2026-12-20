@@ -45,7 +45,10 @@ require __DIR__ . '/cabecera-admin.php';
                                         <div class="grupo-acciones">
                                             <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo (int)$fila['id_categoria']; ?>" class="accion-btn ver">Ver Cartas</a>
                                             <a href="index.php?controlador=C_Cartas&metodo=v_editarCategoria&id=<?php echo (int)$fila['id_categoria']; ?>" class="accion-btn editar">Editar</a>
-                                            <a href="index.php?controlador=C_Cartas&metodo=borrarCategoria&id=<?php echo (int)$fila['id_categoria']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar esta categoría?');">Borrar</a>
+                                            <form action="index.php?controlador=C_Cartas&metodo=borrarCategoria" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar esta categoría?');">
+                                            <input type="hidden" name="id" value="<?php echo (int) $fila['id_categoria']; ?>">
+                                            <button type="submit" class="accion-btn borrar">Borrar</button>
+                                        </form>
                                         </div>
                                     </td>
                                 </tr>

@@ -143,8 +143,8 @@
                 return;
             }
 
-            if (isset($_GET['id'])) {
-                $idCategoria = $_GET['id'];
+            if (isset($_POST['id'])) {
+                $idCategoria = $_POST['id'];
 
                 if ($idCategoria != "") {
                     $resultado = $this->modelo->borrarCategoria($idCategoria);
@@ -163,6 +163,10 @@
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
+            } else {
+                $_SESSION["error"] = "No se ha introducido ningún dato";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         }
 
@@ -458,8 +462,8 @@
                 return;
             }
 
-            if (isset($_GET['id'])) {
-                $idCarta = $_GET['id'];
+            if (isset($_POST['id'])) {
+                $idCarta = $_POST['id'];
 
                 if ($idCarta != "") {
                     $resultado = $this->modelo->borrarCarta($idCarta);
@@ -478,6 +482,10 @@
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
+            } else {
+                $_SESSION["error"] = "No se ha introducido ningún dato";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         }
 
@@ -613,8 +621,8 @@
                 return;
             }
 
-            if (isset($_GET['id'])) {
-                $idCartaOpuesta = $_GET['id'];
+            if (isset($_POST['id'])) {
+                $idCartaOpuesta = $_POST['id'];
 
                 if ($idCartaOpuesta != "") {
                     $resultado = $this->modelo->borrarCartaOpuesta($idCartaOpuesta);
@@ -633,6 +641,10 @@
                     $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
                     $this->vista = __DIR__ . "/../vista/v-error.php";
                 }
+            } else {
+                $_SESSION["error"] = "No se ha introducido ningún dato";
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Cartas&metodo=inicio";
+                $this->vista = __DIR__ . "/../vista/v-error.php";
             }
         }
 

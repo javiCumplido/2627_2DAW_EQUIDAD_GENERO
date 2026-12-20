@@ -32,20 +32,20 @@
                     <!-- ids ocultos necesarios para guardar y volver al listado -->
                     <input type="hidden" name="idCartaOpuesta" value="<?php echo $datos['id_carta_opuesta']; ?>">
                     <input type="hidden" name="idCarta" value="<?php echo $datos['id_carta']; ?>">
-                    <input type="hidden" name="fotoActual" value="<?php echo $datos['foto']; ?>">
+                    <input type="hidden" name="fotoActual" value="<?php echo htmlspecialchars($datos['foto']); ?>">
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
-                        <input type="text" name="nombre" id="nombre" value="<?php echo $datos['nombre']; ?>">
+                        <input type="text" name="nombre" id="nombre" value="<?php echo htmlspecialchars($datos['nombre']); ?>">
                     </div>
 
                     <div class="campo-formulario">
                         <label for="mensaje">Mensaje:</label>
-                        <input type="text" name="mensaje" id="mensaje" value="<?php echo $datos['mensaje']; ?>">
+                        <input type="text" name="mensaje" id="mensaje" value="<?php echo htmlspecialchars($datos['mensaje']); ?>">
                     </div>
 
                     <div class="campo-formulario">
-                        <img src="<?php echo $datos['foto']; ?>" alt="Foto actual" width="120">
+                        <img src="<?php echo htmlspecialchars($datos['foto']); ?>" alt="Foto actual" width="120">
                         <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
                         <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
                         <small>Máximo 2 MB.</small>
