@@ -613,9 +613,133 @@
   color: rgb(178, 172, 203);
 }
 
+/*escritorio reducido y tablets*/
+@media (max-width: 68.75rem) { /*16px padre / 1100px hija*/
+  .contenedor:has(.seccion) {
+    padding: 0 2rem; /*16px padre / 32px hija*/
+  }
+
+  .seccion {
+    gap: 3rem; /*16px padre / 48px hija*/
+    min-height: auto;
+  }
+
+  .login-panel-info,
+  .login-panel-formulario {
+    padding: 2.25rem 2.5rem; /*16px padre / 36px y 40px hija*/
+  }
+}
+
+/*tablets y pantallas medianas*/
+@media (max-width: 60rem) { /*16px padre / 960px hija*/
+  .seccion {
+    flex-direction: column;
+    text-align: center;
+    gap: 2.5rem; /*16px padre / 40px hija*/
+  }
+
+  .info {
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .botones,
+  .caracteristicas {
+    justify-content: center;
+  }
+
+  .ilustracion img {
+    max-width: 28rem; /*16px padre / 448px hija*/
+    transform: scale(1.05) rotate(25deg);
+  }
+
+  .pantalla-login-dividida {
+    flex-direction: column;
+  }
+
+  .login-panel-info {
+    border-right: none;
+    border-bottom: 0.0625rem solid rgb(46, 38, 62); /*16px padre / 1px hija*/
+  }
+}
+
+/*moviles*/
 @media (max-width: 43.75rem) { /*16px padre / 700px hija*/
+  .contenedor:has(.seccion) {
+    padding: 0 1.25rem; /*16px padre / 20px hija*/
+  }
+
+  .titulo {
+    white-space: normal;
+    font-size: clamp(1.75rem, 7vw, 2.5rem); /*16px padre / 28px y 40px hija*/
+    letter-spacing: -0.015em; /*40px padre / -0.6px hija*/
+  }
+
+  .descripcion {
+    font-size: 1.0625rem; /*16px padre / 17px hija*/
+  }
+
+  .botones {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.875rem; /*16px padre / 14px hija*/
+  }
+
+  .btn-jugar,
+  .btn-como-jugar {
+    width: 100%;
+    padding: 1rem 1.5rem; /*16px padre / 16px y 24px hija*/
+  }
+
+  .titulo-como-jugar {
+    font-size: 2rem; /*16px padre / 32px hija*/
+  }
+
+  .item-como-jugar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.375rem; /*16px padre / 20px y 22px hija*/
+  }
+
+  .contenedor-login {
+    margin: 2.5rem auto; /*16px padre / 40px hija*/
+    padding: 0 1.25rem; /*16px padre / 20px hija*/
+  }
+
+  .login-panel-info,
+  .login-panel-formulario {
+    padding: 1.75rem 1.25rem; /*16px padre / 28px y 20px hija*/
+  }
+
+  .login-panel-formulario .tarjeta-formulario {
+    padding: 2rem 1.5rem; /*16px padre / 32px y 24px hija*/
+  }
+
+  .login-paso-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem; /*16px padre / 20px hija*/
+  }
+
   .fila-equipo,
   .sobre-resumen-proyecto {
     flex-direction: column;
+  }
+}
+
+/*moviles pequeños*/
+@media (max-width: 30rem) { /*16px padre / 480px hija*/
+  .login-marca-cabecera {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .login-marca-texto,
+  .login-lema {
+    font-size: 1.75rem; /*16px padre / 28px hija*/
+  }
+
+  .miembro-tags {
+    flex-wrap: wrap;
   }
 }

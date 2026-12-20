@@ -228,16 +228,6 @@
   border: 0.0625rem solid var(--color-especial); /*16px padre / 1px hija*/
 }
 
-/*recoloca el tablero en pantallas estrechas*/
-@media (max-width: 60rem) { /*16px padre / 960px hija*/
-  .escenario { flex-wrap: wrap; }
-  .escenario .poder { width: calc(50% - 0.6875rem); } /*16px padre / 11px hija*/
-  .mesa-tapete { width: 100%; order: -1; }
-  .poder .carta-especial { min-height: 0; }
-  .mesa-top { flex-direction: column; }
-  .mesa-top-hueco { display: none; }
-}
-
 /*boton flotante de la musica y barra de volumen*/
 #control-musica-global {
   position: fixed;
@@ -353,4 +343,47 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/*tablets y pantallas medianas*/
+@media (max-width: 60rem) { /*16px padre / 960px hija*/
+  .escenario { flex-wrap: wrap; }
+  .escenario .poder { width: calc(50% - 0.6875rem); } /*16px padre / 11px hija*/
+  .mesa-tapete { width: 100%; order: -1; }
+  .poder .carta-especial { min-height: 0; }
+  .mesa-top { flex-direction: column; }
+  .mesa-top-hueco { display: none; }
+}
+
+/*moviles*/
+@media (max-width: 48rem) { /*16px padre / 768px hija*/
+  .mesa-tapete {
+    padding: 1rem; /*16px padre / 16px hija*/
+    border-radius: 1.25rem; /*16px padre / 20px hija*/
+  }
+
+  .tablero-cartas li {
+    width: calc(33.333% - 0.5rem); /*16px padre / 8px hija*/
+    min-width: 5.5rem; /*16px padre / 88px hija*/
+  }
+
+  #control-musica-global {
+    top: auto;
+    bottom: 1.25rem; /*16px padre / 20px hija*/
+    left: 1rem; /*16px padre / 16px hija*/
+  }
+}
+
+/*moviles pequeños*/
+@media (max-width: 30rem) { /*16px padre / 480px hija*/
+  .escenario .poder { width: 100%; }
+
+  .tablero-cartas li {
+    width: calc(50% - 0.375rem); /*16px padre / 6px hija*/
+    min-width: 0;
+  }
+
+  .hud-item {
+    flex: 1 1 calc(50% - 0.375rem); /*16px padre / 6px hija*/
+  }
 }
