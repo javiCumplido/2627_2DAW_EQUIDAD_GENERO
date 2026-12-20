@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lobby de la Sala (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="inicio.html"><img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="listarSalas.html">Salas</a></div>
+                <div class="btn"><a href="listarUsuarios.html" class="activo">Usuarios</a></div>
+                <div class="btn"><a href="listarCartas.html">Categorías</a></div>
+                <div class="btn"><a href="listarDificultades.html">Dificultades</a></div>
+            </nav>
+
+            <div class="zona-usuario">
+                <div id="Perfil">ProfesorDemo</div>
+            </div>
+        </header>
+
+        <main class="contenedor-formulario">
+            <section class="tarjeta-formulario tarjeta-lobby">
+                <h1>SALA DE ESPERA (PROFESOR)</h1>
+                <p class="subtitulo-formulario">
+                    Comparte este código PIN con tus alumnos para que se unan
+                </p>
+
+                <div class="caja-pin">
+                    <span class="etiqueta-pin">CÓDIGO DE SALA</span>
+                    <div class="codigo-pin">A4F9B2</div>
+                </div>
+
+                <hr class="separador-lobby">
+
+                <div class="bloque-jugadores">
+                    <h2 class="titulo-grupos">
+                        Grupos conectados
+                        <span class="badge-contador">(<span id="contador-jugadores">2</span>)</span>
+                    </h2>
+
+                    <ul id="lista-jugadores" class="lista-jugadores">
+                        <li class="item-jugador">
+                            <strong>Los Igualitarios</strong>
+                            <span class="nickname-jugador">(ana_g)</span>
+                        </li>
+                        <li class="item-jugador">
+                            <strong>Pioneras 2B</strong>
+                            <span class="nickname-jugador">(carlos_m)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <form action="seguimientoProfesor.html" method="GET">
+                    <input type="hidden" name="idSala" value="12">
+                    <div class="botones-formulario">
+                        <button type="submit" class="btn-guardar">Iniciar Partida</button>
+                        <a href="listarSalas.html" class="btn-volver">Cancelar</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

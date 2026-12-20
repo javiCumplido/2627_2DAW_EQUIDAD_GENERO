@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Seleccionar Cartas (Mockup)</title>
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+    </head>
+    <body>
+        <div class="contenedor-formulario">
+            <div class="tarjeta-formulario">
+                <h1>Seleccionar cartas para la partida</h1>
+                <p class="subtitulo-formulario">
+                    Debes seleccionar exactamente <strong>4</strong> cartas
+                    <span class="badge-contador">(<span id="contador">0</span>/4)</span>
+                </p>
+
+                <form id="formCartas" action="#" method="POST">
+                    <input type="hidden" name="idDificultad" value="2">
+                    <input type="hidden" name="idCategoria" value="1">
+
+                    <div class="lista-cartas-scroll">
+                        <div class="item-carta">
+                            <label>
+                                <input type="checkbox" class="check-carta" name="cartas[]" value="1">
+                                <div class="info-carta">
+                                    <strong>Clara Campoamor</strong>
+                                    <span>Defensora del sufragio femenino en España.</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="item-carta">
+                            <label>
+                                <input type="checkbox" class="check-carta" name="cartas[]" value="2">
+                                <div class="info-carta">
+                                    <strong>Ada Lovelace</strong>
+                                    <span>Primera programadora de la historia.</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="item-carta">
+                            <label>
+                                <input type="checkbox" class="check-carta" name="cartas[]" value="3">
+                                <div class="info-carta">
+                                    <strong>Rosalind Franklin</strong>
+                                    <span>Clave en la estructura del ADN.</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="item-carta">
+                            <label>
+                                <input type="checkbox" class="check-carta" name="cartas[]" value="4">
+                                <div class="info-carta">
+                                    <strong>Malala Yousafzai</strong>
+                                    <span>Activista por el derecho a la educación.</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="item-carta">
+                            <label>
+                                <input type="checkbox" class="check-carta" name="cartas[]" value="5">
+                                <div class="info-carta">
+                                    <strong>Katherine Johnson</strong>
+                                    <span>Matemática de la NASA.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Crear Sala" id="btnCrear" class="btn-guardar">
+                        <a href="crearSala.html" class="btn-volver">Cancelar</a>
+                    </div>
+                </form>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const maxCartas = 4;
+                        const checkboxes = document.querySelectorAll('.check-carta');
+                        const contadorSpan = document.getElementById('contador');
+                        const btnCrear = document.getElementById('btnCrear');
+                        const formCartas = document.getElementById('formCartas');
+
+                        btnCrear.disabled = true;
+
+                        function actualizarEstado() {
+                            const seleccionadas = document.querySelectorAll('.check-carta:checked').length;
+                            contadorSpan.textContent = seleccionadas;
+                            btnCrear.disabled = (seleccionadas !== maxCartas);
+
+                            checkboxes.forEach(checkbox => {
+                                if (!checkbox.checked) {
+                                    checkbox.disabled = (seleccionadas >= maxCartas);
+                                }
+                            });
+                        }
+
+                        checkboxes.forEach(checkbox => checkbox.addEventListener('change', actualizarEstado));
+
+                        formCartas.addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            const seleccionadas = document.querySelectorAll('.check-carta:checked').length;
+                            if (seleccionadas !== maxCartas) {
+                                alert(`Debes seleccionar exactamente ${maxCartas} cartas.`);
+                                return;
+                            }
+                            alert('Mockup: sala creada con las cartas seleccionadas.');
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+    </body>
+</html>

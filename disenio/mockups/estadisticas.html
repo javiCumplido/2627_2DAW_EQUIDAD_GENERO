@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Memory Equidad - Estadísticas (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <canvas id="confetti-canvas"></canvas>
+
+        <header>
+            <div id="Icono">
+                <a href="homeUsuario.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="homeUsuario.html">Inicio</a></div>
+                <div class="btn"><a href="estadisticas.html" class="activo">Estadísticas</a></div>
+                <div class="btn"><a href="sobreNosotros.html">Sobre nosotros</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <a href="configurarPerfil.html" id="Perfil" class="enlace-perfil-header">
+                    <span class="avatar-mini">J</span>
+                    <span>JugadorDemo</span>
+                </a>
+                <a href="home.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor contenedor-stats-simple ranking-contenido">
+            <div class="cabecera-seccion">
+                <div>
+                    <p class="migas">RANKING</p>
+                    <h1>Estadísticas de Partidas</h1>
+                </div>
+            </div>
+
+            <section class="podio-simple">
+                <div class="podio-item podio-2">
+                    <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">C</div>
+                    <span class="podio-puesto">2º</span>
+                    <strong class="podio-puntos">1850 pts</strong>
+                    <span class="podio-nombre">carlos_m</span>
+                </div>
+
+                <div class="podio-item podio-1">
+                    <span class="corona-top1" title="Número 1">👑</span>
+                    <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">A</div>
+                    <span class="podio-puesto">1º</span>
+                    <strong class="podio-puntos">2400 pts</strong>
+                    <span class="podio-nombre">ana_g</span>
+                </div>
+
+                <div class="podio-item podio-3">
+                    <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">L</div>
+                    <span class="podio-puesto">3º</span>
+                    <strong class="podio-puntos">1520 pts</strong>
+                    <span class="podio-nombre">lucia_r</span>
+                </div>
+            </section>
+
+            <div class="tarjeta-tabla tarjeta-ranking-tabla">
+                <table class="tabla-datos tabla-estadisticas">
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>AVATAR</th>
+                            <th>NOMBRE</th>
+                            <th>PUNTUACIÓN TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fila-primero">
+                            <td><strong>1º 👑</strong></td>
+                            <td><span class="avatar-mini">A</span></td>
+                            <td>ana_g</td>
+                            <td>2400 pts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2º</strong></td>
+                            <td><span class="avatar-mini">C</span></td>
+                            <td>carlos_m</td>
+                            <td>1850 pts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3º</strong></td>
+                            <td><span class="avatar-mini">L</span></td>
+                            <td>lucia_r</td>
+                            <td>1520 pts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4º</strong></td>
+                            <td><span class="avatar-mini">J</span></td>
+                            <td>JugadorDemo</td>
+                            <td>1100 pts</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const canvas = document.getElementById("confetti-canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colores = ["#ffd700", "#865ff0", "#19c37d", "#ffffff"];
+                const trozos = Array.from({ length: 40 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height,
+                    r: Math.random() * 4 + 3,
+                    v: Math.random() * 2 + 1.5,
+                    c: colores[Math.floor(Math.random() * colores.length)]
+                }));
+
+                let frames = 0;
+                function animar() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.globalAlpha = Math.max(0, 1 - frames / 200);
+                    trozos.forEach((t) => {
+                        t.y += t.v;
+                        ctx.fillStyle = t.c;
+                        ctx.beginPath();
+                        ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    frames++;
+                    if (frames < 200) {
+                        requestAnimationFrame(animar);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+                animar();
+            });
+        </script>
+    </body>
+</html>

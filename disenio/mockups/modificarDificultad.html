@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Editar Dificultad (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <main class="contenedor-formulario">
+            <div class="tarjeta-formulario">
+                <h1>EDITAR DIFICULTAD</h1>
+                <p class="subtitulo-formulario">Modifica los datos de esta dificultad</p>
+
+                <form action="#" method="POST">
+                    <input type="hidden" name="idDificultad" value="2">
+
+                    <div class="campo-formulario">
+                        <label for="cuadricula">Cuadrícula:</label>
+                        <input type="text" name="cuadricula" id="cuadricula" value="4x4">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="tiempo">Tiempo:</label>
+                        <input type="text" name="tiempo" id="tiempo" value="02:00">
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Guardar" class="btn-guardar">
+                        <a href="listarDificultades.html" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </body>
+</html>

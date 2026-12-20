@@ -1,0 +1,477 @@
+/* autor : Manuel Vega Purificación */
+
+/*layout de la mesa de juego*/
+.juego { 
+  margin-top: 18px; 
+  margin-bottom: 18px; 
+}
+
+.mesa-juego {
+  max-width: 1240px; 
+}
+
+.mesa-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.mesa-top .btn-atras { 
+  margin: 0; 
+}
+
+.mesa-top-hueco { 
+  width: 140px; 
+
+}
+
+.mesa-titulo { 
+  text-align: center; 
+  flex: 1; 
+}
+
+.mesa-titulo h1 { 
+  margin: 0; 
+  font-size: 26px; 
+  color: white; 
+}
+
+.mesa-sub { 
+  margin: 4px 0 0; 
+  font-size: 13px; 
+  color: rgb(168, 163, 194); 
+}
+
+.mesa-sub strong { 
+  color: rgb(148, 108, 245); 
+}
+
+.mesa-punto { 
+  margin: 0 6px; 
+}
+
+/*hud en 4 columnas arriba*/
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hud-item {
+  flex: 1 1 180px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.hud-item .material-symbols-outlined { 
+  font-size: 28px; 
+  color: rgb(148, 108, 245); 
+}
+
+.hud-item small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgb(156, 149, 184);
+}
+
+.hud-item strong { 
+  font-size: 22px; 
+  color: white; 
+}
+
+.hud-item .hud-verde { 
+  color: rgb(46, 213, 144); 
+}
+
+/*marcador destacado de puntos*/
+.hud-puntos-item {
+  background: linear-gradient(135deg, rgb(124, 82, 245), rgb(82, 52, 175));
+  border-color: rgb(148, 108, 245);
+}
+
+.hud-puntos-item small { 
+  color: rgba(255, 255, 255, 0.78); 
+}
+
+.hud-puntos-item .material-symbols-outlined { 
+  color: rgb(255, 214, 102); 
+}
+
+/*poderes a los lados y tapete en el centro*/
+.escenario {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.escenario .poder {
+  width: 200px;
+}
+
+/*tablero central de juego*/
+.mesa-tapete {
+  flex: 1;
+  padding: 24px;
+  border-radius: 28px;
+  background-color: rgb(38, 29, 68);
+  border: 1px solid rgb(74, 62, 110);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45), 0 24px 50px -16px rgba(0, 0, 0, 0.55);
+}
+
+.zona-tablero { 
+  position: relative; 
+}
+
+.tablero-cartas {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/*casilla de carta*/
+.tablero-cartas li {
+  position: relative;
+  width: calc(25% - 12px);
+  min-width: 110px;
+  background-color: rgb(44, 36, 68);
+  border: 2px solid rgb(63, 52, 94);
+  border-radius: 12px;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: 0.2s;
+}
+
+.tablero-cartas li:hover {
+  border-color: rgb(134, 95, 240);
+  background-color: rgb(52, 43, 80);
+  transform: translateY(-3px);
+}
+
+.tablero-cartas li button {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: rgb(240, 236, 252);
+  padding: 0;
+  display: block;
+  text-align: center;
+  cursor: pointer;
+}
+
+/*pa q el click siempre vaya al boton y no a los hijos*/
+.tablero-cartas li button * { 
+  pointer-events: none; 
+}
+
+/*giro 3d de la carta*/
+.tablero-cartas li button .interior {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateY(0deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+.tablero-cartas li button.volteada .interior {
+  transform: perspective(700px) rotateY(180deg);
+}
+
+.tablero-cartas li button .cara {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.tablero-cartas li button .dorso { 
+  transition: opacity 0s linear 0.25s; 
+}
+
+.tablero-cartas li button .dorso span { 
+  font-size: 36px; 
+  color: rgb(148, 108, 245); 
+}
+
+.tablero-cartas li button.volteada .dorso { 
+  opacity: 0; 
+}
+
+.tablero-cartas li button .frente { 
+  transform: rotateY(180deg); 
+}
+
+/*colores opacos pa q no se transparente nada*/
+.tablero-cartas li button.normal .frente { 
+  background-color: rgb(71, 40, 68); 
+  border: 2px solid rgb(225, 65, 65); 
+}
+
+.tablero-cartas li button.opuesta .frente { 
+  background-color: rgb(60, 45, 103); 
+  border: 2px solid rgb(134, 95, 240); 
+}
+
+.tablero-cartas li button.acertada .frente {
+  background-color: rgb(40, 68, 79);
+  border: 2px solid rgb(25, 195, 125);
+  box-shadow: 0 0 14px rgba(25, 195, 125, 0.35);
+  cursor: default;
+}
+
+.tablero-cartas li button img { 
+  width: 40px; 
+  height: 40px; 
+}
+
+.tablero-cartas li button .emoji-carta {
+  font-size: 46px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.tablero-cartas li button h3 { 
+  margin: 0; 
+  font-size: 14px; 
+  color: white; 
+}
+
+.tablero-cartas li button p { 
+  margin: 0; 
+  font-size: 11.5px; 
+  color: rgb(200, 193, 220); 
+  line-height: 1.3; 
+}
+
+/*cartas especiales fuego y hielo*/
+.carta-especial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 270px;
+  padding: 22px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--color-especial);
+  background: linear-gradient(160deg, var(--fondo-especial), rgb(35, 28, 56));
+  color: white;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/*temas de poder*/
+.carta-fuego { 
+  --color-especial: rgb(255, 138, 61); 
+  --fondo-especial: rgba(255, 110, 40, 0.28); 
+}
+
+.carta-hielo { 
+  --color-especial: rgb(88, 184, 255); 
+  --fondo-especial: rgba(70, 160, 255, 0.28); 
+}
+
+.carta-especial .especial-icono { 
+  font-size: 54px; 
+  color: var(--color-especial); 
+}
+
+.carta-especial strong { 
+  font-size: 16px; 
+}
+
+.carta-especial .especial-desc { 
+  font-size: 12.5px; 
+  line-height: 1.4; 
+  color: rgb(200, 193, 220); 
+}
+
+.carta-especial .especial-estado {
+  margin-top: 4px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-especial);
+  border: 1px solid var(--color-especial);
+}
+
+/*recoloca el tablero en pantallas estrechas*/
+@media (max-width: 960px) {
+  .escenario { 
+    flex-wrap: wrap; 
+  }
+  .escenario .poder { 
+    width: calc(50% - 11px);
+  }
+  .mesa-tapete { 
+    width: 100%; 
+    order: -1; 
+  }
+  .poder .carta-especial { 
+    min-height: 0; 
+  }
+  .mesa-top { 
+    flex-direction: column; 
+  }
+  .mesa-top-hueco { 
+    display: none; 
+  }
+}
+
+/*boton flotante de la musica y barra de volumen*/
+#control-musica-global {
+  position: fixed;
+  top: 90px;
+  left: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  background-color: rgb(35, 28, 56);
+  border: 2px solid rgb(134, 95, 240);
+  border-radius: 99px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: padding-right 0.25s ease;
+}
+
+#control-musica-global:hover { 
+  padding-right: 14px; 
+}
+
+#btn-musica-global {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+#btn-musica-global:hover { 
+  background-color: rgb(124, 82, 245); 
+}
+
+#volumen-musica-global {
+  width: 0;
+  opacity: 0;
+  margin: 0;
+  overflow: hidden;
+  accent-color: rgb(134, 95, 240);
+  cursor: pointer;
+  transition: width 0.25s ease, opacity 0.2s ease, margin-left 0.25s ease;
+}
+
+/*muestra el slider solo al pasar el raton*/
+#control-musica-global:hover #volumen-musica-global {
+  width: 95px;
+  opacity: 1;
+  margin-left: 6px;
+}
+
+/*efecto cuando el tiempo esta congelado por la carta de hielo*/
+.tiempo-congelado {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+}
+
+/*estados de las cartas especiales (fuego y hielo)*/
+.carta-especial.activo {
+  outline: 3px solid #facc15;
+  transform: scale(1.04);
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+}
+
+.carta-especial.usada,.carta-especial:disabled {
+  opacity: 0.42;
+  filter: grayscale(0.85);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/*cursor y borde rojo cuando el jugador activa la carta de fuego*/
+.tablero-modo-quemar .carta:not(.emparejada):hover {
+  outline: 3px solid #ef4444;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.7);
+  cursor: crosshair;
+}
+
+/*aspecto de una pareja quemada*/
+.carta.quemada {
+  opacity: 0.35;
+  filter: grayscale(1) brightness(0.7);
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+/*imagen a sangre con pie de texto en el frente*/
+.carta-frente {
+  position: relative;
+  overflow: hidden;
+}
+
+.carta-mensaje {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 6px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tablero-cartas li button .frente {
+  overflow: hidden;
+  padding: 0;
+}
+
+.tablero-cartas li button .frente img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

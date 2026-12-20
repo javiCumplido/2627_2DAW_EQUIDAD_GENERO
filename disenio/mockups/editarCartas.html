@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Editar Carta (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <main class="contenedor-formulario">
+            <div class="tarjeta-formulario">
+                <h1>EDITAR CARTA</h1>
+                <p class="subtitulo-formulario">Modifica los datos de esta carta</p>
+
+                <form action="#" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="idCarta" value="1">
+                    <input type="hidden" name="idCategoria" value="1">
+                    <input type="hidden" name="fotoActual" value="../../src/img/clara.png">
+
+                    <div class="campo-formulario">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" name="nombre" id="nombre" value="Clara Campoamor">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="mensaje">Mensaje:</label>
+                        <input type="text" name="mensaje" id="mensaje" value="Defensora del sufragio femenino en España.">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <img src="../../src/img/clara.png" alt="Foto actual" width="120">
+                        <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
+                        <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
+                        <small>Máximo 2 MB.</small>
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Guardar" class="btn-guardar">
+                        <a href="listarCartas.html" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </body>
+</html>

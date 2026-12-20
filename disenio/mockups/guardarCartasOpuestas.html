@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Guardado de Cartas Opuestas (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <main class="contenedor-formulario">
+            <div class="tarjeta-formulario">
+                <h1>GUARDADO DE CARTAS OPUESTAS</h1>
+                <p class="subtitulo-formulario">Introduce los datos de la carta opuesta</p>
+
+                <form action="#" method="POST" enctype="multipart/form-data">
+                    <div class="campo-formulario">
+                        <label for="carta">Carta:</label>
+                        <select name="carta" id="carta">
+                            <option value="1">Clara Campoamor</option>
+                            <option value="2">Ada Lovelace</option>
+                            <option value="3">Rosalind Franklin</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" name="nombre" id="nombre" placeholder="Ej: Brecha salarial">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="mensaje">Mensaje:</label>
+                        <input type="text" name="mensaje" id="mensaje" placeholder="Ej: Diferencia salarial por igual trabajo">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
+                        <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
+                        <small>Máximo 2 MB.</small>
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Guardar" class="btn-guardar">
+                        <a href="home.html" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </body>
+</html>

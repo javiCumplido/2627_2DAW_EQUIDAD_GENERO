@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Memory Equidad - Juego (Mockup)</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/juego.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="homeUsuario.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora" />
+
+        <main class="contenedor juego mesa-juego" data-controlador="C_Juego">
+            <div class="mesa-top">
+                <a href="homeUsuario.html" class="btn-atras">
+                    <span>←</span> Volver al panel
+                </a>
+
+                <div class="mesa-titulo">
+                    <h1>Tablero de juego</h1>
+                    <p class="mesa-sub">
+                        <span class="info-dificultad">Dificultad: <strong>Normal</strong></span>
+                        <span class="mesa-punto">·</span>
+                        <span>Igualdad de género y referentes</span>
+                    </p>
+                </div>
+
+                <div class="mesa-top-hueco" aria-hidden="true"></div>
+            </div>
+
+            <div class="hud">
+                <div class="hud-item">
+                    <span class="material-symbols-outlined">schedule</span>
+                    <div><small>Tiempo</small><strong class="hud-valor">02:00</strong></div>
+                </div>
+                <div class="hud-item">
+                    <span class="material-symbols-outlined">touch_app</span>
+                    <div><small>Movimientos</small><strong class="hud-valor">0 / 14</strong></div>
+                </div>
+                <div class="hud-item">
+                    <span class="material-symbols-outlined">stars</span>
+                    <div><small>Parejas</small><strong class="hud-valor hud-verde">0 / 4</strong></div>
+                </div>
+                <div class="hud-item hud-puntos-item">
+                    <span class="material-symbols-outlined">emoji_events</span>
+                    <div><small>Puntuación</small><strong class="hud-puntos">0 pts</strong></div>
+                </div>
+            </div>
+
+            <div class="escenario">
+                <div class="poder poder-izq">
+                    <button type="button" id="btnQuemar" class="carta-especial carta-fuego">
+                        <span class="material-symbols-outlined especial-icono">local_fire_department</span>
+                        <strong>Carta de fuego</strong>
+                        <span class="especial-desc">Quema una carta y su opuesta: las dos salen del juego.</span>
+                        <span class="especial-estado">1 uso</span>
+                    </button>
+                </div>
+
+                <section class="mesa-tapete">
+                    <div class="zona-tablero">
+                        <ul class="tablero-cartas">
+                            <li>
+                                <button type="button">
+                                    <span class="interior">
+                                        <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
+                                        <span class="cara frente"><img src="../../src/img/carta-ejemplo.png" alt="Referente"></span>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="volteada normal">
+                                    <span class="interior">
+                                        <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
+                                        <span class="cara frente">
+                                            <h3>Marie Curie</h3>
+                                            <p>Física y química</p>
+                                        </span>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="volteada acertada">
+                                    <span class="interior">
+                                        <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
+                                        <span class="cara frente">
+                                            <h3>Igualdad</h3>
+                                            <p>Pareja resuelta</p>
+                                        </span>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button">
+                                    <span class="interior">
+                                        <span class="cara dorso"><span class="material-symbols-outlined">help</span></span>
+                                        <span class="cara frente"><h3>Carta</h3></span>
+                                    </span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="poder poder-der">
+                    <button type="button" id="btnCongelar" class="carta-especial carta-hielo">
+                        <span class="material-symbols-outlined especial-icono">ac_unit</span>
+                        <strong>Carta de hielo</strong>
+                        <span class="especial-desc">Congela el tiempo durante 10 segundos.</span>
+                        <span class="especial-estado">1 uso · 10 s</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

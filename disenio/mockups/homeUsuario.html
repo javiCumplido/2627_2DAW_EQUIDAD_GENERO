@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Memory Equidad - Inicio (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+
+    <body id="arriba">
+        <header>
+            <div id="Icono">
+                <a href="homeUsuario.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="homeUsuario.html" class="activo">Inicio</a></div>
+                <div class="btn"><a href="estadisticas.html">Estadísticas</a></div>
+                <div class="btn"><a href="sobreNosotros.html">Sobre nosotros</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <a href="configurarPerfil.html" id="Perfil" class="enlace-perfil-header">
+                    <span class="avatar-mini">J</span>
+                    <span>JugadorDemo</span>
+                </a>
+                <a href="inicio.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor">
+            <section class="seccion">
+                <div class="info">
+                    <h1 class="titulo">
+                        <span class="blanco">¡HOLA,</span>
+                        <span class="morado">JUGADORDEMO</span>!
+                    </h1>
+
+                    <p class="descripcion">
+                        Te damos la bienvenida a tu panel de juego. Pon a prueba tu memoria, descubre referentes históricos de la igualdad de género y compite por liderar el ranking.
+                    </p>
+
+                    <div class="botones">
+                        <button type="button" id="btnAbrirDialogSolitario" class="btn-jugar">
+                            <span class="triangulo-play">▶</span> Solitario
+                        </button>
+                        <a href="unirseSala.html" class="btn-como-jugar">
+                            Multijugador
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ilustracion">
+                    <img src="../../src/img/gif.gif" alt="Cartas Memory Equidad">
+                </div>
+            </section>
+        </main>
+
+        <dialog id="dialogConfigurarPartida" class="popup-caja">
+            <form id="formConfigurarPartida" method="dialog">
+                <h2>Configurar partida</h2>
+                <p class="popup-mensaje">Elige la dificultad y la categoría antes de empezar.</p>
+
+                <div class="campo-formulario">
+                    <label for="selectDificultadInicio">Dificultad</label>
+                    <select id="selectDificultadInicio" name="dificultad" required>
+                        <option value="1">Fácil (4 parejas · 90s)</option>
+                        <option value="2" selected>Medio (6 parejas · 120s)</option>
+                        <option value="3">Difícil (8 parejas · 150s)</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="selectCategoriaInicio">Categoría</label>
+                    <select id="selectCategoriaInicio" name="categoria" required>
+                        <option value="76">Corresponsabilidad</option>
+                        <option value="77">Ámbito Laboral</option>
+                        <option value="78">Educación y Ciencia</option>
+                        <option value="79">Deporte y Cultura</option>
+                        <option value="200">Todos podemos (peques)</option>
+                    </select>
+                </div>
+
+                <div class="popup-botones">
+                    <button type="button" id="btnCancelarDialog" class="btn-como-jugar">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-jugar">
+                        <span class="triangulo-play">▶</span> Empezar partida
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <script>
+            const dialog = document.getElementById('dialogConfigurarPartida');
+            const btnAbrir = document.getElementById('btnAbrirDialogSolitario');
+            const btnCancelar = document.getElementById('btnCancelarDialog');
+            const formDialog = document.getElementById('formConfigurarPartida');
+
+            btnAbrir.addEventListener('click', () => dialog.showModal());
+            btnCancelar.addEventListener('click', () => dialog.close());
+            formDialog.addEventListener('submit', (e) => {
+                e.preventDefault();
+                dialog.close();
+                window.location.href = 'mostrarJuego.html';
+            });
+        </script>
+    </body>
+</html>

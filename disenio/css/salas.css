@@ -1,0 +1,886 @@
+/* autor - Javier Cumplido Barahona */
+
+/*seleccion de cartas pa crear sala*/
+#formCartas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*contador de cartas seleccionadas*/
+.badge-contador {
+  display: inline-block;
+  background-color: rgba(124, 82, 245, 0.2);
+  border: 1px solid rgba(134, 95, 240, 0.5);
+  color: rgb(240, 236, 252);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 99px;
+  margin-left: 6px;
+}
+
+/*scroll si hay muchas cartas*/
+.lista-cartas-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/*fila seleccionable de carta*/
+.item-carta {
+  background-color: rgb(44, 36, 68);
+  border: 1px solid rgb(63, 52, 94);
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.item-carta:hover {
+  border-color: rgb(134, 95, 240);
+  background-color: rgb(49, 40, 76);
+}
+
+/*resalta la carta marcada*/
+.item-carta:has(.check-carta:checked) {
+  background-color: rgba(124, 82, 245, 0.18);
+  border-color: rgb(134, 95, 240);
+}
+
+/*carta bloqueada al llegar al limite*/
+.item-carta:has(.check-carta:disabled) {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.item-carta label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgb(240, 236, 252);
+}
+
+.info-carta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.info-carta strong { 
+  color: white; 
+  font-size: 15px; 
+}
+
+.info-carta span { 
+  color: rgb(168, 163, 194); 
+  font-size: 13px; 
+}
+
+.check-carta {
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(124, 82, 245);
+  cursor: pointer;
+}
+
+/*sala de espera y seguimiento*/
+.tarjeta-lobby {
+  max-width: 620px;
+  text-align: center;
+}
+
+/*caja donde sale el pin grande*/
+.caja-pin {
+  background: rgba(18, 10, 36, 0.85);
+  border: 2px solid #9d4edd;
+  border-radius: 12px;
+  padding: 18px 24px;
+  margin: 20px 0;
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.35);
+}
+
+.etiqueta-pin {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: #c77dff;
+  margin-bottom: 8px;
+}
+
+/*pin numerico de sala*/
+.codigo-pin {
+  font-family: "Bitcount Prop Single", monospace, sans-serif;
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: 8px;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(199, 125, 255, 0.8);
+}
+
+.separador-lobby {
+  border: none;
+  border-top: 1px solid rgba(157, 78, 221, 0.3);
+  margin: 22px 0;
+}
+
+/*seccion de jugadores conectados*/
+.bloque-jugadores {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.titulo-grupos {
+  font-size: 1.15rem;
+  color: #e0aaff;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lista-jugadores {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*fila de jugador en sala*/
+.item-jugador {
+  background: rgba(36, 20, 66, 0.85);
+  border: 1px solid rgba(157, 78, 221, 0.45);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.item-jugador:hover {
+  border-color: #c77dff;
+  transform: translateX(4px);
+}
+
+/*placeholder de espera*/
+.item-esperando {
+  justify-content: center;
+  color: #b8a3d1;
+  font-style: italic;
+  border-style: dashed;
+}
+
+.nickname-jugador {
+  color: #c77dff;
+  font-size: 0.9rem;
+}
+
+.codigo-sala-texto {
+  color: rgb(148, 108, 245);
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+}
+
+/*estado en vivo de partida*/
+.caja-estado-partida {
+  background: rgba(18, 10, 36, 0.85);
+  border: 1px solid rgba(25, 195, 125, 0.45);
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-estado-jugando {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(25, 195, 125, 0.15);
+  border: 1px solid rgba(25, 195, 125, 0.5);
+  color: rgb(46, 213, 144);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  padding: 6px 18px;
+  border-radius: 99px;
+}
+
+/*indicador luminoso de partida activa*/
+.punto-vivo {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgb(46, 213, 144);
+  box-shadow: 0 0 8px rgb(46, 213, 144);
+}
+
+/*boton para cerrar partida*/
+.btn-finalizar {
+  width: 100%;
+  background-color: rgb(225, 65, 65);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-finalizar:hover {
+  background-color: rgb(196, 49, 49);
+  transform: translateY(-2px);
+}
+
+/*listado de salas*/
+.contenedor-salas {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/*cabecera del catalogo de salas*/
+.cabecera-salas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cabecera-salas h1 {
+  margin: 10px 0 4px;
+  font-size: 2rem;
+}
+
+.subtitulo-salas {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.95rem;
+}
+
+/*cuando no hay ninguna sala creada*/
+.tarjeta-vacia {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(148, 108, 245, 0.45);
+  border-radius: 18px;
+  padding: 54px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarjeta-vacia .icono-vacio {
+  font-size: 56px;
+  color: rgb(148, 108, 245);
+}
+
+.tarjeta-vacia p {
+  max-width: 440px;
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/*cuadricula flexible de salas*/
+.grid-salas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/*tarjeta individual de sala*/
+.tarjeta-sala {
+  flex: 1 1 310px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-sala:hover {
+  transform: translateY(-3px);
+  border-color: rgba(148, 108, 245, 0.6);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta-sala-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.codigo-sala {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/*etiqueta de estado de sala*/
+.badge-estado {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/*estados de sala*/
+.estado-esperando {
+  background: rgba(245, 197, 66, 0.16);
+  color: #f5c542;
+  border: 1px solid rgba(245, 197, 66, 0.35);
+}
+
+.estado-jugando {
+  background: rgba(25, 195, 125, 0.16);
+  color: #19c37d;
+  border: 1px solid rgba(25, 195, 125, 0.35);
+}
+
+.estado-finalizada {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/*metadatos de sala*/
+.tarjeta-sala-info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dato-sala {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dato-sala .material-symbols-outlined {
+  font-size: 19px;
+  color: rgb(148, 108, 245);
+}
+
+/*acciones de tarjeta de sala*/
+.tarjeta-sala-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-borrar-sala { 
+  margin: 0; 
+}
+
+.btn-accion-sala {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-accion-sala .material-symbols-outlined { 
+  font-size: 18px; 
+}
+
+/*variantes de accion en sala*/
+.btn-entrar { 
+  background: rgb(148, 108, 245); 
+  color: #fff; 
+}
+
+.btn-entrar:hover { 
+  background: rgb(130, 88, 235); 
+}
+
+.btn-editar {
+  background: rgba(88, 184, 255, 0.14);
+  color: #58b8ff;
+  border-color: rgba(88, 184, 255, 0.3);
+}
+
+.btn-editar:hover { 
+  background: rgba(88, 184, 255, 0.24); 
+}
+
+.btn-borrar {
+  background: rgba(225, 65, 65, 0.14);
+  color: #ff6b6b;
+  border-color: rgba(225, 65, 65, 0.3);
+}
+
+.btn-borrar:hover { 
+  background: rgba(225, 65, 65, 0.26); 
+}
+
+/*estadisticas e historial*/
+.contenedor-stats-simple {
+  max-width: 960px;
+}
+
+.estadisticas-resumen {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/*kpi de estadisticas*/
+.tarjeta-resumen-stat {
+  flex: 1;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.etiqueta-stat {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: rgb(142, 134, 173);
+}
+
+.numero-stat {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}
+
+.stat-morado {
+  color: rgb(148, 108, 245);
+}
+
+/*ajustes de tabla de estadisticas*/
+.tabla-estadisticas th {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 12px 14px;
+}
+
+.tabla-estadisticas td {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.texto-secundario-tabla {
+  color: rgb(156, 149, 184);
+}
+
+/*insignias de modo grupal*/
+.badge-grupo-si {
+  display: inline-block;
+  background-color: rgba(25, 195, 125, 0.15);
+  border: 1px solid rgba(25, 195, 125, 0.35);
+  color: rgb(46, 213, 144);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.badge-grupo-no {
+  display: inline-block;
+  background-color: rgb(44, 36, 68);
+  border: 1px solid rgb(63, 52, 94);
+  color: rgb(156, 149, 184);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.nombre-grupo-tabla {
+  font-weight: 600;
+  color: white;
+}
+
+.tabla-estadisticas th.col-tiempo,.tabla-estadisticas td.col-tiempo {
+  text-align: right;
+  color: rgb(200, 193, 220);
+}
+
+/*resumen apilado en movil*/
+@media (max-width: 600px) {
+  .estadisticas-resumen {
+    flex-direction: column;
+  }
+}
+
+/*ranking con podio 1, 2, 3 y confeti*/
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.ranking-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+/*fila del podio*/
+.podio-simple {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  margin: 28px 0 28px;
+}
+
+/*escalon base del podio*/
+.podio-item {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(180deg, rgb(42, 34, 65) 0%, rgb(31, 24, 50) 100%);
+  border: 1px solid rgb(63, 52, 94);
+  border-radius: 16px;
+  padding: 24px 16px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.podio-item:hover {
+  transform: translateY(-4px);
+}
+
+/*puestos del podio*/
+.podio-1 {
+  min-height: 185px;
+  border: 1.5px solid rgba(255, 215, 0, 0.75);
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.12) 0%, rgb(35, 28, 56) 55%, rgb(29, 23, 46) 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 215, 0, 0.12);
+}
+
+.podio-2 {
+  min-height: 150px;
+  border-color: rgba(203, 213, 225, 0.55);
+  background: linear-gradient(180deg, rgba(203, 213, 225, 0.08) 0%, rgb(35, 28, 56) 60%);
+}
+
+.podio-3 {
+  min-height: 135px;
+  border-color: rgba(205, 127, 50, 0.55);
+  background: linear-gradient(180deg, rgba(205, 127, 50, 0.08) 0%, rgb(35, 28, 56) 60%);
+}
+
+/*corona del primer puesto*/
+.corona-top1 {
+  position: absolute;
+  top: -20px;
+  font-size: 30px;
+}
+
+.podio-puesto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: rgb(200, 193, 220);
+}
+
+.podio-1 .podio-puesto {
+  background-color: rgba(255, 215, 0, 0.18);
+  color: rgb(255, 223, 88);
+}
+
+.podio-2 .podio-puesto {
+  background-color: rgba(203, 213, 225, 0.15);
+  color: rgb(226, 232, 240);
+}
+
+.podio-3 .podio-puesto {
+  background-color: rgba(205, 127, 50, 0.18);
+  color: rgb(240, 178, 122);
+}
+
+.podio-puntos {
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.podio-1 .podio-puntos {
+  font-size: 30px;
+  color: rgb(255, 238, 165);
+}
+
+.podio-nombre {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgb(178, 172, 203);
+}
+
+/*tabla de ranking*/
+.tarjeta-ranking-tabla {
+  position: relative;
+  border-radius: 16px;
+  border-color: rgba(134, 95, 240, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.corona-esquina {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(48, 38, 78), rgb(29, 23, 46));
+  border: 2px solid rgb(255, 215, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.fila-primero {
+  background-color: rgba(255, 215, 0, 0.08);
+}
+
+.fila-primero td:first-child strong {
+  color: rgb(255, 223, 88);
+}
+
+.tabla-estadisticas tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+/*podio en vertical para pantallas estrechas*/
+@media (max-width: 600px) {
+  .podio-simple {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/*configuracion del perfil*/
+.perfil-avatar-cuadrado {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgb(124, 82, 245), rgb(82, 52, 175));
+  border: 2px solid rgb(148, 108, 245);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: white;
+}
+
+.cfg-wrapper { max-width: 960px; margin: 40px auto 80px auto; }
+
+.cfg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 26px;
+}
+
+.cfg-header h1 { margin: 0; font-size: 30px; font-weight: 800; color: white; }
+
+/*alertas de configuracion*/
+.cfg-alerta {
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.cfg-alerta.exito {
+  background-color: rgba(25, 195, 125, 0.15);
+  border: 1px solid rgba(25, 195, 125, 0.45);
+  color: rgb(46, 213, 144);
+}
+
+.cfg-alerta.error {
+  background-color: rgba(225, 65, 65, 0.15);
+  border: 1px solid rgba(225, 65, 65, 0.45);
+  color: rgb(245, 100, 100);
+}
+
+/*bloques de ajustes*/
+.cfg-cuadrantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cfg-cuadrante {
+  flex: 1 1 400px;
+  background-color: rgb(35, 28, 56);
+  border: 1px solid rgb(52, 43, 80);
+  border-radius: 14px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.cfg-cuadrante-ancho {
+  flex: 1 1 100%;
+}
+
+.cfg-cuadrante-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(52, 43, 80);
+}
+
+.cfg-cuadrante-top h2 { 
+  margin: 0; 
+  font-size: 18px; 
+  font-weight: 700; 
+  color: white; 
+}
+
+.cfg-cuadrante-top span { 
+  font-size: 12px; 
+  color: rgb(156, 149, 184); 
+}
+
+.cfg-avatar-box { 
+  display: flex; 
+  align-items: center; 
+  gap: 22px; 
+  flex: 1; 
+}
+
+.cfg-avatar { 
+  overflow: hidden; 
+}
+
+.cfg-avatar img { 
+  width: 100%; 
+  height: 100%; 
+  display: block; 
+}
+
+.cfg-avatar-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cfg-avatar-acciones small { 
+  font-size: 12.5px; 
+  color: rgb(156, 149, 184); 
+  line-height: 1.4; 
+}
+
+.cfg-btn-archivo {
+  display: inline-block;
+  background-color: rgb(44, 36, 68);
+  border: 1px solid rgb(134, 95, 240);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cfg-btn-archivo:hover { 
+  background-color: rgb(124, 82, 245); 
+}
+
+.cfg-campos { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 14px; 
+  flex: 1; 
+}
+
+.cfg-campos .campo-formulario { 
+  margin-bottom: 0; 
+}
+
+.cfg-cuadrante-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid rgb(52, 43, 80);
+}
+
+@media (max-width: 700px) {
+  .cfg-cuadrantes {
+    flex-direction: column;
+  }
+}
+
+/*avatar grande en ajustes*/
+.cfg-avatar-grande {
+  width: 140px;
+  height: 140px;
+  font-size: 56px;
+}
+
+.cfg-avatar-nombre {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}

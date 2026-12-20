@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Configuración del Perfil - Memory Equidad (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="homeUsuario.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="homeUsuario.html">Inicio</a></div>
+                <div class="btn"><a href="estadisticas.html">Estadísticas</a></div>
+                <div class="btn"><a href="sobreNosotros.html">Sobre nosotros</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <a href="configurarPerfil.html" id="Perfil" class="enlace-perfil-header">
+                    <span class="avatar-mini">J</span>
+                    <span>JugadorDemo</span>
+                </a>
+                <a href="cerrarSesion.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor">
+            <section class="cfg-wrapper">
+                <div class="cfg-header">
+                    <div>
+                        <p class="migas">CUENTA / AJUSTES</p>
+                        <h1>Configurar perfil</h1>
+                    </div>
+                    <a href="homeUsuario.html" class="btn-volver">← Volver al inicio</a>
+                </div>
+
+                <div class="cfg-cuadrantes">
+                    <form action="#" method="POST" enctype="multipart/form-data" class="cfg-cuadrante cfg-cuadrante-ancho">
+                        <div class="cfg-cuadrante-top">
+                            <h2>Foto de perfil</h2>
+                            <span>PNG, JPG o WEBP</span>
+                        </div>
+
+                        <div class="cfg-avatar-box">
+                            <div class="perfil-avatar-cuadrado cfg-avatar cfg-avatar-grande">
+                                J
+                            </div>
+
+                            <div class="cfg-avatar-acciones">
+                                <h3 class="cfg-avatar-nombre">JugadorDemo</h3>
+                                <label for="fotoPerfil" class="cfg-btn-archivo">Elegir imagen</label>
+                                <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/png, image/jpeg, image/webp" hidden>
+                                <small>Máximo 2 MB. Si no subes foto se usa tu inicial.</small>
+                            </div>
+                        </div>
+
+                        <div class="cfg-cuadrante-footer">
+                            <span></span>
+                            <button type="submit" name="accionFoto" value="guardar" class="btn-guardar">Guardar foto</button>
+                        </div>
+                    </form>
+
+                    <form action="#" method="POST" class="cfg-cuadrante">
+                        <div class="cfg-cuadrante-top">
+                            <h2>Cambiar nombre de Usuario</h2>
+                            <span>Estudiante</span>
+                        </div>
+
+                        <div class="cfg-campos">
+                            <div class="campo-formulario">
+                                <label for="nickname">Nombre de usuario</label>
+                                <input type="text" id="nickname" name="nickname" value="JugadorDemo" maxlength="30" required>
+                            </div>
+                        </div>
+
+                        <div class="cfg-cuadrante-footer">
+                            <span></span>
+                            <button type="submit" class="btn-guardar">Guardar nickname</button>
+                        </div>
+                    </form>
+
+                    <form action="#" method="POST" class="cfg-cuadrante">
+                        <div class="cfg-cuadrante-top">
+                            <h2>Seguridad</h2>
+                            <span>Cambiar clave</span>
+                        </div>
+
+                        <div class="cfg-campos">
+                            <div class="campo-formulario">
+                                <label for="passwordActual">Contraseña actual</label>
+                                <input type="password" id="passwordActual" name="passwordActual" placeholder="••••••••" required>
+                            </div>
+
+                            <div class="campo-formulario">
+                                <label for="passwordNueva">Nueva contraseña</label>
+                                <input type="password" id="passwordNueva" name="passwordNueva" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <div class="cfg-cuadrante-footer">
+                            <span></span>
+                            <button type="submit" class="btn-guardar">Cambiar clave</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mis Partidas (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="listarSalas.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="listarPartidasPersonalizadas.html" class="activo">Partidas</a></div>
+                <div class="btn"><a href="listarUsuarios.html">Usuarios</a></div>
+                <div class="btn"><a href="listarCartas.html">Categorías</a></div>
+                <div class="btn"><a href="listarDificultades.html">Dificultades</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <div id="Perfil">ProfesorDemo</div>
+                <a href="inicio.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor-salas">
+            <div class="cabecera-salas">
+                <div>
+                    <a href="listarSalas.html" class="btn-atras">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        <span>Volver</span>
+                    </a>
+                    <h1>Mis Partidas</h1>
+                    <p class="subtitulo-salas">Gestiona las partidas que has creado o crea una nueva partida para tus grupos.</p>
+                </div>
+
+                <a href="crearSala.html" class="btn-jugar">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span>Crear Partida</span>
+                </a>
+            </div>
+
+            <div class="grid-salas">
+                <article class="tarjeta-sala">
+                    <div class="tarjeta-sala-top">
+                        <span class="codigo-sala">#P101</span>
+                        <span class="badge-estado estado-esperando">ESPERANDO</span>
+                    </div>
+
+                    <div class="tarjeta-sala-info">
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">category</span>
+                            <span>Igualdad de género</span>
+                        </div>
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">speed</span>
+                            <span>Normal</span>
+                        </div>
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">groups</span>
+                            <span>2 grupos conectados</span>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-sala-acciones">
+                        <a href="lobby.html" class="btn-accion-sala btn-entrar">
+                            <span class="material-symbols-outlined">login</span>
+                            <span>Entrar</span>
+                        </a>
+                        <a href="seleccionarCartas.html" class="btn-accion-sala btn-editar" title="Modificar sala">
+                            <span class="material-symbols-outlined">edit</span>
+                            <span>Modificar</span>
+                        </a>
+                        <form action="#" method="POST" class="form-borrar-sala">
+                            <input type="submit" value="Borrar" class="btn-accion-sala btn-borrar" title="Borrar sala">
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

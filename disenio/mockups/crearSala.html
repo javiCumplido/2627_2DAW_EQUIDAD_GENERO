@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Crear Sala (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="home.html"><img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="crearSala.html">Salas</a></div>
+                <div class="btn"><a href="listarUsuarios.html">Usuarios</a></div>
+                <div class="btn"><a href="home.html" class="activo">Categorías</a></div>
+                <div class="btn"><a href="listarDificultades.html" class="activo">Dificultades</a></div>
+            </nav>
+
+            <div class="zona-usuario">
+                <div id="Perfil">ProfesorDemo</div>
+            </div>
+        </header>
+
+        <main class="contenedor-formulario">
+            <section class="tarjeta-formulario">
+                <h1>SELECCIONA DIFICULTAD Y CATEGORÍA</h1>
+                <p class="subtitulo-formulario">
+                    Configura los parámetros de la sala antes de continuar
+                </p>
+
+                <form action="seleccionarCartas.html" method="GET">
+                    <div class="campo-formulario">
+                        <label for="idDificultad">Dificultad:</label>
+                        <select id="idDificultad" name="idDificultad" required>
+                            <option value="">Selecciona una Dificultad</option>
+                            <option value="1">Fácil</option>
+                            <option value="2" selected>Normal</option>
+                            <option value="3">Difícil</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="idCategoria">Categoría:</label>
+                        <select id="idCategoria" name="idCategoria" required>
+                            <option value="">Selecciona una Categoría</option>
+                            <option value="1" selected>Corresponsabilidad</option>
+                            <option value="2">Ámbito Laboral</option>
+                            <option value="3">Educación y Ciencia</option>
+                        </select>
+                    </div>
+
+                    <div class="botones-formulario">
+                        <input type="submit" value="Siguiente" class="btn-guardar">
+                        <a href="listarSalas.html" class="btn-volver">Volver</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

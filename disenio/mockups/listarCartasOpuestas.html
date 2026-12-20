@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Listado de Cartas Opuestas (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="home.html"><img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad"></a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="listarPartidasPersonalizadas.html">Partidas</a></div>
+                <div class="btn"><a href="listarUsuarios.html">Usuarios</a></div>
+                <div class="btn"><a href="home.html" class="activo">Categorías</a></div>
+                <div class="btn"><a href="listarDificultades.html">Dificultades</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <div id="Perfil">ProfesorDemo</div>
+                <a href="inicio.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor">
+            <div class="cabecera-seccion">
+                <div>
+                    <p class="migas">DASHBOARD / CATEGORÍAS / CARTAS / GESTIÓN DE OPUESTAS</p>
+                    <h1>Cartas Opuestas</h1>
+                </div>
+                <div>Total: 2</div>
+                <a href="guardarCartasOpuestas.html" class="btn-nuevo">+ Añadir Carta Opuesta</a>
+            </div>
+
+            <div class="tarjeta-tabla">
+                <table class="tabla-datos">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>Nombre</th>
+                            <th>Mensaje</th>
+                            <th>Foto</th>
+                            <th class="col-acciones">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-id">10</td>
+                            <td>Techo de cristal</td>
+                            <td>Barrera invisible que limita el ascenso laboral.</td>
+                            <td>techo.png</td>
+                            <td class="col-acciones">
+                                <div class="grupo-acciones">
+                                    <a href="editarCartaOpuesta.html" class="accion-btn editar">Editar</a>
+                                    <a href="#" class="accion-btn borrar">Borrar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-id">11</td>
+                            <td>Brecha salarial</td>
+                            <td>Diferencia retributiva por trabajo de igual valor.</td>
+                            <td>brecha.png</td>
+                            <td class="col-acciones">
+                                <div class="grupo-acciones">
+                                    <a href="editarCartaOpuesta.html" class="accion-btn editar">Editar</a>
+                                    <a href="#" class="accion-btn borrar">Borrar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="botones-formulario">
+                <a href="home.html" class="btn-volver">Volver a Categorías</a>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mis Salas (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/portada.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="listarSalas.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="listarPartidasPersonalizadas.html" class="activo">Partidas</a></div>
+                <div class="btn"><a href="listarUsuarios.html">Usuarios</a></div>
+                <div class="btn"><a href="listarCartas.html">Categorías</a></div>
+                <div class="btn"><a href="listarDificultades.html">Dificultades</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <div id="Perfil">ProfesorDemo</div>
+                <a href="inicio.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor-salas">
+            <div class="cabecera-salas">
+                <div>
+                    <h1>Mis Salas</h1>
+                    <p class="subtitulo-salas">Gestiona las salas que has creado o crea una nueva partida para tus grupos.</p>
+                </div>
+
+                <a href="crearSala.html" class="btn-jugar">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span>Crear sala</span>
+                </a>
+            </div>
+
+            <div class="grid-salas">
+                <article class="tarjeta-sala">
+                    <div class="tarjeta-sala-top">
+                        <span class="codigo-sala">#A4F9B2</span>
+                        <span class="badge-estado estado-jugando">JUGANDO</span>
+                    </div>
+
+                    <div class="tarjeta-sala-info">
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">category</span>
+                            <span>Referentes históricos</span>
+                        </div>
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">speed</span>
+                            <span>Normal</span>
+                        </div>
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">groups</span>
+                            <span>3 grupos conectados</span>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-sala-acciones">
+                        <a href="seguimientoProfesor.html" class="btn-accion-sala btn-entrar">
+                            <span class="material-symbols-outlined">visibility</span>
+                            <span>Seguimiento</span>
+                        </a>
+                        <a href="seleccionarCartas.html" class="btn-accion-sala btn-editar" title="Modificar sala">
+                            <span class="material-symbols-outlined">edit</span>
+                            <span>Modificar</span>
+                        </a>
+                        <form action="#" method="POST" class="form-borrar-sala">
+                            <input type="submit" value="Borrar" class="btn-accion-sala btn-borrar" title="Borrar sala">
+                        </form>
+                    </div>
+                </article>
+
+                <article class="tarjeta-sala">
+                    <div class="tarjeta-sala-top">
+                        <span class="codigo-sala">#C82M10</span>
+                        <span class="badge-estado estado-finalizada">FINALIZADA</span>
+                    </div>
+
+                    <div class="tarjeta-sala-info">
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">category</span>
+                            <span>Derechos y equidad</span>
+                        </div>
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">speed</span>
+                            <span>Fácil</span>
+                        </div>
+                        <div class="dato-sala">
+                            <span class="material-symbols-outlined">groups</span>
+                            <span>4 grupos conectados</span>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-sala-acciones">
+                        <a href="seleccionarCartas.html" class="btn-accion-sala btn-editar" title="Modificar sala">
+                            <span class="material-symbols-outlined">edit</span>
+                            <span>Modificar</span>
+                        </a>
+                        <form action="#" method="POST" class="form-borrar-sala">
+                            <input type="submit" value="Borrar" class="btn-accion-sala btn-borrar" title="Borrar sala">
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

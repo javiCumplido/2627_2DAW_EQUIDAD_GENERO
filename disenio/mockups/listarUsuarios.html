@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Listado de Usuarios (Mockup)</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="icon" href="../../src/img/icono.png" type="image/png">
+    </head>
+    <body>
+        <header>
+            <div id="Icono">
+                <a href="listarSalas.html">
+                    <img src="../../src/img/Logotipo.png" alt="Logotipo Memory Equidad">
+                </a>
+            </div>
+
+            <nav id="Botones">
+                <div class="btn"><a href="listarPartidasPersonalizadas.html">Partidas</a></div>
+                <div class="btn"><a href="listarUsuarios.html" class="activo">Usuarios</a></div>
+                <div class="btn"><a href="listarCartas.html">Categorías</a></div>
+                <div class="btn"><a href="listarDificultades.html">Dificultades</a></div>
+            </nav>
+
+            <div class="acciones-auth">
+                <div id="Perfil">ProfesorDemo</div>
+                <a href="inicio.html" class="btn-auth-login">➜]</a>
+            </div>
+        </header>
+
+        <hr id="Linea-Separadora">
+
+        <main class="contenedor">
+            <div class="cabecera-seccion">
+                <div>
+                    <p class="migas">DASHBOARD / USUARIOS / GESTIÓN DE USUARIOS</p>
+                    <h1>Usuarios</h1>
+                </div>
+                <div>Total: 3</div>
+                <a href="anadirAdmin.html" class="btn-nuevo">+ Añadir Admin</a>
+            </div>
+
+            <div class="tarjeta-tabla">
+                <table class="tabla-datos">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>Nickname</th>
+                            <th>Admin</th>
+                            <th class="col-acciones">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-id">1</td>
+                            <td>ProfesorDemo</td>
+                            <td>Sí</td>
+                            <td class="col-acciones">
+                                <div class="grupo-acciones">
+                                    <a href="#" class="accion-btn borrar">Borrar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-id">2</td>
+                            <td>ana_g</td>
+                            <td>No</td>
+                            <td class="col-acciones">
+                                <div class="grupo-acciones">
+                                    <a href="#" class="accion-btn borrar">Borrar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-id">3</td>
+                            <td>carlos_m</td>
+                            <td>No</td>
+                            <td class="col-acciones">
+                                <div class="grupo-acciones">
+                                    <a href="#" class="accion-btn borrar">Borrar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </body>
+</html>
