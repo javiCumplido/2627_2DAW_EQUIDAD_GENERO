@@ -22,7 +22,7 @@
         <main class="contenedor-formulario">
             <div class="tarjeta-formulario">
                 <h1>NUEVO USUARIO</h1>
-                <p class="subtitulo-formulario">Introduce los datos del usuario que quieres dar de alta</p>
+                <p class="subtitulo-formulario">Introduce los datos del <?php echo !empty($datos['esSuperAdmin']) ? 'nuevo administrador' : 'nuevo jugador'; ?></p>
                 <form action="index.php?controlador=C_Usuario&metodo=guardarUsuario" method="POST">
                     <div class="campo-formulario">
                         <label for="nickname">Nickname:</label>
@@ -32,15 +32,6 @@
                         <label for="password">Contraseña:</label>
                         <input type="password" name="password" id="password" required>
                     </div>
-                    <?php if (!empty($datos['esSuperAdmin'])) : ?>
-                    <div class="campo-formulario">
-                        <label for="rol">Tipo de usuario:</label>
-                        <select name="rol" id="rol" required>
-                            <option value="jugador">Jugador</option>
-                            <option value="admin">Administrador</option>
-                        </select>
-                    </div>
-                    <?php endif; ?>
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
                         <a href="index.php?controlador=C_Usuario&metodo=listarUsuarios" class="btn-volver">Volver</a>

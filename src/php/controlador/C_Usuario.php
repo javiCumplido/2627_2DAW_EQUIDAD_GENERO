@@ -43,7 +43,7 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
     }
 
-    // formulario para dar de alta un jugador (admin normal) o un jugador o administrador normal (superadmin)
+    // formulario para dar de alta un jugador (admin normal) o un administrador normal (superadmin)
     public function mostrarAnadirUsuario()
     {
         if (!$this->requiereAdmin()) {
@@ -64,19 +64,14 @@ class C_Usuario
         $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
         $nickname = trim($_POST["nickname"] ?? "");
         $password = trim($_POST["password"] ?? "");
-        $rol = $esSuperAdmin ? ($_POST["rol"] ?? "jugador") : "jugador";
+        // el tipo de usuario lo decide quien lo crea, no el formulario
+        $rol = $esSuperAdmin ? "admin" : "jugador";
 
         if ($nickname === "" || $password === "") {
             $_SESSION["error"] = "No se ha introducido ningún dato";
             $this->vista = __DIR__ . "/../vista/v_error.php";
             return;
         }
-        if ($rol !== "jugador" && $rol !== "admin") {
-            $_SESSION["error"] = "El rol elegido no es valido";
-            $this->vista = __DIR__ . "/../vista/v_error.php";
-            return;
-        }
-
         $ok = $rol === "admin" ? $this->modelo->crearAdmin($nickname, $password) : $this->modelo->registrar($nickname, $password);
         if ($ok) {
             $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
@@ -89,15 +84,12 @@ class C_Usuario
     }
 
     // dice si el administrador conectado puede tocar ese usuario:
-    // el admin normal solo jugadores, y el superadmin jugadores y administradores normales
+    // el admin normal solo jugadores, y el superadmin solo administradores normales
     private function puedeGestionar($idUsuario)
     {
         $rol = $this->modelo->obtenerRol((int) $idUsuario);
-        if ($rol === 'jugador') {
-            return true;
-        }
 
-        return $rol === 'admin' && ($_SESSION['superAdmin'] ?? false) === true;
+        return ($_SESSION['superAdmin'] ?? false) === true ? $rol === 'admin' : $rol === 'jugador';
     }
 
     // formulario para cambiar el nickname o la contrasenna de un usuario
@@ -345,9 +337,9 @@ class C_Usuario
 
         $this->vista = __DIR__ . "/../vista/v_listarUsuarios.php";
 
-        // el superadmin lleva tambien a los administradores normales
+        // cada administrador lleva su lista: el normal a los jugadores y el superadmin a los administradores normales
         if (($_SESSION['superAdmin'] ?? false) === true) {
-            return array_merge($this->modelo->listarJugadores() ?: [], $this->modelo->listarAdmins() ?: []);
+            return $this->modelo->listarAdmins();
         }
         return $this->modelo->listarJugadores();
     }
@@ -369,7 +361,7 @@ class C_Usuario
         $idUsuario = (int) $_POST['id'];
         $rolObjetivo = $this->modelo->obtenerRol($idUsuario);
         $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
-        $permitido = $esSuperAdmin ? in_array($rolObjetivo, ['admin', 'jugador'], true) : $rolObjetivo === 'jugador';
+        $permitido = $esSuperAdmin ? $rolObjetivo === 'admin' : $rolObjetivo === 'jugador';
 
         if (!$permitido) {
             $_SESSION["error"] = "No tienes permisos para borrar este usuario";
