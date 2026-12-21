@@ -275,9 +275,15 @@ class M_Sala extends Conexion
                 ];
             }
 
+            // la partida queda a medias (JUGANDO) hasta que el jugador la termine; se guarda con la
+            // categoria, la dificultad y el tiempo de la partida personalizada a la que pertenece la sala
             $stmtIns = $this->conexion->prepare(
-                "INSERT INTO historial_partida (idJugador, idSala, puntuacion, tiempoRestante, fallos, estado, fechaHora)
-                 VALUES (?, ?, 0, 0, 0, 'JUGANDO', NOW())"
+                "INSERT INTO historial_partida (idJugador, idSala, Puntuacion, Vidas, TiempoTotal, TiempoRestante, Fallos, Estado, FechaHora, idCategoria, idDificultad)
+                 SELECT ?, s.idSala, 0, 0, d.Tiempo, 0, 0, 'JUGANDO', NOW(), pp.idCategoria, pp.idDificultad
+                 FROM salas s
+                 INNER JOIN partida_personalizada pp ON pp.idPartidaPersonalizada = s.idPartidaPersonalizada
+                 INNER JOIN dificultad d ON d.idDificultad = pp.idDificultad
+                 WHERE s.idSala = ?"
             );
             $stmtIns->bind_param("ii", $idJugador, $idSala);
             $stmtIns->execute();
