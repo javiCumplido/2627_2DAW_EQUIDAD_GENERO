@@ -962,3 +962,58 @@
   margin: 0.25rem 0;
   color: #fff;
 }
+/*reglas de las paginas de partidas y salas que faltaban tras dividir el css*/
+/* Texto secundario: descripcion bajo un nombre, subtitulo bajo un titulo */ .descripcion-tabla {
+  color: var(--color-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 4px 0 0 0;}
+
+.cabecera-seccion h2 + .descripcion-tabla {
+  margin: 0;}
+
+/* Filtros en linea: desplegable de sala en Salas y en Grupos */ .filtro-seccion {
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;}
+
+.filtro-seccion label {
+  color: var(--color-texto-suave);
+  font-size: 14px;
+  font-weight: 500;}
+
+.filtro-seccion select {
+  background-color: var(--color-fondo-campo);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;}
+
+.filtro-seccion select:hover {
+  border-color: var(--color-primario);}
+
+.filtro-seccion select:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(134, 95, 240, 0.22);}
+
+.filtro-seccion optgroup {
+  background-color: var(--color-fondo-tarjeta);
+  color: var(--color-texto-suave);
+  font-style: normal;
+  font-weight: 600;}
+
+.filtro-seccion option {
+  background-color: var(--color-fondo-tarjeta);
+  color: white;
+  font-weight: 400;}
+
+/* Mensajes de tabla sin datos y utilidades de texto */ .mensaje-vacio {
+  text-align: center;
+  color: var(--color-texto-apagado);}
+
+.texto-mayusculas {
+  text-transform: uppercase;}

@@ -1,7 +1,7 @@
 <?php
 
-require_once __DIR__ . "/C_AdminBase.php";
-require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
+    require_once __DIR__ . "/C_AdminBase.php";
+    require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
 
 class C_PartidasPersonalizadas extends C_AdminBase
 {
@@ -12,6 +12,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
         $this->modelo = new M_PartidasPersonalizadas();
     }
 
+    // direccion a la que se vuelve si falla algo al crear o editar una partida
     private function urlVolver($idPartida)
     {
         return $idPartida > 0
@@ -19,6 +20,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             : "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarCrearPartida";
     }
 
+    // dueño nuevo que elige el superadmin (0 si no lo cambia); si no es valido devuelve null y carga la vista de error
     private function duenoNuevo($idPartida, $esSuperAdmin, $urlVolver)
     {
         if ($idPartida <= 0 || !$esSuperAdmin) {
@@ -40,27 +42,28 @@ class C_PartidasPersonalizadas extends C_AdminBase
         return $idAdminNuevo;
     }
 
+    //carga la vista de error con un mensaje y la vuelta al listado de partidas
     private function error($mensaje, $urlVolver = null)
     {
         $_SESSION["error"] = $mensaje;
         $_SESSION["urlVolver"] = $urlVolver ?? "index.php?controlador=C_PartidasPersonalizadas&metodo=mostrarListarPartidasPersonalizadas";
         $this->vista = __DIR__ . "/../vista/v_error.php";
     }
-
+    // lista las partidas del admin conectado; el superadmin ve las de todos los administradores.
     public function mostrarListarPartidasPersonalizadas()
     {
         if (!$this->requiereAdmin()) {
             return;
         }
 
-        $this->vista = __DIR__ . "/../vista/v_listarPartidasPersonalizadas.php";
+        $this->vista = __DIR__ . "/../vista/v-listar-partidas-personalizadas.php";
 
         return [
             'esSuperAdmin' => $this->esSuperAdminSesion(),
             'partidas' => $this->modelo->listarPartidasPorAdmin($this->idAdminSesion(), $this->esSuperAdminSesion()) ?: [],
         ];
     }
-
+    // formulario para crear una partida; solo los administradores normales pueden crear.
     public function mostrarCrearPartida()
     {
         if (!$this->requiereAdmin()) {
@@ -72,14 +75,14 @@ class C_PartidasPersonalizadas extends C_AdminBase
             return;
         }
 
-        $this->vista = __DIR__ . "/../vista/v_crearSala.php";
+        $this->vista = __DIR__ . "/../vista/v-crear-partida.php";
 
         return [
             'categorias' => $this->modelo->listarCategorias() ?: [],
             'dificultades' => $this->modelo->listarDificultades() ?: [],
         ];
     }
-
+    // formulario para editar una partida propia (o cualquiera si es superadmin, que ademas puede cambiar su dueño).
     public function mostrarEditarPartida()
     {
         if (!$this->requiereAdmin()) {
@@ -95,7 +98,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             return;
         }
 
-        $this->vista = __DIR__ . "/../vista/v_crearSala.php";
+        $this->vista = __DIR__ . "/../vista/v-editar-partida.php";
 
         return [
             'partida' => $partida,
@@ -105,7 +108,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             'dificultades' => $this->modelo->listarDificultades() ?: [],
         ];
     }
-
+    // muestra las cartas de la categoria elegida para elegir las que llevara la partida (nueva o editada).
     public function seleccionarCartas()
     {
         if (!$this->requiereAdmin()) {
@@ -119,12 +122,14 @@ class C_PartidasPersonalizadas extends C_AdminBase
         $idCategoria = (int) ($_POST['idCategoria'] ?? 0);
         $idDificultad = (int) ($_POST['idDificultad'] ?? 0);
 
+        //una partida nueva solo la crea un administrador normal
         if ($idPartida <= 0 && $esSuperAdmin) {
             $this->error("Solo los administradores pueden crear partidas; el superadmin puede editar las existentes");
             return;
         }
 
         $urlVolver = $this->urlVolver($idPartida);
+
         $idAdminNuevo = $this->duenoNuevo($idPartida, $esSuperAdmin, $urlVolver);
         if ($idAdminNuevo === null) {
             return;
@@ -144,7 +149,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             return;
         }
 
-        $this->vista = __DIR__ . "/../vista/v_seleccionarCartas.php";
+        $this->vista = __DIR__ . "/../vista/v-seleccionar-cartas.php";
 
         return [
             'idPartida' => $idPartida,
@@ -155,10 +160,13 @@ class C_PartidasPersonalizadas extends C_AdminBase
             'idDificultad' => $idDificultad,
             'parejas' => $parejas,
             'cartas' => $cartas,
+            // cartas que ya tiene la partida, para que aparezcan marcadas si no se quiere cambiar ninguna
             'cartasElegidas' => $idPartida > 0 ? array_map(fn ($fila) => (int) $fila['id_carta'], $this->modelo->listarIdCartasDePartida($idPartida) ?: []) : [],
         ];
     }
 
+    //guarda la partida con las cartas elegidas, comprobando que son de la categoria y en el numero exacto;
+    // con idPartida modifica una existente (propia, o cualquiera para el superadmin).
     public function guardarPartida()
     {
         if (!$this->requiereAdmin()) {
@@ -225,7 +233,7 @@ class C_PartidasPersonalizadas extends C_AdminBase
             $this->error($mensajeError . ($this->modelo->error ? ": " . $this->modelo->error : ""), $urlVolver);
         }
     }
-
+    // borra una partida propia, o cualquiera si es superadmin.
     public function borrarPartida()
     {
         if (!$this->requiereAdmin()) {
