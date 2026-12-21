@@ -95,15 +95,20 @@ class C_Sala extends C_AdminBase
         }
     }
 
-    public function mostrarCrearSala(): void
+    // formulario para crear una sala nueva, con las categorias y dificultades de la base
+    public function mostrarCrearSala()
     {
-        $vista = __DIR__ . '/../vista/v_crearSala.php';
-        if (!is_file($vista)) {
-            throw new RuntimeException('No se encuentra la vista: ' . $vista);
+        if (!$this->requiereAdmin()) {
+            return;
         }
-        require_once $vista;
-    }
 
+        $this->vista = __DIR__ . "/../vista/v_crearSala.php";
+
+        return [
+            'categorias' => $this->modeloPartidas->listarCategorias() ?: [],
+            'dificultades' => $this->modeloPartidas->listarDificultades() ?: [],
+        ];
+    }
     public function mostrarUnirseSala()
     {
         if ($this->idJugadorSesion() <= 0) {

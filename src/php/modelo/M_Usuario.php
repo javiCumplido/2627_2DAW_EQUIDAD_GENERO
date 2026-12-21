@@ -6,7 +6,8 @@ class M_Usuario extends Conexion
 {
     public string $error = "";
 
-    private function errores(mysqli_sql_exception $e)
+    // guarda el mensaje de un error de la base de datos para que lo muestre el controlador
+    private function manejarError(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
             case 1062:
@@ -39,6 +40,12 @@ class M_Usuario extends Conexion
             case 2006:
                 $this->error = "Se ha perdido la conexion con MySQL";
                 break;
+            case 1452:
+                $this->error = "La clave foranea no existe";
+                break;
+            case 1366:
+                $this->error = "El valor introducido no es correcto";
+                break;
             default:
                 $this->error = "Error: " . $e->getMessage();
                 break;
@@ -68,7 +75,7 @@ class M_Usuario extends Conexion
             return $idUsuario;
         } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -89,7 +96,7 @@ class M_Usuario extends Conexion
 
             return $usuario ?: false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -107,7 +114,7 @@ class M_Usuario extends Conexion
 
             return (bool) $fila["existe_admin"];
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -134,7 +141,7 @@ class M_Usuario extends Conexion
 
             return $jug ? 'jugador' : null;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return null;
         }
     }
@@ -160,7 +167,7 @@ class M_Usuario extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -185,7 +192,7 @@ class M_Usuario extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -209,7 +216,7 @@ class M_Usuario extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -226,7 +233,7 @@ class M_Usuario extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -246,7 +253,7 @@ class M_Usuario extends Conexion
 
             return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -274,7 +281,7 @@ class M_Usuario extends Conexion
             return $idUsuario;
         } catch (mysqli_sql_exception $e) {
             $this->conexion->rollback();
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -291,7 +298,7 @@ class M_Usuario extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -310,7 +317,7 @@ class M_Usuario extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -327,7 +334,7 @@ class M_Usuario extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }
@@ -352,7 +359,7 @@ class M_Usuario extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
             return false;
         }
     }

@@ -29,7 +29,7 @@
                         <select name="carta" id="carta">
                             <?php
                                 foreach ($datos as $fila) {
-                                    echo "<option value='" . (int)$fila['idCarta'] . "'>" . htmlspecialchars($fila['Nombre'], ENT_QUOTES, 'UTF-8') . "</option>";
+                                    echo "<option value='" . (int)$fila['id_carta'] . "'>" . htmlspecialchars($fila['nombre'], ENT_QUOTES, 'UTF-8') . "</option>";
                                 }
                             ?>
                         </select>

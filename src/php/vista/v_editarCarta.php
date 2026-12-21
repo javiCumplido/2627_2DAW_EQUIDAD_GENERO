@@ -24,23 +24,23 @@
                 <p class="subtitulo-formulario">Modifica los datos de esta carta</p>
 
                 <form action="index.php?controlador=C_Cartas&metodo=editarCarta" method="POST" enctype="multipart/form-data">
-                    <input type="hidden" name="idCarta" value="<?php echo (int)$datos['idCarta']; ?>">
-                    <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['idCategoria']; ?>">
-                    <input type="hidden" name="fotoActual" value="<?php echo htmlspecialchars($datos['Foto'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="idCarta" value="<?php echo (int)$datos['id_carta']; ?>">
+                    <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['id_categoria']; ?>">
+                    <input type="hidden" name="fotoActual" value="<?php echo htmlspecialchars($datos['foto'], ENT_QUOTES, 'UTF-8'); ?>">
 
                     <div class="campo-formulario">
                         <label for="nombre">Nombre:</label>
-                        <input type="text" name="nombre" id="nombre" value="<?php echo htmlspecialchars($datos['Nombre'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                        <input type="text" name="nombre" id="nombre" value="<?php echo htmlspecialchars($datos['nombre'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="campo-formulario">
                         <label for="mensaje">Mensaje:</label>
-                        <input type="text" name="mensaje" id="mensaje" value="<?php echo htmlspecialchars($datos['Mensaje'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <input type="text" name="mensaje" id="mensaje" value="<?php echo htmlspecialchars($datos['mensaje'], ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
 
                     <div class="campo-formulario">
-                        <?php if (!empty($datos['Foto'])): ?>
-                            <img src="<?php echo htmlspecialchars($datos['Foto'], ENT_QUOTES, 'UTF-8'); ?>" alt="Foto actual" width="120">
+                        <?php if (!empty($datos['foto'])): ?>
+                            <img src="<?php echo htmlspecialchars($datos['foto'], ENT_QUOTES, 'UTF-8'); ?>" alt="Foto actual" width="120">
                         <?php endif; ?>
                         <label for="foto" class="cfg-btn-archivo">Elegir imagen</label>
                         <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/webp" hidden>
@@ -49,7 +49,7 @@
 
                     <div class="botones-formulario">
                         <input type="submit" value="Guardar" class="btn-guardar">
-                        <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo (int)$datos['idCategoria']; ?>" class="btn-volver">Volver</a>
+                        <a href="index.php?controlador=C_Cartas&metodo=verCartasCategoria&id=<?php echo (int)$datos['id_categoria']; ?>" class="btn-volver">Volver</a>
                     </div>
                 </form>
             </div>

@@ -74,14 +74,17 @@ if (($_SESSION['admin'] ?? false) !== true) {
                     <tbody>
                         <?php foreach ($datos as $fila) : ?>
                             <tr>
-                                <td class="col-id"><?php echo (int)$fila['idCartaOpuesta']; ?></td>
-                                <td><?php echo htmlspecialchars($fila['Nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?php echo htmlspecialchars($fila['Mensaje'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?php echo htmlspecialchars($fila['Foto'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td class="col-id"><?php echo (int)$fila['id_carta_opuesta']; ?></td>
+                                <td><?php echo htmlspecialchars($fila['nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td><?php echo htmlspecialchars($fila['mensaje'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td><?php echo htmlspecialchars($fila['foto'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td class="col-acciones">
                                     <div class="grupo-acciones">
-                                        <a href="index.php?controlador=C_Cartas&metodo=v_editarCartaOpuesta&id=<?php echo (int)$fila['idCartaOpuesta']; ?>" class="accion-btn editar">Editar</a>
-                                        <a href="index.php?controlador=C_Cartas&metodo=borrarCartaOpuesta&id=<?php echo (int)$fila['idCartaOpuesta']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar esta carta opuesta?');">Borrar</a>
+                                        <a href="index.php?controlador=C_Cartas&metodo=v_editarCartaOpuesta&id=<?php echo (int)$fila['id_carta_opuesta']; ?>" class="accion-btn editar">Editar</a>
+                                        <form action="index.php?controlador=C_Cartas&metodo=borrarCartaOpuesta" method="POST" class="form-borrar" data-confirmar="¿Seguro que quieres borrar esta carta opuesta?">
+                                              <input type="hidden" name="id" value="<?php echo (int) $fila['id_carta_opuesta']; ?>">
+                                              <button type="submit" class="accion-btn borrar">Borrar</button>
+                                            </form>
                                     </div>
                                 </td>
                             </tr>
@@ -94,5 +97,6 @@ if (($_SESSION['admin'] ?? false) !== true) {
                 <a href="index.php?controlador=C_Cartas&metodo=inicio" class="btn-volver">Volver a Categorías</a>
             </div>
         </main>
-    </body>
+        <script src="js/confirmar-borrado.js"></script>
+</body>
 </html>

@@ -6,7 +6,8 @@ class M_Cartas extends Conexion
 {
     public string $error = "";
 
-    private function errores(mysqli_sql_exception $e)
+    // guarda el mensaje de un error de la base de datos para que lo muestre el controlador
+    private function manejarError(mysqli_sql_exception $e)
     {
         switch ($e->getCode()) {
             case 1062:
@@ -66,7 +67,7 @@ class M_Cartas extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -89,7 +90,7 @@ class M_Cartas extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -109,7 +110,7 @@ class M_Cartas extends Conexion
 
             return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -127,7 +128,7 @@ class M_Cartas extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -140,12 +141,13 @@ class M_Cartas extends Conexion
             $consulta = "DELETE FROM categoria WHERE idCategoria = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCategoria);
-            $resultado = $stmt->execute();
+            $stmt->execute();
+            $borradas = $stmt->affected_rows;
             $stmt->close();
 
-            return (bool) $resultado;
+            return $borradas > 0;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -163,7 +165,7 @@ class M_Cartas extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -187,7 +189,7 @@ class M_Cartas extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -205,7 +207,7 @@ class M_Cartas extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -230,7 +232,7 @@ class M_Cartas extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -251,7 +253,7 @@ class M_Cartas extends Conexion
 
             return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -269,7 +271,7 @@ class M_Cartas extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -282,12 +284,13 @@ class M_Cartas extends Conexion
             $consulta = "DELETE FROM cartas WHERE idCarta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCarta);
-            $resultado = $stmt->execute();
+            $stmt->execute();
+            $borradas = $stmt->affected_rows;
             $stmt->close();
 
-            return (bool) $resultado;
+            return $borradas > 0;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -312,7 +315,7 @@ class M_Cartas extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -333,7 +336,7 @@ class M_Cartas extends Conexion
 
             return $fila ?: false;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -351,7 +354,7 @@ class M_Cartas extends Conexion
 
             return (bool) $resultado;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -364,12 +367,13 @@ class M_Cartas extends Conexion
             $consulta = "DELETE FROM cartas_opuestas WHERE idCartaOpuesta = ?";
             $stmt = $this->conexion->prepare($consulta);
             $stmt->bind_param("i", $idCartaOpuesta);
-            $resultado = $stmt->execute();
+            $stmt->execute();
+            $borradas = $stmt->affected_rows;
             $stmt->close();
 
-            return (bool) $resultado;
+            return $borradas > 0;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return false;
@@ -393,7 +397,7 @@ class M_Cartas extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return [];
@@ -429,7 +433,7 @@ class M_Cartas extends Conexion
 
             return $datos;
         } catch (mysqli_sql_exception $e) {
-            $this->errores($e);
+            $this->manejarError($e);
         }
 
         return [];

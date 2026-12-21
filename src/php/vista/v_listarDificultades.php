@@ -77,13 +77,13 @@ if (($_SESSION['admin'] ?? false) !== true) {
                         <?php if (!empty($datos)) : ?>
                             <?php foreach ($datos as $fila) : ?>
                                 <tr>
-                                    <td class="col-id"><?php echo (int)$fila['idDificultad']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Cuadricula'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Tiempo'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td class="col-id"><?php echo (int)$fila['id_dificultad']; ?></td>
+                                    <td><?php echo htmlspecialchars($fila['nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['cuadricula'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($fila['tiempo'], ENT_QUOTES, 'UTF-8'); ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
-                                            <a href="index.php?controlador=C_Dificultad&metodo=v_modificarDificultad&id=<?php echo (int)$fila['idDificultad']; ?>" class="accion-btn editar">Editar</a>
+                                            <a href="index.php?controlador=C_Dificultad&metodo=v_modificarDificultad&id=<?php echo (int)$fila['id_dificultad']; ?>" class="accion-btn editar">Editar</a>
                                         </div>
                                     </td>
                                 </tr>

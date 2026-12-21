@@ -77,12 +77,15 @@ if (($_SESSION['admin'] ?? false) !== true) {
                         <?php if (!empty($datos)) : ?>
                             <?php foreach ($datos as $fila) : ?>
                                 <tr>
-                                    <td class="col-id"><?php echo (int)$fila['idUsuario']; ?></td>
-                                    <td><?php echo htmlspecialchars($fila['Nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td class="col-id"><?php echo (int)$fila['id']; ?></td>
+                                    <td><?php echo htmlspecialchars($fila['nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
                                     <td><?php echo !empty($fila['esAdmin']) ? 'Sí' : 'No'; ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
-                                            <a href="index.php?controlador=C_Usuario&metodo=borrarUsuario&id=<?php echo (int)$fila['idUsuario']; ?>" class="accion-btn borrar" onclick="return confirm('¿Seguro que quieres borrar este usuario?');">Borrar</a>
+                                            <form action="index.php?controlador=C_Usuario&metodo=borrarUsuario" method="POST" class="form-borrar" data-confirmar="¿Seguro que quieres borrar este usuario?">
+                                              <input type="hidden" name="id" value="<?php echo (int) $fila['id']; ?>">
+                                              <button type="submit" class="accion-btn borrar">Borrar</button>
+                                            </form>
                                         </div>
                                     </td>
                                 </tr>
@@ -96,5 +99,6 @@ if (($_SESSION['admin'] ?? false) !== true) {
                 </table>
             </div>
         </main>
-    </body>
+        <script src="js/confirmar-borrado.js"></script>
+</body>
 </html>

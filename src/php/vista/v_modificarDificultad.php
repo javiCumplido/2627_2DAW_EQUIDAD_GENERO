@@ -24,16 +24,16 @@
                 <p class="subtitulo-formulario">Modifica los datos de esta dificultad</p>
 
                 <form action="index.php?controlador=C_Dificultad&metodo=modificarDificultad" method="POST">
-                    <input type="hidden" name="idDificultad" value="<?php echo (int)$datos['idDificultad']; ?>">
+                    <input type="hidden" name="idDificultad" value="<?php echo (int)$datos['id_dificultad']; ?>">
 
                     <div class="campo-formulario">
                         <label for="cuadricula">Cuadrícula:</label>
-                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo htmlspecialchars($datos['Cuadricula'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                        <input type="text" name="cuadricula" id="cuadricula" value="<?php echo htmlspecialchars($datos['cuadricula'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="campo-formulario">
                         <label for="tiempo">Tiempo:</label>
-                        <input type="text" name="tiempo" id="tiempo" value="<?php echo htmlspecialchars($datos['Tiempo'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                        <input type="text" name="tiempo" id="tiempo" value="<?php echo htmlspecialchars($datos['tiempo'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="botones-formulario">

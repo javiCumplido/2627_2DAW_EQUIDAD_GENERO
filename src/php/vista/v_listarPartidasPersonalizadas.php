@@ -126,7 +126,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
                                     <span>Modificar</span>
                                 </a>
 
-                                <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST" class="form-borrar-sala" onsubmit="return confirm('¿Seguro que quieres borrar la sala #<?= htmlspecialchars($sala['codigo'], ENT_QUOTES, 'UTF-8') ?>? Se eliminarán también sus datos asociados.');">
+                                <form action="index.php?controlador=C_Sala&metodo=borrarSala" method="POST" class="form-borrar-sala" data-confirmar="¿Seguro que quieres borrar la sala #<?= htmlspecialchars($sala['codigo'], ENT_QUOTES, 'UTF-8') ?>? Se eliminarán también sus datos asociados.">
                                     <input type="hidden" name="idSala" value="<?= (int)$sala['idSala'] ?>">
                                     <input type="submit" value="Borrar" class="btn-accion-sala btn-borrar" title="Borrar sala">
                                 </form>
@@ -136,5 +136,6 @@ if (($_SESSION['admin'] ?? false) !== true) {
                 </div>
             <?php endif; ?>
         </main>
-    </body>
+        <script src="js/confirmar-borrado.js"></script>
+</body>
 </html>

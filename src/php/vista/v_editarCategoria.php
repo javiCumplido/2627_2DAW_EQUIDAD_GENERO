@@ -24,11 +24,11 @@
                 <p class="subtitulo-formulario">Modifica el nombre de la categoría</p>
 
                 <form action="index.php?controlador=C_Cartas&metodo=editarCategoria" method="POST">
-                    <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['idCategoria']; ?>">
+                    <input type="hidden" name="idCategoria" value="<?php echo (int)$datos['id_categoria']; ?>">
 
                     <div class="campo-formulario">
                         <label for="categoria">Nombre:</label>
-                        <input type="text" name="categoria" id="categoria" value="<?php echo htmlspecialchars($datos['Nombre'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                        <input type="text" name="categoria" id="categoria" value="<?php echo htmlspecialchars($datos['nombre'], ENT_QUOTES, 'UTF-8'); ?>" required>
                     </div>
 
                     <div class="botones-formulario">

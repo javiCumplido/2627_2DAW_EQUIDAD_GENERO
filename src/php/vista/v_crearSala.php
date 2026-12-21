@@ -60,7 +60,7 @@
                         <select id="idDificultad" name="idDificultad" required>
                             <option value="">Selecciona una Dificultad</option>
                             <?php foreach ($datos['dificultades'] as $dif) { ?>
-                                <option value="<?php echo (int)$dif['idDificultad']; ?>">
+                                <option value="<?php echo (int)$dif['id_dificultad']; ?>">
                                     <?php echo htmlspecialchars($dif['nombre'], ENT_QUOTES, 'UTF-8'); ?>
                                 </option>
                             <?php } ?>
@@ -72,7 +72,7 @@
                         <select id="idCategoria" name="idCategoria" required>
                             <option value="">Selecciona una Categoria</option>
                             <?php foreach ($datos['categorias'] as $cat) { ?>
-                                <option value="<?php echo (int)$cat['idCategoria']; ?>">
+                                <option value="<?php echo (int)$cat['id_categoria']; ?>">
                                     <?php echo htmlspecialchars($cat['nombre'], ENT_QUOTES, 'UTF-8'); ?>
                                 </option>
                             <?php } ?>

@@ -86,7 +86,7 @@
                         if (!isset($top3[$i])) continue;
                         $p = $top3[$i];
                         $pos = $i + 1;
-                        $nombre = $p['Nickname'];
+                        $nombre = $p['nickname'];
                         $inicialP = strtoupper(function_exists('mb_substr') ? mb_substr($nombre, 0, 1, 'UTF-8') : substr($nombre, 0, 1));
                 ?>
                     <div class="podio-item podio-<?php echo $pos; ?>">
