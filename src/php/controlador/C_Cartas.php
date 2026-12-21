@@ -13,6 +13,7 @@ class C_Cartas extends C_AdminBase
         $this->modelo = new M_Cartas();
     }
 
+    // guarda la foto subida en la carpeta de imagenes del proyecto y devuelve la ruta tal como la usa la web
     private function subirImagen($archivo, $directorioDestino)
     {
         $tamanoMax = 2 * 1024 * 1024;
@@ -32,16 +33,18 @@ class C_Cartas extends C_AdminBase
             return [false, "Formato de imagen no permitido (usa JPG, PNG o WEBP)"];
         }
 
-        if (!is_dir($directorioDestino) && !mkdir($directorioDestino, 0755, true)) {
+        // el directorio que llega es la ruta web; para guardar el archivo hace falta la carpeta real
+        $carpetaReal = __DIR__ . '/../../' . trim($directorioDestino, '/');
+        if (!is_dir($carpetaReal) && !mkdir($carpetaReal, 0755, true)) {
             return [false, "No se ha podido crear el directorio de imágenes"];
         }
 
-        $rutaFinal = rtrim($directorioDestino, '/') . '/' . uniqid('carta_', true) . '.' . $permitidos[$mimeType];
-        if (!move_uploaded_file($archivo['tmp_name'], $rutaFinal)) {
+        $nombreFoto = uniqid('carta_', true) . '.' . $permitidos[$mimeType];
+        if (!move_uploaded_file($archivo['tmp_name'], $carpetaReal . '/' . $nombreFoto)) {
             return [false, "Error al guardar la foto"];
         }
 
-        return [true, $rutaFinal];
+        return [true, trim($directorioDestino, '/') . '/' . $nombreFoto];
     }
 
     private function errorInicio($mensaje)
@@ -216,6 +219,12 @@ class C_Cartas extends C_AdminBase
         $mensajeCarta = trim($_POST['mensaje']);
         if ($idCarta === "" || $nombreCarta === "" || $mensajeCarta === "") {
             $this->errorInicio("No se ha introducido ningún dato");
+            return;
+        }
+
+        // cada carta tiene como maximo una carta opuesta
+        if ($this->modelo->listarCartasOpuestas($idCarta)) {
+            $this->errorInicio("Esa carta ya tiene una carta opuesta: edítala o bórrala antes de crear otra");
             return;
         }
 
