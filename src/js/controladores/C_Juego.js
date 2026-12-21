@@ -75,11 +75,11 @@ export default class C_Juego {
                 throw new Error(data?.error || "No se pudieron cargar las cartas.");
             }
 
-            const tiempo = Number(data.tiempo);
-            if (!Number.isFinite(tiempo) || tiempo <= 0) {
+            const tiempoDeJuego = Number(data.tiempo);
+            if (!Number.isFinite(tiempoDeJuego) || tiempoDeJuego <= 0) {
                 throw new Error("La dificultad de la partida no tiene un tiempo valido.");
             }
-            this.#tiempoRestante = tiempo;
+            this.#tiempoRestante = tiempoDeJuego;
             this.#totalParejas = Math.floor(data.cartas.length / 2);
             if (this.#dom.infoDificultad && data.dificultadNombre) {
                 this.#dom.infoDificultad.textContent = data.dificultadNombre;
