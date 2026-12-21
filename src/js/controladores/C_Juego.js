@@ -368,10 +368,15 @@ export default class C_Juego {
                 formData.append("victoria", victoria ? "1" : "0");
                 formData.append("dificultad", String(this.#idDificultad));
 
-                await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
+                const respuesta = await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
                     method: "POST",
                     body: formData,
                 });
+                const resultado = await respuesta.json().catch(() => null);
+                // el servidor calcula la puntuacion y comprueba los datos; si no la guarda, deja el motivo en la consola
+                if (!resultado || !resultado.ok) {
+                    console.warn("La puntuación no se ha guardado:", resultado && (resultado.error || resultado.mensaje));
+                }
             } catch (e) {
                 console.warn("No se pudo guardar la puntuación:", e);
             }
