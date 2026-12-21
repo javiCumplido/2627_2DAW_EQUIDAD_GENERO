@@ -223,7 +223,8 @@ class C_Juego
                     (int) $dificultad['tiempo'],
                     $puntos,
                     $tiempoRestante,
-                    $fallos
+$fallos,
+                    (int) ($_POST['idSala'] ?? 0) > 0 ? (int) $_POST['idSala'] : null
                 );
                 if ($idHistorial === false) {
                     http_response_code(400);
@@ -251,6 +252,18 @@ class C_Juego
             );
             if ($dificultad) {
                 return $dificultad;
+            }
+        }
+
+        // si la partida viene de una sala, su dificultad manda
+        $idSala = (int) ($_POST['idSala'] ?? 0);
+        if ($idSala > 0) {
+            $sala = $this->modeloSala->obtenerSalaPorId($idSala);
+            if ($sala && (int) $sala['id_dificultad'] > 0) {
+                $dificultad = $this->modeloPartidas->obtenerDificultad((int) $sala['id_dificultad']);
+                if ($dificultad) {
+                    return $dificultad;
+                }
             }
         }
 

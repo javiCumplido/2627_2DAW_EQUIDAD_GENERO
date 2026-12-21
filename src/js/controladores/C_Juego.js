@@ -24,6 +24,7 @@ export default class C_Juego {
     #movimientos = 0;
     #parejasEncontradas = 0;
     #totalParejas = 0;
+    #idSala = "";
     #puntuacion = 0;
 
     // Cartas especiales (1 uso cada una)
@@ -65,6 +66,7 @@ export default class C_Juego {
         this.#idDificultad = params.get("dificultad") || params.get("idDificultad") || "";
         const parejas = params.get("parejas") || "";
         const tiempo = params.get("tiempo") || "";
+        this.#idSala = params.get("idSala") || "";
 
         try {
             const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}`;
@@ -368,6 +370,7 @@ export default class C_Juego {
                 formData.append("victoria", victoria ? "1" : "0");
                 formData.append("dificultad", String(this.#idDificultad));
                 formData.append("categoria", String(this.#idCategoria));
+                formData.append("idSala", this.#idSala);
 
                 const respuesta = await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
                     method: "POST",

@@ -523,16 +523,16 @@ class M_Sala extends Conexion
         }
     }
 
-    // guarda una partida terminada que no se ha jugado en ninguna sala (sala NULL) y devuelve su id
-    public function crearHistorialSuelto($idJugador, $idCategoria, $idDificultad, $tiempoTotal, $puntuacion, $tiempoRestante, $fallos)
+    // guarda una partida terminada en el historial (con su sala o con NULL si se jugo suelta) y devuelve su id
+    public function crearHistorialSuelto($idJugador, $idCategoria, $idDificultad, $tiempoTotal, $puntuacion, $tiempoRestante, $fallos, $idSala = null)
     {
         $this->error = "";
         try {
             $stmt = $this->conexion->prepare(
                 "INSERT INTO historial_partida (FechaHora, Puntuacion, Vidas, TiempoTotal, TiempoRestante, Fallos, Estado, idJugador, idCategoria, idDificultad, idSala)
-                 VALUES (NOW(), ?, 0, ?, ?, ?, 'TERMINADA', ?, ?, ?, NULL)"
+                 VALUES (NOW(), ?, 0, ?, ?, ?, 'TERMINADA', ?, ?, ?, ?)"
             );
-            $stmt->bind_param("iiiiiii", $puntuacion, $tiempoTotal, $tiempoRestante, $fallos, $idJugador, $idCategoria, $idDificultad);
+            $stmt->bind_param("iiiiiiii", $puntuacion, $tiempoTotal, $tiempoRestante, $fallos, $idJugador, $idCategoria, $idDificultad, $idSala);
             $stmt->execute();
             $id = $this->conexion->insert_id;
             $stmt->close();
