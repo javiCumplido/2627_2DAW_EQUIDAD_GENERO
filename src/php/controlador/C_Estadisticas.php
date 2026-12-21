@@ -46,13 +46,25 @@
                 }
             }
 
+            // si la sala elegida no tiene partidas terminadas, se muestra la primera que si tenga
+            $ranking = $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['id_sala']) ?: []) : [];
+            if (!$ranking) {
+                foreach ($salas as $sala) {
+                    $ranking = $this->modelo->listarRankingSala((int) $sala['id_sala']) ?: [];
+                    if ($ranking) {
+                        $salaElegida = $sala;
+                        break;
+                    }
+                }
+            }
+
             $this->vista = __DIR__ . "/../vista/v_estadisticasGrupos.php";
 
             return [
                 'estaLogueado' => $idJugador > 0,
                 'salas' => $salas,
                 'salaElegida' => $salaElegida,
-                'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['id_sala']) ?: []) : [],
+                'ranking' => $ranking,
                 'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
                 'resumen' => [
                     'salas' => count($salas),

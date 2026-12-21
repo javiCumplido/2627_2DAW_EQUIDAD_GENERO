@@ -132,6 +132,10 @@
 
                 <!-- podio 2º, 1º y 3º en orden visual -->
                 <?php if ($top3) : ?>
+                    <?php if (!$ranking) : ?>
+                        <p class="mensaje-vacio">Todavía no hay ninguna partida terminada en esta sala.</p>
+                    <?php endif; ?>
+
                     <section class="podio-simple">
                         <?php foreach ([1, 0, 2] as $i) : ?>
                             <?php if (!isset($top3[$i])) continue; ?>
