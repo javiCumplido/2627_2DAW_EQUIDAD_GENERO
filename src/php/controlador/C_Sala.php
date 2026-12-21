@@ -95,6 +95,15 @@ class C_Sala extends C_AdminBase
         }
     }
 
+    public function mostrarCrearSala(): void
+    {
+        $vista = __DIR__ . '/../vista/v_crearSala.php';
+        if (!is_file($vista)) {
+            throw new RuntimeException('No se encuentra la vista: ' . $vista);
+        }
+        require_once $vista;
+    }
+
     public function mostrarUnirseSala()
     {
         if ($this->idJugadorSesion() <= 0) {

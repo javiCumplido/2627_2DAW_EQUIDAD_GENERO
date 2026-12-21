@@ -928,3 +928,37 @@
   font-size: 0.8rem;
   font-weight: 600;
 }
+
+/* Botones principales de Mis Salas (por si el HTML usa .btn-accion-sala, .btn-entrar o .btn-nuevo) */
+.cabecera-salas .btn-accion-sala,
+.cabecera-salas .btn-nuevo,
+.tarjeta-vacia .btn-accion-sala,
+.tarjeta-vacia .btn-nuevo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.625rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background-color: rgb(25, 195, 125);
+  color: #fff;
+  border: 0.0625rem solid transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.cabecera-salas .btn-accion-sala:hover,
+.cabecera-salas .btn-nuevo:hover,
+.tarjeta-vacia .btn-accion-sala:hover,
+.tarjeta-vacia .btn-nuevo:hover {
+  background-color: rgb(20, 168, 107);
+  transform: translateY(-0.0625rem);
+}
+
+/* Asegurar que la tarjeta vacía centre bien icono, título, texto y botón */
+.tarjeta-vacia h2,
+.tarjeta-vacia h3 {
+  margin: 0.25rem 0;
+  color: #fff;
+}
