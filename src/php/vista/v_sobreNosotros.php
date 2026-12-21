@@ -21,7 +21,7 @@
         <title>Memory Equidad - Sobre Nosotros</title>
         <link rel="stylesheet" href="css/base.css">
         <link rel="stylesheet" href="css/portada.css">
-        <link rel="icon" href="img/icono.png" type="image/png">
+        <link rel="stylesheet" href="css/salas.css"><link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
         <header>
@@ -37,6 +37,9 @@
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Estadisticas&amp;metodo=mostrarEstadisticasGrupos">Grupos</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros" class="activo">Sobre nosotros</a>

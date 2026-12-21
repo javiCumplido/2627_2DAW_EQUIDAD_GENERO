@@ -1,4 +1,5 @@
 <?php
+    $logueado = !empty($_SESSION['nickname']);
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -22,8 +23,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Configuración del Perfil - Memory Equidad</title>
         <link rel="stylesheet" href="css/base.css">
-        <link rel="stylesheet" href="css/salas.css">
-        <link rel="icon" href="img/icono.png" type="image/png">
+        <link rel="stylesheet" href="css/portada.css">
+        <link rel="stylesheet" href="css/salas.css"><link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
         <header>
@@ -35,10 +36,13 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Estadisticas&amp;metodo=mostrarEstadisticasGrupos">Grupos</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>

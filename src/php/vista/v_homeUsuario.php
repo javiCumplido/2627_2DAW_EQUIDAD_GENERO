@@ -1,4 +1,5 @@
 <?php
+    $logueado = !empty($_SESSION['nickname']);
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -27,7 +28,7 @@
         <title>Memory Equidad - Inicio</title>
         <link rel="stylesheet" href="css/base.css">
         <link rel="stylesheet" href="css/portada.css">
-        <link rel="icon" href="img/icono.png" type="image/png">
+        <link rel="stylesheet" href="css/salas.css"><link rel="icon" href="img/icono.png" type="image/png">
     </head>
 
     <body id="arriba">
@@ -40,11 +41,13 @@
 
             <nav id="Botones">
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario" class="activo">Inicio</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=<?php echo $logueado ? 'mostrarHomeUsuario' : 'mostrarHome'; ?>" class="activo">Inicio</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas">Estadísticas</a>
-                    <a href="index.php?controlador=C_Estadisticas&metodo=mostrarEstadisticasGrupos">Grupos</a>
+                </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Estadisticas&amp;metodo=mostrarEstadisticasGrupos">Grupos</a>
                 </div>
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>

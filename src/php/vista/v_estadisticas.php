@@ -21,8 +21,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Memory Equidad - Estadísticas</title>
         <link rel="stylesheet" href="css/base.css">
-        <link rel="stylesheet" href="css/salas.css">
-        <link rel="icon" href="img/icono.png" type="image/png">
+        <link rel="stylesheet" href="css/portada.css">
+        <link rel="stylesheet" href="css/salas.css"><link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
         <canvas id="confetti-canvas"></canvas>
@@ -42,10 +42,10 @@
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarEstadisticas" class="activo">Estadísticas</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
+                    <a href="index.php?controlador=C_Estadisticas&amp;metodo=mostrarEstadisticasGrupos">Grupos</a>
                 </div>
                 <div class="btn">
-                    <a href="index.php?controlador=C_Estadisticas&amp;metodo=mostrarEstadisticasGrupos">Grupos</a>
+                    <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
                 </div>
             </nav>
 
@@ -104,7 +104,7 @@
                             <?php endif; ?>
                         </div>
                         <span class="podio-puesto"><?php echo $pos; ?>º</span>
-                        <strong class="podio-puntos"><?php echo (int)$p['puntuacionTotal']; ?> pts</strong>
+                        <strong class="podio-puntos"><?php echo (int)$p['puntuacion_total']; ?> pts</strong>
                         <span class="podio-nombre"><?php echo htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8'); ?></span>
                     </div>
                 <?php endforeach; ?>

@@ -54,6 +54,7 @@
                 'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
                 'resumen' => [
                     'salas' => count($salas),
+                    'partidas' => count(array_unique(array_map(fn ($s) => (int) $s['id_partida_personalizada'], $salas))),
                     'victorias' => count(array_filter($resultados, fn ($r) => $r['estado'] === 'TERMINADA' && (int) $r['puesto'] === 1)),
                 ],
             ];
