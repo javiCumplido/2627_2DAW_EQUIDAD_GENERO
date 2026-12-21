@@ -339,7 +339,7 @@ class C_Usuario
 
         // cada administrador lleva su lista: el normal a los jugadores y el superadmin a los administradores normales
         if (($_SESSION['superAdmin'] ?? false) === true) {
-            return $this->modelo->listarAdmins();
+            return array_map(fn ($a) => array_merge($a, ['esAdmin' => 1]), $this->modelo->listarAdmins() ?: []);
         }
         return $this->modelo->listarJugadores();
     }
