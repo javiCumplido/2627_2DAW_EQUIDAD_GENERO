@@ -381,4 +381,22 @@ class M_Usuario extends Conexion
             return false;
         }
     }
+
+    // suma puntos al total acumulado de un jugador
+    public function sumarPuntos($idJugador, $puntos)
+    {
+        $this->error = "";
+        try {
+            $stmt = $this->conexion->prepare("UPDATE jugador SET puntuacionTotal = COALESCE(puntuacionTotal, 0) + ? WHERE idJugador = ?");
+            $stmt->bind_param("ii", $puntos, $idJugador);
+            $stmt->execute();
+            $cambiadas = $stmt->affected_rows;
+            $stmt->close();
+
+            return $cambiadas > 0;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
 }

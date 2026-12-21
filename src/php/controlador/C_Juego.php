@@ -2,18 +2,22 @@
 
 require_once __DIR__ . "/../config/configdb.php";
 require_once __DIR__ . "/../modelo/M_Sala.php";
+require_once __DIR__ . "/../modelo/M_Cartas.php";
+require_once __DIR__ . "/../modelo/M_Usuario.php";
 require_once __DIR__ . "/../modelo/M_PartidasPersonalizadas.php";
 
 class C_Juego
 {
     public $vista;
-    private $db;
+    private $modeloCartas;
+    private $modeloUsuario;
     private $modeloSala;
     private $modeloPartidas;
 
     function __construct()
     {
-        $this->db = new Conexion();
+        $this->modeloCartas = new M_Cartas();
+        $this->modeloUsuario = new M_Usuario();
         $this->modeloSala = new M_Sala();
         $this->modeloPartidas = new M_PartidasPersonalizadas();
     }
@@ -97,55 +101,32 @@ class C_Juego
                 exit;
             }
 
-            $sqlDif = "SELECT Nombre AS nombre, Cuadricula AS cuadricula, Tiempo AS tiempo FROM dificultad WHERE idDificultad = ?";
-            $stmtDif = $this->db->conexion->prepare($sqlDif);
-            $stmtDif->bind_param("i", $idDificultad);
-            $stmtDif->execute();
-            $resDif = $stmtDif->get_result()->fetch_assoc();
-            $stmtDif->close();
+            $resDif = $this->modeloPartidas->obtenerDificultad($idDificultad) ?: [];
 
             $dificultadNombre = $resDif['nombre'] ?? 'Normal';
             $totalCartas = $parejasPedidas > 0 ? $parejasPedidas * 2 : (int) ($resDif['cuadricula'] ?? 12);
             $numParejas  = max(1, (int) floor($totalCartas / 2));
             $tiempo      = $tiempoPedido > 0 ? $tiempoPedido : (int) ($resDif['tiempo'] ?? 120);
 
-            $sql = "SELECT
-                        c.idCarta AS id_carta,
-                        c.Nombre AS nombreNormal,
-                        c.Mensaje AS mensajeNormal,
-                        c.Foto AS fotoNormal,
-                        o.Nombre AS nombreOpuesta,
-                        o.Mensaje AS mensajeOpuesta,
-                        o.Foto AS fotoOpuesta
-                    FROM cartas c
-                    INNER JOIN cartas_opuestas o ON o.idCarta = c.idCarta
-                    WHERE c.idCategoria = ?
-                    ORDER BY RAND()
-                    LIMIT ?";
-
-            $stmt = $this->db->conexion->prepare($sql);
-            $stmt->bind_param("ii", $idCategoria, $numParejas);
-            $stmt->execute();
-            $resultado = $stmt->get_result();
-
-            $mazo = [];
-            while ($fila = $resultado->fetch_assoc()) {
+            // parejas de cartas con su opuesta, elegidas al azar entre las de la categoria
+            $parejas = $this->modeloCartas->cartasCategoria($idCategoria) ?: [];
+            shuffle($parejas);
+            foreach (array_slice($parejas, 0, $numParejas) as $fila) {
                 $mazo[] = [
                     'idCarta' => (int) $fila['id_carta'],
                     'tipo'    => 'normal',
-                    'nombre'  => $fila['nombreNormal'],
-                    'mensaje' => $fila['mensajeNormal'],
-                    'foto'    => $fila['fotoNormal'],
+                    'nombre'  => $fila['nombre'],
+                    'mensaje' => $fila['mensaje'],
+                    'foto'    => $fila['foto'],
                 ];
                 $mazo[] = [
                     'idCarta' => (int) $fila['id_carta'],
                     'tipo'    => 'opuesta',
-                    'nombre'  => $fila['nombreOpuesta'],
-                    'mensaje' => $fila['mensajeOpuesta'],
-                    'foto'    => $fila['fotoOpuesta'],
+                    'nombre'  => $fila['nombreCartaOpuesta'],
+                    'mensaje' => $fila['mensajeCartaOpuesta'],
+                    'foto'    => $fila['fotoCartaOpuesta'],
                 ];
             }
-            $stmt->close();
 
             shuffle($mazo);
 
@@ -220,21 +201,11 @@ class C_Juego
                 );
             }
 
-            if ($idUsuario) {
-                $sql = "UPDATE jugador SET puntuacionTotal = COALESCE(puntuacionTotal, 0) + ? WHERE idJugador = ?";
-                $stmt = $this->db->conexion->prepare($sql);
-                $stmt->bind_param("ii", $puntos, $idUsuario);
-            } else {
-                $sql = "UPDATE jugador j
-                        INNER JOIN usuario u ON j.idJugador = u.idUsuario
-                        SET j.puntuacionTotal = COALESCE(j.puntuacionTotal, 0) + ?
-                        WHERE u.Nickname = ?";
-                $stmt = $this->db->conexion->prepare($sql);
-                $stmt->bind_param("is", $puntos, $nickname);
+            // si no hay id en la sesion, se busca el jugador por su nickname
+            if (!$idUsuario) {
+                $idUsuario = (int) (($this->modeloUsuario->buscarUsuario($nickname))['id'] ?? 0);
             }
-
-            $ok = $stmt->execute();
-            $stmt->close();
+            $ok = $idUsuario > 0 && $this->modeloUsuario->sumarPuntos((int) $idUsuario, $puntos);
 
             echo json_encode(['ok' => $ok]);
             exit;
