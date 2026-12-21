@@ -1017,3 +1017,7 @@
 
 .texto-mayusculas {
   text-transform: uppercase;}
+
+.texto-centrado {
+  text-align: center;
+}

@@ -44,6 +44,9 @@
                 <div class="btn">
                     <a href="index.php?controlador=C_Usuario&metodo=mostrarSobreNosotros">Sobre nosotros</a>
                 </div>
+                <div class="btn">
+                    <a href="index.php?controlador=C_Estadisticas&amp;metodo=mostrarEstadisticasGrupos">Grupos</a>
+                </div>
             </nav>
 
             <?php if ($logueado): ?>

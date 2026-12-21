@@ -1,0 +1,61 @@
+<?php
+    // estadisticas de grupo: ranking de una sala y mejor resultado de cada sala
+    require_once __DIR__ . "/../modelo/M_Sala.php";
+
+    class C_Estadisticas
+    {
+        public $vista;
+        private $modelo;
+
+        public function __construct()
+        {
+            $this->modelo = new M_Sala();
+        }
+
+    // id del jugador conectado, o 0 si no tiene sesion de jugador
+        private function idJugadorSesion()
+        {
+            if (($_SESSION['admin'] ?? false) === true) {
+                return 0;
+            }
+            return (int) ($_SESSION['id'] ?? 0);
+        }
+
+        // sin sesion se ven todas las salas; con sesion, las del jugador y su puesto en cada una
+        public function mostrarEstadisticasGrupos()
+        {
+            if (($_SESSION['admin'] ?? false) === true) {
+                $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarHomeUsuario";
+                $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+                return;
+            }
+
+            $idJugador = $this->idJugadorSesion();
+            $salas = $idJugador > 0 ? ($this->modelo->listarSalasDeJugador($idJugador) ?: []) : ($this->modelo->listarSalasPorAdmin(0, 0, true) ?: []);
+            $resultados = $idJugador > 0 ? ($this->modelo->listarResultadosPorSala($idJugador) ?: []) : [];
+
+            // la sala a ranking: la pedida por get si esta entre las del jugador, o la mas reciente
+            $idSala = (int) ($_GET['idSala'] ?? 0);
+            $salaElegida = $salas[0] ?? null;
+            foreach ($salas as $sala) {
+                if ((int) $sala['id_sala'] === $idSala) {
+                    $salaElegida = $sala;
+                    break;
+                }
+            }
+
+            $this->vista = __DIR__ . "/../vista/v_estadisticasGrupos.php";
+
+            return [
+                'estaLogueado' => $idJugador > 0,
+                'salas' => $salas,
+                'salaElegida' => $salaElegida,
+                'ranking' => $salaElegida ? ($this->modelo->listarRankingSala((int) $salaElegida['id_sala']) ?: []) : [],
+                'mejores' => $this->modelo->listarMejoresPorSala($idJugador) ?: [],
+                'resumen' => [
+                    'salas' => count($salas),
+                    'victorias' => count(array_filter($resultados, fn ($r) => $r['estado'] === 'TERMINADA' && (int) $r['puesto'] === 1)),
+                ],
+            ];
+        }
+    }
