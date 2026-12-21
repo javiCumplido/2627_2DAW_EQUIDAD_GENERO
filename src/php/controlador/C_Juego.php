@@ -30,6 +30,13 @@ class C_Juego
 
         if ($idSala <= 0) {
             unset($_SESSION['idPartidaHistorial']);
+} else {
+            // si el jugador tiene una partida a medias en esa sala, se recuerda para cerrarla al terminar
+            $idJugador = ($_SESSION['admin'] ?? false) === true ? 0 : (int) ($_SESSION['id'] ?? 0);
+            $pendiente = $idJugador > 0 ? $this->modeloSala->buscarHistorialPendiente($idJugador, $idSala) : false;
+            if ($pendiente) {
+                $_SESSION['idPartidaHistorial'] = $pendiente;
+            }
         }
 
         return [
@@ -190,7 +197,8 @@ class C_Juego
 
             $puntos = $parejas * 100 + ($victoria === 1 ? $tiempoRestante * 5 : 0);
 
-            if (isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial'])) {
+            $enSala = isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial']);
+            if ($enSala) {
                 $idPartidaHistorial = (int) $_SESSION['idPartidaHistorial'];
                 $this->modeloSala->terminarPartida(
                     $idPartidaHistorial,
@@ -204,6 +212,24 @@ class C_Juego
             // si no hay id en la sesion, se busca el jugador por su nickname
             if (!$idUsuario) {
                 $idUsuario = (int) (($this->modeloUsuario->buscarUsuario($nickname))['id'] ?? 0);
+            }
+
+            // una partida suelta (sin sala) se guarda tambien en el historial, con la sala a NULL
+            if (!$enSala && $idUsuario > 0) {
+                $idHistorial = $this->modeloSala->crearHistorialSuelto(
+                    (int) $idUsuario,
+                    (int) ($_POST['categoria'] ?? 0),
+                    (int) $dificultad['id_dificultad'],
+                    (int) $dificultad['tiempo'],
+                    $puntos,
+                    $tiempoRestante,
+                    $fallos
+                );
+                if ($idHistorial === false) {
+                    http_response_code(400);
+                    echo json_encode(['ok' => false, 'error' => 'No se pudo guardar la partida: ' . $this->modeloSala->error]);
+                    exit;
+                }
             }
             $ok = $idUsuario > 0 && $this->modeloUsuario->sumarPuntos((int) $idUsuario, $puntos);
 

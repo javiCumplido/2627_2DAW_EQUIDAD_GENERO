@@ -367,6 +367,7 @@ export default class C_Juego {
                 formData.append("parejas", String(this.#parejasEncontradas));
                 formData.append("victoria", victoria ? "1" : "0");
                 formData.append("dificultad", String(this.#idDificultad));
+                formData.append("categoria", String(this.#idCategoria));
 
                 const respuesta = await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
                     method: "POST",

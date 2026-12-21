@@ -504,4 +504,43 @@ class M_Sala extends Conexion
             return false;
         }
     }
+
+    // id del registro del historial que un jugador tiene a medias en una sala, o false si no tiene ninguno
+    public function buscarHistorialPendiente($idJugador, $idSala)
+    {
+        $this->error = "";
+        try {
+            $filas = $this->consultar(
+                "SELECT idPartida FROM historial_partida WHERE idJugador = ? AND idSala = ? AND Estado IN ('JUGANDO', 'PAUSADA') ORDER BY idPartida DESC LIMIT 1",
+                "ii",
+                [$idJugador, $idSala]
+            );
+
+            return $filas ? (int) $filas[0]['idPartida'] : false;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    // guarda una partida terminada que no se ha jugado en ninguna sala (sala NULL) y devuelve su id
+    public function crearHistorialSuelto($idJugador, $idCategoria, $idDificultad, $tiempoTotal, $puntuacion, $tiempoRestante, $fallos)
+    {
+        $this->error = "";
+        try {
+            $stmt = $this->conexion->prepare(
+                "INSERT INTO historial_partida (FechaHora, Puntuacion, Vidas, TiempoTotal, TiempoRestante, Fallos, Estado, idJugador, idCategoria, idDificultad, idSala)
+                 VALUES (NOW(), ?, 0, ?, ?, ?, 'TERMINADA', ?, ?, ?, NULL)"
+            );
+            $stmt->bind_param("iiiiiii", $puntuacion, $tiempoTotal, $tiempoRestante, $fallos, $idJugador, $idCategoria, $idDificultad);
+            $stmt->execute();
+            $id = $this->conexion->insert_id;
+            $stmt->close();
+
+            return $id;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
 }
