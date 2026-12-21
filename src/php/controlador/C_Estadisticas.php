@@ -32,6 +32,8 @@
 
             $idJugador = $this->idJugadorSesion();
             $salas = $idJugador > 0 ? ($this->modelo->listarSalasDeJugador($idJugador) ?: []) : ($this->modelo->listarSalasPorAdmin(0, 0, true) ?: []);
+            // la consulta publica trae el nombre de la sala y no el de su partida; la vista usa el de la partida
+            $salas = array_map(fn ($s) => array_merge($s, ['nombrePartida' => $s['nombrePartida'] ?? $s['nombre']]), $salas);
             $resultados = $idJugador > 0 ? ($this->modelo->listarResultadosPorSala($idJugador) ?: []) : [];
 
             // la sala a ranking: la pedida por get si esta entre las del jugador, o la mas reciente
