@@ -197,16 +197,19 @@ class C_Juego
 
             $puntos = $parejas * 100 + ($victoria === 1 ? $tiempoRestante * 5 : 0);
 
+            // si hay una partida a medias en una sala, se cierra esa; si ya estaba terminada, se guarda una fila nueva
             $enSala = isset($_SESSION['idPartidaHistorial']) && is_numeric($_SESSION['idPartidaHistorial']);
+            $actualizada = false;
             if ($enSala) {
-                $idPartidaHistorial = (int) $_SESSION['idPartidaHistorial'];
-                $this->modeloSala->terminarPartida(
-                    $idPartidaHistorial,
+                $actualizada = $this->modeloSala->terminarPartida(
+                    (int) $_SESSION['idPartidaHistorial'],
                     (int) ($idUsuario ?? 0),
                     $puntos,
                     $tiempoRestante,
                     $fallos
                 );
+                // la partida ya no puede cerrarse otra vez: una partida nueva no reutiliza ese registro
+                unset($_SESSION['idPartidaHistorial']);
             }
 
             // si no hay id en la sesion, se busca el jugador por su nickname
@@ -215,7 +218,7 @@ class C_Juego
             }
 
             // una partida suelta (sin sala) se guarda tambien en el historial, con la sala a NULL
-            if (!$enSala && $idUsuario > 0) {
+            if (!$actualizada && $idUsuario > 0) {
                 $idHistorial = $this->modeloSala->crearHistorialSuelto(
                     (int) $idUsuario,
                     (int) ($_POST['categoria'] ?? 0),

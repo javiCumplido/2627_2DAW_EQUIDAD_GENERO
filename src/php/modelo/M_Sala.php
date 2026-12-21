@@ -350,7 +350,7 @@ class M_Sala extends Conexion
             $stmt = $this->conexion->prepare(
                 "UPDATE historial_partida
                  SET puntuacion = ?, tiempoRestante = ?, fallos = ?, estado = 'TERMINADA', fechaHora = NOW()
-                 WHERE idPartida = ? AND idJugador = ?"
+                 WHERE idPartida = ? AND idJugador = ? AND Estado IN ('JUGANDO', 'PAUSADA')"
             );
             $stmt->bind_param("iiiii", $puntos, $tiempoRestante, $fallos, $idPartidaHistorial, $idJugador);
             $resultado = $stmt->execute();
