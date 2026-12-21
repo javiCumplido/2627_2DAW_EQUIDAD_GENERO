@@ -10,6 +10,8 @@
         exit;
     }
 
+    // el controlador entrega el ranking y el resumen del jugador; aqui solo hace falta el ranking
+    $datos = $datos['ranking'] ?? $datos;
     $top3 = array_slice($datos, 0, 3);
 ?>
 <!DOCTYPE html>
@@ -118,7 +120,7 @@
                     <tbody>
                         <?php foreach ($datos as $i => $dato):
                             $pos = $i + 1;
-                            $inicialD = strtoupper(function_exists('mb_substr') ? mb_substr($dato['Nickname'], 0, 1, 'UTF-8') : substr($dato['Nickname'], 0, 1));
+                            $inicialD = strtoupper(function_exists('mb_substr') ? mb_substr($dato['nickname'], 0, 1, 'UTF-8') : substr($dato['nickname'], 0, 1));
                         ?>
                             <tr class="<?php echo $pos === 1 ? 'fila-primero' : ''; ?>">
                                 <td><strong><?php echo $pos === 1 ? '1º 👑' : $pos . 'º'; ?></strong></td>
@@ -131,8 +133,8 @@
                                         <?php endif; ?>
                                     </span>
                                 </td>
-                                <td><?php echo htmlspecialchars($dato['Nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?php echo (int)$dato['puntuacionTotal']; ?> pts</td>
+                                <td><?php echo htmlspecialchars($dato['nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                <td><?php echo (int)$dato['puntuacion_total']; ?> pts</td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

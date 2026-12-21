@@ -393,13 +393,15 @@ class C_Usuario
             return;
         }
 
-        $directorioDestino = 'img/uploads/perfiles/';
-        if (!is_dir($directorioDestino)) {
-            mkdir($directorioDestino, 0755, true);
+        // el archivo se guarda en la carpeta del proyecto; en la base se guarda la ruta tal como la usa la web
+        $carpetaFotos = __DIR__ . '/../../img/uploads/perfiles/';
+        if (!is_dir($carpetaFotos)) {
+            mkdir($carpetaFotos, 0755, true);
         }
 
-        $rutaFinal = $directorioDestino . uniqid('avatar_', true) . '.' . $permitidos[$mimeType];
-        if (!move_uploaded_file($foto['tmp_name'], $rutaFinal)) {
+        $nombreFoto = uniqid('avatar_', true) . '.' . $permitidos[$mimeType];
+        $rutaFinal = 'img/uploads/perfiles/' . $nombreFoto;
+        if (!move_uploaded_file($foto['tmp_name'], $carpetaFotos . $nombreFoto)) {
             $_SESSION["error"] = "Error al modificar foto";
             $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=configurarPerfil";
             $this->vista = __DIR__ . "/../vista/v_error.php";

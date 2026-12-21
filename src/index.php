@@ -16,7 +16,13 @@
         $nombreControlador = "C_Usuario";
     }
 
-        require_once __DIR__ . "/php/controlador/" . $nombreControlador . ".php";
+    // solo carga el controlador si existe su archivo
+    $archivoControlador = __DIR__ . "/php/controlador/" . $nombreControlador . ".php";
+    if (!is_file($archivoControlador)) {
+        http_response_code(404);
+        exit('Controlador no encontrado');
+    }
+        require_once $archivoControlador;
 
         $controlador = new $nombreControlador();
 
@@ -28,6 +34,12 @@
     }
 
         //ejecuta el metodo y guarda los datos que devuelve
+    // un metodo que no existe o no es publico se responde con 404 y no con un error del servidor
+    if (!is_callable([$controlador, $metodo])) {
+        http_response_code(404);
+        exit('Metodo no encontrado');
+    }
+
         $datos = $controlador->$metodo();
 
         //carga la vista asignada por el controlador
