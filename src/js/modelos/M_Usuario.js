@@ -8,8 +8,8 @@ class M_Usuario {
         //pasamos los nombres a minusculas y comparamos con el correo
         return this.usuarios.some(
             (u) =>
-              u.usuario.toLowerCase() === usuario.toLowerCase() ||
-              u.correo.toLowerCase() === correo.toLowerCase(),
+                u.usuario.toLowerCase() === usuario.toLowerCase() ||
+                u.correo.toLowerCase() === correo.toLowerCase(),
         );
     }
 
