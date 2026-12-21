@@ -363,4 +363,22 @@ class M_Usuario extends Conexion
             return false;
         }
     }
+
+    // datos de un usuario por su id
+    public function buscarUsuarioPorId($idUsuario)
+    {
+        $this->error = "";
+        try {
+            $stmt = $this->conexion->prepare("SELECT idUsuario AS id, Nickname AS nickname, Password AS password, foto FROM usuario WHERE idUsuario = ? LIMIT 1");
+            $stmt->bind_param("i", $idUsuario);
+            $stmt->execute();
+            $usuario = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            return $usuario ?: false;
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
 }

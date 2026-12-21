@@ -43,12 +43,117 @@ class C_Usuario
         $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
     }
 
-    public function mostrarAnadirAdmin()
+    // formulario para dar de alta un jugador (admin normal) o un jugador o administrador normal (superadmin)
+    public function mostrarAnadirUsuario()
     {
-        if (!$this->requiereSuperAdmin()) {
+        if (!$this->requiereAdmin()) {
             return;
         }
-        $this->vista = __DIR__ . "/../vista/v_anadirAdmin.php";
+        $this->vista = __DIR__ . "/../vista/v_anadirUsuario.php";
+
+        return ['esSuperAdmin' => ($_SESSION['superAdmin'] ?? false) === true];
+    }
+
+    // da de alta el usuario del formulario; el admin normal solo puede crear jugadores
+    public function guardarUsuario()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=mostrarAnadirUsuario";
+        $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
+        $nickname = trim($_POST["nickname"] ?? "");
+        $password = trim($_POST["password"] ?? "");
+        $rol = $esSuperAdmin ? ($_POST["rol"] ?? "jugador") : "jugador";
+
+        if ($nickname === "" || $password === "") {
+            $_SESSION["error"] = "No se ha introducido ningún dato";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+        if ($rol !== "jugador" && $rol !== "admin") {
+            $_SESSION["error"] = "El rol elegido no es valido";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $ok = $rol === "admin" ? $this->modelo->crearAdmin($nickname, $password) : $this->modelo->registrar($nickname, $password);
+        if ($ok) {
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $_SESSION["mensaje"] = $rol === "admin" ? "Administrador creado correctamente" : "Jugador creado correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $_SESSION["error"] = "Error al crear el usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+        }
+    }
+
+    // dice si el administrador conectado puede tocar ese usuario:
+    // el admin normal solo jugadores, y el superadmin jugadores y administradores normales
+    private function puedeGestionar($idUsuario)
+    {
+        $rol = $this->modelo->obtenerRol((int) $idUsuario);
+        if ($rol === 'jugador') {
+            return true;
+        }
+
+        return $rol === 'admin' && ($_SESSION['superAdmin'] ?? false) === true;
+    }
+
+    // formulario para cambiar el nickname o la contrasenna de un usuario
+    public function mostrarEditarUsuario()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+        $idUsuario = (int) ($_GET['id'] ?? 0);
+        $usuario = $idUsuario > 0 ? $this->modelo->buscarUsuarioPorId($idUsuario) : false;
+        if (!$usuario || !$this->puedeGestionar($idUsuario)) {
+            $_SESSION["error"] = "No tienes permisos para editar este usuario";
+            $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+        $this->vista = __DIR__ . "/../vista/v_editarUsuario.php";
+
+        return ['usuario' => $usuario];
+    }
+
+    // guarda los cambios del formulario de edicion; la contrasenna solo se cambia si se escribe una nueva
+    public function guardarCambiosUsuario()
+    {
+        if (!$this->requiereAdmin()) {
+            return;
+        }
+        $_SESSION["urlVolver"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+        $idUsuario = (int) ($_POST['id'] ?? 0);
+        $nickname = trim($_POST["nickname"] ?? "");
+        $password = trim($_POST["password"] ?? "");
+
+        if ($idUsuario <= 0 || !$this->puedeGestionar($idUsuario)) {
+            $_SESSION["error"] = "No tienes permisos para editar este usuario";
+            $this->vista = __DIR__ . "/../vista/v_accesoDenegado.php";
+            return;
+        }
+        if ($nickname === "") {
+            $_SESSION["error"] = "No se ha introducido ningún dato";
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+            return;
+        }
+
+        $ok = $this->modelo->cambiarNombre($idUsuario, $nickname)
+            && ($password === "" || $this->modelo->cambiarContrasena($idUsuario, $password));
+        if ($ok) {
+            if ((int) ($_SESSION['id'] ?? 0) === $idUsuario) {
+                $_SESSION['nickname'] = $nickname;
+            }
+            $_SESSION["urlDestino"] = "index.php?controlador=C_Usuario&metodo=listarUsuarios";
+            $_SESSION["mensaje"] = "Usuario modificado correctamente";
+            $this->vista = __DIR__ . "/../vista/v_correcto.php";
+        } else {
+            $_SESSION["error"] = "Error al modificar el usuario" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+            $this->vista = __DIR__ . "/../vista/v_error.php";
+        }
     }
 
     public function mostrarInicioSesionJugador()
@@ -240,8 +345,9 @@ class C_Usuario
 
         $this->vista = __DIR__ . "/../vista/v_listarUsuarios.php";
 
+        // el superadmin lleva tambien a los administradores normales
         if (($_SESSION['superAdmin'] ?? false) === true) {
-            return $this->modelo->listarAdmins();
+            return array_merge($this->modelo->listarJugadores() ?: [], $this->modelo->listarAdmins() ?: []);
         }
         return $this->modelo->listarJugadores();
     }
@@ -263,7 +369,7 @@ class C_Usuario
         $idUsuario = (int) $_POST['id'];
         $rolObjetivo = $this->modelo->obtenerRol($idUsuario);
         $esSuperAdmin = ($_SESSION['superAdmin'] ?? false) === true;
-        $permitido = $esSuperAdmin ? $rolObjetivo === 'admin' : $rolObjetivo === 'jugador';
+        $permitido = $esSuperAdmin ? in_array($rolObjetivo, ['admin', 'jugador'], true) : $rolObjetivo === 'jugador';
 
         if (!$permitido) {
             $_SESSION["error"] = "No tienes permisos para borrar este usuario";

@@ -15,6 +15,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Listado de Usuarios</title>
         <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/salas.css">
         <link rel="icon" href="img/icono.png" type="image/png">
     </head>
     <body>
@@ -59,7 +60,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
                 <div>
                     Total: <?php echo count($datos); ?>
                 </div>
-                <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirAdmin" class="btn-nuevo">+ Añadir Admin</a>
+                <a href="index.php?controlador=C_Usuario&metodo=mostrarAnadirUsuario" class="btn-nuevo">+ Nuevo usuario</a>
             </div>
 
             <div class="tarjeta-tabla">
@@ -68,7 +69,7 @@ if (($_SESSION['admin'] ?? false) !== true) {
                         <tr>
                             <th class="col-id">ID</th>
                             <th>Nickname</th>
-                            <th>Admin</th>
+                            <th>Tipo</th>
                             <th class="col-acciones">Acciones</th>
                         </tr>
                     </thead>
@@ -79,9 +80,10 @@ if (($_SESSION['admin'] ?? false) !== true) {
                                 <tr>
                                     <td class="col-id"><?php echo (int)$fila['id']; ?></td>
                                     <td><?php echo htmlspecialchars($fila['nickname'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                    <td><?php echo !empty($fila['esAdmin']) ? 'Sí' : 'No'; ?></td>
+                                    <td><?php echo !empty($fila['esAdmin']) ? 'Administrador' : 'Jugador'; ?></td>
                                     <td class="col-acciones">
                                         <div class="grupo-acciones">
+                                            <a href="index.php?controlador=C_Usuario&metodo=mostrarEditarUsuario&id=<?php echo (int) $fila['id']; ?>" class="accion-btn editar">Editar</a>
                                             <form action="index.php?controlador=C_Usuario&metodo=borrarUsuario" method="POST" class="form-borrar" data-confirmar="¿Seguro que quieres borrar este usuario?">
                                               <input type="hidden" name="id" value="<?php echo (int) $fila['id']; ?>">
                                               <button type="submit" class="accion-btn borrar">Borrar</button>
