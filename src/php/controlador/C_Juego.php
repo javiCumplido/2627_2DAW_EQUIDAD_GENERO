@@ -66,10 +66,25 @@ class C_Juego
             if ($idSala > 0) {
                 $idJugador = (int) ($_SESSION['id'] ?? 0);
                 $esJugador = (($_SESSION['admin'] ?? true) !== true) && $idJugador > 0;
-                if (!$esJugador || !$this->modeloSala->tieneHistorialPendiente($idJugador, $idSala)) {
+                if (!$esJugador) {
                     http_response_code(403);
                     echo json_encode(['ok' => false, 'error' => 'No tienes acceso a esta sala'], JSON_UNESCAPED_UNICODE);
                     exit;
+                }
+
+                // cada vez que se entra al tablero de una sala se abre una partida nueva en su historial,
+                // que se cierra con el resultado cuando el jugador la termina
+                $pendiente = $this->modeloSala->buscarHistorialPendiente($idJugador, $idSala);
+                if ($pendiente) {
+                    $_SESSION['idPartidaHistorial'] = $pendiente;
+                } else {
+                    $abierta = $this->modeloSala->abrirPartidaEnSala($idJugador, $idSala);
+                    if (!$abierta) {
+                        http_response_code(500);
+                        echo json_encode(['ok' => false, 'error' => 'No se pudo abrir la partida en la sala: ' . $this->modeloSala->error], JSON_UNESCAPED_UNICODE);
+                        exit;
+                    }
+                    $_SESSION['idPartidaHistorial'] = $abierta['idPartida'];
                 }
 
                 $sala = $this->modeloSala->obtenerSalaPorId($idSala);
@@ -183,7 +198,8 @@ class C_Juego
             }
 
             $maxParejas = (int) floor(((int) $dificultad['cuadricula']) / 2);
-            $fueraDeRango = $parejas < 1 || $parejas > $maxParejas
+            // una derrota sin parejas tambien es una partida terminada y se guarda con 0 puntos
+            $fueraDeRango = $parejas < 0 || $parejas > $maxParejas
                 || $tiempoRestante < 0 || $tiempoRestante > (int) $dificultad['tiempo']
                 || $fallos < 0
                 || !in_array($victoria, [0, 1], true)

@@ -393,7 +393,17 @@ class M_Usuario extends Conexion
             $cambiadas = $stmt->affected_rows;
             $stmt->close();
 
-            return $cambiadas > 0;
+            // sumar 0 puntos no cambia ninguna fila: cuenta como guardado si el jugador existe
+            if ($cambiadas === 0) {
+                $stmtExiste = $this->conexion->prepare("SELECT 1 FROM jugador WHERE idJugador = ?");
+                $stmtExiste->bind_param("i", $idJugador);
+                $stmtExiste->execute();
+                $existe = (bool) $stmtExiste->get_result()->fetch_assoc();
+                $stmtExiste->close();
+                return $existe;
+            }
+
+            return true;
         } catch (mysqli_sql_exception $e) {
             $this->manejarError($e);
             return false;

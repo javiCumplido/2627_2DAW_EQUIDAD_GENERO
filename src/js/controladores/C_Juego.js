@@ -22,6 +22,7 @@ export default class C_Juego {
     #tiempoRestante = 120;
     #timerCronometro = null;
     #movimientos = 0;
+    #fallos = 0;
     #parejasEncontradas = 0;
     #totalParejas = 0;
     #idSala = "";
@@ -69,7 +70,7 @@ export default class C_Juego {
         this.#idSala = params.get("idSala") || "";
 
         try {
-            const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}`;
+            const url = `index.php?controlador=C_Juego&metodo=cargarPartida&idSala=${encodeURIComponent(this.#idSala)}&idCategoria=${encodeURIComponent(this.#idCategoria)}&idDificultad=${encodeURIComponent(this.#idDificultad)}&parejas=${encodeURIComponent(parejas)}&tiempo=${encodeURIComponent(tiempo)}`;
             const resp = await fetch(url);
             const data = await resp.json();
 
@@ -118,6 +119,7 @@ export default class C_Juego {
         this.#bloqueado = false;
         this.#terminado = false;
         this.#movimientos = 0;
+        this.#fallos = 0;
         this.#parejasEncontradas = 0;
         this.#puntuacion = 0;
 
@@ -230,6 +232,7 @@ export default class C_Juego {
                 this.#finalizarPartida(true);
             }
         } else {
+            this.#fallos++;
             this.#bloqueado = true;
             setTimeout(() => {
                 c1.classList.remove("volteada");
@@ -362,36 +365,39 @@ export default class C_Juego {
             this.#actualizarHUD();
         }
 
-        if (this.#puntuacion > 0) {
-            try {
-                const formData = new FormData();
-                formData.append("puntos", String(this.#puntuacion));
-                formData.append("parejas", String(this.#parejasEncontradas));
-                formData.append("victoria", victoria ? "1" : "0");
-                formData.append("dificultad", String(this.#idDificultad));
-                formData.append("categoria", String(this.#idCategoria));
-                formData.append("idSala", this.#idSala);
+        // toda partida terminada se guarda: el servidor calcula los puntos y comprueba los datos
+        let motivoNoGuardado = "";
+        try {
+            const formData = new FormData();
+            formData.append("parejas", String(this.#parejasEncontradas));
+            formData.append("victoria", victoria ? "1" : "0");
+            formData.append("tiempoRestante", String(Math.max(0, this.#tiempoRestante)));
+            formData.append("fallos", String(this.#fallos));
+            formData.append("dificultad", String(this.#idDificultad));
+            formData.append("categoria", String(this.#idCategoria));
+            formData.append("idSala", this.#idSala);
 
-                const respuesta = await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
-                    method: "POST",
-                    body: formData,
-                });
-                const resultado = await respuesta.json().catch(() => null);
-                // el servidor calcula la puntuacion y comprueba los datos; si no la guarda, deja el motivo en la consola
-                if (!resultado || !resultado.ok) {
-                    console.warn("La puntuación no se ha guardado:", resultado && (resultado.error || resultado.mensaje));
-                }
-            } catch (e) {
-                console.warn("No se pudo guardar la puntuación:", e);
+            const respuesta = await fetch("index.php?controlador=C_Juego&metodo=guardarPuntuacion", {
+                method: "POST",
+                body: formData,
+            });
+            const resultado = await respuesta.json().catch(() => null);
+            if (!resultado || !resultado.ok) {
+                motivoNoGuardado = resultado && (resultado.error || resultado.mensaje);
             }
+        } catch (e) {
+            motivoNoGuardado = e.message;
+        }
+        if (motivoNoGuardado) {
+            console.warn("La puntuación no se ha guardado:", motivoNoGuardado);
         }
 
         setTimeout(() => {
-            this.#mostrarPopup(victoria);
+            this.#mostrarPopup(victoria, motivoNoGuardado);
         }, RETARDO_POPUP_MS);
     }
 
-    #mostrarPopup(victoria) {
+    #mostrarPopup(victoria, motivoNoGuardado = "") {
         // Si ya existiera un popup previo, lo quitamos
         const previo = document.querySelector(".popup-juego");
         if (previo) previo.remove();
@@ -407,6 +413,9 @@ export default class C_Juego {
                         : `Se ha acabado el tiempo. Has encontrado <strong>${this.#parejasEncontradas} de ${this.#totalParejas}</strong> parejas (${this.#puntuacion} puntos).`
                     }
                 </p>
+                ${motivoNoGuardado
+                    ? `<p class="popup-mensaje popup-aviso">La partida no se ha guardado en el historial (${escapar(motivoNoGuardado)}).</p>`
+                    : ""}
                 <div class="popup-botones">
                     <button type="button" class="popup-btn popup-btn-principal" id="btnReintentarPopup">
                         Jugar de nuevo

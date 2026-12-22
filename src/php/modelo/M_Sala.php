@@ -275,6 +275,18 @@ class M_Sala extends Conexion
                 ];
             }
 
+            return $this->abrirPartidaEnSala($idJugador, $idSala);
+        } catch (mysqli_sql_exception $e) {
+            $this->manejarError($e);
+            return false;
+        }
+    }
+
+    // abre una partida nueva (JUGANDO) de un jugador en una sala y devuelve su id
+    public function abrirPartidaEnSala($idJugador, $idSala)
+    {
+        $this->error = "";
+        try {
             // la partida queda a medias (JUGANDO) hasta que el jugador la termine; se guarda con la
             // categoria, la dificultad y el tiempo de la partida personalizada a la que pertenece la sala
             $stmtIns = $this->conexion->prepare(

@@ -609,6 +609,7 @@ dialog.popup-caja::backdrop {
 
 .popup-caja h2 { margin: 0 0 0.5rem; font-size: 1.875rem; } /*16px padre / 8px y 30px hija*/
 .popup-mensaje { margin: 0 0 1.25rem; color: rgb(200, 193, 220); font-size: 0.9375rem; } /*16px padre / 20px y 15px hija*/
+.popup-aviso { margin-top: -0.75rem; color: rgb(255, 196, 120); } /*aviso de que la partida no se guardo*/
 
 /*botones del popup*/
 .popup-botones {

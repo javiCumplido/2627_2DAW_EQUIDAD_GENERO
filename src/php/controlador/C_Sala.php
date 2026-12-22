@@ -140,13 +140,17 @@
                 return;
             }
 
+            // una sala se puede jugar mas veces: si la partida anterior ya termino, se abre una nueva
             if ($registro['estado'] === 'TERMINADA') {
-                $_SESSION["error"] = "Ya has jugado esta sala";
-                $this->vista = __DIR__ . "/../vista/v_error.php";
-                return;
+                $registro = $this->modelo->abrirPartidaEnSala($this->idJugadorSesion(), (int) $sala['id_sala']);
+                if ($registro === false) {
+                    $_SESSION["error"] = "No se pudo unir a la sala" . ($this->modelo->error ? ": " . $this->modelo->error : "");
+                    $this->vista = __DIR__ . "/../vista/v_error.php";
+                    return;
+                }
             }
 
-            //la partida del historial queda en PAUSADA hasta que el jugador la termine en el tablero
+            // la partida queda abierta en el historial hasta que el jugador la termine en el tablero
             $_SESSION['idPartidaHistorial'] = $registro['idPartida'];
             // Pasamos la categoría y dificultad de la partida para que el juego cargue las cartas correctas
             header("Location: index.php?controlador=C_Juego&metodo=inicio&idSala=" . (int) $sala['id_sala'] . "&idCategoria=" . (int) $sala['id_categoria'] . "&idDificultad=" . (int) $sala['id_dificultad']);
